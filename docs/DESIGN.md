@@ -38,7 +38,7 @@ Caminhos relativos a `src/modules/<módulo>/components` (ou `src/shared/componen
 | `DetailScreen` | `library/pages/ItemDetailPage` | pronto |
 | `ContentModal` | `library/organisms/ItemEditor` | pronto, sem "Fill with AI" |
 | `TagInput` | `shared/molecules/TagInput` | pronto |
-| `CoverSearch` | não existe | etapa 6 |
+| `CoverSearch` | `library/organisms/CoverSearch` | pronto, com fontes reais |
 
 ## Acessibilidade (WCAG 2.2 AA)
 

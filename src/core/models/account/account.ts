@@ -13,6 +13,8 @@ const COLUMNS = [
   "mcpKey",
   "emulator",
   "emulatorArgs",
+  "tmdbToken",
+  "steamGridDbKey",
 ] as const satisfies (keyof AccountRow)[];
 
 const getAccount: IAccountModels["getAccount"] = async () => {

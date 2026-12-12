@@ -32,6 +32,8 @@ const account: IAccount = {
   mcpKey: "vee_sk_saved",
   emulator: "",
   emulatorArgs: "",
+  tmdbToken: "",
+  steamGridDbKey: "",
 };
 
 function LoadedGate({ run }: { run: (app: AppStore) => void }) {

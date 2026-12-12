@@ -14,6 +14,8 @@ export interface AccountRow {
   mcpKey: string;
   emulator: string;
   emulatorArgs: string;
+  tmdbToken: string;
+  steamGridDbKey: string;
 }
 
 export interface IAccountModels {

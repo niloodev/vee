@@ -82,12 +82,19 @@ pub fn run() {
             sql: include_str!("../migrations/0006_add_launch_options.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 7,
+            description: "add_cover_keys",
+            sql: include_str!("../migrations/0007_add_cover_keys.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
     let schema_version = migrations.last().map_or(0, |migration| migration.version);
 
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_http::init())
         .plugin(
             tauri_plugin_sql::Builder::default()
                 .add_migrations("sqlite:vee.db", migrations)

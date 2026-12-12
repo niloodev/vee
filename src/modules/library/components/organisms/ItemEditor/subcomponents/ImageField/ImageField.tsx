@@ -11,6 +11,7 @@ export function ImageField({
   image,
   limits,
   onChange,
+  children,
 }: ImageFieldProps) {
   return (
     <div role="group" aria-label={label} className="flex items-center gap-4">
@@ -32,6 +33,7 @@ export function ImageField({
           limits={limits}
           onUpload={onChange}
         />
+        {children}
         {image && (
           <Button
             variant="ghost"

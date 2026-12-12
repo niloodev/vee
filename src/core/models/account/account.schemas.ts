@@ -10,4 +10,6 @@ export const accountSchema = z.object({
   mcpKey: z.string().default(""),
   emulator: z.string().trim().max(2000).default(""),
   emulatorArgs: z.string().trim().max(2000).default(""),
+  tmdbToken: z.string().trim().max(2000).default(""),
+  steamGridDbKey: z.string().trim().max(200).default(""),
 });

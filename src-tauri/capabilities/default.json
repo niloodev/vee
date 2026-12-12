@@ -17,6 +17,15 @@
     "sql:allow-execute",
     "sql:allow-select",
     "sql:allow-close",
-    "dialog:allow-open"
+    "dialog:allow-open",
+    {
+      "identifier": "http:default",
+      "allow": [
+        { "url": "https://api.themoviedb.org/3/search/*" },
+        { "url": "https://image.tmdb.org/t/p/*" },
+        { "url": "https://www.steamgriddb.com/api/v2/*" },
+        { "url": "https://cdn2.steamgriddb.com/*" }
+      ]
+    }
   ]
 }

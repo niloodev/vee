@@ -19,6 +19,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Automatic backups before importing, clearing or updating the database. The last 3 are kept.
 - Launch native games, Steam links and ROMs. The emulator and its arguments can be set per game, with a default in Settings.
 - Vee shows the program and asks before running an imported launcher for the first time.
+- Cover search for films and series (TMDB) and games (SteamGridDB), with your own free keys.
 
 ### Changed
 

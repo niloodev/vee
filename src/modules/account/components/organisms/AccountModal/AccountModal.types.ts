@@ -6,7 +6,8 @@ export interface AccountNotice {
   tone: Extract<AlertTone, "success" | "danger">;
 }
 
-export type AccountTab = "profile" | "games" | "theme" | "mcp" | "data";
+export type AccountTab =
+  "profile" | "games" | "covers" | "theme" | "mcp" | "data";
 
 export interface AccountTabDef {
   id: AccountTab;

@@ -16,13 +16,13 @@
 ## About
 
 - A personal library and journal for two domains that share one space: **Media** (series, films, podcasts, video series) with progress tracking, and **Games**, a launcher-style collection where each title is **Native** or **Emulated**.
-- 100% **local and offline**: no login, no server. It lives on your machine in a frameless, draggable desktop window.
+- **Local first**: no login, no server, no telemetry. The only thing that goes online is the cover search, and only when you use it. It lives on your machine in a frameless, draggable desktop window.
 - Per-domain states: Media flows through Watching / Backlog / Completed / Dropped / Archived; Games are Installed / Archived.
 - Retro **terminal / CRT** aesthetic: blueprint grid, a phosphor glow that follows your cursor, pixel display type, and an animated boot splash on every launch.
 - **Per-domain theming**: the accent swaps phosphor green (Media) and azure (Games) through a single `data-domain` switch, and both colors are meant to be customizable.
 - Structured following the Atomic Design methodology over a strict, one-way layered architecture.
 
-> **Status: early development.** The app tracks your library with tabs, search, filters, covers, ratings, notes and progress history, and launches your games. Cover search and the local MCP server are planned for 1.0.0 in the [roadmap](./docs/ROADMAP.md).
+> **Status: early development.** The app tracks your library with tabs, search, filters, covers, ratings, notes and progress history, finds covers and launches your games. The local MCP server is planned for 1.0.0 in the [roadmap](./docs/ROADMAP.md).
 
 ## Setup
 

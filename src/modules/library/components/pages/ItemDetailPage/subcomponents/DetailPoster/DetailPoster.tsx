@@ -1,4 +1,5 @@
 import { initialsOf } from "@/modules/library/library.utils";
+import { CoverButton } from "@/modules/library/components/organisms";
 import { IconButton } from "@/shared/components/atoms";
 import { ImageUpload } from "@/shared/components/molecules";
 import { COVER_LIMITS } from "@/shared/utils";
@@ -32,6 +33,7 @@ export function DetailPoster({ item, color, onPatch }: DetailPosterProps) {
           limits={COVER_LIMITS}
           onUpload={(cover) => onPatch({ cover })}
         />
+        <CoverButton item={item} onPick={(cover) => onPatch({ cover })} />
         {item.cover && (
           <IconButton
             icon="x"

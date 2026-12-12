@@ -27,6 +27,8 @@ function OpenModal() {
       mcpKey: "",
       emulator: "",
       emulatorArgs: "",
+      tmdbToken: "",
+      steamGridDbKey: "",
     });
     openAccountModal();
   }, [setAccount, openAccountModal]);

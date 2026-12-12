@@ -10,4 +10,6 @@ export const toAccount = (row: AccountRow): IAccount => ({
   mcpKey: row.mcpKey,
   emulator: row.emulator,
   emulatorArgs: row.emulatorArgs,
+  tmdbToken: row.tmdbToken,
+  steamGridDbKey: row.steamGridDbKey,
 });

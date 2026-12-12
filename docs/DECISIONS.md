@@ -39,3 +39,5 @@ Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a ant
 | 33 | 2026-12-12 | Jogo abre por comando próprio em Rust, sem shell: só `.exe` em disco local ou `steam://` com número | Cobre os dois tipos de jogo com a menor superfície; rede, `.bat` e atalhos ficam de fora |
 | 34 | 2026-12-12 | O primeiro lançamento de um launcher que não foi escolhido no formulário pede confirmação com o comando à vista (`launcherTrusted`) | Importar uma biblioteca não pode virar executar um programa |
 | 35 | 2026-12-12 | `rust-version` 1.96, a mesma do CI | A 1.77 fazia o cargo travar versões antigas do Tauri |
+| 36 | 2026-12-12 | Podcast e Video series ficam só com upload de capa | Os termos da busca do iTunes só permitem as artes para promover a loja da Apple, com selo; o Vee não se encaixa |
+| 37 | 2026-12-12 | A rede passa pelo plugin HTTP do Tauri com lista fechada de endereços, e a CSP continua sem domínio externo | A lista vale no lado nativo, mesmo que algo rode dentro da janela |

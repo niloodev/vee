@@ -5,6 +5,7 @@ import type { AccountTabDef } from "./AccountModal.types";
 export const ACCOUNT_TABS: AccountTabDef[] = [
   { id: "profile", label: "Profile", icon: "settings" },
   { id: "games", label: "Games", icon: "gamepad" },
+  { id: "covers", label: "Covers", icon: "image" },
   { id: "theme", label: "Theme", icon: "layers" },
   { id: "mcp", label: "MCP", icon: "terminal" },
   { id: "data", label: "Data", icon: "folder" },
@@ -40,4 +41,6 @@ export const EMPTY_ACCOUNT: IAccount = {
   mcpKey: "",
   emulator: "",
   emulatorArgs: "",
+  tmdbToken: "",
+  steamGridDbKey: "",
 };

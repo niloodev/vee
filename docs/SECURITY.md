@@ -14,6 +14,7 @@ App local de um usuário. As entradas não confiáveis são o JSON importado (in
 | Imagens de item | Só `data:` PNG, JPEG, WebP ou GIF, até 3 MB; URL externa e SVG são recusados | `imageSchema` em `items.schemas.ts` |
 | Importação | Até 200 MB, cada item validado pelo schema, prévia antes de gravar e backup antes de mudar | `library/services/transfer` |
 | Abrir jogos | Sem shell, argumentos separados; só `.exe` em letra de unidade ou `steam://run`, `rungameid` e `launch` com número. Launcher de fora pede confirmação | `src-tauri/src/launcher.rs`, `launchRules.ts` |
+| Rede | Só a busca de capas, ao clicar, e só para TMDB e SteamGridDB. Imagens de outro endereço são recusadas, e a escolhida é recodificada | `capabilities/default.json`, `core/models/covers` |
 | Segredos | Nenhum no repositório; `.env*` fora do git | `.gitignore` |
 
 ## Pontos abertos
@@ -24,6 +25,8 @@ App local de um usuário. As entradas não confiáveis são o JSON importado (in
 
 Nenhum servidor MCP existe ainda, então a chave hoje não protege nada.
 
+As chaves do TMDB e do SteamGridDB ficam em texto puro no banco, que só a conta do Windows lê. Não saem na exportação, mas estão nos backups.
+
 ## Checklist de mudança
 
 1. Permissão nova no Tauri: a menor possível, com o motivo na PR.
@@ -31,4 +34,4 @@ Nenhum servidor MCP existe ainda, então a chave hoje não protege nada.
 3. Abrir processo ou URL (launcher): nunca por shell; validar esquema ou caminho e confirmar com o usuário o que veio de importação.
 4. Servidor local: só em `127.0.0.1`, negar por padrão, comparar a chave em tempo constante, testar o acesso sem chave.
 5. Dependência nova: `npm audit --omit=dev`.
-6. Origem externa nova: entra na CSP com o domínio exato e o motivo na PR. A CSP só vale no app compilado: teste com `npm run tauri build -- --no-bundle`, não no `npm run dev`.
+6. Origem externa nova: entra em `http:default` com o endereço exato e uma decisão registrada; a CSP não muda. A CSP só vale no app compilado: teste com `npm run tauri build -- --no-bundle`, não no `npm run dev`.

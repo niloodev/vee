@@ -1,5 +1,6 @@
 "use client";
 
+import { CoverButton } from "@/modules/library/components/organisms/CoverButton";
 import {
   Alert,
   Button,
@@ -63,7 +64,9 @@ export function ItemEditor(props: ItemEditorProps) {
               image={draft.cover}
               limits={COVER_LIMITS}
               onChange={(cover) => change({ cover })}
-            />
+            >
+              <CoverButton item={draft} onPick={(cover) => change({ cover })} />
+            </ImageField>
             {draft.domain === "games" && (
               <ImageField
                 label="Icon"
