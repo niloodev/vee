@@ -12,7 +12,7 @@ import { useDashboardSide } from "./DashboardSide.hook";
 export function DashboardSide() {
   const {
     moduleItems,
-    activeModule,
+    nav,
     activeModuleId,
     activeTabId,
     accountName,
@@ -34,11 +34,7 @@ export function DashboardSide() {
           onSelect={selectModule}
         />
       </div>
-      <NavList
-        sections={activeModule.nav}
-        activeId={activeTabId}
-        onSelect={selectTab}
-      />
+      <NavList sections={nav} activeId={activeTabId} onSelect={selectTab} />
       <ProfileCard
         name={accountName}
         username={accountUsername}

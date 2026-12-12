@@ -7,8 +7,9 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 ### Added
 
 - Animated boot screen, first-run setup and custom title bar.
-- Media and Games libraries with stats, featured titles and a card grid.
+- Media and Games libraries with stats, featured titles and cards.
 - Account settings: profile, accent color per domain, JSON export and import.
+- Library tabs, search, filters (genre, type, rating and year), sorting, list view and pagination, with a count per tab and a new Dropped tab.
 
 ### Changed
 

@@ -8,6 +8,7 @@ export * from "./LoadError";
 export * from "./Logo";
 export * from "./NavItem";
 export * from "./NavList";
+export * from "./Pagination";
 export * from "./ProfileCard";
 export * from "./SectionHead";
 export * from "./SegmentedControl";

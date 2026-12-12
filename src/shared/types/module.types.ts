@@ -9,6 +9,7 @@ export interface ModuleNavItem {
   label: string;
   icon: IconName;
   accentColor?: string;
+  count?: number;
 }
 
 export interface ModuleNavSection {

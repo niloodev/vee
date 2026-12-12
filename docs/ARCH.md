@@ -6,7 +6,7 @@ Adaptação do guia agnóstico de stack do [bootstrap-architecture-atomic](https
 
 ```text
 ENTRADA    src/app        rotas do App Router, finas: só compõem páginas e gates
-FEATURES   src/modules    shell, media, games, account
+FEATURES   src/modules    shell, library, media, games, account
 DOMÍNIO    src/core       controllers > models > services, providers, tokens CSS
 FOLHA      src/shared     componentes e tipos genéricos, sem conhecer o domínio
 NATIVO     src-tauri      janela, migrations do SQLite, permissões
@@ -58,12 +58,13 @@ Níveis: atoms (só props) > molecules > organisms > pages. Genérico vai para `
 
 ## Módulos
 
-Cada módulo de biblioteca exporta um `ModuleDescriptor` (`id`, `label`, `icon`, `domain`, `nav`, `defaultTabId`, `Page`) em `<x>.config.tsx`, registrado em `shell/shell.config.tsx`. A sidebar e a página ativa saem desse registro.
+Cada módulo de biblioteca exporta um `LibraryModule` (`id`, `label`, `icon`, `domain`, `nav`, `defaultTabId`, `Page`, `library`) em `<x>.config.tsx`, registrado em `shell/shell.config.tsx`. A sidebar e a página ativa saem desse registro.
 
 | Módulo | Papel |
 |---|---|
 | `shell` | Janela, boot, navegação, providers de itens e tema, store do app |
-| `media` / `games` | Página e montagem do dashboard (`dashboard/`, funções puras de `IItem[]` para view model) |
+| `library` | Tela da biblioteca, igual nos dois domínios: busca, filtros e páginas (`browse/`, funções puras) |
+| `media` / `games` | `<x>.library.ts`: abas, tipos e textos do domínio; `dashboard/`: funções puras de `IItem[]` para view model |
 | `account` | Perfil, boas-vindas, modal de configurações |
 
 Módulo novo: pasta, descriptor, registro no `shell/shell.config.tsx`, slice (se precisar) em `shell/store/appSlice/appSlice.ts` e `appSlice.types.ts`, e uma linha aqui.
@@ -86,6 +87,6 @@ Ordem de abertura: `GlobalProviders` (store > conta > tema > itens) > `BootGate`
 
 ## Alvo (dívida conhecida)
 
-- **Ciclo entre módulos:** `shell` importa `media`, `games` e `account` (registro e slices), e os três importam `useApp` do `shell`. Alvo: store e acessor em um ponto neutro, com o `shell` só consumindo. Não aumente o ciclo: um módulo só importa `useApp` e `AppStore` do `shell`, e só o `shell` importa outros módulos, para registrá-los.
+- **Ciclo entre módulos:** `shell` importa `media`, `games` e `account` (registro e slices), e os três importam `useApp` do `shell`. Alvo: store e acessor em um ponto neutro, com o `shell` só consumindo. Não aumente o ciclo: um módulo só importa `useApp` e `AppStore` do `shell`. Só o `shell` importa outros módulos, para registrá-los; a exceção é `library`, base de `media` e `games`.
 - **Controllers fora dos services:** `AccountModal.hook`, `AccountProvider.hook` e `ItemsProvider.hook` chamam controllers direto. Código novo usa um service do módulo.
-- `applyAccent` está duplicado (`AccountModal.hook` e `ThemeProvider.hook`), assim como `initialsOf` e `avgRating` nos dois dashboards.
+- `applyAccent` está duplicado (`AccountModal.hook` e `ThemeProvider.hook`).

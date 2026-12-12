@@ -34,19 +34,19 @@ describe("ShellPage", () => {
       "Could not load the items",
     );
     expect(screen.getByRole("button", { name: "Try again" })).toBeEnabled();
-    expect(screen.queryByText("NO TITLES")).not.toBeInTheDocument();
+    expect(screen.queryByText("No titles")).not.toBeInTheDocument();
   });
 
   it("shows the library when the items load", async () => {
     await renderPage("load");
 
-    expect(screen.getByText("NO TITLES")).toBeInTheDocument();
+    expect(screen.getByText("No titles")).toBeInTheDocument();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("marks the current tab for assistive technology", async () => {
     await renderPage("load");
-    const backlog = screen.getByRole("button", { name: "Backlog" });
+    const backlog = screen.getByRole("button", { name: /Backlog/ });
     expect(backlog).not.toHaveAttribute("aria-current");
 
     await userEvent.click(backlog);

@@ -1,4 +1,10 @@
+import type { LibraryTypeOption } from "@/modules/library/library.types";
 import type { ModuleNavSection } from "@/shared/types";
+
+export const GAME_TYPE_OPTIONS: LibraryTypeOption[] = [
+  { value: "Native", icon: "monitor", color: "var(--vee-games)" },
+  { value: "Emulated", icon: "cpu", color: "var(--vee-amber)" },
+];
 
 export const gamesNav: ModuleNavSection[] = [
   {

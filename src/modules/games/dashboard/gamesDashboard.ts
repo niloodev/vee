@@ -1,27 +1,21 @@
 import type { IGameItem, IItem } from "@/core/models/items";
+import { GAME_TYPE_OPTIONS } from "@/modules/games/games.constants";
+import type { LibraryDashboard } from "@/modules/library/library.types";
+import {
+  averageRating,
+  initialsOf,
+  isGame,
+} from "@/modules/library/library.utils";
 import type {
   CardModel,
-  DashboardViewProps,
   FeaturedModel,
   StatDef,
+  TypeChip,
 } from "@/shared/types";
 
-const initialsOf = (title: string) =>
-  title
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => word[0] ?? "")
-    .join("")
-    .toUpperCase();
-
-const avgRating = (items: IGameItem[]) => {
-  const rated = items.filter((item) => item.rating > 0);
-  return rated.length
-    ? (
-        rated.reduce((sum, item) => sum + item.rating, 0) / rated.length
-      ).toFixed(1)
-    : "0.0";
-};
+const chipOf = (item: IGameItem): TypeChip =>
+  GAME_TYPE_OPTIONS.find((option) => option.value === item.gameType) ??
+  GAME_TYPE_OPTIONS[0];
 
 const subtitleOf = (item: IGameItem) =>
   [item.gameType, item.platform, item.year]
@@ -37,40 +31,37 @@ const computeStats = (games: IGameItem[]): StatDef[] => [
     label: "Installed",
     value: games.filter((item) => item.status === "installed").length,
     accent: "var(--vee-games)",
-    bars: [3, 5, 4, 6, 4, 7, 5],
   },
   {
     icon: "layers",
     label: "Genres",
     value: new Set(games.flatMap((item) => item.genres)).size,
     accent: "var(--vee-cyan)",
-    bars: [2, 4, 3, 5, 6, 4, 8],
   },
   {
     icon: "archive",
     label: "Archived",
     value: games.filter((item) => item.status === "archived").length,
     accent: "var(--vee-magenta)",
-    bars: [4, 3, 5, 4, 6, 5, 7],
   },
   {
     icon: "star",
     label: "Avg rating",
-    value: avgRating(games),
+    value: averageRating(games),
     unit: "/5",
     accent: "var(--vee-amber)",
-    bars: [5, 6, 5, 7, 6, 7, 6],
   },
 ];
 
-const toCard = (item: IGameItem): CardModel => ({
+export const toGameCard = (item: IGameItem): CardModel => ({
   id: item.id ?? 0,
   kind: "games",
   title: item.title,
   cover: item.cover || undefined,
   initials: initialsOf(item.title),
   status: item.status,
-  typeChip: { icon: "gamepad", color: "var(--vee-games)" },
+  typeChip: chipOf(item),
+  year: item.year,
   rating: item.rating,
   subtitle: subtitleOf(item),
   meta: metaOf(item),
@@ -83,7 +74,7 @@ const toFeatured = (item: IGameItem): FeaturedModel => ({
   title: item.title,
   cover: item.cover || undefined,
   initials: initialsOf(item.title),
-  accent: "var(--vee-games)",
+  accent: chipOf(item).color,
   eyebrowLabel: item.gameType,
   caption: item.platform || undefined,
   iconChip: { initials: initialsOf(item.title) },
@@ -95,28 +86,18 @@ const toFeatured = (item: IGameItem): FeaturedModel => ({
   actionIcon: "play",
 });
 
-export const buildGamesDashboard = (items: IItem[]): DashboardViewProps => {
-  const games = items.filter(
-    (item): item is IGameItem => item.domain === "games",
-  );
-  const grid = games.filter((item) => item.status !== "archived");
-  const featured = games.filter((item) => item.status === "installed");
+export const buildGamesDashboard = (items: IItem[]): LibraryDashboard => {
+  const games = items.filter(isGame);
+  const installed = games.filter((item) => item.status === "installed");
 
   return {
-    eyebrow: "Games · Dashboard",
-    heading: "Game Library",
-    subtitle: `${grid.length} games in your collection`,
     stats: computeStats(games),
-    featured: featured.length
+    featured: installed.length
       ? {
-          title: "Recently played",
+          title: "Ready to play",
           icon: "zap",
-          items: featured.map(toFeatured),
+          items: installed.map(toFeatured),
         }
       : undefined,
-    gridTitle: "All games",
-    cards: grid.map(toCard),
-    emptyLabel: "NO GAMES",
-    emptyHint: "Nothing here yet. Add your first game to start tracking.",
   };
 };

@@ -1,4 +1,12 @@
+import type { LibraryTypeOption } from "@/modules/library/library.types";
 import type { ModuleNavSection } from "@/shared/types";
+
+export const MEDIA_TYPE_OPTIONS: LibraryTypeOption[] = [
+  { value: "Series", icon: "tv", color: "var(--vee-media)" },
+  { value: "Film", icon: "film", color: "var(--vee-cyan)" },
+  { value: "Podcast", icon: "mic", color: "var(--vee-magenta)" },
+  { value: "Video series", icon: "layers", color: "var(--vee-amber)" },
+];
 
 export const mediaNav: ModuleNavSection[] = [
   {
@@ -7,6 +15,7 @@ export const mediaNav: ModuleNavSection[] = [
       { id: "watching", label: "Watching", icon: "play" },
       { id: "backlog", label: "Backlog", icon: "bookmark" },
       { id: "completed", label: "Completed", icon: "check" },
+      { id: "dropped", label: "Dropped", icon: "x" },
       { id: "archived", label: "Archived", icon: "archive" },
     ],
   },

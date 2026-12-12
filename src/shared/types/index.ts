@@ -14,5 +14,4 @@ export type {
   CardModel,
   FeaturedModel,
   DashboardFeatured,
-  DashboardViewProps,
 } from "./dashboard.types";

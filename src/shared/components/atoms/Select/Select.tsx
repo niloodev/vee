@@ -17,11 +17,11 @@ export function Select({ label, options, className, ...props }: SelectProps) {
         >
           {options.map((option) => (
             <option
-              key={option}
-              value={option}
+              key={option.value}
+              value={option.value}
               className="bg-surface-card text-text-strong"
             >
-              {option}
+              {option.label}
             </option>
           ))}
         </select>

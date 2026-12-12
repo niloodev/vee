@@ -22,6 +22,8 @@ export function Rating({
               <button
                 key={index}
                 type="button"
+                aria-label={`${index + 1} of ${max}`}
+                aria-pressed={index + 1 === rounded}
                 onClick={() => onChange(index + 1)}
                 className="cursor-pointer leading-none transition-transform duration-150 ease-out hover:scale-125"
                 style={{ fontSize: size, color }}

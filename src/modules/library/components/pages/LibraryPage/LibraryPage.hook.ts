@@ -1,0 +1,63 @@
+"use client";
+
+import { useMemo } from "react";
+
+import { browseItems, countFilters, genresOf } from "@/modules/library/browse";
+import { countOf } from "@/modules/library/library.utils";
+import { PAGE_SIZES } from "@/modules/library/store/librarySlice";
+import { useApp } from "@/modules/shell/store/appSlice";
+
+import type { LibraryPageProps } from "./LibraryPage.types";
+
+export function useLibraryPage({ config, activeTabId }: LibraryPageProps) {
+  const { items, library, browseLibrary, resetLibrarySearch } = useApp();
+  const tab = config.tabs[activeTabId] ?? config.tabs.library;
+
+  const pool = useMemo(
+    () => items.data.filter((item) => item.domain === config.domain),
+    [items.data, config.domain],
+  );
+  const genres = useMemo(() => genresOf(pool), [pool]);
+  const result = useMemo(
+    () => browseItems(pool, tab.matches, library),
+    [pool, tab, library],
+  );
+  const cards = useMemo(
+    () => config.toCards(result.visible),
+    [config, result.visible],
+  );
+
+  const query = library.query.trim();
+  const searching = query !== "" || countFilters(library.filters) > 0;
+  const isHome = tab === config.tabs.library && !searching;
+  const dashboard = useMemo(
+    () => (isHome ? config.buildDashboard(pool) : undefined),
+    [config, isHome, pool],
+  );
+
+  return {
+    genres,
+    cards,
+    view: library.view,
+    eyebrow: `${config.label} · ${isHome ? "Dashboard" : "Filtered"}`,
+    heading: query ? `“${query}”` : tab.heading,
+    subtitle: `${tab.subtitle} · ${countOf(result.total, config.noun)}`,
+    stats: dashboard?.stats,
+    featured: dashboard?.featured,
+    total: result.total,
+    isHome,
+    searching,
+    clearSearch: resetLibrarySearch,
+    pagination: {
+      first: result.first,
+      last: result.last,
+      total: result.total,
+      page: result.page,
+      pageCount: result.pageCount,
+      pageSize: library.pageSize,
+      pageSizes: PAGE_SIZES,
+      onPage: (page: number) => browseLibrary({ page }),
+      onPageSize: (pageSize: number) => browseLibrary({ pageSize }),
+    },
+  };
+}

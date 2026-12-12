@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { itemsSeed } from "@/core/models/items";
 import type { IMediaItem } from "@/core/models/items";
 
-import { buildMediaDashboard } from "./mediaDashboard";
+import { buildMediaDashboard, toMediaCard } from "./mediaDashboard";
 
 const base = itemsSeed.find((item) => item.domain === "media") as IMediaItem;
 const title = (id: number, overrides: Partial<IMediaItem>): IMediaItem => ({
@@ -14,15 +14,12 @@ const title = (id: number, overrides: Partial<IMediaItem>): IMediaItem => ({
 const games = itemsSeed.filter((item) => item.domain === "games");
 
 describe("buildMediaDashboard", () => {
-  it("ignores games and hides archived titles from the grid", () => {
-    const { cards, subtitle } = buildMediaDashboard([
-      ...games,
-      title(1, { status: "backlog" }),
-      title(2, { status: "archived" }),
-    ]);
+  it("ignores the other domain", () => {
+    const { stats } = buildMediaDashboard([...games, title(1, { rating: 4 })]);
 
-    expect(cards.map((card) => card.id)).toEqual([1]);
-    expect(subtitle).toBe("1 titles in your library");
+    expect(stats.find((stat) => stat.label === "Avg rating")?.value).toBe(
+      "4.0",
+    );
   });
 
   it("features titles being watched", () => {
@@ -35,18 +32,18 @@ describe("buildMediaDashboard", () => {
   });
 
   it("computes progress, capped at 100%", () => {
-    const { cards } = buildMediaDashboard([
+    const cards = [
       title(1, { value: 7, total: 24 }),
       title(2, { value: 30, total: 24 }),
-    ]);
+    ].map(toMediaCard);
 
     expect(cards.map((card) => card.progress?.pct)).toEqual([29, 100]);
   });
 
   it("shows no progress for ongoing titles", () => {
-    const { cards } = buildMediaDashboard([title(1, { value: 142, total: 0 })]);
+    const card = toMediaCard(title(1, { value: 142, total: 0 }));
 
-    expect(cards[0].progress).toBeUndefined();
+    expect(card.progress).toBeUndefined();
   });
 
   it("averages rated titles and skips unrated ones", () => {
@@ -64,8 +61,7 @@ describe("buildMediaDashboard", () => {
   it("handles an empty library", () => {
     const dashboard = buildMediaDashboard([]);
 
-    expect(dashboard.cards).toEqual([]);
     expect(dashboard.featured).toBeUndefined();
-    expect(dashboard.emptyLabel).toBe("NO TITLES");
+    expect(dashboard.stats[0].value).toBe(0);
   });
 });

@@ -25,6 +25,11 @@ export function NavItem({ item, active, onSelect }: NavItemProps) {
         <Icon name={item.icon} size={16} />
       </span>
       <span className="flex-1">{item.label}</span>
+      {item.count !== undefined && (
+        <span className={`text-[11px] ${active ? "" : "text-text-dim"}`}>
+          {item.count}
+        </span>
+      )}
     </button>
   );
 }

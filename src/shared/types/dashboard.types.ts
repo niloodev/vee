@@ -6,12 +6,10 @@ export interface StatDef {
   value: string | number;
   unit?: string;
   accent: string;
-  bars: number[];
 }
 
 export interface TypeChip {
-  icon?: IconName;
-  glyph?: string;
+  icon: IconName;
   color: string;
 }
 
@@ -36,6 +34,7 @@ export interface CardModel {
   status: BadgeStatus;
   typeChip: TypeChip;
   rating: number;
+  year?: number;
   subtitle?: string;
   meta?: string;
   progress?: CardProgress;
@@ -63,16 +62,4 @@ export interface DashboardFeatured {
   title: string;
   icon: IconName;
   items: FeaturedModel[];
-}
-
-export interface DashboardViewProps {
-  eyebrow: string;
-  heading: string;
-  subtitle: string;
-  stats: StatDef[];
-  featured?: DashboardFeatured;
-  gridTitle: string;
-  cards: CardModel[];
-  emptyLabel: string;
-  emptyHint: string;
 }

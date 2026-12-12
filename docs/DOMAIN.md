@@ -8,7 +8,7 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 |---|---|
 | Biblioteca de Media e de Games com estatísticas e destaques | pronto |
 | Perfil e cores por domínio | pronto |
-| Abas, busca, filtros e ordenação | etapa 1 |
+| Abas, busca, filtros e ordenação | pronto |
 | Detalhes, criar, editar e excluir | etapa 2 |
 | Progresso com histórico e horas do mês | etapa 3 |
 | Exportar e importar JSON, backup do banco | existe; confiável na etapa 4 |

@@ -45,11 +45,7 @@ export function ItemCard({ model }: ItemCardProps) {
             color: model.typeChip.color,
           }}
         >
-          {model.typeChip.icon ? (
-            <Icon name={model.typeChip.icon} size={13} />
-          ) : (
-            model.typeChip.glyph
-          )}
+          <Icon name={model.typeChip.icon} size={13} />
         </div>
 
         {model.iconChip && (

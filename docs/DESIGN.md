@@ -19,7 +19,7 @@ Camadas: paleta (`--vee-*`) > apelidos semânticos (`--surface-*`, `--text-*`, `
 
 - Media é verde `#4ee98a`, Games é azul `#4d8bff`. Use `accent` para a troca por `data-domain` funcionar. `media` e `games` direto, só em cor de tipo e no seletor de domínio.
 - O usuário pode trocar as duas cores: as variações saem de `--vee-media` e `--vee-games` por `color-mix`.
-- Cores de tipo: Series verde, Film ciano, Podcast magenta, Video series âmbar, Native azul, Emulated âmbar (nos cards, hoje, todo jogo é azul).
+- Cores de tipo: Series verde, Film ciano, Podcast magenta, Video series âmbar, Native azul, Emulated âmbar.
 
 **Fontes mudam de nome no protótipo:** lá, `--font-display` é VT323 (aqui, `font-pixel`), `--font-pixel` é Silkscreen e `--font-mono` é JetBrains Mono. Silkscreen e JetBrains Mono não existem no app.
 
@@ -32,8 +32,8 @@ Caminhos relativos a `src/modules/<módulo>/components` (ou `src/shared/componen
 | `BootScreen` | `shell/organisms/BootScreen` | pronto |
 | `WelcomeModal` | `account/organisms/WelcomeModal` | pronto, sem o passo de pastas de jogos |
 | `TitleBar` | `shell/molecules/Titlebar` | pronto |
-| `Sidebar` | `shell/organisms/DashboardSide` | faltam as contagens por aba e a imagem do avatar |
-| `LibraryScreen` | `shared/organisms/DashboardView` | só a aba Library; faltam busca, ordenação, filtros, lista, paginação e "Add title" |
+| `Sidebar` | `shell/organisms/DashboardSide` | falta a imagem do avatar |
+| `LibraryScreen` | `library/pages/LibraryPage` | falta "Add title" |
 | `SettingsModal` | `account/organisms/AccountModal` | sem a aba Games, a prévia de importar e exportar e o "Quick start" do MCP |
 | `DetailScreen`, `ContentModal`, `TagInput` | não existe | etapa 2 (sem "Fill with AI") |
 | `CoverSearch` | não existe | etapa 6 |

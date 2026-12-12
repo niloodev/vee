@@ -25,3 +25,5 @@ Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a ant
 | 19 | 2026-12-12 | Atualização manual pelo GitHub Releases | Sem chave de assinatura para guardar nem consulta à rede ao abrir |
 | 20 | 2026-12-12 | Histórico de progresso em tabela própria | "Hours this month" precisa saber quando o avanço aconteceu |
 | 21 | 2026-12-12 | `npm run dev` usa outro `identifier` | Desenvolver não pode mexer na biblioteca real |
+| 22 | 2026-12-12 | Módulo `library` com a tela de biblioteca; `media` e `games` só fornecem configuração | Os dois domínios têm a mesma tela. `media` e `games` podem importar `library`, que não os conhece |
+| 23 | 2026-12-12 | Contagens das abas de tipo incluem todos os estados, até arquivados | É o comportamento do protótipo e o único jeito de achar um item por tipo em qualquer estado |

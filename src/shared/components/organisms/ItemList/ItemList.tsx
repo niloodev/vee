@@ -1,0 +1,47 @@
+import { Badge, Icon, ProgressBar, Rating } from "@/shared/components/atoms";
+
+import type { ItemListProps } from "./ItemList.types";
+
+export function ItemList({ cards }: ItemListProps) {
+  return (
+    <ul className="flex flex-col overflow-hidden rounded-md border border-border-default">
+      {cards.map((card) => (
+        <li
+          key={card.id}
+          className="grid grid-cols-[minmax(0,1fr)_130px_200px_100px] items-center gap-4 border-b border-border-default bg-surface-card px-4 py-3 last:border-b-0"
+        >
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="flex" style={{ color: card.typeChip.color }}>
+              <Icon name={card.typeChip.icon} size={16} />
+            </span>
+            <span className="truncate text-[14px] text-text-strong">
+              {card.title}
+            </span>
+            {card.year && (
+              <span className="text-[11px] text-text-faint">{card.year}</span>
+            )}
+          </div>
+          <span>
+            <Badge status={card.status} />
+          </span>
+          {card.progress ? (
+            <ProgressBar
+              value={card.progress.value}
+              total={card.progress.total}
+              showCount={false}
+            />
+          ) : (
+            <span className="truncate text-[11px] text-text-dim">
+              {card.meta ?? card.subtitle}
+            </span>
+          )}
+          {card.rating > 0 ? (
+            <Rating value={card.rating} size={13} showValue={false} />
+          ) : (
+            <span className="text-[11px] text-text-faint">unrated</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}

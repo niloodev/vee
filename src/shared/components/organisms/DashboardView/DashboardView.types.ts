@@ -1,3 +1,13 @@
-import type { DashboardViewProps } from "@/shared/types";
+import type { ReactNode } from "react";
 
-export type { DashboardViewProps };
+import type { DashboardFeatured, StatDef } from "@/shared/types";
+
+export interface DashboardViewProps {
+  toolbar: ReactNode;
+  eyebrow: string;
+  heading: string;
+  subtitle: string;
+  stats?: StatDef[];
+  featured?: DashboardFeatured;
+  children: ReactNode;
+}

@@ -1,10 +1,20 @@
+import { useMemo } from "react";
+
 import { useActiveModule } from "@/modules/shell/hooks/useActiveModule";
 import { shellModules } from "@/modules/shell/shell.config";
 import { useApp } from "@/modules/shell/store/appSlice";
 import type { SegmentedItem } from "@/shared/components/molecules";
 
 export function useDashboardSide() {
-  const { account, setActiveModule, setActiveTab, openAccountModal } = useApp();
+  const {
+    account,
+    items,
+    setActiveModule,
+    setActiveTab,
+    browseLibrary,
+    resetLibrarySearch,
+    openAccountModal,
+  } = useApp();
   const { activeModule, activeTabId } = useActiveModule();
 
   const moduleItems: SegmentedItem[] = shellModules.map((module) => ({
@@ -16,18 +26,37 @@ export function useDashboardSide() {
 
   const selectModule = (moduleId: string) => {
     const target = shellModules.find((module) => module.id === moduleId);
-    if (target) setActiveModule(target.id, target.defaultTabId);
+    if (!target) return;
+    resetLibrarySearch();
+    setActiveModule(target.id, target.defaultTabId);
   };
+
+  const selectTab = (tabId: string) => {
+    browseLibrary({ page: 1 });
+    setActiveTab(tabId);
+  };
+
+  const nav = useMemo(() => {
+    const { library } = activeModule;
+    const pool = items.data.filter((item) => item.domain === library.domain);
+    return activeModule.nav.map((section) => ({
+      ...section,
+      items: section.items.map((item) => ({
+        ...item,
+        count: pool.filter(library.tabs[item.id].matches).length,
+      })),
+    }));
+  }, [activeModule, items.data]);
 
   return {
     moduleItems,
-    activeModule,
+    nav,
     activeModuleId: activeModule.id,
     activeTabId,
     accountName: account.data?.displayName ?? "Guest",
     accountUsername: account.data?.username,
     openAccountModal,
     selectModule,
-    selectTab: setActiveTab,
+    selectTab,
   };
 }
