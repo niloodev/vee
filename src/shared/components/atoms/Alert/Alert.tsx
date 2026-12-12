@@ -8,6 +8,7 @@ export function Alert({ tone = "danger", children }: AlertProps) {
 
   return (
     <div
+      role={tone === "danger" ? "alert" : "status"}
       className={`flex items-center gap-2 rounded-sm border px-3 py-2 text-[12px] ${className}`}
     >
       <Icon name={icon} size={14} className="shrink-0" />

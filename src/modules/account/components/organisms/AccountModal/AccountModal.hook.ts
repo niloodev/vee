@@ -10,7 +10,7 @@ import { updateAccount } from "@/modules/account/services";
 import { useApp } from "@/modules/shell/store/appSlice";
 
 import { EMPTY_ACCOUNT } from "./AccountModal.constants";
-import type { AccountTab } from "./AccountModal.types";
+import type { AccountNotice, AccountTab } from "./AccountModal.types";
 
 const applyAccent = (token: "media" | "games", color: string) => {
   const root = document.documentElement.style;
@@ -32,13 +32,18 @@ export function useAccountModal() {
   const [draft, setDraft] = useState<IAccount>(saved ?? EMPTY_ACCOUNT);
   const [tab, setTab] = useState<AccountTab>("profile");
   const [isSaving, setIsSaving] = useState(false);
-  const [flash, setFlash] = useState("");
+  const [flash, setFlash] = useState<AccountNotice | null>(null);
   const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const notify = useCallback((message: string) => {
-    setFlash(message);
+    setFlash({ message, tone: "success" });
     if (flashTimer.current) clearTimeout(flashTimer.current);
-    flashTimer.current = setTimeout(() => setFlash(""), 2400);
+    flashTimer.current = setTimeout(() => setFlash(null), 2400);
+  }, []);
+
+  const notifyError = useCallback((message: string) => {
+    if (flashTimer.current) clearTimeout(flashTimer.current);
+    setFlash({ message, tone: "danger" });
   }, []);
 
   const setField = useCallback(
@@ -69,8 +74,9 @@ export function useAccountModal() {
     setIsSaving(true);
     const result = await updateAccount({ data: draft, setAccount });
     setIsSaving(false);
-    notify(result.ok ? "Settings saved" : result.error);
-  }, [draft, setAccount, notify]);
+    if (result.ok) notify("Settings saved");
+    else notifyError(result.error);
+  }, [draft, setAccount, notify, notifyError]);
 
   const toggleMcp = useCallback(
     (enabled: boolean) =>
@@ -131,10 +137,10 @@ export function useAccountModal() {
         if (!("error" in result)) setItems(result.payload);
         notify(`Imported ${incoming.length} items`);
       } catch {
-        notify("Invalid import file");
+        notifyError("Invalid import file");
       }
     },
-    [setItems, notify],
+    [setItems, notify, notifyError],
   );
 
   const replayWelcome = useCallback(() => {

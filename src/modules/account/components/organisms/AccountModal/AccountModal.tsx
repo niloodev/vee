@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Icon } from "@/shared/components/atoms";
+import { Alert, Button, Icon } from "@/shared/components/atoms";
 import { Dialog } from "@/shared/components/molecules";
 import { useApp } from "@/modules/shell/store/appSlice";
 
@@ -37,9 +37,9 @@ function AccountModalContent() {
       footer={
         <div className="flex items-center gap-3">
           {flash && (
-            <span className="flex items-center gap-1.5 text-[12px] text-accent">
-              <Icon name="check" size={14} /> {flash}
-            </span>
+            <Alert key={flash.message} tone={flash.tone}>
+              {flash.message}
+            </Alert>
           )}
           <div className="ml-auto flex gap-2">
             <Button variant="ghost" onClick={close}>

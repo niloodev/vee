@@ -1,0 +1,78 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { useEffect } from "react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { accountErrors, saveAccount } from "@/core/controllers/account";
+import { AppStoreProvider, useApp } from "@/modules/shell/store/appSlice";
+
+import { AccountModal } from "./AccountModal";
+
+vi.mock("@/core/controllers/account", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  saveAccount: vi.fn(),
+}));
+
+function OpenModal() {
+  const { setAccount, openAccountModal } = useApp();
+
+  useEffect(() => {
+    setAccount({
+      username: "ez",
+      displayName: "Ez",
+      avatar: "",
+      mediaColor: "",
+      gamesColor: "",
+      mcpEnabled: false,
+      mcpKey: "",
+    });
+    openAccountModal();
+  }, [setAccount, openAccountModal]);
+
+  return null;
+}
+
+const renderModal = () =>
+  render(
+    <AppStoreProvider>
+      <OpenModal />
+      <AccountModal />
+    </AppStoreProvider>,
+  );
+
+const save = () =>
+  userEvent.click(screen.getByRole("button", { name: "Save" }));
+
+beforeEach(() => {
+  vi.mocked(saveAccount).mockReset();
+});
+
+describe("AccountModal notices", () => {
+  it("announces a successful save as a status", async () => {
+    vi.mocked(saveAccount).mockImplementation(async (data) => ({
+      message: "",
+      payload: data,
+    }));
+    renderModal();
+
+    await save();
+
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      "Settings saved",
+    );
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("announces a failed save as an error", async () => {
+    vi.mocked(saveAccount).mockResolvedValue({
+      error: accountErrors.accountNotSaved,
+    });
+    renderModal();
+
+    await save();
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      accountErrors.accountNotSaved,
+    );
+  });
+});

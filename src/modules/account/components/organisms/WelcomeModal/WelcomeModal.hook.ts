@@ -10,9 +10,18 @@ import { DEFAULT_DRAFT, STEP_COUNT } from "./WelcomeModal.constants";
 import type { WelcomeModalProps } from "./WelcomeModal.types";
 
 export function useWelcomeModal({ onComplete }: WelcomeModalProps) {
-  const { setAccount } = useApp();
+  const { account, setAccount } = useApp();
+  const current = account.data;
   const [step, setStep] = useState(0);
-  const [draft, setDraft] = useState<AccountDraft>(DEFAULT_DRAFT);
+  const [draft, setDraft] = useState<AccountDraft>(() =>
+    current
+      ? {
+          username: current.username,
+          displayName: current.displayName,
+          avatar: current.avatar,
+        }
+      : DEFAULT_DRAFT,
+  );
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -41,7 +50,7 @@ export function useWelcomeModal({ onComplete }: WelcomeModalProps) {
     setIsSaving(true);
     setError(null);
 
-    const result = await createAccount({ data: draft, setAccount });
+    const result = await createAccount({ data: draft, current, setAccount });
     setIsSaving(false);
 
     if (!result.ok) {
@@ -50,7 +59,7 @@ export function useWelcomeModal({ onComplete }: WelcomeModalProps) {
     }
 
     onComplete?.();
-  }, [draft, setAccount, onComplete]);
+  }, [draft, current, setAccount, onComplete]);
 
   return {
     step,
@@ -63,5 +72,6 @@ export function useWelcomeModal({ onComplete }: WelcomeModalProps) {
     next,
     handleSubmit,
     isLast: step === STEP_COUNT - 1,
+    canCancel: current !== null,
   };
 }

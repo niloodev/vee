@@ -8,9 +8,10 @@ import type {
 
 export async function createAccount({
   data,
+  current,
   setAccount,
 }: CreateAccountProps): Promise<CreateAccountResult> {
-  const parsed = accountSchema.safeParse(data);
+  const parsed = accountSchema.safeParse({ ...current, ...data });
   if (!parsed.success)
     return { ok: false, error: accountErrors.accountNotValid };
 

@@ -22,6 +22,7 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
     next,
     handleSubmit,
     isLast,
+    canCancel,
   } = useWelcomeModal({ onComplete });
 
   return (
@@ -49,6 +50,12 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
           <Stepper steps={STEP_COUNT} current={step} />
 
           <div className="ml-auto flex gap-2">
+            {canCancel && (
+              <Button variant="ghost" onClick={onComplete} disabled={isSaving}>
+                Cancel
+              </Button>
+            )}
+
             {step > 0 && (
               <Button
                 variant="ghost"

@@ -5,7 +5,7 @@ Uma etapa fecha com: `npm run check` verde, validação do usuário no app, `/cl
 | # | Entrega | Critério de aceite | Estado |
 |---|---|---|---|
 | 0 | Bootstrap: docs, harness, testes e CI | `npm run check` e CI verdes | ◐ |
-| 0.5 | Correções da retomada | `npm audit` sem alerta alto ou crítico; CSP ativa; nenhum fluxo apaga a conta salva; erros aparecem como erro | |
+| 0.5 | Correções da retomada | `npm audit` sem alerta alto ou crítico; CSP ativa; nenhum fluxo apaga a conta salva; erros aparecem como erro | ◐ |
 | 1 | Abas filtradas | Cada aba mostra só os itens do seu estado ou tipo, com estado vazio | |
 | 2 | Detalhes, criar, editar e excluir | A mudança persiste ao reabrir; biblioteca esvaziada não recebe o seed de novo | |
 | 3 | Importação confiável | Itens inválidos são contados e informados; reimportar não duplica | |
@@ -16,9 +16,6 @@ Uma etapa fecha com: `npm run check` verde, validação do usuário no app, `/cl
 
 | Etapa | Achado |
 |---|---|
-| 0.5 | Se o banco falha ao ler a conta, `AccountGate` abre as boas-vindas; concluir sobrescreve a conta salva |
-| 0.5 | "Replay welcome setup" abre vazio e, ao concluir, apaga avatar, cores e chave MCP. Não há como cancelar |
-| 0.5 | Avisos de erro em Settings aparecem com ícone de sucesso, somem em 2,4 s e não são anunciados |
 | 0.5 | Falha ao carregar itens não aparece: a tela mostra biblioteca vazia |
 | 0.5 | `next dev` precisa de `-H localhost` e de uma versão corrigida (`docs/SECURITY.md`) |
 | 0.5 | Foco do `Dialog`, `aria-current` na navegação e nomes do `AccentPicker` |

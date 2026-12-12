@@ -4,6 +4,7 @@ import type { AccountDraft } from "@/modules/account/account.types";
 
 export interface CreateAccountProps {
   data: AccountDraft;
+  current: IAccount | null;
   setAccount: (account: IAccount) => void;
 }
 

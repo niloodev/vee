@@ -1,5 +1,10 @@
 import type { IAccount } from "@/core/models/account";
-import type { IconName } from "@/shared/components/atoms";
+import type { AlertTone, IconName } from "@/shared/components/atoms";
+
+export interface AccountNotice {
+  message: string;
+  tone: Extract<AlertTone, "success" | "danger">;
+}
 
 export type AccountTab = "profile" | "theme" | "mcp" | "data";
 

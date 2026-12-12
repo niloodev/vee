@@ -30,7 +30,7 @@ Esta versão tem mudanças incompatíveis com o que você conhece. Leia o guia e
 
 ```bash
 npm run dev       # app desktop (Tauri + Next)
-npm run dev:next  # só o front; sem SQLite, para na tela de boas-vindas
+npm run dev:next  # só o front; sem SQLite, para na tela de erro da conta
 npm run check     # lint, formato, tipos, testes e build
 npm run format    # Prettier
 cargo fmt --check && cargo clippy --all-targets -- -D warnings  # em src-tauri, depois do build do front

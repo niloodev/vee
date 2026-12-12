@@ -4,13 +4,12 @@ import { WelcomeModal } from "@/modules/account/components/organisms/WelcomeModa
 
 import { useAccountGate } from "./AccountGate.hook";
 import type { AccountGateProps } from "./AccountGate.types";
+import { AccountLoadError } from "./subcomponents";
 
 export function AccountGate({ children }: AccountGateProps) {
-  const { showWelcome, finishWelcome } = useAccountGate();
+  const { view, finishWelcome, retry } = useAccountGate();
 
-  return showWelcome ? (
-    <WelcomeModal onComplete={finishWelcome} />
-  ) : (
-    <>{children}</>
-  );
+  if (view === "error") return <AccountLoadError onRetry={retry} />;
+  if (view === "welcome") return <WelcomeModal onComplete={finishWelcome} />;
+  return <>{children}</>;
 }
