@@ -61,6 +61,12 @@ pub fn run() {
             ALTER TABLE account ADD COLUMN gamesColor TEXT NOT NULL DEFAULT '';",
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 4,
+            description: "add_item_uid",
+            sql: include_str!("../migrations/0004_add_item_uid.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
     tauri::Builder::default()

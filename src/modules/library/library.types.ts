@@ -30,6 +30,7 @@ export interface LibraryConfig {
   label: string;
   noun: { one: string; many: string };
   searchLabel: string;
+  addLabel: string;
   gridTitle: string;
   emptyLabel: string;
   emptyHint: string;

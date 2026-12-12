@@ -34,9 +34,9 @@ Os controllers rodam no cliente (export estático) e falam com o SQLite pelo plu
 
 ### Coluna nova em `items`
 
-1. Migration nova em `src-tauri/src/lib.rs`. Nunca edite uma já publicada.
+1. Migration nova: arquivo em `src-tauri/migrations/` e registro em `src-tauri/src/lib.rs`. Nunca edite uma já publicada.
 2. Schema Zod, `ItemRow`, `ITEM_COLUMNS`, `toItem` e `toRowValues`.
-3. O teste de ida e volta em `items.utils.test.ts` precisa cobrir o campo.
+3. O teste de ida e volta em `items.utils.test.ts` precisa cobrir o campo. `items.test.ts` roda as migrations e os models num SQLite real e falha se uma coluna ficar de fora.
 
 `items` é uma tabela só para os dois domínios: as colunas do outro domínio ficam `NULL`.
 
@@ -63,7 +63,7 @@ Cada módulo de biblioteca exporta um `LibraryModule` (`id`, `label`, `icon`, `d
 | Módulo | Papel |
 |---|---|
 | `shell` | Janela, boot, navegação, providers de itens e tema, store do app |
-| `library` | Tela da biblioteca, igual nos dois domínios: busca, filtros e páginas (`browse/`, funções puras) |
+| `library` | Telas da biblioteca e do item, iguais nos dois domínios. `browse/`: busca, filtros e páginas; `rules/`: regras do item; `services/`: gravações, uma por vez e em ordem |
 | `media` / `games` | `<x>.library.ts`: abas, tipos e textos do domínio; `dashboard/`: funções puras de `IItem[]` para view model |
 | `account` | Perfil, boas-vindas, modal de configurações |
 
@@ -87,6 +87,6 @@ Ordem de abertura: `GlobalProviders` (store > conta > tema > itens) > `BootGate`
 
 ## Alvo (dívida conhecida)
 
-- **Ciclo entre módulos:** `shell` importa `media`, `games` e `account` (registro e slices), e os três importam `useApp` do `shell`. Alvo: store e acessor em um ponto neutro, com o `shell` só consumindo. Não aumente o ciclo: um módulo só importa `useApp` e `AppStore` do `shell`. Só o `shell` importa outros módulos, para registrá-los; a exceção é `library`, base de `media` e `games`.
-- **Controllers fora dos services:** `AccountModal.hook`, `AccountProvider.hook` e `ItemsProvider.hook` chamam controllers direto. Código novo usa um service do módulo.
+- **Ciclo entre módulos:** `shell` importa `media`, `games` e `account` (registro e slices), e os três importam `useApp` do `shell`. Alvo: store e acessor em um ponto neutro, com o `shell` só consumindo. Não aumente o ciclo: um módulo só importa `useApp` e `AppStore` do `shell`. Só o `shell` importa outros módulos, para registrá-los; a exceção é `library`, base de `media` e `games` e dona das gravações que `account` usa.
+- **Controllers fora dos services:** `AccountModal.hook` (importação), `AccountProvider.hook` e `ItemsProvider.hook` chamam controllers direto. Código novo usa um service do módulo.
 - `applyAccent` está duplicado (`AccountModal.hook` e `ThemeProvider.hook`).

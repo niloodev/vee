@@ -4,7 +4,9 @@ import { useState } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { saveAccount } from "@/core/controllers/account";
+import { createItem, getItems } from "@/core/controllers/items";
 import type { IAccount } from "@/core/models/account";
+import { itemsSeed } from "@/core/models/items";
 import { AppStoreProvider, useApp } from "@/modules/shell/store/appSlice";
 import type { AppStore } from "@/modules/shell/store/appSlice";
 
@@ -13,6 +15,11 @@ import { AccountGate } from "./AccountGate";
 vi.mock("@/core/controllers/account", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   saveAccount: vi.fn(),
+}));
+
+vi.mock("@/core/controllers/items", () => ({
+  createItem: vi.fn(),
+  getItems: vi.fn(),
 }));
 
 const account: IAccount = {
@@ -59,6 +66,8 @@ const replay = (app: AppStore) => {
 };
 
 beforeEach(() => {
+  vi.mocked(createItem).mockReset();
+  vi.mocked(getItems).mockResolvedValue({ message: "", payload: [] });
   vi.mocked(saveAccount)
     .mockReset()
     .mockImplementation(async (data) => ({ message: "", payload: data }));
@@ -98,12 +107,32 @@ describe("AccountGate", () => {
       expect.objectContaining({ username: "new", displayName: "New" }),
     );
     expect(await screen.findByText("the app")).toBeInTheDocument();
+    expect(createItem).not.toHaveBeenCalled();
+  });
+
+  it("adds the sample titles only when asked", async () => {
+    vi.mocked(createItem).mockImplementation(async (item) => ({
+      message: "",
+      payload: item,
+    }));
+    await renderGate((app) => app.setAccount(null));
+    await click("Get started");
+    await userEvent.type(screen.getByLabelText("Display name"), "New");
+    await userEvent.type(screen.getByLabelText("Username"), "new");
+    await userEvent.click(
+      screen.getByRole("switch", { name: "Add sample titles" }),
+    );
+    await click("Enter Vee");
+
+    expect(await screen.findByText("the app")).toBeInTheDocument();
+    expect(createItem).toHaveBeenCalledTimes(itemsSeed.length);
   });
 
   it("keeps avatar, colors and key when the setup is replayed", async () => {
     await renderGate(replay);
 
     await click("Get started");
+    expect(screen.queryByRole("switch")).not.toBeInTheDocument();
     const name = screen.getByLabelText("Display name");
     expect(name).toHaveValue("Ez");
     await userEvent.clear(name);

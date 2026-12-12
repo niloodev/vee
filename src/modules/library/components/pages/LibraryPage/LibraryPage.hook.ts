@@ -10,7 +10,14 @@ import { useApp } from "@/modules/shell/store/appSlice";
 import type { LibraryPageProps } from "./LibraryPage.types";
 
 export function useLibraryPage({ config, activeTabId }: LibraryPageProps) {
-  const { items, library, browseLibrary, resetLibrarySearch } = useApp();
+  const {
+    items,
+    library,
+    browseLibrary,
+    resetLibrarySearch,
+    openItem,
+    openEditor,
+  } = useApp();
   const tab = config.tabs[activeTabId] ?? config.tabs.library;
 
   const pool = useMemo(
@@ -46,7 +53,10 @@ export function useLibraryPage({ config, activeTabId }: LibraryPageProps) {
     featured: dashboard?.featured,
     total: result.total,
     isHome,
+    isEmpty: pool.length === 0,
     searching,
+    openItem,
+    add: () => openEditor(null),
     clearSearch: resetLibrarySearch,
     pagination: {
       first: result.first,

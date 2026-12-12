@@ -13,7 +13,7 @@ import { SORT_OPTIONS } from "./LibraryToolbar.constants";
 import { useLibraryToolbar } from "./LibraryToolbar.hook";
 import type { LibraryToolbarProps } from "./LibraryToolbar.types";
 
-export function LibraryToolbar({ config, genres }: LibraryToolbarProps) {
+export function LibraryToolbar({ config, genres, onAdd }: LibraryToolbarProps) {
   const {
     query,
     sort,
@@ -71,6 +71,14 @@ export function LibraryToolbar({ config, genres }: LibraryToolbarProps) {
               onChange={(event) => sortBy(event.target.value)}
             />
           </div>
+          <Button
+            variant="primary"
+            size="sm"
+            icon={<Icon name="plus" size={15} />}
+            onClick={onAdd}
+          >
+            {config.addLabel}
+          </Button>
         </div>
       </div>
 

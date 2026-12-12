@@ -4,13 +4,14 @@ import { useCallback, useMemo, useState } from "react";
 
 import type { AccountDraft } from "@/modules/account/account.types";
 import { createAccount } from "@/modules/account/services";
+import { addSampleItems } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
 
 import { DEFAULT_DRAFT, STEP_COUNT } from "./WelcomeModal.constants";
 import type { WelcomeModalProps } from "./WelcomeModal.types";
 
 export function useWelcomeModal({ onComplete }: WelcomeModalProps) {
-  const { account, setAccount } = useApp();
+  const { account, setAccount, setItems } = useApp();
   const current = account.data;
   const [step, setStep] = useState(0);
   const [draft, setDraft] = useState<AccountDraft>(() =>
@@ -22,6 +23,7 @@ export function useWelcomeModal({ onComplete }: WelcomeModalProps) {
         }
       : DEFAULT_DRAFT,
   );
+  const [withSamples, setWithSamples] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -51,19 +53,23 @@ export function useWelcomeModal({ onComplete }: WelcomeModalProps) {
     setError(null);
 
     const result = await createAccount({ data: draft, current, setAccount });
-    setIsSaving(false);
-
     if (!result.ok) {
+      setIsSaving(false);
       setError(result.error);
       return;
     }
 
+    if (withSamples) await addSampleItems({ setItems });
+    setIsSaving(false);
+
     onComplete?.();
-  }, [draft, current, setAccount, onComplete]);
+  }, [draft, current, withSamples, setAccount, setItems, onComplete]);
 
   return {
     step,
     draft,
+    withSamples,
+    setWithSamples,
     isSaving,
     error,
     setField,

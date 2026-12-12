@@ -10,4 +10,5 @@ export interface WelcomeStepProps {
     key: K,
     value: AccountDraft[K],
   ) => void;
+  samples?: { checked: boolean; onChange: (checked: boolean) => void };
 }

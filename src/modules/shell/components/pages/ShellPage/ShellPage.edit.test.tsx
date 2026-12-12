@@ -1,0 +1,210 @@
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import * as controllers from "@/core/controllers/items";
+import type { IGameItem, IMediaItem } from "@/core/models/items";
+import { itemsSeed } from "@/core/models/items";
+import { AppStoreProvider, useApp } from "@/modules/shell/store/appSlice";
+
+import { ShellPage } from "./ShellPage";
+
+vi.mock("@/core/controllers/items", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  createItem: vi.fn(),
+  deleteItem: vi.fn(),
+  getItem: vi.fn(),
+  updateItem: vi.fn(),
+}));
+
+const media = {
+  ...itemsSeed[0],
+  id: 1,
+  uid: "one",
+  title: "Alpha",
+  status: "backlog",
+} as IMediaItem;
+const game = {
+  ...itemsSeed.at(-1),
+  id: 2,
+  uid: "two",
+  title: "Delta",
+} as IGameItem;
+
+function Load() {
+  const { setItems } = useApp();
+  return <button onClick={() => setItems([media, game])}>load</button>;
+}
+
+const button = (name: string | RegExp) => screen.getByRole("button", { name });
+const click = (name: string | RegExp) => userEvent.click(button(name));
+const field = (name: string) => screen.getByLabelText(name);
+
+beforeEach(async () => {
+  vi.mocked(controllers.createItem).mockReset();
+  vi.mocked(controllers.deleteItem).mockReset();
+  vi.mocked(controllers.getItem).mockReset();
+  vi.mocked(controllers.updateItem)
+    .mockReset()
+    .mockImplementation(async (item) => ({ message: "", payload: item }));
+  render(
+    <AppStoreProvider>
+      <Load />
+      <ShellPage />
+    </AppStoreProvider>,
+  );
+  await click("load");
+});
+
+describe("adding a title", () => {
+  beforeEach(async () => {
+    await click("Add title");
+  });
+
+  it("needs a title, then stores the item and opens it", async () => {
+    vi.mocked(controllers.createItem).mockImplementation(async (item) => ({
+      message: "",
+      payload: { ...item, id: 9, uid: "nine" },
+    }));
+    expect(button("Add")).toBeDisabled();
+
+    await userEvent.type(field("Title"), "Arrival");
+    await userEvent.selectOptions(field("Type"), "Film");
+    await userEvent.type(field("Runtime (min)"), "116");
+    await click("Add");
+
+    expect(controllers.createItem).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: "Arrival",
+        type: "Film",
+        total: 116,
+        unit: "min",
+      }),
+    );
+    expect(
+      await screen.findByRole("heading", { name: "Arrival" }),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps the form open and explains when it cannot save", async () => {
+    vi.mocked(controllers.createItem).mockResolvedValue({
+      error: "Could not save the item",
+    });
+
+    await userEvent.type(field("Title"), "Arrival");
+    await click("Add");
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Could not save the item",
+    );
+    expect(field("Title")).toHaveValue("Arrival");
+  });
+
+  it("asks before throwing away what was typed", async () => {
+    await userEvent.type(field("Title"), "Arrival{Escape}");
+    await click("Keep editing");
+    expect(field("Title")).toHaveValue("Arrival");
+
+    await userEvent.keyboard("{Escape}");
+    await click("Discard");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("closes at once when nothing was typed", async () => {
+    await userEvent.keyboard("{Escape}");
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+});
+
+describe("opening a title", () => {
+  beforeEach(async () => {
+    await click("Open Alpha");
+  });
+
+  it("changes rating and status, then goes back", async () => {
+    await click("4 of 5");
+    await userEvent.selectOptions(field("Status"), "dropped");
+
+    expect(controllers.updateItem).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: 1, rating: 4, status: "dropped" }),
+    );
+
+    await userEvent.keyboard("{Escape}");
+    expect(screen.queryByRole("button", { name: "Edit" })).toBeNull();
+  });
+
+  it("saves the notes when leaving the field and discards them with Esc", async () => {
+    await userEvent.clear(field("Notes"));
+    await userEvent.type(field("Notes"), "Nope{Escape}");
+    await userEvent.tab();
+    expect(controllers.updateItem).not.toHaveBeenCalled();
+
+    await userEvent.clear(field("Notes"));
+    await userEvent.type(field("Notes"), "Loved it");
+    await userEvent.tab();
+    expect(controllers.updateItem).toHaveBeenCalledWith(
+      expect.objectContaining({ notes: "Loved it" }),
+    );
+  });
+
+  it("archives and restores to the previous status", async () => {
+    await click("Archive");
+    expect(controllers.updateItem).toHaveBeenLastCalledWith(
+      expect.objectContaining({ status: "archived", prevStatus: "backlog" }),
+    );
+
+    await click("Restore");
+    expect(controllers.updateItem).toHaveBeenLastCalledWith(
+      expect.objectContaining({ status: "backlog" }),
+    );
+  });
+
+  it("shows the stored value again when a change fails", async () => {
+    vi.mocked(controllers.updateItem).mockResolvedValue({
+      error: "Could not save the item",
+    });
+    vi.mocked(controllers.getItem).mockResolvedValue({
+      message: "",
+      payload: media,
+    });
+
+    await userEvent.selectOptions(field("Status"), "dropped");
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Could not save the item",
+    );
+    expect(field("Status")).toHaveValue("backlog");
+  });
+
+  it("edits the item in the form", async () => {
+    await click("Edit");
+    await userEvent.clear(field("Title"));
+    await userEvent.type(field("Title"), "Beta");
+    await click("Save");
+
+    expect(
+      await screen.findByRole("heading", { name: "Beta" }),
+    ).toBeInTheDocument();
+  });
+
+  it("deletes only after confirming", async () => {
+    vi.mocked(controllers.deleteItem).mockResolvedValue({
+      message: "",
+      payload: 1,
+    });
+
+    await click("Delete");
+    await click("Cancel");
+    expect(controllers.deleteItem).not.toHaveBeenCalled();
+
+    await click("Delete");
+    const confirm = screen.getAllByRole("button", { name: "Delete" }).at(-1)!;
+    await userEvent.click(confirm);
+
+    expect(controllers.deleteItem).toHaveBeenCalledWith(1);
+    await waitFor(() =>
+      expect(screen.queryByText("Alpha")).not.toBeInTheDocument(),
+    );
+  });
+});

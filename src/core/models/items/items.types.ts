@@ -8,6 +8,7 @@ export type IGameItem = z.infer<typeof gameItemSchema>;
 
 export interface ItemRow {
   id: number;
+  uid: string;
   domain: string;
   title: string;
   rating: number;
@@ -46,4 +47,5 @@ export interface IItemModels {
   createItem: (item: IItem) => Promise<IItem>;
   updateItem: (item: IItem) => Promise<IItem>;
   deleteItem: (id: number) => Promise<void>;
+  clearItems: () => Promise<void>;
 }

@@ -12,6 +12,7 @@ export const mediaLibrary: LibraryConfig = {
   label: "Media",
   noun: { one: "title", many: "titles" },
   searchLabel: "Search your library",
+  addLabel: "Add title",
   gridTitle: "All titles",
   emptyLabel: "No titles",
   emptyHint: "Nothing here yet.",

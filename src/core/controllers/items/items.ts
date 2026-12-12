@@ -1,4 +1,5 @@
 import {
+  clearItems as clearItemsModel,
   createItem as createItemModel,
   deleteItem as deleteItemModel,
   getItem as getItemModel,
@@ -62,5 +63,15 @@ export const deleteItem: IItemController["deleteItem"] = async (id) => {
   } catch (error) {
     console.error("deleteItem failed:", error);
     return { error: itemErrors.itemNotDeleted };
+  }
+};
+
+export const clearItems: IItemController["clearItems"] = async () => {
+  try {
+    await clearItemsModel();
+    return { message: "Library cleared", payload: null };
+  } catch (error) {
+    console.error("clearItems failed:", error);
+    return { error: itemErrors.itemsNotCleared };
   }
 };

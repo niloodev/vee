@@ -1,0 +1,175 @@
+"use client";
+
+import {
+  Alert,
+  Button,
+  Icon,
+  Input,
+  Rating,
+  Textarea,
+} from "@/shared/components/atoms";
+import { ConfirmDialog, Dialog, TagInput } from "@/shared/components/molecules";
+import { COVER_LIMITS, ICON_LIMITS } from "@/shared/utils";
+
+import { GENRE_SUGGESTIONS } from "./ItemEditor.constants";
+import { useItemEditor } from "./ItemEditor.hook";
+import type { ItemEditorProps } from "./ItemEditor.types";
+import { GameFields, ImageField, MediaFields } from "./subcomponents";
+
+export function ItemEditor(props: ItemEditorProps) {
+  const { domain, item, onClose } = props;
+  const {
+    draft,
+    change,
+    save,
+    error,
+    isLeaving,
+    canSave,
+    requestClose,
+    keepEditing,
+  } = useItemEditor(props);
+
+  return (
+    <>
+      <Dialog
+        open
+        onClose={requestClose}
+        width={600}
+        title={`${item ? "edit" : "add"}-${domain === "games" ? "game" : "title"}.sh`}
+        footer={
+          <div className="flex items-center gap-3">
+            {error && <Alert tone="danger">{error}</Alert>}
+            <div className="ml-auto flex gap-2">
+              <Button variant="ghost" onClick={requestClose}>
+                Cancel
+              </Button>
+              <Button
+                variant="primary"
+                icon={<Icon name={item ? "check" : "plus"} size={15} />}
+                onClick={save}
+                disabled={!canSave}
+              >
+                {item ? "Save" : "Add"}
+              </Button>
+            </div>
+          </div>
+        }
+      >
+        <div className="flex flex-col gap-4 p-5">
+          <div className="flex items-start gap-6">
+            <ImageField
+              label="Cover"
+              shape="cover"
+              image={draft.cover}
+              limits={COVER_LIMITS}
+              onChange={(cover) => change({ cover })}
+            />
+            {draft.domain === "games" && (
+              <ImageField
+                label="Icon"
+                shape="icon"
+                image={draft.icon}
+                limits={ICON_LIMITS}
+                onChange={(icon) => change({ icon })}
+              />
+            )}
+          </div>
+
+          <Input
+            label="Title"
+            required
+            autoFocus
+            maxLength={300}
+            value={draft.title}
+            onChange={(event) => change({ title: event.target.value })}
+            placeholder={
+              domain === "games" ? "e.g. Hollow Knight" : "e.g. The Expanse"
+            }
+          />
+
+          {draft.domain === "media" ? (
+            <MediaFields draft={draft} change={change} />
+          ) : (
+            <GameFields draft={draft} change={change} />
+          )}
+
+          <div className="grid grid-cols-[140px_1fr] gap-4">
+            <Input
+              label="Year"
+              type="number"
+              min={0}
+              max={9999}
+              value={draft.year ?? ""}
+              onChange={(event) =>
+                change({
+                  year:
+                    event.target.value === ""
+                      ? undefined
+                      : Math.trunc(Number(event.target.value)),
+                })
+              }
+            />
+            <div role="group" aria-label="Your rating">
+              <span className="text-[11px] uppercase tracking-[0.14em] text-text-dim">
+                Your rating
+              </span>
+              <div className="pt-2.5">
+                <Rating
+                  value={draft.rating}
+                  size={22}
+                  onChange={(rating) =>
+                    change({ rating: rating === draft.rating ? 0 : rating })
+                  }
+                />
+              </div>
+            </div>
+          </div>
+
+          <TagInput
+            label="Genres"
+            tags={draft.genres}
+            onChange={(genres) => change({ genres })}
+            placeholder="add a genre, Enter to confirm"
+            suggestions={GENRE_SUGGESTIONS[domain]}
+          />
+
+          <Textarea
+            label={draft.domain === "media" ? "Synopsis" : "Description"}
+            rows={3}
+            maxLength={10000}
+            placeholder="What's it about?"
+            value={
+              draft.domain === "media" ? draft.synopsis : draft.description
+            }
+            onChange={(event) =>
+              change(
+                draft.domain === "media"
+                  ? { synopsis: event.target.value }
+                  : { description: event.target.value },
+              )
+            }
+          />
+          <Textarea
+            label="Notes"
+            rows={2}
+            maxLength={10000}
+            placeholder="Private notes"
+            value={draft.notes}
+            onChange={(event) => change({ notes: event.target.value })}
+          />
+        </div>
+      </Dialog>
+
+      <ConfirmDialog
+        open={isLeaving}
+        title="discard-changes.sh"
+        confirmLabel="Discard"
+        cancelLabel="Keep editing"
+        onConfirm={onClose}
+        onCancel={keepEditing}
+      >
+        Your changes were not saved. Discard them?
+      </ConfirmDialog>
+    </>
+  );
+}

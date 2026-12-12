@@ -9,6 +9,7 @@ export const gamesLibrary: LibraryConfig = {
   label: "Games",
   noun: { one: "game", many: "games" },
   searchLabel: "Search your games",
+  addLabel: "Add game",
   gridTitle: "All games",
   emptyLabel: "No games",
   emptyHint: "Nothing here yet.",

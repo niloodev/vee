@@ -1,6 +1,6 @@
 import { getDatabase } from "@/core/services/database";
 
-import { IItemModels, ItemRow } from "./items.types";
+import { IItem, IItemModels, ItemRow } from "./items.types";
 import { ITEM_COLUMNS, toItem, toRowValues } from "./items.utils";
 
 const SELECT_COLUMNS = `id, ${ITEM_COLUMNS.join(", ")}`;
@@ -24,32 +24,47 @@ const getItem: IItemModels["getItem"] = async (id) => {
 
 const createItem: IItemModels["createItem"] = async (item) => {
   const database = await getDatabase();
+  const now = new Date().toISOString();
+  const created: IItem = {
+    ...item,
+    uid: item.uid ?? crypto.randomUUID(),
+    createdAt: item.createdAt ?? now,
+    updatedAt: now,
+  };
   const placeholders = ITEM_COLUMNS.map((_, index) => `$${index + 1}`).join(
     ", ",
   );
   const result = await database.execute(
     `INSERT INTO items (${ITEM_COLUMNS.join(", ")}) VALUES (${placeholders})`,
-    toRowValues(item),
+    toRowValues(created),
   );
-  return { ...item, id: result.lastInsertId };
+  return { ...created, id: result.lastInsertId };
 };
 
 const updateItem: IItemModels["updateItem"] = async (item) => {
-  if (item.id == null) throw new Error("Item id is required");
+  if (item.id == null || !item.uid)
+    throw new Error("Item id and uid are required");
   const database = await getDatabase();
+  const updated: IItem = { ...item, updatedAt: new Date().toISOString() };
   const assignments = ITEM_COLUMNS.map(
     (column, index) => `${column} = $${index + 1}`,
   ).join(", ");
-  await database.execute(
+  const result = await database.execute(
     `UPDATE items SET ${assignments} WHERE id = $${ITEM_COLUMNS.length + 1}`,
-    [...toRowValues(item), item.id],
+    [...toRowValues(updated), item.id],
   );
-  return item;
+  if (result.rowsAffected === 0) throw new Error("Item does not exist");
+  return updated;
 };
 
 const deleteItem: IItemModels["deleteItem"] = async (id) => {
   const database = await getDatabase();
   await database.execute("DELETE FROM items WHERE id = $1", [id]);
+};
+
+const clearItems: IItemModels["clearItems"] = async () => {
+  const database = await getDatabase();
+  await database.execute("DELETE FROM items");
 };
 
 export const itemModels: IItemModels = {
@@ -58,6 +73,7 @@ export const itemModels: IItemModels = {
   createItem,
   updateItem,
   deleteItem,
+  clearItems,
 };
 
-export { getItems, getItem, createItem, updateItem, deleteItem };
+export { getItems, getItem, createItem, updateItem, deleteItem, clearItems };

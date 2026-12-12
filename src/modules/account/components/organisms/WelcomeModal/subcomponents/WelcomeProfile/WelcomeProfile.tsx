@@ -1,4 +1,4 @@
-import { Icon, Input } from "@/shared/components/atoms";
+import { Icon, Input, Switch } from "@/shared/components/atoms";
 import { AvatarUpload } from "@/shared/components/molecules";
 
 import { getInitials } from "@/modules/account/account.utils";
@@ -6,7 +6,7 @@ import { TerminalPrompt } from "@/modules/account/components/molecules";
 
 import type { WelcomeStepProps } from "../../WelcomeModal.types";
 
-export function WelcomeProfile({ draft, setField }: WelcomeStepProps) {
+export function WelcomeProfile({ draft, setField, samples }: WelcomeStepProps) {
   const initials = getInitials(draft.displayName || draft.username);
 
   return (
@@ -36,6 +36,15 @@ export function WelcomeProfile({ draft, setField }: WelcomeStepProps) {
         onChange={(event) => setField("username", event.target.value)}
         placeholder="operator"
       />
+
+      {samples && (
+        <div className="flex items-center gap-3">
+          <Switch label="Add sample titles" {...samples} />
+          <span className="text-[12px] text-text-body">
+            Add sample titles to look around
+          </span>
+        </div>
+      )}
     </div>
   );
 }

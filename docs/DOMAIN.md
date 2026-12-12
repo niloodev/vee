@@ -9,11 +9,11 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Biblioteca de Media e de Games com estatísticas e destaques | pronto |
 | Perfil e cores por domínio | pronto |
 | Abas, busca, filtros e ordenação | pronto |
-| Detalhes, criar, editar e excluir | etapa 2 |
+| Detalhes, criar, editar e excluir | pronto |
 | Progresso com histórico e horas do mês | etapa 3 |
 | Exportar e importar JSON, backup do banco | existe; confiável na etapa 4 |
 | Abrir jogos pelo app | etapa 5 |
-| Capas por upload e busca na web | etapas 2 e 6 |
+| Capas por upload e busca na web | upload pronto; busca na etapa 6 |
 | Servidor MCP local, leitura e escrita | etapa 7 |
 
 **Fora de escopo** (só com decisão registrada em `docs/DECISIONS.md`): conta online, sincronização, servidor remoto, telemetria, mobile, tradução da interface, importação automática de bibliotecas (Steam, Playnite), atualização automática, preenchimento por IA, tempo de jogo medido, instalador para Linux e macOS.
@@ -47,7 +47,9 @@ Tipos: Native (executável) e Emulated (ROM por emulador). Estados: `installed`,
 
 - `rating` vai de 0 a 5; 0 é "sem nota" e não entra na média.
 - Item arquivado sai da grade da Library e continua no banco.
-- `prevStatus` existe para voltar ao estado anterior ao desarquivar (ainda não usado).
-- Título é obrigatório.
+- `prevStatus` guarda o estado anterior ao arquivar, e Restore volta para ele.
+- Título é obrigatório. `value` não passa de `total` quando há total.
+- Arquivar um jogo limpa o `launcher`.
+- `subtitle`, `playtime`, `installSize` e `installDir` existem no banco e não são editados pela interface.
 
-Regras do protótipo para a etapa 2: arquivar um jogo limpa o `launcher`, e terminar um episódio passa para o próximo.
+Regra do protótipo para a etapa 3: terminar um episódio passa para o próximo.

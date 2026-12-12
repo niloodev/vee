@@ -1,7 +1,7 @@
 "use client";
 
 import { LibraryToolbar } from "@/modules/library/components/organisms";
-import { Button } from "@/shared/components/atoms";
+import { Button, Icon } from "@/shared/components/atoms";
 import {
   EmptyState,
   GridBackground,
@@ -30,7 +30,10 @@ export function LibraryPage(props: LibraryPageProps) {
     featured,
     total,
     isHome,
+    isEmpty,
     searching,
+    openItem,
+    add,
     clearSearch,
     pagination,
   } = useLibraryPage(props);
@@ -39,12 +42,13 @@ export function LibraryPage(props: LibraryPageProps) {
     <div className="relative flex flex-1 flex-col overflow-hidden">
       <GridBackground />
       <DashboardView
-        toolbar={<LibraryToolbar config={config} genres={genres} />}
+        toolbar={<LibraryToolbar config={config} genres={genres} onAdd={add} />}
         eyebrow={eyebrow}
         heading={heading}
         subtitle={subtitle}
         stats={stats}
         featured={featured}
+        onOpen={openItem}
       >
         {isHome && (
           <SectionHead icon="grid" title={config.gridTitle} count={total} />
@@ -61,10 +65,24 @@ export function LibraryPage(props: LibraryPageProps) {
           </EmptyState>
         )}
         {total === 0 && !searching && (
-          <EmptyState label={config.emptyLabel} hint={config.emptyHint} />
+          <EmptyState label={config.emptyLabel} hint={config.emptyHint}>
+            {isEmpty && (
+              <Button
+                variant="primary"
+                icon={<Icon name="plus" size={15} />}
+                onClick={add}
+              >
+                {config.addLabel}
+              </Button>
+            )}
+          </EmptyState>
         )}
-        {total > 0 && view === "grid" && <ItemGrid cards={cards} />}
-        {total > 0 && view === "list" && <ItemList cards={cards} />}
+        {total > 0 && view === "grid" && (
+          <ItemGrid cards={cards} onOpen={openItem} />
+        )}
+        {total > 0 && view === "list" && (
+          <ItemList cards={cards} onOpen={openItem} />
+        )}
         {total > 0 && <Pagination {...pagination} />}
       </DashboardView>
     </div>

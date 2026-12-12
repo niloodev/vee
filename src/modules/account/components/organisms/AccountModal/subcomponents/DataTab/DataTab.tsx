@@ -9,6 +9,7 @@ export function DataTab({
   itemCount,
   onExport,
   onImport,
+  onClear,
   onReplay,
 }: DataTabProps) {
   const { inputRef, openPicker, handleChange } = useDataTab(onImport);
@@ -58,6 +59,25 @@ export function DataTab({
           onChange={handleChange}
           className="hidden"
         />
+      </div>
+
+      <div className="flex items-center gap-3 rounded-md border border-border-default bg-surface-raised p-4">
+        <Icon name="trash" size={18} className="text-text-dim" />
+        <div className="flex-1">
+          <div className="text-[13px] text-text-strong">Clear library</div>
+          <div className="text-[11px] text-text-dim">
+            Delete every title and game, keep the profile
+          </div>
+        </div>
+        <Button
+          variant="danger"
+          size="sm"
+          icon={<Icon name="trash" size={14} />}
+          onClick={onClear}
+          disabled={itemCount === 0}
+        >
+          Clear
+        </Button>
       </div>
 
       <SectionLabel>Storage location</SectionLabel>

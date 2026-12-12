@@ -3,11 +3,19 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as models from "@/core/models/items";
 import type { IItem } from "@/core/models/items";
 
-import { createItem, deleteItem, getItem, getItems, updateItem } from "./items";
+import {
+  clearItems,
+  createItem,
+  deleteItem,
+  getItem,
+  getItems,
+  updateItem,
+} from "./items";
 import { itemErrors } from "./items.errors";
 
 vi.mock("@/core/models/items", async (importOriginal) => ({
   ...(await importOriginal<typeof models>()),
+  clearItems: vi.fn(),
   createItem: vi.fn(),
   deleteItem: vi.fn(),
   getItem: vi.fn(),
@@ -62,6 +70,29 @@ describe("items controller", () => {
     expect(models.updateItem).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ["an external cover", { cover: "https://example.com/a.png" }],
+    ["an SVG cover", { cover: "data:image/svg+xml;base64,AAAA" }],
+    ["a blank title", { title: "   " }],
+    ["a negative progress", { value: -1 }],
+    ["a fractional year", { year: 2000.5 }],
+  ])("rejects %s", async (_name, change) => {
+    expect(await createItem({ ...item, ...change } as IItem)).toEqual({
+      error: itemErrors.itemNotValid,
+    });
+  });
+
+  it("accepts an embedded cover", async () => {
+    vi.mocked(models.createItem).mockResolvedValue(item);
+    const cover = "data:image/webp;base64,AAAA";
+
+    await createItem({ ...item, cover });
+
+    expect(models.createItem).toHaveBeenCalledWith(
+      expect.objectContaining({ cover }),
+    );
+  });
+
   it("returns the id of a deleted item", async () => {
     vi.mocked(models.deleteItem).mockResolvedValue();
 
@@ -74,11 +105,13 @@ describe("items controller", () => {
     vi.mocked(models.createItem).mockRejectedValue(failure);
     vi.mocked(models.updateItem).mockRejectedValue(failure);
     vi.mocked(models.deleteItem).mockRejectedValue(failure);
+    vi.mocked(models.clearItems).mockRejectedValue(failure);
 
     expect(await getItems()).toEqual({ error: itemErrors.itemsNotLoaded });
     expect(await getItem(1)).toEqual({ error: itemErrors.itemsNotLoaded });
     expect(await createItem(item)).toEqual({ error: itemErrors.itemNotSaved });
     expect(await updateItem(item)).toEqual({ error: itemErrors.itemNotSaved });
     expect(await deleteItem(1)).toEqual({ error: itemErrors.itemNotDeleted });
+    expect(await clearItems()).toEqual({ error: itemErrors.itemsNotCleared });
   });
 });

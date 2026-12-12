@@ -34,3 +34,9 @@ export const averageRating = (items: IItem[]) => {
 
 export const countOf = (count: number, noun: { one: string; many: string }) =>
   `${count} ${count === 1 ? noun.one : noun.many}`;
+
+export const toOptions = (values: readonly string[]) =>
+  values.map((value) => ({
+    value,
+    label: value[0].toUpperCase() + value.slice(1),
+  }));

@@ -4,4 +4,5 @@ export const itemErrors = {
   itemNotValid: "Invalid item data",
   itemNotSaved: "Could not save the item",
   itemNotDeleted: "Could not delete the item",
+  itemsNotCleared: "Could not clear the library",
 };

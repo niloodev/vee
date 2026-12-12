@@ -12,4 +12,5 @@ export interface IItemController {
   createItem: (item: IItem) => Promise<ControllerResult<IItem, ItemError>>;
   updateItem: (item: IItem) => Promise<ControllerResult<IItem, ItemError>>;
   deleteItem: (id: number) => Promise<ControllerResult<number, ItemError>>;
+  clearItems: () => Promise<ControllerResult<null, ItemError>>;
 }

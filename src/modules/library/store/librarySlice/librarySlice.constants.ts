@@ -18,5 +18,7 @@ export const defaultLibraryState: LibraryState = {
     filters: EMPTY_FILTERS,
     page: 1,
     pageSize: PAGE_SIZES[0],
+    openItemId: null,
+    editor: null,
   },
 };

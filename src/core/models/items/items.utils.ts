@@ -1,6 +1,7 @@
 import { IGameItem, IItem, IMediaItem, ItemRow } from "./items.types";
 
 export const ITEM_COLUMNS = [
+  "uid",
   "domain",
   "title",
   "rating",
@@ -45,6 +46,7 @@ const parseGenres = (raw: string): string[] => {
 export const toItem = (row: ItemRow): IItem => {
   const base = {
     id: row.id,
+    uid: row.uid,
     title: row.title,
     rating: row.rating,
     year: row.year ?? undefined,
@@ -96,6 +98,7 @@ export const toRowValues = (item: IItem): unknown[] => {
   const game = item.domain === "games" ? item : null;
 
   return [
+    item.uid ?? null,
     item.domain,
     item.title,
     item.rating,

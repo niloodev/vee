@@ -13,6 +13,7 @@ export function useDashboardSide() {
     setActiveTab,
     browseLibrary,
     resetLibrarySearch,
+    openItem,
     openAccountModal,
   } = useApp();
   const { activeModule, activeTabId } = useActiveModule();
@@ -28,11 +29,13 @@ export function useDashboardSide() {
     const target = shellModules.find((module) => module.id === moduleId);
     if (!target) return;
     resetLibrarySearch();
+    openItem(null);
     setActiveModule(target.id, target.defaultTabId);
   };
 
   const selectTab = (tabId: string) => {
     browseLibrary({ page: 1 });
+    openItem(null);
     setActiveTab(tabId);
   };
 

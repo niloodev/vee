@@ -14,6 +14,8 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
   const {
     step,
     draft,
+    withSamples,
+    setWithSamples,
     isSaving,
     error,
     setField,
@@ -41,7 +43,17 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
       <div className="relative z-[1] flex w-[500px] max-w-[90vw] flex-col gap-6 rounded-lg border border-border-default bg-surface-card/90 p-7 shadow-[0_6px_20px_rgba(0,0,0,0.5)]">
         <div className="min-h-[260px]">
           {step === 0 && <WelcomeIntro />}
-          {step === 1 && <WelcomeProfile draft={draft} setField={setField} />}
+          {step === 1 && (
+            <WelcomeProfile
+              draft={draft}
+              setField={setField}
+              samples={
+                canCancel
+                  ? undefined
+                  : { checked: withSamples, onChange: setWithSamples }
+              }
+            />
+          )}
         </div>
 
         {error && <Alert tone="danger">{error}</Alert>}

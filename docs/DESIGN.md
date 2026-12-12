@@ -33,9 +33,11 @@ Caminhos relativos a `src/modules/<módulo>/components` (ou `src/shared/componen
 | `WelcomeModal` | `account/organisms/WelcomeModal` | pronto, sem o passo de pastas de jogos |
 | `TitleBar` | `shell/molecules/Titlebar` | pronto |
 | `Sidebar` | `shell/organisms/DashboardSide` | falta a imagem do avatar |
-| `LibraryScreen` | `library/pages/LibraryPage` | falta "Add title" |
+| `LibraryScreen` | `library/pages/LibraryPage` | pronto |
 | `SettingsModal` | `account/organisms/AccountModal` | sem a aba Games, a prévia de importar e exportar e o "Quick start" do MCP |
-| `DetailScreen`, `ContentModal`, `TagInput` | não existe | etapa 2 (sem "Fill with AI") |
+| `DetailScreen` | `library/pages/ItemDetailPage` | faltam os controles de progresso e de abrir jogo |
+| `ContentModal` | `library/organisms/ItemEditor` | pronto, sem "Fill with AI" e sem os campos de launcher |
+| `TagInput` | `shared/molecules/TagInput` | pronto |
 | `CoverSearch` | não existe | etapa 6 |
 
 ## Acessibilidade (WCAG 2.2 AA)

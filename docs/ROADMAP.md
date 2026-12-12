@@ -9,7 +9,7 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 | 0 | Bootstrap: docs, harness, testes e CI | `npm run check` e CI verdes | ✅ |
 | 0.5 | Base segura | `npm audit` sem alerta alto ou crítico; CSP ativa; dev separado do banco real; nenhum fluxo apaga a conta salva; erros aparecem como erro | ✅ (validar) |
 | 1 | Navegar na biblioteca: abas, busca, filtros, ordenação, lista e páginas | Tudo funciona nos dois domínios, com estado vazio | ✅ (validar) |
-| 2 | Detalhes, criar, editar e excluir, com upload de capa | A mudança persiste ao reabrir; biblioteca vazia continua vazia | |
+| 2 | Detalhes, criar, editar e excluir, com upload de capa | A mudança persiste ao reabrir; biblioteca vazia continua vazia | ✅ (validar) |
 | 3 | Progresso e histórico | Avançar um episódio muda "Hours this month" com o valor certo | |
 | 4 | Importar, exportar e backup | Exportar, limpar e importar devolve a mesma biblioteca; reimportar não duplica | |
 | 5 | Abrir jogos | Um jogo Native e um Emulated abrem pelo app | |
@@ -22,7 +22,6 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 
 | Etapa | Ponto |
 |---|---|
-| 2 | Migration com `uid` por item (usado por 4 e 7). Capas reduzidas e só como `data:`. Exemplos viram opção nas boas-vindas. "Clear library" em Settings. Testes dos models contra SQLite real |
 | 3 | Tabela `progress_log`. Só conta avanço feito nos controles, não correção no formulário; voltar desconta. Cards e "Resume" passam a abrir o item |
 | 4 | Casa por `uid`; sem ele, por domínio, tipo, título e ano. Recusados são contados. Exportação sem chaves. Cópia automática do banco antes de importar, limpar ou migrar (3 últimas) |
 | 5 | Sem shell; só `.exe` existente ou `steam://`. Emulador, ROM e argumentos por jogo. Launcher importado pede confirmação |
@@ -35,8 +34,6 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 
 | Etapa | Achado |
 |---|---|
-| 2 | `ItemsProvider` recria o seed sempre que a biblioteca está vazia |
-| 2 | Cards e botões "Resume" e "Launch" parecem clicáveis e não fazem nada |
 | 4 | `importLibrary` ignora o erro de `createItem` e informa sucesso para todos |
 | 7 | A aba MCP já mostra endpoint e chave de um servidor que não existe |
 | 8 | Settings mostra o caminho do banco instalado mesmo no `npm run dev` |
@@ -48,3 +45,4 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 | 2026-12-11 | 0 | quality: aprovado · security: aprovado · ui: corrigir > corrigido · docs: corrigir > corrigido | Nenhuma: CI verde e PR #1 mergeada; achados antigos do app foram para a 0.5 |
 | 2026-12-12 | 0.5 | pr-review: aprovado, sem avisos | Validação no app. O dono pediu para seguir da 0.5 até a 9 direto na `main`, com `pr-review` em cada etapa, e validar tudo no fim |
 | 2026-12-12 | 1 | pr-review: 1 sugestão, corrigida (definição de aba duplicada) | Validação no app |
+| 2026-12-12 | 2 | pr-review: sem avisos; migration conferida em cópia do banco real | Validação no app |

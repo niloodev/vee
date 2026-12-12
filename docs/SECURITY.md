@@ -11,13 +11,13 @@ App local de um usuário. As entradas não confiáveis são o JSON importado, as
 | Entrada | Schema Zod no controller antes do banco | `src/core/controllers` |
 | CSP | Só conteúdo do próprio app; imagens também de `data:` e `blob:`. `style-src` aceita inline, e por isso o Tauri não injeta nonce nele | `src-tauri/tauri.conf.json` |
 | Servidor de desenvolvimento | Só em `localhost` | `package.json` |
+| Imagens de item | Só `data:` PNG, JPEG, WebP ou GIF, até 3 MB; URL externa e SVG são recusados | `imageSchema` em `items.schemas.ts` |
 | Segredos | Nenhum no repositório; `.env*` fora do git | `.gitignore` |
 
 ## Pontos abertos
 
 | Ponto | Risco | Resolver em |
 |---|---|---|
-| `cover` aceita qualquer texto e vai para `url()` | Arquivo importado pode apontar para uma URL externa. A CSP já bloqueia o acesso; falta recusar o valor | 2 |
 | Importação sem limite de tamanho | Arquivo grande trava a interface | 4 |
 | `mcpKey` gerada com `Math.random` e guardada em texto puro; a exportação leva a chave junto | Chave previsível ou vazada | 4 (exportação) e 7 |
 

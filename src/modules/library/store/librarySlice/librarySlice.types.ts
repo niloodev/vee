@@ -17,6 +17,8 @@ export interface LibraryBrowse {
   filters: LibraryFilters;
   page: number;
   pageSize: number;
+  openItemId: number | null;
+  editor: { itemId: number | null } | null;
 }
 
 export interface LibraryState {
@@ -26,6 +28,9 @@ export interface LibraryState {
 export interface LibraryActions {
   browseLibrary: (change: Partial<LibraryBrowse>) => void;
   resetLibrarySearch: () => void;
+  openItem: (id: number | null) => void;
+  openEditor: (itemId: number | null) => void;
+  closeEditor: () => void;
 }
 
 export type LibrarySlice = LibraryState & LibraryActions;

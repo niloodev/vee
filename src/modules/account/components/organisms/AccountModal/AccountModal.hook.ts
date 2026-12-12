@@ -7,6 +7,7 @@ import type { IAccount } from "@/core/models/account";
 import type { IItem } from "@/core/models/items";
 import { generateMcpKey } from "@/modules/account/account.utils";
 import { updateAccount } from "@/modules/account/services";
+import { clearLibrary } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
 
 import { EMPTY_ACCOUNT } from "./AccountModal.constants";
@@ -24,6 +25,7 @@ export function useAccountModal() {
     items,
     setAccount,
     setItems,
+    openItem,
     closeAccountModal,
     setReplayWelcome,
   } = useApp();
@@ -32,6 +34,7 @@ export function useAccountModal() {
   const [draft, setDraft] = useState<IAccount>(saved ?? EMPTY_ACCOUNT);
   const [tab, setTab] = useState<AccountTab>("profile");
   const [isSaving, setIsSaving] = useState(false);
+  const [isClearing, setIsClearing] = useState(false);
   const [flash, setFlash] = useState<AccountNotice | null>(null);
   const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -143,6 +146,17 @@ export function useAccountModal() {
     [setItems, notify, notifyError],
   );
 
+  const clearItems = useCallback(async () => {
+    setIsClearing(false);
+    const result = await clearLibrary({ setItems });
+    if (!result.ok) {
+      notifyError(result.error);
+      return;
+    }
+    openItem(null);
+    notify("Library cleared");
+  }, [setItems, openItem, notify, notifyError]);
+
   const replayWelcome = useCallback(() => {
     close();
     setReplayWelcome(true);
@@ -161,6 +175,10 @@ export function useAccountModal() {
     copy,
     exportLibrary,
     importLibrary,
+    isClearing,
+    askToClear: () => setIsClearing(true),
+    cancelClear: () => setIsClearing(false),
+    clearItems,
     replayWelcome,
     save,
     close,

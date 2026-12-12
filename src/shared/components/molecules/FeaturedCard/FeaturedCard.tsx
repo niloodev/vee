@@ -4,7 +4,7 @@ import { Button, Icon, ProgressBar } from "@/shared/components/atoms";
 
 import type { FeaturedCardProps } from "./FeaturedCard.types";
 
-export function FeaturedCard({ model }: FeaturedCardProps) {
+export function FeaturedCard({ model, onOpen }: FeaturedCardProps) {
   return (
     <article
       style={
@@ -13,12 +13,18 @@ export function FeaturedCard({ model }: FeaturedCardProps) {
           background: `radial-gradient(120% 130% at 78% 12%, color-mix(in srgb, ${model.accent} 28%, var(--vee-surface-2)), var(--vee-surface-1))`,
         } as CSSProperties
       }
-      className="group relative h-[184px] cursor-pointer overflow-hidden rounded-md border border-border-default transition-all duration-200 ease-out hover:-translate-y-[3px] hover:border-[var(--feat-accent)]"
+      className="group relative h-[184px] overflow-hidden rounded-md border border-border-default transition-all duration-200 ease-out hover:-translate-y-[3px] hover:border-[var(--feat-accent)]"
     >
+      <button
+        type="button"
+        aria-label={`Open ${model.title}`}
+        onClick={onOpen}
+        className="absolute inset-0 z-[3] cursor-pointer rounded-md"
+      />
       {model.cover ? (
         <span
           className="absolute inset-0 bg-cover bg-top opacity-55"
-          style={{ backgroundImage: `url(${model.cover})` }}
+          style={{ backgroundImage: `url("${model.cover}")` }}
         />
       ) : (
         <span className="pointer-events-none absolute -top-[18px] right-[-6px] font-pixel text-[150px] leading-none text-white/[0.07]">
@@ -41,7 +47,7 @@ export function FeaturedCard({ model }: FeaturedCardProps) {
               {model.iconChip.src ? (
                 <span
                   className="h-full w-full bg-cover bg-center"
-                  style={{ backgroundImage: `url(${model.iconChip.src})` }}
+                  style={{ backgroundImage: `url("${model.iconChip.src}")` }}
                 />
               ) : (
                 <Icon
@@ -72,7 +78,7 @@ export function FeaturedCard({ model }: FeaturedCardProps) {
         </div>
 
         <div>
-          <div className="mb-3 font-pixel text-[30px] leading-none text-text-strong">
+          <div className="mb-3 truncate font-pixel text-[30px] leading-none text-text-strong">
             {model.title}
           </div>
 
@@ -111,8 +117,10 @@ export function FeaturedCard({ model }: FeaturedCardProps) {
         </div>
       </div>
 
-      <div className="absolute right-3.5 top-3.5 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100">
+      <div className="absolute right-3.5 top-3.5 z-[4] opacity-0 transition-opacity duration-200 ease-out group-focus-within:opacity-100 group-hover:opacity-100">
         <Button
+          aria-label={`${model.actionLabel} ${model.title}`}
+          onClick={onOpen}
           variant="primary"
           size="sm"
           icon={<Icon name={model.actionIcon ?? "play"} size={13} />}

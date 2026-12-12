@@ -13,6 +13,7 @@ const toRow = (item: IItem, id = 1) => {
 
 const commonFields = {
   id: 7,
+  uid: "a-uid",
   rating: 3,
   year: 1999,
   genres: ["Genre A", "Genre B"],
@@ -84,7 +85,8 @@ describe("items.utils", () => {
 
   it.each(itemsSeed.map((item) => [item.title, item] as const))(
     "survives the round trip to a row: %s",
-    (_title, item) => {
+    (_title, seed) => {
+      const item = { ...seed, uid: "a-uid" };
       expect(toItem(toRow(item, 7))).toEqual({ ...item, id: 7 });
     },
   );

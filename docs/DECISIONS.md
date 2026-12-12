@@ -27,3 +27,7 @@ Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a ant
 | 21 | 2026-12-12 | `npm run dev` usa outro `identifier` | Desenvolver não pode mexer na biblioteca real |
 | 22 | 2026-12-12 | Módulo `library` com a tela de biblioteca; `media` e `games` só fornecem configuração | Os dois domínios têm a mesma tela. `media` e `games` podem importar `library`, que não os conhece |
 | 23 | 2026-12-12 | Contagens das abas de tipo incluem todos os estados, até arquivados | É o comportamento do protótipo e o único jeito de achar um item por tipo em qualquer estado |
+| 24 | 2026-12-12 | Cada item tem um `uid`, além do `id` do SQLite | O `id` muda de uma instalação para outra; importação e MCP precisam de uma identidade estável |
+| 25 | 2026-12-12 | Imagens são reduzidas no app e guardadas no banco como `data:` WebP (capa até 480 x 720) | O banco continua sendo o único arquivo a copiar; a redução mantém cada capa em dezenas de KB |
+| 26 | 2026-12-12 | Migrations novas em arquivos `.sql`, testadas contra o SQLite do Node | O SQL dos models e o das migrations passam a ser verificados juntos |
+| 27 | 2026-12-12 | Exemplos só entram se a pessoa pedir no primeiro uso | Antes voltavam toda vez que a biblioteca ficava vazia |

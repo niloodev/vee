@@ -1,8 +1,10 @@
 export * from "./AvatarUpload";
+export * from "./ConfirmDialog";
 export * from "./Dialog";
 export * from "./EmptyState";
 export * from "./FeaturedCard";
 export * from "./GridBackground";
+export * from "./ImageUpload";
 export * from "./ItemCard";
 export * from "./LoadError";
 export * from "./Logo";
@@ -13,3 +15,4 @@ export * from "./ProfileCard";
 export * from "./SectionHead";
 export * from "./SegmentedControl";
 export * from "./StatTile";
+export * from "./TagInput";

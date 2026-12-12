@@ -2,14 +2,20 @@ import { Badge, Icon, ProgressBar, Rating } from "@/shared/components/atoms";
 
 import type { ItemListProps } from "./ItemList.types";
 
-export function ItemList({ cards }: ItemListProps) {
+export function ItemList({ cards, onOpen }: ItemListProps) {
   return (
     <ul className="flex flex-col overflow-hidden rounded-md border border-border-default">
       {cards.map((card) => (
         <li
           key={card.id}
-          className="grid grid-cols-[minmax(0,1fr)_130px_200px_100px] items-center gap-4 border-b border-border-default bg-surface-card px-4 py-3 last:border-b-0"
+          className="relative grid grid-cols-[minmax(0,1fr)_130px_200px_100px] items-center gap-4 border-b border-border-default bg-surface-card px-4 py-3 transition-colors last:border-b-0 hover:bg-surface-raised"
         >
+          <button
+            type="button"
+            aria-label={`Open ${card.title}`}
+            onClick={() => onOpen(card.id)}
+            className="absolute inset-0 cursor-pointer focus-visible:-outline-offset-2"
+          />
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="flex" style={{ color: card.typeChip.color }}>
               <Icon name={card.typeChip.icon} size={16} />

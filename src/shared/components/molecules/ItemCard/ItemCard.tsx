@@ -2,16 +2,22 @@ import { Badge, Icon, ProgressBar, Rating } from "@/shared/components/atoms";
 
 import type { ItemCardProps } from "./ItemCard.types";
 
-export function ItemCard({ model }: ItemCardProps) {
+export function ItemCard({ model, onOpen }: ItemCardProps) {
   const isGame = model.kind === "games";
 
   return (
-    <article className="group flex cursor-pointer flex-col overflow-hidden rounded-md border border-border-default bg-surface-card transition-all duration-200 ease-out hover:-translate-y-[3px] hover:border-border-strong hover:shadow-[0_6px_20px_rgba(0,0,0,0.5)]">
+    <article className="group relative flex flex-col overflow-hidden rounded-md border border-border-default bg-surface-card transition-all duration-200 ease-out hover:-translate-y-[3px] hover:border-border-strong hover:shadow-[0_6px_20px_rgba(0,0,0,0.5)]">
+      <button
+        type="button"
+        aria-label={`Open ${model.title}`}
+        onClick={onOpen}
+        className="absolute inset-0 z-[3] cursor-pointer rounded-md"
+      />
       <div className="relative aspect-[2/3] overflow-hidden bg-surface-well">
         {model.cover ? (
           <div
             className="h-full w-full bg-cover bg-center"
-            style={{ backgroundImage: `url(${model.cover})` }}
+            style={{ backgroundImage: `url("${model.cover}")` }}
           />
         ) : (
           <div
@@ -53,7 +59,7 @@ export function ItemCard({ model }: ItemCardProps) {
             {model.iconChip.src ? (
               <span
                 className="h-full w-full bg-cover bg-center"
-                style={{ backgroundImage: `url(${model.iconChip.src})` }}
+                style={{ backgroundImage: `url("${model.iconChip.src}")` }}
               />
             ) : (
               <span className="font-pixel text-[11px] text-accent">

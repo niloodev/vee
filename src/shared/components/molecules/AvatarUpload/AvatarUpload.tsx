@@ -1,9 +1,8 @@
-"use client";
-
 import { Button } from "@/shared/components/atoms/Button";
 import { Icon } from "@/shared/components/atoms/Icon";
+import { ImageUpload } from "@/shared/components/molecules/ImageUpload";
+import { AVATAR_LIMITS } from "@/shared/utils";
 
-import { useAvatarUpload } from "./AvatarUpload.hook";
 import type { AvatarUploadProps } from "./AvatarUpload.types";
 
 export function AvatarUpload({
@@ -12,8 +11,6 @@ export function AvatarUpload({
   onUpload,
   onRemove,
 }: AvatarUploadProps) {
-  const { inputRef, openPicker, handleChange } = useAvatarUpload({ onUpload });
-
   return (
     <div className="flex items-center gap-4">
       <span className="grid h-[60px] w-[60px] shrink-0 place-items-center overflow-hidden rounded-md border border-border-strong bg-surface-well font-pixel text-[19px] text-accent">
@@ -24,15 +21,12 @@ export function AvatarUpload({
         )}
       </span>
 
-      <div className="flex gap-2">
-        <Button
-          variant="secondary"
-          size="sm"
-          icon={<Icon name="upload" size={14} />}
-          onClick={openPicker}
-        >
-          Upload icon
-        </Button>
+      <div className="flex flex-wrap items-center gap-2">
+        <ImageUpload
+          label="Upload icon"
+          limits={AVATAR_LIMITS}
+          onUpload={onUpload}
+        />
         {value && (
           <Button
             variant="ghost"
@@ -44,14 +38,6 @@ export function AvatarUpload({
           </Button>
         )}
       </div>
-
-      <input
-        ref={inputRef}
-        type="file"
-        accept="image/*"
-        onChange={handleChange}
-        className="hidden"
-      />
     </div>
   );
 }

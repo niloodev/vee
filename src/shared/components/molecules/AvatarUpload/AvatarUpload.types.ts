@@ -4,7 +4,3 @@ export interface AvatarUploadProps {
   onUpload: (dataUrl: string) => void;
   onRemove: () => void;
 }
-
-export interface AvatarUploadHookProps {
-  onUpload: (dataUrl: string) => void;
-}

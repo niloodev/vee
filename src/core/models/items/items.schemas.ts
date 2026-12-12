@@ -17,14 +17,27 @@ export const MEDIA_TYPES = [
 export const GAME_TYPES = ["Native", "Emulated"] as const;
 export const MEDIA_UNITS = ["eps", "videos", "min"] as const;
 
+export const MAX_IMAGE_LENGTH = 3_000_000;
+
+const count = z.number().int().min(0).max(1_000_000).default(0);
+const label = z.string().trim().max(300).default("");
+const longText = z.string().max(10_000).default("");
+
+export const imageSchema = z
+  .string()
+  .max(MAX_IMAGE_LENGTH)
+  .regex(/^(data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+={0,2})?$/)
+  .default("");
+
 const baseFields = {
-  id: z.number().optional(),
-  title: z.string().min(1, "Title is required"),
-  rating: z.number().min(0).max(5).default(0),
-  year: z.number().optional(),
-  genres: z.array(z.string()).default([]),
-  notes: z.string().default(""),
-  cover: z.string().default(""),
+  id: z.number().int().positive().optional(),
+  uid: z.string().min(1).max(64).optional(),
+  title: z.string().trim().min(1).max(300),
+  rating: z.number().int().min(0).max(5).default(0),
+  year: z.number().int().min(0).max(9999).optional(),
+  genres: z.array(z.string().trim().min(1).max(60)).max(30).default([]),
+  notes: longText,
+  cover: imageSchema,
   createdAt: z.string().optional(),
   updatedAt: z.string().optional(),
 };
@@ -34,13 +47,13 @@ export const mediaItemSchema = z.object({
   domain: z.literal("media"),
   type: z.enum(MEDIA_TYPES),
   status: z.enum(MEDIA_STATUSES),
-  value: z.number().default(0),
-  total: z.number().default(0),
+  value: count,
+  total: count,
   unit: z.enum(MEDIA_UNITS).default("eps"),
-  epMinute: z.number().default(0),
-  epDuration: z.number().default(0),
-  subtitle: z.string().default(""),
-  synopsis: z.string().default(""),
+  epMinute: count,
+  epDuration: count,
+  subtitle: label,
+  synopsis: longText,
   prevStatus: z.enum(MEDIA_STATUSES).optional(),
 });
 
@@ -49,16 +62,16 @@ export const gameItemSchema = z.object({
   domain: z.literal("games"),
   status: z.enum(GAME_STATUSES),
   gameType: z.enum(GAME_TYPES),
-  platform: z.string().default(""),
-  developer: z.string().default(""),
-  publisher: z.string().default(""),
-  playtime: z.number().default(0),
-  lastPlayed: z.string().default(""),
-  installSize: z.number().default(0),
-  installDir: z.string().default(""),
-  launcher: z.string().default(""),
-  icon: z.string().default(""),
-  description: z.string().default(""),
+  platform: label,
+  developer: label,
+  publisher: label,
+  playtime: count,
+  lastPlayed: label,
+  installSize: count,
+  installDir: z.string().trim().max(2000).default(""),
+  launcher: z.string().trim().max(2000).default(""),
+  icon: imageSchema,
+  description: longText,
   prevStatus: z.enum(GAME_STATUSES).optional(),
 });
 

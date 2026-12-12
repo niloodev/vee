@@ -1,0 +1,55 @@
+import { Button, Icon } from "@/shared/components/atoms";
+
+import type { DetailToolbarProps } from "./DetailToolbar.types";
+
+export function DetailToolbar({
+  section,
+  title,
+  isArchived,
+  onBack,
+  onEdit,
+  onToggleArchive,
+  onDelete,
+}: DetailToolbarProps) {
+  return (
+    <div className="sticky top-0 z-[5] flex items-center gap-3 border-b border-border-default bg-background/90 px-12 py-3 backdrop-blur-md">
+      <Button
+        variant="ghost"
+        size="sm"
+        icon={<Icon name="chevronLeft" size={16} />}
+        onClick={onBack}
+      >
+        {section}
+      </Button>
+      <span className="min-w-0 truncate text-[12px] text-text-faint">
+        / {title}
+      </span>
+      <div className="ml-auto flex flex-none gap-2">
+        <Button
+          variant="secondary"
+          size="sm"
+          icon={<Icon name="pencil" size={14} />}
+          onClick={onEdit}
+        >
+          Edit
+        </Button>
+        <Button
+          variant="secondary"
+          size="sm"
+          icon={<Icon name={isArchived ? "refresh" : "archive"} size={14} />}
+          onClick={onToggleArchive}
+        >
+          {isArchived ? "Restore" : "Archive"}
+        </Button>
+        <Button
+          variant="danger"
+          size="sm"
+          icon={<Icon name="trash" size={14} />}
+          onClick={onDelete}
+        >
+          Delete
+        </Button>
+      </div>
+    </div>
+  );
+}
