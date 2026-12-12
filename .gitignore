@@ -67,3 +67,6 @@ $RECYCLE.BIN/
 # logs & misc
 *.log
 *.local
+
+# claude code (per-machine settings)
+.claude/settings.local.json
