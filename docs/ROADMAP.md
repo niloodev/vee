@@ -48,3 +48,4 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 | Data | Etapa | Vereditos | Pendências |
 |---|---|---|---|
 | 2026-12-11 | 0 | quality: aprovado · security: aprovado · ui: corrigir > corrigido · docs: corrigir > corrigido | Nenhuma: CI verde e PR #1 mergeada; achados antigos do app foram para a 0.5 |
+| 2026-12-12 | 0.5 | pr-review: aprovado, sem avisos | Validação no app. O dono pediu para seguir da 0.5 até a 9 direto na `main`, com `pr-review` em cada etapa, e validar tudo no fim |
