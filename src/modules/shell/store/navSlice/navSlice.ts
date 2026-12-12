@@ -13,7 +13,9 @@ export const createNavSlice: StateCreator<AppStore, [], [], NavSlice> = (
     activeTabId: shellModules[0].defaultTabId,
   },
   setActiveModule: (moduleId, defaultTabId) =>
-    set(() => ({ nav: { activeModuleId: moduleId, activeTabId: defaultTabId } })),
+    set(() => ({
+      nav: { activeModuleId: moduleId, activeTabId: defaultTabId },
+    })),
   setActiveTab: (tabId) =>
     set((state) => ({ nav: { ...state.nav, activeTabId: tabId } })),
 });

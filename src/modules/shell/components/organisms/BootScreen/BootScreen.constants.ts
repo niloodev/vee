@@ -2,11 +2,31 @@ import type { BootLine } from "./BootScreen.types";
 
 export const BOOT_LINES: BootLine[] = [
   { label: "vee boot --local", domain: "media" },
-  { label: "mounting library.db", dots: " ............ ", ok: true, domain: "media" },
+  {
+    label: "mounting library.db",
+    dots: " ............ ",
+    ok: true,
+    domain: "media",
+  },
   { label: "indexing titles", dots: " ......... ", ok: true, domain: "media" },
-  { label: "loading media module", dots: " .......... ", ok: true, domain: "media" },
-  { label: "loading games module", dots: " .......... ", ok: true, domain: "games" },
-  { label: "calibrating phosphor display", dots: " ... ", ok: true, domain: "games" },
+  {
+    label: "loading media module",
+    dots: " .......... ",
+    ok: true,
+    domain: "media",
+  },
+  {
+    label: "loading games module",
+    dots: " .......... ",
+    ok: true,
+    domain: "games",
+  },
+  {
+    label: "calibrating phosphor display",
+    dots: " ... ",
+    ok: true,
+    domain: "games",
+  },
   { label: "ready", ready: true, domain: "games" },
 ];
 

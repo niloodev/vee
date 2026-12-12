@@ -9,12 +9,13 @@ import type {
   TypeChip,
 } from "@/shared/types";
 
-const TYPE_CHIP: Record<IMediaItem["type"], { icon: IconName; color: string }> = {
-  Series: { icon: "tv", color: "var(--vee-media)" },
-  Film: { icon: "film", color: "var(--vee-cyan)" },
-  Podcast: { icon: "mic", color: "var(--vee-magenta)" },
-  "Video series": { icon: "layers", color: "var(--vee-amber)" },
-};
+const TYPE_CHIP: Record<IMediaItem["type"], { icon: IconName; color: string }> =
+  {
+    Series: { icon: "tv", color: "var(--vee-media)" },
+    Film: { icon: "film", color: "var(--vee-cyan)" },
+    Podcast: { icon: "mic", color: "var(--vee-magenta)" },
+    "Video series": { icon: "layers", color: "var(--vee-amber)" },
+  };
 
 const initialsOf = (title: string) =>
   title
@@ -27,7 +28,9 @@ const initialsOf = (title: string) =>
 const avgRating = (items: IMediaItem[]) => {
   const rated = items.filter((item) => item.rating > 0);
   return rated.length
-    ? (rated.reduce((sum, item) => sum + item.rating, 0) / rated.length).toFixed(1)
+    ? (
+        rated.reduce((sum, item) => sum + item.rating, 0) / rated.length
+      ).toFixed(1)
     : "0.0";
 };
 
@@ -117,7 +120,11 @@ export const buildMediaDashboard = (items: IItem[]): DashboardViewProps => {
     subtitle: `${grid.length} titles in your library`,
     stats: computeStats(media),
     featured: featured.length
-      ? { title: "Continue watching", icon: "zap", items: featured.map(toFeatured) }
+      ? {
+          title: "Continue watching",
+          icon: "zap",
+          items: featured.map(toFeatured),
+        }
       : undefined,
     gridTitle: "All titles",
     cards: grid.map(toCard),

@@ -14,14 +14,22 @@ export function BootLog({ lines, complete }: BootLogProps) {
               highlight ? "text-accent" : "text-text-dim"
             }`}
           >
-            <span className={`mr-2 ${highlight ? "text-accent" : "text-text-faint"}`}>{">"}</span>
+            <span
+              className={`mr-2 ${highlight ? "text-accent" : "text-text-faint"}`}
+            >
+              {">"}
+            </span>
             <span className="whitespace-pre">
               {line.label}
               {line.dots}
             </span>
-            {line.ok && <span className="ml-auto font-bold text-accent">ok</span>}
+            {line.ok && (
+              <span className="ml-auto font-bold text-accent">ok</span>
+            )}
             {isLast && (complete || line.ready) && (
-              <span className="ml-1 text-accent motion-safe:animate-blink">_</span>
+              <span className="ml-1 text-accent motion-safe:animate-blink">
+                _
+              </span>
             )}
           </div>
         );

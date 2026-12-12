@@ -28,7 +28,10 @@ export function FeaturedCard({ model }: FeaturedCardProps) {
 
       <span
         className="absolute inset-0"
-        style={{ background: "linear-gradient(90deg, rgba(7,8,10,0.86) 30%, transparent)" }}
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(7,8,10,0.86) 30%, transparent)",
+        }}
       />
 
       <div className="relative flex h-full flex-col justify-between p-[18px]">
@@ -41,7 +44,11 @@ export function FeaturedCard({ model }: FeaturedCardProps) {
                   style={{ backgroundImage: `url(${model.iconChip.src})` }}
                 />
               ) : (
-                <Icon name="gamepad" size={15} style={{ color: model.accent }} />
+                <Icon
+                  name="gamepad"
+                  size={15}
+                  style={{ color: model.accent }}
+                />
               )}
             </span>
           ) : (
@@ -58,7 +65,9 @@ export function FeaturedCard({ model }: FeaturedCardProps) {
             {model.eyebrowLabel}
           </span>
           {model.caption && (
-            <span className="text-[11px] text-text-faint">· {model.caption}</span>
+            <span className="text-[11px] text-text-faint">
+              · {model.caption}
+            </span>
           )}
         </div>
 
@@ -77,8 +86,8 @@ export function FeaturedCard({ model }: FeaturedCardProps) {
                 />
               </div>
               <span className="text-[11px] text-text-body">
-                {model.progress.value}/{model.progress.total} {model.progress.unit} ·{" "}
-                {model.progress.pct}%
+                {model.progress.value}/{model.progress.total}{" "}
+                {model.progress.unit} · {model.progress.pct}%
               </span>
             </div>
           )}

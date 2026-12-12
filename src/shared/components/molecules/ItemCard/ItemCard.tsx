@@ -28,7 +28,10 @@ export function ItemCard({ model }: ItemCardProps) {
 
         <span
           className="pointer-events-none absolute inset-0"
-          style={{ background: "linear-gradient(180deg, transparent 45%, rgba(7,8,10,0.82) 100%)" }}
+          style={{
+            background:
+              "linear-gradient(180deg, transparent 45%, rgba(7,8,10,0.82) 100%)",
+          }}
         />
 
         <div className="absolute left-2 top-2 z-[2]">
@@ -37,7 +40,10 @@ export function ItemCard({ model }: ItemCardProps) {
 
         <div
           className="absolute right-2 top-2 z-[2] grid h-6 w-6 place-items-center rounded-sm border border-border-default text-[13px] backdrop-blur"
-          style={{ background: "rgba(7,8,10,0.74)", color: model.typeChip.color }}
+          style={{
+            background: "rgba(7,8,10,0.74)",
+            color: model.typeChip.color,
+          }}
         >
           {model.typeChip.icon ? (
             <Icon name={model.typeChip.icon} size={13} />
@@ -64,11 +70,18 @@ export function ItemCard({ model }: ItemCardProps) {
         {model.ready && (
           <span
             className="absolute bottom-2.5 right-2.5 z-[2] inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[9px] uppercase tracking-[0.14em] backdrop-blur"
-            style={{ background: "rgba(7,8,10,0.72)", borderColor: "var(--vee-accent-dim)", color: "var(--vee-accent)" }}
+            style={{
+              background: "rgba(7,8,10,0.72)",
+              borderColor: "var(--vee-accent-dim)",
+              color: "var(--vee-accent)",
+            }}
           >
             <span
               className="h-1.5 w-1.5 rounded-full"
-              style={{ background: "var(--vee-accent)", boxShadow: "0 0 6px var(--vee-accent-glow)" }}
+              style={{
+                background: "var(--vee-accent)",
+                boxShadow: "0 0 6px var(--vee-accent-glow)",
+              }}
             />
             Ready
           </span>
@@ -94,9 +107,12 @@ export function ItemCard({ model }: ItemCardProps) {
             />
             <div className="flex items-baseline justify-between gap-2 text-[11px] text-text-dim">
               <span className="truncate">
-                {model.progress.value} / {model.progress.total} {model.progress.unit}
+                {model.progress.value} / {model.progress.total}{" "}
+                {model.progress.unit}
               </span>
-              <span className="flex-none text-text-body">{model.progress.pct}%</span>
+              <span className="flex-none text-text-body">
+                {model.progress.pct}%
+              </span>
             </div>
           </div>
         )}

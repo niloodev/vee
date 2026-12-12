@@ -1,7 +1,12 @@
 import { PLAY_MARK_LIDS, PLAY_MARK_PIXELS } from "./PlayMark.constants";
 import type { PlayMarkProps } from "./PlayMark.types";
 
-export function PlayMark({ size = 32, animated = false, className, ...props }: PlayMarkProps) {
+export function PlayMark({
+  size = 32,
+  animated = false,
+  className,
+  ...props
+}: PlayMarkProps) {
   return (
     <svg
       width={size}
@@ -23,9 +28,20 @@ export function PlayMark({ size = 32, animated = false, className, ...props }: P
           fill={pixel.fill}
         />
       ))}
-      <g className={animated ? "opacity-0 motion-safe:animate-eye-blink" : "opacity-0"}>
+      <g
+        className={
+          animated ? "opacity-0 motion-safe:animate-eye-blink" : "opacity-0"
+        }
+      >
         {PLAY_MARK_LIDS.map(([x, y]) => (
-          <rect key={`lid-${x},${y}`} x={x} y={y} width="1.04" height="1.04" fill="var(--vee-accent)" />
+          <rect
+            key={`lid-${x},${y}`}
+            x={x}
+            y={y}
+            width="1.04"
+            height="1.04"
+            fill="var(--vee-accent)"
+          />
         ))}
       </g>
     </svg>

@@ -25,7 +25,8 @@ export function useGridBackground() {
       const rect = element.getBoundingClientRect();
       nextX = event.clientX - rect.left;
       nextY = event.clientY - rect.top;
-      inside = nextX >= 0 && nextY >= 0 && nextX <= rect.width && nextY <= rect.height;
+      inside =
+        nextX >= 0 && nextY >= 0 && nextX <= rect.width && nextY <= rect.height;
       if (!frame) frame = requestAnimationFrame(apply);
     };
 

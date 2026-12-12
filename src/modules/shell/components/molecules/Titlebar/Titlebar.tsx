@@ -4,8 +4,15 @@ import { useTitlebar } from "./Titlebar.hook";
 import { TitlebarBrand, TitlebarStatus, WindowControls } from "./subcomponents";
 
 export function Titlebar() {
-  const { isMaximized, minimize, toggleMaximize, close, domain, script, statusPath } =
-    useTitlebar();
+  const {
+    isMaximized,
+    minimize,
+    toggleMaximize,
+    close,
+    domain,
+    script,
+    statusPath,
+  } = useTitlebar();
 
   return (
     <header

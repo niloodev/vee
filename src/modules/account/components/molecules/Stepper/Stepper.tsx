@@ -11,7 +11,9 @@ export function Stepper({ steps, current }: StepperProps) {
           <span
             key={index}
             className={`h-[7px] rounded-full transition-all duration-200 ease-out ${
-              active ? "w-[22px] shadow-[0_0_8px_var(--vee-accent-glow)]" : "w-[7px]"
+              active
+                ? "w-[22px] shadow-[0_0_8px_var(--vee-accent-glow)]"
+                : "w-[7px]"
             } ${filled ? "bg-accent" : "bg-surface-well"}`}
           />
         );

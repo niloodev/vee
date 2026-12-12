@@ -1,0 +1,6 @@
+/* Vee webfonts: loaded from Google Fonts CDN.
+   VT323         = CRT-terminal display (headings, logo, big numbers);
+   JetBrains Mono = terminal/code body & UI;
+   Silkscreen    = tiny uppercase 8-bit labels/badges.
+   All three are "screen" faces: one cohesive retro-gaming + terminal family. */
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Silkscreen:wght@400;700&display=swap');

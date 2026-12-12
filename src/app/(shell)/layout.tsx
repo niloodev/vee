@@ -1,4 +1,7 @@
-import { AccountGate, AccountModal } from "@/modules/account/components/organisms";
+import {
+  AccountGate,
+  AccountModal,
+} from "@/modules/account/components/organisms";
 import { Titlebar } from "@/modules/shell/components/molecules";
 import { BootGate } from "@/modules/shell/components/organisms";
 

@@ -1,0 +1,37 @@
+/* Vee typography: pixel display + terminal mono. */
+:root {
+  --font-display: 'VT323', 'JetBrains Mono', monospace;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-pixel:   'Silkscreen', 'VT323', monospace;
+
+  /* Body is mono by default: the whole UI reads like a terminal. */
+  --font-body: var(--font-mono);
+
+  /* Type scale (px). VT323 is a tall/condensed CRT face, so display sizes
+     run larger than a typical sans and set with near-1.0 line-height. */
+  --fs-display: 64px;  /* hero / logo lockup */
+  --fs-h1:      44px;
+  --fs-h2:      30px;
+  --fs-h3:      22px;
+  --fs-body:    14px;
+  --fs-sm:      13px;
+  --fs-xs:      11px;
+  --fs-micro:   10px;  /* pixel micro-labels */
+
+  /* Line height */
+  --lh-tight:  1.0;  /* @kind font */
+  --lh-snug:   1.15; /* @kind font */
+  --lh-normal: 1.55; /* @kind font */
+
+  /* Letter spacing */
+  --tracking-tight:  0.005em; /* @kind font */
+  --tracking-normal: 0;       /* @kind font */
+  --tracking-wide:   0.04em;  /* @kind font */
+  --tracking-caps:   0.14em;  /* @kind font */
+
+  /* Weights */
+  --fw-regular: 400; /* @kind font */
+  --fw-medium:  500; /* @kind font */
+  --fw-bold:    700; /* @kind font */
+  --fw-black:   800; /* @kind font */
+}

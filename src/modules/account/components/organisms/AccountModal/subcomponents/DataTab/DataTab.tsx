@@ -5,7 +5,12 @@ import { SectionLabel } from "../SectionLabel";
 import { useDataTab } from "./DataTab.hook";
 import type { DataTabProps } from "./DataTab.types";
 
-export function DataTab({ itemCount, onExport, onImport, onReplay }: DataTabProps) {
+export function DataTab({
+  itemCount,
+  onExport,
+  onImport,
+  onReplay,
+}: DataTabProps) {
   const { inputRef, openPicker, handleChange } = useDataTab(onImport);
 
   return (
@@ -72,7 +77,9 @@ export function DataTab({ itemCount, onExport, onImport, onReplay }: DataTabProp
       <div className="flex items-center gap-3 rounded-md border border-border-default bg-surface-raised p-4">
         <Icon name="refresh" size={18} className="text-text-dim" />
         <div className="flex-1">
-          <div className="text-[13px] text-text-strong">Replay welcome setup</div>
+          <div className="text-[13px] text-text-strong">
+            Replay welcome setup
+          </div>
           <div className="text-[11px] text-text-dim">
             Run the first-time configuration wizard again
           </div>

@@ -17,7 +17,9 @@ export function NavItem({ item, active, onSelect }: NavItemProps) {
     >
       <span
         className="flex transition-transform duration-200 ease-out group-hover:scale-110"
-        style={active ? undefined : ({ color: item.accentColor } as CSSProperties)}
+        style={
+          active ? undefined : ({ color: item.accentColor } as CSSProperties)
+        }
       >
         <Icon name={item.icon} size={16} />
       </span>

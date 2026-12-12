@@ -25,7 +25,9 @@ export function AccentPicker({
         />
         <div className="min-w-0 flex-1">
           <div className="text-[13px] text-text-strong">{label}</div>
-          <div className="mt-0.5 text-[11px] leading-relaxed text-text-dim">{hint}</div>
+          <div className="mt-0.5 text-[11px] leading-relaxed text-text-dim">
+            {hint}
+          </div>
         </div>
         <code className="flex-none rounded-sm border border-border-strong bg-surface-well px-2 py-1 font-mono text-[12px] uppercase text-text-body">
           {current}

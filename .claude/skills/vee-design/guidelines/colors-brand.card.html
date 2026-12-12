@@ -1,0 +1,32 @@
+<!-- @dsCard group="Colors" viewport="700x210" name="Brand: phosphor green" subtitle="The single brand accent + glow" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 22px; background: var(--vee-bg); font-family: var(--font-mono); }
+  .row { display: flex; gap: 14px; align-items: stretch; }
+  .sw { flex: 1; }
+  .chip { height: 80px; border-radius: var(--radius-sm); display: flex; align-items: flex-end; padding: 8px; }
+  .name { font-size: 11px; color: var(--text-body); margin-top: 8px; letter-spacing: var(--tracking-wide); }
+  .hex { font-size: 10px; color: var(--text-dim); margin-top: 2px; }
+  .demo { margin-top: 18px; display: flex; gap: 12px; align-items: center; }
+  .btn { font-family: var(--font-mono); font-weight: 700; font-size: 13px; background: var(--vee-green); color: var(--accent-on); padding: 9px 16px; border-radius: var(--radius-sm); letter-spacing: var(--tracking-wide); }
+  .glow { box-shadow: var(--glow-green); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="sw"><div class="chip" style="background:#4ee98a"></div><div class="name">green</div><div class="hex">#4EE98A</div></div>
+    <div class="sw"><div class="chip" style="background:#6bffa3"></div><div class="name">green-bright</div><div class="hex">#6BFFA3</div></div>
+    <div class="sw"><div class="chip" style="background:#2f9b5e"></div><div class="name">green-dim</div><div class="hex">#2F9B5E</div></div>
+    <div class="sw"><div class="chip" style="background:#0f3d26"></div><div class="name">green-deep</div><div class="hex">#0F3D26</div></div>
+  </div>
+  <div class="demo">
+    <span class="btn">[ ENTER ]</span>
+    <span class="btn glow">FOCUSED</span>
+    <span style="color:#4ee98a; font-size:13px;">▸ accent text & cursor_</span>
+  </div>
+</body>
+</html>

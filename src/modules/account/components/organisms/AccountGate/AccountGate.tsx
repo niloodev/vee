@@ -8,5 +8,9 @@ import type { AccountGateProps } from "./AccountGate.types";
 export function AccountGate({ children }: AccountGateProps) {
   const { showWelcome, finishWelcome } = useAccountGate();
 
-  return showWelcome ? <WelcomeModal onComplete={finishWelcome} /> : <>{children}</>;
+  return showWelcome ? (
+    <WelcomeModal onComplete={finishWelcome} />
+  ) : (
+    <>{children}</>
+  );
 }

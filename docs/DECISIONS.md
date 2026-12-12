@@ -1,0 +1,20 @@
+# Decisões
+
+Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a antiga. Cite como "decisão #N".
+
+| # | Data | Decisão | Motivo |
+|---|---|---|---|
+| 1 | 2026-06-15 | Tauri 2 com Next em export estático | App desktop leve com a stack web já conhecida |
+| 2 | 2026-06-16 | SQLite local pelo plugin do Tauri, sem servidor | Local e offline por princípio |
+| 3 | 2026-06-16 | Zod como fonte da verdade, com MVC e envelope uniforme | Um lugar só para validação e tipos |
+| 4 | 2026-06-29 | Uma tabela `items` para os dois domínios | Busca e exportação simples; colunas do outro domínio ficam nulas |
+| 5 | 2026-12-11 | Harness tamanho M do `bootstrap-architecture-atomic`, sem o Stop gate | Produto para usuários finais e um app só; o `/close-stage` já garante a revisão |
+| 6 | 2026-12-11 | Uma branch por etapa e PR para a `main`, com merge do dono | CI e revisão antes de entrar na `main` |
+| 7 | 2026-12-11 | Interface em inglês, sem i18n | Combina com o design de terminal; antes misturava dois idiomas |
+| 8 | 2026-12-11 | Docs, agentes e respostas em pt-BR; código, commits e README em inglês | Mesmo padrão dos outros projetos |
+| 9 | 2026-12-11 | Node 26 | LTS atual; o Vitest 5 não roda no 20 |
+| 10 | 2026-12-11 | Prettier padrão, Vitest e camadas garantidas pelo ESLint | O padrão é verificado por ferramenta, não por memória |
+| 11 | 2026-12-11 | Markdown fora do Prettier | O alinhamento de tabelas incha o contexto dos agentes |
+| 12 | 2026-12-11 | Protótipo de design vira a skill `vee-design` | Versionado junto do código e carregado só quando necessário |
+| 13 | 2026-12-11 | Quatro revisores: quality, security, ui e docs | `ui` une visual e acessibilidade para manter a triagem curta |
+| 14 | 2026-12-11 | Guia genérico e apêndice do CMS saem de `docs/` | Eram ~136 KB em toda sessão; o guia vive no handbook |

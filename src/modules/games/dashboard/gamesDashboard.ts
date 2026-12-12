@@ -17,7 +17,9 @@ const initialsOf = (title: string) =>
 const avgRating = (items: IGameItem[]) => {
   const rated = items.filter((item) => item.rating > 0);
   return rated.length
-    ? (rated.reduce((sum, item) => sum + item.rating, 0) / rated.length).toFixed(1)
+    ? (
+        rated.reduce((sum, item) => sum + item.rating, 0) / rated.length
+      ).toFixed(1)
     : "0.0";
 };
 
@@ -106,7 +108,11 @@ export const buildGamesDashboard = (items: IItem[]): DashboardViewProps => {
     subtitle: `${grid.length} games in your collection`,
     stats: computeStats(games),
     featured: featured.length
-      ? { title: "Recently played", icon: "zap", items: featured.map(toFeatured) }
+      ? {
+          title: "Recently played",
+          icon: "zap",
+          items: featured.map(toFeatured),
+        }
       : undefined,
     gridTitle: "All games",
     cards: grid.map(toCard),

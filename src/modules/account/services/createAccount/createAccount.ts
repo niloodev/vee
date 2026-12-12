@@ -11,7 +11,8 @@ export async function createAccount({
   setAccount,
 }: CreateAccountProps): Promise<CreateAccountResult> {
   const parsed = accountSchema.safeParse(data);
-  if (!parsed.success) return { ok: false, error: accountErrors.accountNotValid };
+  if (!parsed.success)
+    return { ok: false, error: accountErrors.accountNotValid };
 
   const result = await saveAccount(parsed.data);
   if ("error" in result) return { ok: false, error: result.error };

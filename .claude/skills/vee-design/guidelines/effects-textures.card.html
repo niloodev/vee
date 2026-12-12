@@ -1,0 +1,18 @@
+<!-- @dsCard group="Spacing" viewport="700x180" name="Retro textures" subtitle="Blueprint grid + CRT scanline overlay" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 24px; background: var(--vee-bg); font-family: var(--font-mono); display: flex; gap: 18px; }
+  .col { flex: 1; }
+  .box { height: 96px; border: 1px solid var(--vee-line); border-radius: var(--radius-md); position: relative; overflow: hidden; }
+  .lbl { font-size: 10px; color: var(--text-dim); margin-top: 10px; letter-spacing: var(--tracking-wide); }
+</style>
+</head>
+<body>
+  <div class="col"><div class="box vee-grid-bg"></div><div class="lbl">.vee-grid-bg: 32px grid</div></div>
+  <div class="col"><div class="box vee-scanlines" style="background:var(--vee-surface-1)"></div><div class="lbl">.vee-scanlines: CRT overlay</div></div>
+</body>
+</html>

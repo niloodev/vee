@@ -80,7 +80,9 @@ function AccountModalContent() {
         </nav>
 
         <div className="min-w-0 flex-1 p-5">
-          {tab === "profile" && <ProfileTab draft={draft} setField={setField} />}
+          {tab === "profile" && (
+            <ProfileTab draft={draft} setField={setField} />
+          )}
           {tab === "theme" && <ThemeTab draft={draft} setAccent={setAccent} />}
           {tab === "mcp" && (
             <McpTab

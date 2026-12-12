@@ -13,10 +13,30 @@ export const mediaNav: ModuleNavSection[] = [
   {
     label: "Types",
     items: [
-      { id: "series", label: "Series", icon: "tv", accentColor: "var(--vee-media)" },
-      { id: "film", label: "Film", icon: "film", accentColor: "var(--vee-cyan)" },
-      { id: "podcast", label: "Podcast", icon: "mic", accentColor: "var(--vee-magenta)" },
-      { id: "video-series", label: "Video series", icon: "layers", accentColor: "var(--vee-amber)" },
+      {
+        id: "series",
+        label: "Series",
+        icon: "tv",
+        accentColor: "var(--vee-media)",
+      },
+      {
+        id: "film",
+        label: "Film",
+        icon: "film",
+        accentColor: "var(--vee-cyan)",
+      },
+      {
+        id: "podcast",
+        label: "Podcast",
+        icon: "mic",
+        accentColor: "var(--vee-magenta)",
+      },
+      {
+        id: "video-series",
+        label: "Video series",
+        icon: "layers",
+        accentColor: "var(--vee-amber)",
+      },
     ],
   },
 ];

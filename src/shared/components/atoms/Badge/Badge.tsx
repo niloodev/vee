@@ -6,7 +6,11 @@ import type { BadgeProps } from "./Badge.types";
 export function Badge({ status, solid = false }: BadgeProps) {
   const config = BADGE_STATUSES[status];
   const style: CSSProperties = solid
-    ? { background: config.color, color: "var(--vee-accent-on)", borderColor: "transparent" }
+    ? {
+        background: config.color,
+        color: "var(--vee-accent-on)",
+        borderColor: "transparent",
+      }
     : { color: config.color, borderColor: config.border };
 
   return (

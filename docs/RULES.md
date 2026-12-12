@@ -1,38 +1,27 @@
-# Development Guidelines
+# Regras
 
-## Code Style
+## Código
 
-### Comments
+1. Sem comentários. Exceção: JSDoc curto em API pública, hooks compartilhados e regra de negócio complexa.
+2. Nomes que se explicam, sem abreviações.
+3. Sem `any`. Os tipos saem do schema Zod.
+4. Exports nomeados. `export default` só onde o Next ou a ferramenta exige.
+5. Imports por alias (`@/`) e pelo barrel da pasta. Caminho relativo só dentro da própria unidade.
+6. Ordem dos imports: externos, alias interno, relativos, com uma linha em branco entre os grupos.
+7. Uma responsabilidade por arquivo, com os sufixos de `docs/ARCH.md`.
+8. Cores, raios e durações só por token (`docs/DESIGN.md`).
+9. SQL só nos models e sempre parametrizado.
+10. `useEffect` só para sincronizar com algo externo. Valor derivado se calcula no render.
+11. Formatação é do Prettier; não discuta estilo em revisão.
 
-- Do not add comments to code.
-- The only exception is JSDoc/TSDoc documentation blocks for functions, classes, hooks, interfaces, or complex public APIs.
-- Prefer self-explanatory names over comments.
+## Escrita
 
-### Documentation
+| Onde | Idioma |
+|---|---|
+| Código, commits, branches, PRs, README, CHANGELOG | Inglês |
+| Textos da interface, erros e `aria-label` | Inglês |
+| `AGENTS.md`, `docs/`, agentes, skills e respostas | pt-BR |
 
-- Use JSDoc/TSDoc when documenting:
-  - Public functions
-  - Public classes
-  - Custom hooks
-  - Complex business logic that benefits from API-style documentation
-
-Example:
-
-```ts
-/**
- * Calculates the final price after applying discounts.
- */
-function calculatePrice() {}
-```
-
-### Writing Style
-
-- Never use em dashes (—) in generated text.
-- Replace em dashes with:
-  - Periods.
-  - Parentheses.
-  - Commas.
-  - Bullet points.
-  - Any natural alternative depending on context.
-
-- Avoid the common AI writing pattern that heavily relies on em dashes.
+- Nunca use o travessão (U+2014). Use ponto, vírgula, parênteses, `>` ou `-`.
+- Tabelas e tópicos no lugar de prosa. Um fato em um lugar só; os outros linkam.
+- Voz da interface: segunda pessoa, sentence case, sem emoji (detalhes na skill `vee-design`).

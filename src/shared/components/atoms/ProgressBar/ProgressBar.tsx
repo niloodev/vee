@@ -15,7 +15,9 @@ export function ProgressBar({
       {(label || showCount) && (
         <div className="flex items-baseline justify-between text-[11px]">
           {label && (
-            <span className="uppercase tracking-wide text-text-dim">{label}</span>
+            <span className="uppercase tracking-wide text-text-dim">
+              {label}
+            </span>
           )}
           {showCount && (
             <span className="text-text-strong">

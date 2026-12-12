@@ -9,7 +9,9 @@ export function BootProgress({ pct }: BootProgressProps) {
           style={{ width: `${pct}%` }}
         />
       </div>
-      <span className="min-w-[30px] text-right text-[11px] tabular-nums text-text-dim">{pct}%</span>
+      <span className="min-w-[30px] text-right text-[11px] tabular-nums text-text-dim">
+        {pct}%
+      </span>
     </div>
   );
 }
