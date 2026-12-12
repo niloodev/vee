@@ -7,16 +7,16 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 | # | Entrega | Critério de aceite | Estado |
 |---|---|---|---|
 | 0 | Bootstrap: docs, harness, testes e CI | `npm run check` e CI verdes | ✅ |
-| 0.5 | Base segura | `npm audit` sem alerta alto ou crítico; CSP ativa; dev separado do banco real; nenhum fluxo apaga a conta salva; erros aparecem como erro | ✅ (validar) |
-| 1 | Navegar na biblioteca: abas, busca, filtros, ordenação, lista e páginas | Tudo funciona nos dois domínios, com estado vazio | ✅ (validar) |
-| 2 | Detalhes, criar, editar e excluir, com upload de capa | A mudança persiste ao reabrir; biblioteca vazia continua vazia | ✅ (validar) |
-| 3 | Progresso e histórico | Avançar um episódio muda "Hours this month" com o valor certo | ✅ (validar) |
-| 4 | Importar, exportar e backup | Exportar, limpar e importar devolve a mesma biblioteca; reimportar não duplica | ✅ (validar) |
-| 5 | Abrir jogos | Um jogo Native e um Emulated abrem pelo app | ✅ (validar) |
-| 6 | Busca de capas | Encontrar e salvar capa de filme, série e jogo | ✅ (validar) |
-| 7 | Servidor MCP, leitura e escrita | Um cliente local lista, cria e atualiza; sem a chave é negado | ✅ (validar) |
-| 8 | Acabamento | Ícone próprio, 1.000 itens sem travar, acessibilidade e textos revisados | ✅ (validar) |
-| 9 | Release 1.0.0 | Instalador baixado do GitHub instala, abre e mantém os dados | ◐ |
+| 0.5 | Base segura | `npm audit` sem alerta alto ou crítico; CSP ativa; dev separado do banco real; nenhum fluxo apaga a conta salva; erros aparecem como erro | ✅ |
+| 1 | Navegar na biblioteca: abas, busca, filtros, ordenação, lista e páginas | Tudo funciona nos dois domínios, com estado vazio | ✅ |
+| 2 | Detalhes, criar, editar e excluir, com upload de capa | A mudança persiste ao reabrir; biblioteca vazia continua vazia | ✅ |
+| 3 | Progresso e histórico | Avançar um episódio muda "Hours this month" com o valor certo | ✅ |
+| 4 | Importar, exportar e backup | Exportar, limpar e importar devolve a mesma biblioteca; reimportar não duplica | ✅ |
+| 5 | Abrir jogos | Um jogo Native e um Emulated abrem pelo app | ✅ |
+| 6 | Busca de capas | Encontrar e salvar capa de filme, série e jogo | ✅ |
+| 7 | Servidor MCP, leitura e escrita | Um cliente local lista, cria e atualiza; sem a chave é negado | ✅ |
+| 8 | Acabamento | Ícone próprio, 1.000 itens sem travar, acessibilidade e textos revisados | ✅ |
+| 9 | Release 1.0.0 | Instalador baixado do GitHub instala, abre e mantém os dados | ✅ |
 
 ## Definido para cada etapa
 
@@ -46,3 +46,4 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 | 2026-12-12 | 7 | pr-review: sem avisos; conferido com o cliente oficial do MCP no app compilado | Validação no app, com o cliente de sua preferência |
 | 2026-12-12 | 8 | quality, security, ui e docs: corrigir > corrigido (etapas 1 a 8 revisadas juntas) · pr-review: sem avisos | Validação no app. Ficaram abertos os achados abaixo |
 | 2026-12-12 | 9 | pr-review: sem avisos; instalador testado com nome e banco próprios (instalar, usar, instalar por cima, desinstalar) e migração conferida em cópia do banco real | `v1.0.0-rc.1` em rascunho no GitHub. Falta o dono validar e, com o ok, sair a `1.0.0`. Testar com chaves reais de capa, um jogo e um emulador |
+| 2026-12-12 | 0.5 a 9 | Validadas pelo dono, que autorizou publicar a `1.0.0` | Sem confirmação registrada de capa com chave real, de jogo e de emulador; o que aparecer vira `1.0.1` |
