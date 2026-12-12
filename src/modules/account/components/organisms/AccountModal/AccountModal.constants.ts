@@ -29,8 +29,6 @@ export const GAMES_PRESETS = [
   "#e16bd0",
 ];
 
-export const MCP_ENDPOINT = "localhost:2215/mcp";
-
 export const EMPTY_ACCOUNT: IAccount = {
   username: "",
   displayName: "",

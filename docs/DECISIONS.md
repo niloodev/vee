@@ -41,3 +41,6 @@ Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a ant
 | 35 | 2026-12-12 | `rust-version` 1.96, a mesma do CI | A 1.77 fazia o cargo travar versões antigas do Tauri |
 | 36 | 2026-12-12 | Podcast e Video series ficam só com upload de capa | Os termos da busca do iTunes só permitem as artes para promover a loja da Apple, com selo; o Vee não se encaixa |
 | 37 | 2026-12-12 | A rede passa pelo plugin HTTP do Tauri com lista fechada de endereços, e a CSP continua sem domínio externo | A lista vale no lado nativo, mesmo que algo rode dentro da janela |
+| 38 | 2026-12-12 | O MCP recusa pedidos com `Origin`, além de conferir o `Host` e a chave | Cliente MCP não é página web; assim nenhum site aberto no navegador alcança a biblioteca |
+| 39 | 2026-12-12 | A migration 8 desliga o MCP e apaga a chave antiga | O servidor nunca existiu, e a chave era previsível; ligar passa a ser uma escolha nova |
+| 40 | 2026-12-12 | O schema Zod de cada ferramenta gera o JSON Schema enviado ao cliente | O que é anunciado e o que é validado não se separam |

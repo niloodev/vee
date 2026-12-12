@@ -14,7 +14,7 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 | 4 | Importar, exportar e backup | Exportar, limpar e importar devolve a mesma biblioteca; reimportar não duplica | ✅ (validar) |
 | 5 | Abrir jogos | Um jogo Native e um Emulated abrem pelo app | ✅ (validar) |
 | 6 | Busca de capas | Encontrar e salvar capa de filme, série e jogo | ✅ (validar) |
-| 7 | Servidor MCP, leitura e escrita | Um cliente local lista, cria e atualiza; sem a chave é negado | |
+| 7 | Servidor MCP, leitura e escrita | Um cliente local lista, cria e atualiza; sem a chave é negado | ✅ (validar) |
 | 8 | Acabamento | Ícone próprio, 1.000 itens sem travar, acessibilidade e textos revisados | |
 | 9 | Release 1.0.0 | Instalador baixado do GitHub instala, abre e mantém os dados | |
 
@@ -22,7 +22,6 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 
 | Etapa | Ponto |
 |---|---|
-| 7 | Rust cuida da rede e da chave e repassa aos controllers TypeScript. Sem excluir e sem mexer em launcher, emulador ou argumentos. Chave nova, por cabeçalho |
 | 8 | `tauri icon`, metadados do `Cargo.toml`, instância única, cores soltas para tokens, `motion-safe:` |
 | 9 | Só NSIS. Tag `v*` gera release em rascunho; Actions por SHA. Antes da final, `v1.0.0-rc.1` |
 
@@ -30,7 +29,6 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 
 | Etapa | Achado |
 |---|---|
-| 7 | A aba MCP já mostra endpoint e chave de um servidor que não existe |
 
 ## Histórico
 
@@ -44,3 +42,4 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 | 2026-12-12 | 4 | pr-review: 1 aviso, corrigido (a importação e a limpeza agora param se o backup falhar) | Validação no app |
 | 2026-12-12 | 5 | pr-review: 1 sugestão, corrigida (Esc de um diálogo também fechava a tela do item) | Validação no app, com um jogo e um emulador de verdade |
 | 2026-12-12 | 6 | pr-review: sem avisos; domínios e chave recusada conferidos contra os serviços reais | **Busca com resultado de verdade só testada com respostas simuladas: depende das chaves do usuário.** Podcast ficou sem busca (decisão #36) |
+| 2026-12-12 | 7 | pr-review: sem avisos; conferido com o cliente oficial do MCP no app compilado | Validação no app, com o cliente de sua preferência |

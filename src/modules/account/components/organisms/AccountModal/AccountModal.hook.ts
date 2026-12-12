@@ -94,15 +94,17 @@ export function useAccountModal() {
 
   const regenKey = useCallback(() => {
     setField("mcpKey", generateMcpKey());
-    notify("New key generated");
+    notify("New key ready. Save to apply it");
   }, [setField, notify]);
 
   const copy = useCallback(
     (value: string) => {
-      navigator.clipboard?.writeText(value);
-      notify("Copied");
+      navigator.clipboard.writeText(value).then(
+        () => notify("Copied"),
+        () => notifyError("Could not copy. Select the text instead"),
+      );
     },
-    [notify],
+    [notify, notifyError],
   );
 
   const saveExport = useCallback(async () => {

@@ -1,11 +1,10 @@
 export const getInitials = (name: string) =>
   name.trim().slice(0, 2).toUpperCase() || "OP";
 
+const KEY_BYTES = 32;
+
 export const generateMcpKey = () => {
-  const hex = "0123456789abcdef";
-  let key = "";
-  for (let index = 0; index < 32; index += 1) {
-    key += hex[Math.floor(Math.random() * 16)];
-  }
-  return `vee_sk_${key}`;
+  const bytes = crypto.getRandomValues(new Uint8Array(KEY_BYTES));
+  const hex = [...bytes].map((byte) => byte.toString(16).padStart(2, "0"));
+  return `vee_sk_${hex.join("")}`;
 };

@@ -22,7 +22,11 @@
 - **Per-domain theming**: the accent swaps phosphor green (Media) and azure (Games) through a single `data-domain` switch, and both colors are meant to be customizable.
 - Structured following the Atomic Design methodology over a strict, one-way layered architecture.
 
-> **Status: early development.** The app tracks your library with tabs, search, filters, covers, ratings, notes and progress history, finds covers and launches your games. The local MCP server is planned for 1.0.0 in the [roadmap](./docs/ROADMAP.md).
+> **Status: early development.** The app tracks your library with tabs, search, filters, covers, ratings, notes and progress history, finds covers, launches your games and can serve the library to MCP clients. What is left for 1.0.0 is in the [roadmap](./docs/ROADMAP.md).
+
+## MCP server
+
+Turn it on in Settings > MCP and copy the configuration into your MCP client. It runs only while Vee is open, only on this machine (`http://127.0.0.1:2215/mcp`), and needs your key. Clients can search, add and update items and log progress; they cannot delete anything or change how games are launched.
 
 ## Setup
 

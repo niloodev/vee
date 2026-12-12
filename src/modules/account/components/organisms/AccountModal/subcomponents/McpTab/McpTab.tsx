@@ -1,12 +1,15 @@
-import { Button, Icon, Switch } from "@/shared/components/atoms";
+"use client";
 
-import { MCP_ENDPOINT } from "../../AccountModal.constants";
+import { MCP_URL } from "@/modules/mcp/mcp.constants";
+import { Alert, Button, Icon, Switch } from "@/shared/components/atoms";
+
 import { SectionLabel } from "../SectionLabel";
-import { CopyField } from "./subcomponents";
+import { useMcpTab } from "./McpTab.hook";
 import type { McpTabProps } from "./McpTab.types";
+import { CopyField } from "./subcomponents";
 
 export function McpTab({ draft, onToggle, onRegen, onCopy }: McpTabProps) {
-  const connectionUrl = `${MCP_ENDPOINT}?key=${draft.mcpKey}`;
+  const { mcp, isSaved, clientConfig } = useMcpTab({ draft });
 
   return (
     <div className="flex flex-col gap-4">
@@ -18,8 +21,10 @@ export function McpTab({ draft, onToggle, onRegen, onCopy }: McpTabProps) {
         </span>
         <div className="flex-1">
           <div className="text-[13px] text-text-strong">Enable MCP server</div>
-          <div className="text-[11px] text-text-dim">
-            Expose your library as MCP tools for local clients.
+          <div className="text-[11px] leading-relaxed text-text-dim">
+            Lets AI clients on this machine read, add and update your library
+            while Vee is open. They cannot delete items or change how games are
+            launched.
           </div>
         </div>
         <Switch
@@ -29,30 +34,23 @@ export function McpTab({ draft, onToggle, onRegen, onCopy }: McpTabProps) {
         />
       </div>
 
-      {draft.mcpEnabled ? (
-        <div className="flex flex-col gap-4">
+      {!isSaved && <Alert tone="info">Save to apply this change</Alert>}
+      {isSaved && mcp.status === "running" && (
+        <Alert tone="success">The server is running</Alert>
+      )}
+      {isSaved && mcp.status === "error" && (
+        <Alert tone="danger">{mcp.error}</Alert>
+      )}
+
+      {draft.mcpEnabled && (
+        <>
           <SectionLabel>Connection</SectionLabel>
+          <CopyField label="Server URL" value={MCP_URL} onCopy={onCopy} />
           <CopyField
-            label="Server endpoint"
-            value={MCP_ENDPOINT}
+            label="Access key · sent as a Bearer token"
+            value={draft.mcpKey}
             onCopy={onCopy}
-          />
-          <div className="flex flex-col gap-1.5">
-            <span className="text-[10px] uppercase tracking-[0.14em] text-text-faint">
-              Access key · required
-            </span>
-            <div className="flex items-center gap-2">
-              <code className="min-w-0 flex-1 truncate rounded-sm border border-border-strong bg-surface-well px-3 py-[9px] font-mono text-[12.5px] text-accent">
-                {draft.mcpKey}
-              </code>
-              <Button
-                variant="secondary"
-                size="sm"
-                icon={<Icon name="note" size={14} />}
-                onClick={() => onCopy(draft.mcpKey)}
-              >
-                Copy
-              </Button>
+            action={
               <Button
                 variant="ghost"
                 size="sm"
@@ -61,19 +59,28 @@ export function McpTab({ draft, onToggle, onRegen, onCopy }: McpTabProps) {
               >
                 New
               </Button>
-            </div>
-          </div>
-          <CopyField
-            label="Connection URL · use this to connect"
-            value={connectionUrl}
-            onCopy={onCopy}
+            }
           />
-        </div>
-      ) : (
-        <p className="text-[11.5px] leading-relaxed text-text-dim">
-          Turn the server on to reveal your connection URL, access key and setup
-          details.
-        </p>
+
+          <SectionLabel>Quick start</SectionLabel>
+          <p className="text-[12px] leading-relaxed text-text-dim">
+            Add this to the settings of your MCP client. Whoever has the key can
+            change your library, so do not share it.
+          </p>
+          <pre className="overflow-x-auto rounded-sm border border-border-strong bg-surface-well p-3 font-mono text-[11.5px] leading-relaxed text-text-body">
+            {clientConfig}
+          </pre>
+          <div>
+            <Button
+              variant="secondary"
+              size="sm"
+              icon={<Icon name="note" size={14} />}
+              onClick={() => onCopy(clientConfig)}
+            >
+              Copy configuration
+            </Button>
+          </div>
+        </>
       )}
     </div>
   );

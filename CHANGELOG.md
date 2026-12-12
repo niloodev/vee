@@ -20,6 +20,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Launch native games, Steam links and ROMs. The emulator and its arguments can be set per game, with a default in Settings.
 - Vee shows the program and asks before running an imported launcher for the first time.
 - Cover search for films and series (TMDB) and games (SteamGridDB), with your own free keys.
+- Local MCP server, off by default: clients on this machine can search, add and update items and log progress with your key.
 
 ### Changed
 

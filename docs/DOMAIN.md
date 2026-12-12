@@ -14,7 +14,7 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Exportar e importar JSON, backup do banco | pronto |
 | Abrir jogos pelo app | pronto |
 | Capas por upload e busca na web | pronto (busca só para Film, Series e jogos) |
-| Servidor MCP local, leitura e escrita | etapa 7 |
+| Servidor MCP local, leitura e escrita | pronto |
 
 **Fora de escopo** (só com decisão registrada em `docs/DECISIONS.md`): conta online, sincronização, servidor remoto, telemetria, mobile, tradução da interface, importação automática de bibliotecas (Steam, Playnite), atualização automática, preenchimento por IA, tempo de jogo medido, instalador para Linux e macOS.
 

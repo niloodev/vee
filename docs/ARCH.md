@@ -6,10 +6,10 @@ Adaptação do guia agnóstico de stack do [bootstrap-architecture-atomic](https
 
 ```text
 ENTRADA    src/app        rotas do App Router, finas: só compõem páginas e gates
-FEATURES   src/modules    shell, library, media, games, account
+FEATURES   src/modules    shell, library, media, games, account, mcp
 DOMÍNIO    src/core       controllers > models > services, providers, tokens CSS
 FOLHA      src/shared     componentes e tipos genéricos, sem conhecer o domínio
-NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, permissões
+NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, servidor MCP, permissões
 ```
 
 - As dependências só descem. `shared` não importa nenhuma outra camada.
@@ -25,7 +25,7 @@ NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, pe
 | Conversão | `core/models/<x>/<x>.utils.ts` | Linha do SQLite <> item do domínio |
 | Controller | `core/controllers/<x>/<x>.ts` | Valida com o schema, chama o model, traduz exceção e devolve o envelope |
 | Erros | `core/controllers/<x>/<x>.errors.ts` | Catálogo de mensagens, referenciado por nome |
-| Nativo | `core/models/backup`, `launcher`, `covers` | Comando do Rust (`invoke`), plugin nativo e rede também só se usam em um model |
+| Nativo | `core/models/backup`, `launcher`, `covers`, `mcp` | Comando do Rust (`invoke`), plugin nativo e rede também só se usam em um model |
 | Conexão | `core/services/database` | Conexão única e preguiçosa com `sqlite:vee.db` |
 | Caso de uso | `modules/<x>/services` | Chama controllers e atualiza a store. Do model, só schema e tipos |
 
@@ -66,15 +66,20 @@ Cada módulo de biblioteca exporta um `LibraryModule` (`id`, `label`, `icon`, `d
 | `shell` | Janela, boot, navegação, providers de itens e tema, store do app |
 | `library` | Telas da biblioteca e do item, iguais nos dois domínios. `browse/`: busca, filtros e páginas; `rules/`: regras do item, do progresso e de abrir jogos; `services/`: gravações, uma por vez e em ordem |
 | `media` / `games` | `<x>.library.ts`: abas, tipos e textos do domínio; `dashboard/`: funções puras de `IItem[]` para view model |
+| `mcp` | Ferramentas do servidor MCP (`tools/`) e o provider que o liga e desliga |
 | `account` | Perfil, boas-vindas, modal de configurações |
 
 Módulo novo: pasta, descriptor, registro no `shell/shell.config.tsx`, slice (se precisar) em `shell/store/appSlice/appSlice.ts` e `appSlice.types.ts`, e uma linha aqui.
+
+### Servidor MCP
+
+`src-tauri/src/mcp.rs` cuida da rede e da chave e não conhece as ferramentas: recebe as definições da janela ao ligar e devolve cada pedido a ela (evento `mcp-request`, resposta em `mcp_answer`). Ferramenta nova: só em `modules/mcp/tools`, com `z.strictObject` e teste. Precisa da janela aberta.
 
 ## Estado
 
 Uma store Zustand por montagem (`AppStoreProvider`), composta de slices de cada módulo em `shell/store/appSlice` e lida por `useApp()`, que lança erro fora do provider. Cada slice separa `State` de `Actions`. Dados assíncronos têm `status`: `loading`, `ready` ou `error`.
 
-Ordem de abertura: `GlobalProviders` (store > conta > tema > itens) > `BootGate` > `AccountGate` (erro se a conta não carrega, boas-vindas no primeiro uso) > `ShellPage` (erro se os itens não carregam).
+Ordem de abertura: `GlobalProviders` (store > conta > tema > itens > MCP) > `BootGate` > `AccountGate` (erro se a conta não carrega, boas-vindas no primeiro uso) > `ShellPage` (erro se os itens não carregam).
 
 ## Definition of Done
 
@@ -88,6 +93,6 @@ Ordem de abertura: `GlobalProviders` (store > conta > tema > itens) > `BootGate`
 
 ## Alvo (dívida conhecida)
 
-- **Ciclo entre módulos:** `shell` importa `media`, `games` e `account` (registro e slices), e os três importam `useApp` do `shell`. Alvo: store e acessor em um ponto neutro, com o `shell` só consumindo. Não aumente o ciclo: um módulo só importa `useApp` e `AppStore` do `shell`. Só o `shell` importa outros módulos, para registrá-los; a exceção é `library`, base de `media` e `games` e dona das gravações que `account` usa.
+- **Ciclo entre módulos:** `shell` importa `media`, `games` e `account` (registro e slices), e os três importam `useApp` do `shell`. Alvo: store e acessor em um ponto neutro, com o `shell` só consumindo. Não aumente o ciclo: um módulo só importa `useApp` e `AppStore` do `shell`. Só o `shell` importa outros módulos, para registrá-los; a exceção é `library`, base de `media` e `games` e dona das gravações que `account` e `mcp` usam.
 - **Controllers fora dos services:** `DataTab.hook`, `AccountProvider.hook` e `ItemsProvider.hook` chamam controllers direto. Código novo usa um service do módulo.
 - `applyAccent` está duplicado (`AccountModal.hook` e `ThemeProvider.hook`).

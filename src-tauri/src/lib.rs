@@ -1,5 +1,6 @@
 mod backup;
 mod launcher;
+mod mcp;
 
 use tauri_plugin_sql::{Migration, MigrationKind};
 
@@ -88,6 +89,12 @@ pub fn run() {
             sql: include_str!("../migrations/0007_add_cover_keys.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 8,
+            description: "reset_mcp_key",
+            sql: include_str!("../migrations/0008_reset_mcp_key.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
     let schema_version = migrations.last().map_or(0, |migration| migration.version);
@@ -95,6 +102,7 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_http::init())
+        .manage(mcp::Mcp::default())
         .plugin(
             tauri_plugin_sql::Builder::default()
                 .add_migrations("sqlite:vee.db", migrations)
@@ -104,7 +112,10 @@ pub fn run() {
             backup::storage_info,
             backup::new_backup,
             backup::prune_backups,
-            launcher::launch_game
+            launcher::launch_game,
+            mcp::mcp_start,
+            mcp::mcp_stop,
+            mcp::mcp_answer
         ])
         .setup(move |app| {
             let backup = backup::data_dir(app.handle()).and_then(|dir| {

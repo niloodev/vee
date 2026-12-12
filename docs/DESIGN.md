@@ -34,7 +34,7 @@ Caminhos relativos a `src/modules/<módulo>/components` (ou `src/shared/componen
 | `TitleBar` | `shell/molecules/Titlebar` | pronto |
 | `Sidebar` | `shell/organisms/DashboardSide` | falta a imagem do avatar |
 | `LibraryScreen` | `library/pages/LibraryPage` | pronto |
-| `SettingsModal` | `account/organisms/AccountModal` | sem o "Quick start" do MCP |
+| `SettingsModal` | `account/organisms/AccountModal` | pronto, com a aba Covers a mais |
 | `DetailScreen` | `library/pages/ItemDetailPage` | pronto |
 | `ContentModal` | `library/organisms/ItemEditor` | pronto, sem "Fill with AI" |
 | `TagInput` | `shared/molecules/TagInput` | pronto |

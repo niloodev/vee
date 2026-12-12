@@ -2,7 +2,7 @@ import { Button, Icon } from "@/shared/components/atoms";
 
 import type { CopyFieldProps } from "./CopyField.types";
 
-export function CopyField({ label, value, onCopy }: CopyFieldProps) {
+export function CopyField({ label, value, onCopy, action }: CopyFieldProps) {
   return (
     <div className="flex flex-col gap-1.5">
       <span className="text-[10px] uppercase tracking-[0.14em] text-text-faint">
@@ -20,6 +20,7 @@ export function CopyField({ label, value, onCopy }: CopyFieldProps) {
         >
           Copy
         </Button>
+        {action}
       </div>
     </div>
   );
