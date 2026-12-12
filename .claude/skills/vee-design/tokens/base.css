@@ -1,0 +1,54 @@
+/* Vee base: minimal reset + canvas defaults + reusable retro textures. */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--surface-app);
+  color: var(--text-strong);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Pixel display headings render crisper without smoothing on most screens. */
+.vee-display, .vee-pixel {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-tight);
+}
+.vee-pixel { font-family: var(--font-pixel); }
+
+/* Faint blueprint grid: apply to an app background layer. */
+.vee-grid-bg {
+  background-color: var(--surface-app);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* CRT scanline overlay: put on a non-interactive ::after layer. */
+.vee-scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    var(--scanline) 2px,
+    var(--scanline) 3px
+  );
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+}
+
+::selection { background: var(--vee-green); color: var(--accent-on); }
+
+/* Themed scrollbars to keep the terminal feel. */
+* { scrollbar-width: thin; scrollbar-color: var(--vee-line-strong) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--vee-line-strong); border-radius: 0; border: 3px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-thumb:hover { background: var(--vee-fg-dim); }

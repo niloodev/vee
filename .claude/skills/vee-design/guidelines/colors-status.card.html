@@ -1,0 +1,28 @@
+<!-- @dsCard group="Colors" viewport="700x180" name="Item-state status" subtitle="Media: Watching · Completed · Backlog · Dropped · Archived: Games: Installed · Archived" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 22px; background: var(--vee-bg); font-family: var(--font-mono); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: var(--tracking-caps); text-transform: uppercase; padding: 7px 12px; border-radius: var(--radius-sm); border: 1px solid; background: var(--vee-surface-1); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <span class="pill" style="color:#4ee98a; border-color:#2f9b5e"><span class="dot" style="background:#4ee98a"></span>Watching</span>
+    <span class="pill" style="color:#5cc8e8; border-color:#2c5e70"><span class="dot" style="background:#5cc8e8"></span>Completed</span>
+    <span class="pill" style="color:#f5c451; border-color:#7a6328"><span class="dot" style="background:#f5c451"></span>Backlog</span>
+    <span class="pill" style="color:#ff6b6b; border-color:#7a3535"><span class="dot" style="background:#ff6b6b"></span>Dropped</span>
+    <span class="pill" style="color:#9aa4b2; border-color:#3a414d"><span class="dot" style="background:#5d6675"></span>Archived</span>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <span style="font-size:10px;letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--vee-azure);align-self:center;margin-right:2px">Games</span>
+    <span class="pill" style="color:#4ee98a; border-color:#2f9b5e"><span class="dot" style="background:#4ee98a"></span>Installed</span>
+    <span class="pill" style="color:#9aa4b2; border-color:#3a414d"><span class="dot" style="background:#5d6675"></span>Archived</span>
+  </div>
+</body>
+</html>

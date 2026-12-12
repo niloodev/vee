@@ -1,0 +1,56 @@
+<!-- @dsCard group="Components" viewport="700x600" name="Media & Games · cards, progress, ratings" subtitle="Library poster cards for both domains + tracking primitives" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js?v=20260614"></script>
+<style>
+  body { margin: 0; padding: 24px; background: var(--vee-bg); }
+  .glabel { font-family: var(--font-mono); font-size: 10px; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-dim); margin: 0 0 10px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 188px); gap: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
+  .prog { display: flex; flex-direction: column; gap: 14px; max-width: 360px; margin-top: 22px; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { MediaCard, GameCard, ProgressBar, Rating, StatBlock } = window.VeeDesignSystem_330a50;
+    function Demo() {
+      return (
+        <>
+          <div className="glabel">Stats</div>
+          <div className="stats">
+            <StatBlock label="Now watching" value={6} accent />
+            <StatBlock label="Hours tracked" value="148" unit="h" sub="this month" />
+            <StatBlock label="Completed" value={92} accent="var(--vee-cyan)" />
+          </div>
+          <div className="glabel">Media: library cards</div>
+          <div className="cards">
+            <MediaCard title="The Expanse" type="Series" status="watching" value={7} total={24} unit="eps" rating={5} subtitle="S3 · E7" />
+            <MediaCard title="Blade Runner 2049" type="Film" status="completed" rating={4} subtitle="2h 44m" />
+            <MediaCard title="Darknet Diaries" type="Podcast" status="backlog" value={12} total={140} subtitle="Ep 12 / 140" />
+          </div>
+          <div className="glabel" style={{ marginTop: 22 }}>Games: library cards</div>
+          <div className="cards">
+            <GameCard title="Hollow Knight" gameType="Native" status="installed" platform="PC" year={2017} genres={['Metroidvania', 'Action']} rating={5} hasLauncher />
+            <GameCard title="Chrono Trigger" gameType="Emulated" status="installed" platform="SNES" year={1995} genres={['JRPG']} rating={5} hasLauncher />
+            <GameCard title="Disco Elysium" gameType="Native" status="archived" platform="PC" year={2019} genres={['RPG', 'Mystery']} rating={5} />
+          </div>
+          <div className="prog">
+            <ProgressBar value={7} total={24} label="Episodes" unit="eps" />
+            <ProgressBar value={24} total={24} label="Episodes" />
+            <ProgressBar value={5} total={10} segmented label="Chapters" />
+            <Rating value={4} onChange={()=>{}} />
+          </div>
+        </>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+  </script>
+</body>
+</html>

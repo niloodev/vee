@@ -1,0 +1,88 @@
+/* Vee color system: cool near-black canvas, phosphor-green brand accent,
+   retro secondary accents, and media-state status colors. */
+:root {
+  /* ── Base neutrals (cool near-black ramp) ── */
+  --vee-black:      #07080a;  /* deepest: letterbox, overlays */
+  --vee-bg:         #0c0e12;  /* app canvas */
+  --vee-surface-1:  #14171d;  /* cards, panels */
+  --vee-surface-2:  #1b1f27;  /* raised / hover */
+  --vee-surface-3:  #232833;  /* inputs, wells, inset */
+  --vee-line:       #2a3039;  /* default borders */
+  --vee-line-strong:#3a414d;  /* emphasized borders */
+
+  /* ── Foreground ── */
+  --vee-fg:         #e8ecf1;  /* primary text */
+  --vee-fg-muted:   #9aa4b2;  /* secondary text */
+  --vee-fg-dim:     #5d6675;  /* tertiary / meta */
+  --vee-fg-faint:   #3c434f;  /* disabled, hairlines */
+
+  /* ── Brand accent: phosphor green ── */
+  --vee-green:        #4ee98a;
+  --vee-green-bright: #6bffa3;
+  --vee-green-dim:    #2f9b5e;
+  --vee-green-deep:   #0f3d26;  /* tinted fills */
+  --vee-green-glow:   rgba(78, 233, 138, 0.28);
+
+  /* ── Secondary retro accents ── */
+  --vee-amber:   #f5c451;  /* ratings, backlog */
+  --vee-cyan:    #5cc8e8;  /* info, links */
+  --vee-magenta: #e16bd0;  /* highlights, podcasts */
+  --vee-red:     #ff6b6b;  /* danger, dropped */
+
+  /* ── Games accent: phosphor blue / azure (the GAMES domain signature) ── */
+  --vee-azure:        #4d8bff;
+  --vee-azure-bright: #7aa8ff;
+  --vee-azure-dim:    #2a5fd0;
+  --vee-azure-deep:   #0e1f47;  /* tinted fills */
+  --vee-azure-glow:   rgba(77, 139, 255, 0.30);
+
+  /* ── Media-state status colors ── */
+  --vee-status-watching:  var(--vee-green);
+  --vee-status-completed: var(--vee-cyan);
+  --vee-status-backlog:   var(--vee-amber);
+  --vee-status-dropped:   var(--vee-red);
+  --vee-status-archived:  var(--vee-fg-dim);
+
+  /* ── Game-state status colors ── */
+  --vee-status-installed: var(--vee-green);  /* game on disk, launchable */
+
+  /* ── Domain accents (Vee tracks two domains that share one space) ── */
+  --vee-domain-media: var(--vee-green);
+  --vee-domain-games: var(--vee-azure);
+
+  /* ── Semantic aliases (use these in components) ── */
+  --surface-app:    var(--vee-bg);
+  --surface-card:   var(--vee-surface-1);
+  --surface-raised: var(--vee-surface-2);
+  --surface-well:   var(--vee-surface-3);
+
+  --text-strong: var(--vee-fg);
+  --text-body:   var(--vee-fg-muted);
+  --text-dim:    var(--vee-fg-dim);
+  --text-faint:  var(--vee-fg-faint);
+
+  --border-default: var(--vee-line);
+  --border-strong:  var(--vee-line-strong);
+
+  --accent:        var(--vee-green);
+  --accent-bright: var(--vee-green-bright);
+  --accent-on:     #04160c;  /* text/icon sitting on a green fill */
+  --link:          var(--vee-cyan);
+}
+
+/* ── GAMES domain theme ──
+   When the app switches to the Games domain, the entire phosphor-green brand
+   accent is re-tinted to phosphor violet. Because --accent, --glow-green,
+   --focus-ring, ::selection and every status color are all defined in terms of
+   the green ramp, remapping the five green tokens here cascades violet through
+   the whole tree automatically (logo, buttons, glows, focus rings, the title-
+   bar light) with no per-component overrides. Set data-domain="games" on the
+   app root (or any subtree) to opt in. */
+[data-domain="games"] {
+  --vee-green:        var(--vee-azure);
+  --vee-green-bright: var(--vee-azure-bright);
+  --vee-green-dim:    var(--vee-azure-dim);
+  --vee-green-deep:   var(--vee-azure-deep);
+  --vee-green-glow:   var(--vee-azure-glow);
+  --accent-on:        #08152e;  /* dark blue text/icon sitting on a blue fill */
+}

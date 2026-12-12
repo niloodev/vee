@@ -1,0 +1,187 @@
+<!-- @dsCard group="Vee App" viewport="1280x800" name="Vee: media & games tracker" subtitle="Local desktop app: dual-domain library (Media + Games), drag title bar, games turn violet" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vee: track everything you watch &amp; play</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="data.js"></script>
+<style>
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--vee-bg); overflow: hidden; }
+  #root { height: 100vh; }
+
+  /* App canvas: the faint blueprint grid + a slow ambient glow, carried over
+     from the login screen so the dashboard keeps that terminal/CRT vibe. */
+  .vee-stage { position: relative; }
+  .vee-stage__orb {
+    position: absolute; width: 620px; height: 620px; border-radius: 50%;
+    top: -180px; right: -120px; pointer-events: none; z-index: 0;
+    background: radial-gradient(circle, var(--vee-green-glow), transparent 65%);
+    filter: blur(46px); opacity: .5;
+    animation: vee-stage-orb 9s var(--ease-in-out) infinite;
+  }
+  @keyframes vee-stage-orb {
+    0%,100% { transform: translate(0,0) scale(1); opacity: .42; }
+    50%     { transform: translate(-26px,22px) scale(1.07); opacity: .58; }
+  }
+  @media (prefers-reduced-motion: reduce) { .vee-stage__orb { animation: none; } }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel" src="Icons.jsx"></script>
+  <script type="text/babel" src="TagInput.jsx"></script>
+  <script type="text/babel" src="TitleBar.jsx"></script>
+  <script type="text/babel" src="BootScreen.jsx"></script>
+  <script type="text/babel" src="WelcomeModal.jsx"></script>
+  <script type="text/babel" src="Sidebar.jsx"></script>
+  <script type="text/babel" src="LibraryScreen.jsx"></script>
+  <script type="text/babel" src="DetailScreen.jsx"></script>
+  <script type="text/babel" src="CoverSearch.jsx"></script>
+  <script type="text/babel" src="ContentModal.jsx"></script>
+  <script type="text/babel" src="SettingsModal.jsx"></script>
+  <script type="text/babel">
+    const { useState } = React;
+
+    function App() {
+      const [items, setItems] = useState(window.VEE_DATA.items);
+      const [domain, setDomain] = useState('media');   // 'media' | 'games'
+      const [active, setActive] = useState('library');
+      const [open, setOpen] = useState(null);   // item being viewed
+      const [query, setQuery] = useState('');
+      const [modalOpen, setModalOpen] = useState(false);
+      const [editing, setEditing] = useState(null); // item being edited (null = add)
+      const [settingsOpen, setSettingsOpen] = useState(false);
+      const [account, setAccount] = useState(() => {
+        let theme = {};
+        try {
+          const t = JSON.parse(localStorage.getItem('vee.theme') || '{}');
+          if (t && (t.media || t.games)) theme = { mediaColor: t.media || undefined, gamesColor: t.games || undefined };
+        } catch (e) {}
+        return { ...window.VEE_DATA.profile, ...theme };
+      });
+      const [booting, setBooting] = useState(true);
+      const [welcome, setWelcome] = useState(false);
+
+      // Apply the user's accent colors as :root CSS-var overrides (persisted
+      // locally). Media re-tints the green ramp, Games the azure ramp; the
+      // [data-domain="games"] cascade and the boot splash pick these up for free.
+      React.useEffect(() => {
+        const root = document.documentElement.style;
+        const ramp = (base, color) => {
+          const sfx = ['', '-bright', '-dim', '-deep', '-glow'];
+          if (!color) { sfx.forEach((s) => root.removeProperty(`--vee-${base}${s}`)); return; }
+          root.setProperty(`--vee-${base}`, color);
+          root.setProperty(`--vee-${base}-bright`, `color-mix(in srgb, ${color} 70%, #ffffff)`);
+          root.setProperty(`--vee-${base}-dim`, `color-mix(in srgb, ${color} 72%, #000000)`);
+          root.setProperty(`--vee-${base}-deep`, `color-mix(in srgb, ${color} 20%, #000000)`);
+          root.setProperty(`--vee-${base}-glow`, `color-mix(in srgb, ${color} 32%, transparent)`);
+        };
+        ramp('green', account.mediaColor);
+        ramp('azure', account.gamesColor);
+        try { localStorage.setItem('vee.theme', JSON.stringify({ media: account.mediaColor || '', games: account.gamesColor || '' })); } catch (e) {}
+      }, [account.mediaColor, account.gamesColor]);
+
+      const finishBoot = () => {
+        setBooting(false);
+        let seen = false; try { seen = !!localStorage.getItem('vee.onboarded'); } catch (e) {}
+        if (!seen) setWelcome(true);
+      };
+      const completeWelcome = (draft) => {
+        if (draft) setAccount(draft);
+        try { localStorage.setItem('vee.onboarded', '1'); } catch (e) {}
+        setWelcome(false);
+      };
+      const replayWelcome = () => { try { localStorage.removeItem('vee.onboarded'); } catch (e) {} setWelcome(true); };
+      const importLibrary = (parsed) => {
+        if (!parsed || !parsed.items) return;
+        setItems((prev) => {
+          const map = new Map(prev.map((i) => [i.id, i]));
+          parsed.items.forEach((it) => { if (it && it.id != null) map.set(it.id, it); });
+          return Array.from(map.values());
+        });
+        if (parsed.profile) setAccount((a) => ({ ...a, ...parsed.profile }));
+      };
+
+      const isGames = domain === 'games';
+      const pool = items.filter(i => (i.domain || 'media') === (isGames ? 'game' : 'media'));
+      const counts = isGames ? {
+        library: pool.filter(i => i.status !== 'archived').length,
+        installed: pool.filter(i => i.status === 'installed').length,
+        archived: pool.filter(i => i.status === 'archived').length,
+      } : {
+        library: pool.filter(i => i.status !== 'archived').length,
+        watching: pool.filter(i => i.status === 'watching').length,
+        backlog: pool.filter(i => i.status === 'backlog').length,
+        completed: pool.filter(i => i.status === 'completed').length,
+        archived: pool.filter(i => i.status === 'archived').length,
+      };
+
+      const switchDomain = (d) => { setDomain(d); setActive('library'); setOpen(null); setQuery(''); };
+
+      const updateItem = (next) => setItems((prev) => prev.map(i => i.id === next.id ? next : i));
+      const removeItem = (id) => { setItems((prev) => prev.filter(i => i.id !== id)); setOpen(null); };
+
+      const openAdd = () => { setEditing(null); setModalOpen(true); };
+      const openEdit = (it) => { setEditing(it); setModalOpen(true); };
+      const handleSave = (data) => {
+        setItems((prev) => prev.some(i => i.id === data.id) ? prev.map(i => i.id === data.id ? data : i) : [data, ...prev]);
+        if (open && open.id === data.id) setOpen(data);
+        setModalOpen(false);
+      };
+
+      // terminal title-bar context that follows the current view
+      const script = open
+        ? (open.domain === 'game' ? 'game-detail.sh' : 'title-detail.sh')
+        : (isGames ? 'games.sh' : 'library.sh');
+      const boot = open
+        ? `~/vee/${isGames ? 'games' : 'media'}/${open.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
+        : `mounted ${pool.length} ${isGames ? 'games' : 'titles'} · ${counts.library} active`;
+
+      // Hold the dashboard until boot AND first-run login are both done, so the
+      // login screen is the only thing visible: no dashboard flashing behind it.
+      const showApp = !booting && !welcome;
+
+      return (
+        <div data-domain={domain} style={{ display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--vee-bg)' }}>
+          {showApp ? (
+            <>
+              <window.TitleBar script={script} boot={boot} domain={domain} />
+              <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
+                <window.Sidebar active={active} counts={counts} account={account} domain={domain} onDomain={switchDomain}
+                  onOpenSettings={() => setSettingsOpen(true)}
+                  onNav={(id) => { setActive(id); setOpen(null); }} />
+                <main className="vee-grid-bg vee-stage" style={{ flex: 1, minWidth: 0, display: 'flex', overflow: 'hidden' }}>
+                  <div className="vee-stage__orb" />
+                  <div style={{ position: 'relative', zIndex: 1, flex: 1, minWidth: 0, display: 'flex' }}>
+                    {open
+                      ? <window.DetailScreen item={open} onBack={() => setOpen(null)} onUpdate={updateItem} onEdit={openEdit} onDelete={removeItem} />
+                      : <window.LibraryScreen items={items} active={active} query={query} setQuery={setQuery} domain={domain}
+                          onOpen={(it) => setOpen(it)} onAdd={openAdd} />}
+                  </div>
+                </main>
+              </div>
+              <window.ContentModal open={modalOpen} item={editing} domain={domain} onSave={handleSave} onClose={() => setModalOpen(false)} />
+              <window.SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} account={account} setAccount={setAccount} items={items} onImport={importLibrary} onReplayWelcome={replayWelcome} />
+            </>
+          ) : (
+            /* Clean branded backdrop behind boot / login: never the dashboard. */
+            <div className="vee-grid-bg vee-stage" style={{ flex: 1, minHeight: 0, position: 'relative' }}>
+              <div className="vee-stage__orb" />
+            </div>
+          )}
+          <window.WelcomeModal open={welcome} account={account} onComplete={completeWelcome} />
+          {booting && <window.BootScreen onDone={finishBoot} titleCount={items.length} />}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
