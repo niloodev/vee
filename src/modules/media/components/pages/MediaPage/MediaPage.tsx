@@ -19,7 +19,7 @@ export function MediaPage({ activeTabId }: ModulePageProps) {
           <p className="font-pixel text-[28px] capitalize text-text-dim">
             {activeTabId}
           </p>
-          <p className="text-[13px] text-text-faint">Em breve.</p>
+          <p className="text-[13px] text-text-faint">Coming soon.</p>
         </main>
       )}
     </div>

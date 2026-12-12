@@ -41,7 +41,7 @@ export function Dialog({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fechar"
+            aria-label="Close"
             className="grid h-7 w-7 cursor-pointer place-items-center rounded-sm text-text-dim transition-colors hover:bg-surface-raised hover:text-text-strong"
           >
             <Icon name="x" size={15} />

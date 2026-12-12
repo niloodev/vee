@@ -69,7 +69,7 @@ export function useAccountModal() {
     setIsSaving(true);
     const result = await updateAccount({ data: draft, setAccount });
     setIsSaving(false);
-    notify(result.ok ? "Configurações salvas" : result.error);
+    notify(result.ok ? "Settings saved" : result.error);
   }, [draft, setAccount, notify]);
 
   const toggleMcp = useCallback(
@@ -84,13 +84,13 @@ export function useAccountModal() {
 
   const regenKey = useCallback(() => {
     setField("mcpKey", generateMcpKey());
-    notify("Nova chave gerada");
+    notify("New key generated");
   }, [setField, notify]);
 
   const copy = useCallback(
     (value: string) => {
       navigator.clipboard?.writeText(value);
-      notify("Copiado");
+      notify("Copied");
     },
     [notify],
   );
@@ -112,7 +112,7 @@ export function useAccountModal() {
     anchor.download = `vee-export-${new Date().toISOString().slice(0, 10)}.json`;
     anchor.click();
     URL.revokeObjectURL(url);
-    notify("Biblioteca exportada");
+    notify("Library exported");
   }, [draft, items.data, notify]);
 
   const importLibrary = useCallback(
@@ -129,9 +129,9 @@ export function useAccountModal() {
 
         const result = await getItems();
         if (!("error" in result)) setItems(result.payload);
-        notify(`Importados ${incoming.length} itens`);
+        notify(`Imported ${incoming.length} items`);
       } catch {
-        notify("Arquivo de importação inválido");
+        notify("Invalid import file");
       }
     },
     [setItems, notify],

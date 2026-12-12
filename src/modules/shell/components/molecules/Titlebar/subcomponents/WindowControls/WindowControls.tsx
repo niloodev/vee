@@ -10,8 +10,8 @@ export function WindowControls({
   return (
     <div className="ml-auto flex h-full">
       <WindowControlButton
-        aria-label="Minimizar"
-        title="Minimizar"
+        aria-label="Minimize"
+        title="Minimize"
         onClick={onMinimize}
       >
         <svg
@@ -25,8 +25,8 @@ export function WindowControls({
       </WindowControlButton>
 
       <WindowControlButton
-        aria-label={isMaximized ? "Restaurar" : "Maximizar"}
-        title={isMaximized ? "Restaurar" : "Maximizar"}
+        aria-label={isMaximized ? "Restore" : "Maximize"}
+        title={isMaximized ? "Restore" : "Maximize"}
         onClick={onToggleMaximize}
       >
         {isMaximized ? (
@@ -78,8 +78,8 @@ export function WindowControls({
 
       <WindowControlButton
         intent="close"
-        aria-label="Fechar"
-        title="Fechar"
+        aria-label="Close"
+        title="Close"
         onClick={onClose}
       >
         <svg width="12" height="12" viewBox="0 0 12 12">
