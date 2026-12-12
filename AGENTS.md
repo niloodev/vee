@@ -26,7 +26,7 @@ Esta versão tem mudanças incompatíveis com o que você conhece. Leia o guia e
 
 ## Comandos
 
-Node 26 (`.nvmrc`). No shell Bash do Windows, confira `node -v` antes.
+**O app roda no Windows, não no WSL** (a janela sem moldura e o WebView2 dependem dele). Linux só aparece no CI do front. Node 26 (`.nvmrc`): confira `node -v` antes, o padrão da máquina pode ser outro.
 
 ```bash
 npm run dev       # app desktop (Tauri + Next)

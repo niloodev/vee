@@ -1,6 +1,6 @@
 # Distribuição
 
-App desktop, sem servidor e sem variáveis de ambiente. Só o Windows é testado hoje.
+App desktop, sem servidor e sem variáveis de ambiente. Só o Windows é suportado hoje: desenvolva e gere o instalador nele, não no WSL.
 
 ## Gerar o instalador
 
