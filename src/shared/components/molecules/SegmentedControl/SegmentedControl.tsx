@@ -30,6 +30,7 @@ export function SegmentedControl({
           <button
             key={item.id}
             type="button"
+            aria-pressed={active}
             onClick={() => onSelect(item.id)}
             style={style}
             className="group flex flex-1 cursor-pointer items-center justify-center gap-[7px] rounded-sm border border-transparent px-1.5 py-2 font-pixel text-[10px] uppercase tracking-[0.14em] text-text-dim transition-all duration-300 ease-out hover:bg-[color-mix(in_srgb,var(--seg-color)_12%,transparent)] hover:text-[var(--seg-color)] active:scale-[0.96]"

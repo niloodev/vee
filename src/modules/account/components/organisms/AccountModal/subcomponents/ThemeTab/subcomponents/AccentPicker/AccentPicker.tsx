@@ -42,6 +42,8 @@ export function AccentPicker({
               key={color}
               type="button"
               title={color}
+              aria-label={`${label}: ${color}`}
+              aria-pressed={on}
               onClick={() => onPick(color)}
               className="h-[26px] w-[26px] flex-none cursor-pointer rounded-full p-0"
               style={{
@@ -59,6 +61,7 @@ export function AccentPicker({
           <Icon name="upload" size={13} />
           <input
             type="color"
+            aria-label={`${label}: custom color`}
             value={current}
             onChange={(event) => onPick(event.target.value)}
             className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
@@ -68,6 +71,7 @@ export function AccentPicker({
         {value && (
           <button
             type="button"
+            aria-label={`Reset ${label}`}
             onClick={onReset}
             className="ml-auto inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] text-link"
           >

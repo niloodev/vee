@@ -3,9 +3,10 @@
 import { DashboardSide } from "@/modules/shell/components/organisms";
 
 import { useShellPage } from "./ShellPage.hook";
+import { LibraryLoadError } from "./subcomponents";
 
 export function ShellPage() {
-  const { activeModule, activeTabId } = useShellPage();
+  const { activeModule, activeTabId, libraryFailed, retry } = useShellPage();
   const ModulePage = activeModule.Page;
 
   return (
@@ -14,7 +15,11 @@ export function ShellPage() {
       className="flex min-h-0 flex-1 overflow-hidden"
     >
       <DashboardSide />
-      <ModulePage activeTabId={activeTabId} />
+      {libraryFailed ? (
+        <LibraryLoadError onRetry={retry} />
+      ) : (
+        <ModulePage activeTabId={activeTabId} />
+      )}
     </div>
   );
 }

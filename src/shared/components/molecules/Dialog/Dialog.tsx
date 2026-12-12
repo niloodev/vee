@@ -13,7 +13,7 @@ export function Dialog({
   children,
   footer,
 }: DialogProps) {
-  useDialog(open, onClose);
+  const { panelRef } = useDialog(open, onClose);
 
   if (!open) return null;
 
@@ -25,11 +25,13 @@ export function Dialog({
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
       />
       <div
+        ref={panelRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label={title}
         style={{ width, maxWidth: "92vw", maxHeight: "88vh" }}
-        className="relative z-[1] flex flex-col overflow-hidden rounded-lg border border-border-default bg-surface-card shadow-[0_16px_48px_rgba(0,0,0,0.6)]"
+        className="relative z-[1] flex flex-col overflow-hidden outline-none rounded-lg border border-border-default bg-surface-card shadow-[0_16px_48px_rgba(0,0,0,0.6)]"
       >
         <header className="flex items-center justify-between border-b border-border-default px-5 py-3">
           <span className="flex items-baseline gap-2 text-[12px]">

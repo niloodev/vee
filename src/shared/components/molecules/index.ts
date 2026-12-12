@@ -4,6 +4,7 @@ export * from "./EmptyState";
 export * from "./FeaturedCard";
 export * from "./GridBackground";
 export * from "./ItemCard";
+export * from "./LoadError";
 export * from "./Logo";
 export * from "./NavItem";
 export * from "./NavList";

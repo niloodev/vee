@@ -8,6 +8,7 @@ export function NavItem({ item, active, onSelect }: NavItemProps) {
   return (
     <button
       type="button"
+      aria-current={active ? "page" : undefined}
       onClick={() => onSelect(item.id)}
       className={`group flex cursor-pointer items-center gap-[11px] rounded-sm px-3 py-[9px] text-left text-[13px] transition-all duration-200 ease-out ${
         active

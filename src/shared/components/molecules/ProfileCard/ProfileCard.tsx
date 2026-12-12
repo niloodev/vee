@@ -52,6 +52,7 @@ export function ProfileCard({
 
       <button
         type="button"
+        aria-expanded={menuOpen}
         onClick={() => setMenuOpen((open) => !open)}
         className="flex w-full cursor-pointer items-center gap-2.5 rounded-sm p-1.5 text-left transition-colors duration-200 ease-out hover:bg-surface-raised"
       >
