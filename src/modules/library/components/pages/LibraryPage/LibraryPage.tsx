@@ -26,6 +26,7 @@ export function LibraryPage(props: LibraryPageProps) {
     eyebrow,
     heading,
     subtitle,
+    scrollKey,
     stats,
     featured,
     total,
@@ -47,6 +48,7 @@ export function LibraryPage(props: LibraryPageProps) {
         eyebrow={eyebrow}
         heading={heading}
         subtitle={subtitle}
+        scrollKey={scrollKey}
         stats={stats}
         featured={featured}
         onOpen={openItem}

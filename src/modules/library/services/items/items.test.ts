@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as controllers from "@/core/controllers/items";
+import { createBackup } from "@/core/controllers/backup";
+import { clearProgress } from "@/core/controllers/progress";
 import type { IItem, IMediaItem } from "@/core/models/items";
 import { itemsSeed } from "@/core/models/items";
 
@@ -8,6 +10,7 @@ import {
   addItem,
   addSampleItems,
   changeItem,
+  clearLibrary,
   deleteLibraryItem,
 } from "./items";
 
@@ -19,6 +22,9 @@ vi.mock("@/core/controllers/items", () => ({
   getItems: vi.fn(),
   updateItem: vi.fn(),
 }));
+
+vi.mock("@/core/controllers/backup", () => ({ createBackup: vi.fn() }));
+vi.mock("@/core/controllers/progress", () => ({ clearProgress: vi.fn() }));
 
 const item = { ...itemsSeed[0], id: 1, uid: "u" } as IMediaItem;
 const saved = (payload: IItem) => ({ message: "", payload });
@@ -44,45 +50,79 @@ describe("library item services", () => {
     expect(upsertItem).not.toHaveBeenCalled();
   });
 
-  it("shows a change before it is stored", async () => {
-    vi.mocked(controllers.updateItem).mockResolvedValue(saved(item));
-
-    const pending = changeItem({ item: { ...item, rating: 1 }, upsertItem });
-
-    expect(upsertItem).toHaveBeenCalledWith(
-      expect.objectContaining({ rating: 1 }),
+  it("applies changes made at the same time one over the other", async () => {
+    let stored: IItem = item;
+    vi.mocked(controllers.getItem).mockImplementation(async () =>
+      saved(stored),
     );
-    expect(await pending).toMatchObject({ ok: true });
+    vi.mocked(controllers.updateItem).mockImplementation(async (next) => {
+      await new Promise((done) => setTimeout(done, 5));
+      stored = next;
+      return saved(next);
+    });
+    const change = (update: Partial<IMediaItem>) =>
+      changeItem({
+        id: 1,
+        change: (current) => ({ ...current, ...update }) as IItem,
+        upsertItem,
+      });
+
+    await Promise.all([change({ rating: 1 }), change({ notes: "both" })]);
+
+    expect(stored).toMatchObject({ rating: 1, notes: "both" });
+    expect(upsertItem).toHaveBeenLastCalledWith(stored);
   });
 
-  it("goes back to the stored item when a change fails", async () => {
-    vi.mocked(controllers.updateItem).mockResolvedValue(failure);
+  it("shows nothing new when a change fails", async () => {
     vi.mocked(controllers.getItem).mockResolvedValue(saved(item));
+    vi.mocked(controllers.updateItem).mockResolvedValue(failure);
 
     const result = await changeItem({
-      item: { ...item, rating: 1 },
+      id: 1,
+      change: (current) => ({ ...current, rating: 1 }),
       upsertItem,
     });
 
     expect(result).toEqual({ ok: false, error: failure.error });
-    expect(upsertItem).toHaveBeenLastCalledWith(item);
+    expect(upsertItem).not.toHaveBeenCalled();
   });
 
-  it("stores changes in the order they were made", async () => {
-    const finished: number[] = [];
-    vi.mocked(controllers.updateItem).mockImplementation(async (next) => {
-      if (next.rating === 1) await new Promise((done) => setTimeout(done, 20));
-      finished.push(next.rating);
-      return saved(next);
+  it("does not bring back an item that was deleted meanwhile", async () => {
+    vi.mocked(controllers.getItem).mockResolvedValue({
+      error: "Item not found",
     });
 
-    await Promise.all(
-      [1, 2].map((rating) =>
-        changeItem({ item: { ...item, rating }, upsertItem }),
-      ),
-    );
+    expect(
+      await changeItem({ id: 1, change: (current) => current, upsertItem }),
+    ).toMatchObject({ ok: false });
+    expect(controllers.updateItem).not.toHaveBeenCalled();
+    expect(upsertItem).not.toHaveBeenCalled();
+  });
 
-    expect(finished).toEqual([1, 2]);
+  it("clears nothing when the backup fails", async () => {
+    vi.mocked(createBackup).mockResolvedValue({
+      error: "Could not find the library folder",
+    });
+
+    expect(
+      await clearLibrary({ setItems: vi.fn(), setMonthMinutes: vi.fn() }),
+    ).toMatchObject({ ok: false });
+    expect(controllers.clearItems).not.toHaveBeenCalled();
+  });
+
+  it("clears the items and the history after the backup", async () => {
+    const setItems = vi.fn();
+    const setMonthMinutes = vi.fn();
+    const done = { message: "", payload: null };
+    vi.mocked(createBackup).mockResolvedValue({ message: "", payload: "p" });
+    vi.mocked(controllers.clearItems).mockResolvedValue(done);
+    vi.mocked(clearProgress).mockResolvedValue(done);
+
+    expect(await clearLibrary({ setItems, setMonthMinutes })).toEqual({
+      ok: true,
+    });
+    expect(setItems).toHaveBeenCalledWith([]);
+    expect(setMonthMinutes).toHaveBeenCalledWith(0);
   });
 
   it("keeps an item that could not be deleted", async () => {
@@ -97,7 +137,11 @@ describe("library item services", () => {
     expect(removeItem).not.toHaveBeenCalled();
   });
 
-  it("stops the samples at the first failure", async () => {
+  it("stops the samples at the first failure and shows what was stored", async () => {
+    vi.mocked(controllers.getItems).mockResolvedValue({
+      message: "",
+      payload: [],
+    });
     vi.mocked(controllers.createItem).mockResolvedValue(failure);
 
     expect(await addSampleItems({ setItems: vi.fn() })).toMatchObject({

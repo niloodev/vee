@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { updateItem } from "@/core/controllers/items";
+import { getItem, updateItem } from "@/core/controllers/items";
 import {
   launchGame,
   launcherErrors,
@@ -16,6 +16,7 @@ import { ShellPage } from "./ShellPage";
 
 vi.mock("@/core/controllers/items", async (importOriginal) => ({
   ...(await importOriginal<object>()),
+  getItem: vi.fn(),
   updateItem: vi.fn(),
 }));
 vi.mock("@/core/controllers/launcher", async (importOriginal) => ({
@@ -37,6 +38,7 @@ const button = (name: string | RegExp) => screen.getByRole("button", { name });
 const click = (name: string | RegExp) => userEvent.click(button(name));
 
 const openLibrary = async (item: IGameItem) => {
+  vi.mocked(getItem).mockResolvedValue({ message: "", payload: item });
   function Load() {
     const { setItems } = useApp();
     return <button onClick={() => setItems([item])}>load</button>;
@@ -125,12 +127,32 @@ describe("launching a game", () => {
     expect(button("Launch game")).toBeDisabled();
   });
 
+  it("asks again when only part of an imported command was edited", async () => {
+    await openLibrary({
+      ...game,
+      gameType: "Emulated",
+      emulator: "C:\\cmd.exe",
+      launcherArgs: "/c x",
+    });
+    await userEvent.click(
+      screen.getAllByRole("button", { name: "Open Alpha" })[0],
+    );
+
+    await click("Edit");
+    await userEvent.type(screen.getByLabelText("ROM"), "2");
+    await click("Save");
+    await click("Launch game");
+
+    expect(await screen.findByText(/cmd\.exe/)).toBeInTheDocument();
+    expect(launchGame).not.toHaveBeenCalled();
+  });
+
   it("trusts a launcher chosen by the person in the form", async () => {
     vi.mocked(pickFile).mockResolvedValue({
       message: "",
       payload: "E:\\new.exe",
     });
-    await openLibrary(game);
+    await openLibrary({ ...game, launcher: "" });
     await userEvent.click(
       screen.getAllByRole("button", { name: "Open Alpha" })[0],
     );

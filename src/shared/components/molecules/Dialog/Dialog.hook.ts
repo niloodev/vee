@@ -31,7 +31,8 @@ export function useDialog(open: boolean, onClose: () => void) {
 
     const previous = document.activeElement;
     openPanels.push(panel);
-    if (!panel.contains(previous)) panel.focus();
+    const target = panel.querySelector<HTMLElement>("[data-autofocus]");
+    (target ?? panel).focus();
 
     return () => {
       openPanels.splice(openPanels.indexOf(panel), 1);

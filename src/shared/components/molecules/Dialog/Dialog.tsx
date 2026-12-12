@@ -18,7 +18,7 @@ export function Dialog({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-6 font-mono">
+    <div className="fixed inset-x-0 bottom-0 top-[38px] z-50 flex items-center justify-center p-6 font-mono">
       <div
         aria-hidden
         onClick={onClose}
@@ -29,7 +29,7 @@ export function Dialog({
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label={title}
+        aria-label={title.replace(/\.sh$/, "").replaceAll("-", " ")}
         style={{ width, maxWidth: "92vw", maxHeight: "88vh" }}
         className="relative z-[1] flex flex-col overflow-hidden outline-none rounded-lg border border-border-default bg-surface-card shadow-[0_16px_48px_rgba(0,0,0,0.6)]"
       >

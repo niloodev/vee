@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { updateItem } from "@/core/controllers/items";
+import { getItem, updateItem } from "@/core/controllers/items";
 import { addProgress, getMonthMinutes } from "@/core/controllers/progress";
 import type { IMediaItem } from "@/core/models/items";
 import { createBlankItem, stepEpisodes } from "@/modules/library/rules";
@@ -24,8 +24,19 @@ const item = {
   epDuration: 50,
 } as IMediaItem;
 const setMonthMinutes = vi.fn();
-const track = (next: IMediaItem, from = item) =>
-  trackProgress({ item: from, next, upsertItem: vi.fn(), setMonthMinutes });
+const track = (
+  step: (current: IMediaItem) => IMediaItem,
+  stored: IMediaItem = item,
+) => {
+  vi.mocked(getItem).mockResolvedValue({ message: "", payload: stored });
+  return trackProgress({
+    id: 1,
+    step,
+    upsertItem: vi.fn(),
+    setMonthMinutes,
+  });
+};
+const next = (current: IMediaItem) => stepEpisodes(current, 1);
 
 beforeEach(() => {
   vi.resetAllMocks();
@@ -42,7 +53,7 @@ beforeEach(() => {
 
 describe("trackProgress", () => {
   it("records the minutes of the step and refreshes the month", async () => {
-    expect(await track(stepEpisodes(item, 1))).toEqual({ ok: true });
+    expect(await track(next)).toMatchObject({ ok: true });
 
     expect(addProgress).toHaveBeenCalledWith({ itemUid: "one", minutes: 50 });
     expect(setMonthMinutes).toHaveBeenCalledWith(50);
@@ -51,7 +62,7 @@ describe("trackProgress", () => {
   it("takes the minutes back when the step is undone", async () => {
     const ahead = stepEpisodes(item, 1);
 
-    await track(stepEpisodes(ahead, -1), ahead);
+    await track((current) => stepEpisodes(current, -1), ahead);
 
     expect(addProgress).toHaveBeenCalledWith({ itemUid: "one", minutes: -50 });
   });
@@ -61,14 +72,14 @@ describe("trackProgress", () => {
       error: "Could not save the item",
     });
 
-    expect(await track(stepEpisodes(item, 1))).toMatchObject({ ok: false });
+    expect(await track(next)).toMatchObject({ ok: false });
     expect(addProgress).not.toHaveBeenCalled();
   });
 
   it("records nothing when the length is unknown", async () => {
     const unknown = { ...item, epDuration: 0 };
 
-    expect(await track(stepEpisodes(unknown, 1), unknown)).toEqual({
+    expect(await track(next, unknown)).toMatchObject({
       ok: true,
     });
     expect(addProgress).not.toHaveBeenCalled();

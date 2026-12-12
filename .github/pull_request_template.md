@@ -12,7 +12,7 @@
 
 ## Checklist
 
-- [ ] `npm run check` green (and cargo fmt and clippy, if `src-tauri` changed)
+- [ ] `npm run check` green (and cargo fmt, clippy and test, if `src-tauri` changed)
 - [ ] Validated in the app by the owner (UI changes)
 - [ ] Docs updated in this PR (ROADMAP, DECISIONS, CHANGELOG and the doc that owns the topic)
 

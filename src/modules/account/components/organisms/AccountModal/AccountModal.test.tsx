@@ -80,3 +80,29 @@ describe("AccountModal notices", () => {
     );
   });
 });
+
+describe("AccountModal changes", () => {
+  const name = () => screen.getByLabelText("Display name");
+
+  it("closes at once when nothing changed", async () => {
+    renderModal();
+
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("asks before discarding what was changed", async () => {
+    renderModal();
+    await userEvent.type(name(), "!");
+
+    await userEvent.keyboard("{Escape}");
+    await userEvent.click(screen.getByRole("button", { name: "Keep editing" }));
+    expect(name()).toHaveValue("Ez!");
+
+    await userEvent.keyboard("{Escape}");
+    await userEvent.click(screen.getByRole("button", { name: "Discard" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(saveAccount).not.toHaveBeenCalled();
+  });
+});

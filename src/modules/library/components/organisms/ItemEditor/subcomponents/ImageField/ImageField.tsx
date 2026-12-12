@@ -39,6 +39,7 @@ export function ImageField({
             variant="ghost"
             size="sm"
             icon={<Icon name="x" size={14} />}
+            aria-label={`Remove ${label.toLowerCase()}`}
             onClick={() => onChange("")}
           >
             Remove

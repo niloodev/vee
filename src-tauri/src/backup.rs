@@ -3,7 +3,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 use serde::Serialize;
-use tauri::{AppHandle, Manager};
+use tauri::{AppHandle, Manager, State};
 use time::OffsetDateTime;
 
 const DATABASE_FILE: &str = "vee.db";
@@ -65,7 +65,8 @@ fn prune(data_dir: &Path) -> io::Result<()> {
 
 /// Copies the database the first time the app runs with a new schema.
 /// It has to run before the first connection, so the files are not changing.
-pub fn before_migrations(data_dir: &Path, schema_version: i64) -> io::Result<()> {
+/// After that the marker is up to date and it does nothing.
+fn before_migrations(data_dir: &Path, schema_version: i64) -> io::Result<()> {
     let marker = data_dir.join(BACKUPS_DIR).join(SCHEMA_FILE);
     let current = schema_version.to_string();
     if fs::read_to_string(&marker).is_ok_and(|stored| stored == current) {
@@ -85,10 +86,18 @@ pub fn before_migrations(data_dir: &Path, schema_version: i64) -> io::Result<()>
     fs::write(marker, current)
 }
 
-pub fn data_dir(app: &AppHandle) -> Result<PathBuf, String> {
+fn data_dir(app: &AppHandle) -> Result<PathBuf, String> {
     app.path()
         .app_config_dir()
         .map_err(|error| error.to_string())
+}
+
+pub struct SchemaVersion(pub i64);
+
+/// Called by the window before it opens the database. If the copy fails, the database stays closed.
+#[tauri::command]
+pub fn prepare_database(app: AppHandle, schema: State<'_, SchemaVersion>) -> Result<(), String> {
+    before_migrations(&data_dir(&app)?, schema.0).map_err(|error| error.to_string())
 }
 
 #[tauri::command]

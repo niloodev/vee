@@ -44,3 +44,9 @@ Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a ant
 | 38 | 2026-12-12 | O MCP recusa pedidos com `Origin`, além de conferir o `Host` e a chave | Cliente MCP não é página web; assim nenhum site aberto no navegador alcança a biblioteca |
 | 39 | 2026-12-12 | A migration 8 desliga o MCP e apaga a chave antiga | O servidor nunca existiu, e a chave era previsível; ligar passa a ser uma escolha nova |
 | 40 | 2026-12-12 | O schema Zod de cada ferramenta gera o JSON Schema enviado ao cliente | O que é anunciado e o que é validado não se separam |
+| 41 | 2026-12-12 | Instalador só NSIS, por usuário, sem pedir administrador | Um arquivo para baixar, e o `.msi` não aceita versões como `rc.1` |
+| 42 | 2026-12-12 | As etapas 0.5 a 9 vão direto para a `main`, a pedido do dono. Exceção à #6 | O dono valida tudo no fim; CI e `pr-review` rodaram em cada etapa |
+| 43 | 2026-12-12 | Cada mudança de item lê, altera e grava num passo só da fila | Pedidos simultâneos do MCP e cliques na tela apagavam a mudança um do outro |
+| 44 | 2026-12-12 | Arquivar um jogo mantém o launcher. Muda a regra do protótipo | Restaurar volta a funcionar sem refazer nada, e um cliente MCP não consegue apagá-lo |
+| 45 | 2026-12-12 | Editar parte de um comando importado não o torna confiável | O resto do comando continuaria sem ninguém ter visto |
+| 46 | 2026-12-12 | Se o backup antes das migrations falha, o banco não é aberto | Migrar sem cópia arrisca a biblioteca; a tela de erro explica e tenta de novo |

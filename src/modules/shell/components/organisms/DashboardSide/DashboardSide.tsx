@@ -17,6 +17,7 @@ export function DashboardSide() {
     activeTabId,
     accountName,
     accountUsername,
+    accountAvatar,
     openAccountModal,
     selectModule,
     selectTab,
@@ -38,6 +39,7 @@ export function DashboardSide() {
       <ProfileCard
         name={accountName}
         username={accountUsername}
+        avatar={accountAvatar}
         onOpenSettings={openAccountModal}
       />
     </aside>

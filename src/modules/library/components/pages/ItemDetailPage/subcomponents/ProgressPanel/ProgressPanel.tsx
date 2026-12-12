@@ -56,7 +56,7 @@ export function ProgressPanel({
               variant="primary"
               size="sm"
               icon={<Icon name="check" size={14} />}
-              disabled={view.isDone && item.status === "completed"}
+              disabled={view.isWatched}
               onClick={onFinish}
             >
               Mark as watched
@@ -77,7 +77,7 @@ export function ProgressPanel({
               <Button
                 variant="secondary"
                 size="sm"
-                disabled={item.value === 0 && item.epMinute === 0}
+                disabled={view.isAtStart}
                 onClick={() => onStepEpisodes(view.stepBack)}
               >
                 Back one
@@ -94,7 +94,7 @@ export function ProgressPanel({
                 key={minutes}
                 variant="secondary"
                 size="sm"
-                disabled={minutes > 0 && view.isDone}
+                disabled={minutes > 0 ? view.isDone : view.isAtStart}
                 onClick={() => onStepMinutes(minutes)}
               >
                 {minutes > 0 ? `+${minutes}m` : `${minutes}m`}

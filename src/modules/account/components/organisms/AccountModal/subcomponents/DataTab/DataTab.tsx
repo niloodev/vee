@@ -1,3 +1,4 @@
+import { countOf, ITEM_NOUN } from "@/modules/library/library.utils";
 import { Button, Icon } from "@/shared/components/atoms";
 
 import { SectionLabel } from "../SectionLabel";
@@ -22,7 +23,7 @@ export function DataTab({
         <div className="flex-1">
           <div className="text-[13px] text-text-strong">Export library</div>
           <div className="text-[11px] text-text-dim">
-            {itemCount} items and the watch history, as JSON
+            {countOf(itemCount, ITEM_NOUN)} and the watch history, as JSON
           </div>
         </div>
         <Button
@@ -124,7 +125,8 @@ export function DataTab({
       </div>
 
       <p className="text-[11.5px] leading-relaxed text-text-dim">
-        Vee is fully local: your library and profile never leave this device.
+        Your library stays on this device. Cover search sends only the title you
+        search for.
       </p>
     </div>
   );

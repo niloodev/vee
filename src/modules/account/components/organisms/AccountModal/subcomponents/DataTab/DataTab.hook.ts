@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 
-import { getStorageInfo } from "@/core/controllers/backup";
 import type { StorageInfo } from "@/core/models/backup";
+import { readStorage } from "@/modules/library/services";
 
 export function useDataTab(onImport: (file: File) => void) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -12,7 +12,7 @@ export function useDataTab(onImport: (file: File) => void) {
   const [storage, setStorage] = useState<StorageInfo | null>(null);
 
   useEffect(() => {
-    getStorageInfo().then((result) => {
+    readStorage().then((result) => {
       if (!("error" in result)) setStorage(result.payload);
     });
   }, []);

@@ -5,4 +5,5 @@ export interface UpdateAccountProps {
   setAccount: (account: IAccount) => void;
 }
 
-export type UpdateAccountResult = { ok: true } | { ok: false; error: string };
+export type UpdateAccountResult =
+  { ok: true; account: IAccount } | { ok: false; error: string };

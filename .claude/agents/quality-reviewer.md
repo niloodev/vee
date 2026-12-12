@@ -13,11 +13,11 @@ Contexto obrigatório: `AGENTS.md`, `docs/ARCH.md`, `docs/RULES.md`. `docs/DOMAI
 
 ## 1. Checagens
 
-`npm run check` (confira `node -v` = `.nvmrc`). Se mexeu em `src-tauri`: `cargo fmt --check` e `cargo clippy --all-targets -- -D warnings`. Leia a saída; só relate o que rodou.
+`npm run check` (confira `node -v` = `.nvmrc`). Se mexeu em `src-tauri`: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` e `cargo test`. Leia a saída; só relate o que rodou.
 
 ## 2. Revisão
 
-1. **Arquitetura:** regra de dependência, pasta por unidade, barrel, view sem comportamento, módulo só importa `useApp` e `AppStore` do `shell` (o `shell` importa módulos para registrá-los), e só schema e tipos dos models.
+1. **Arquitetura:** regra de dependência, pasta por unidade, barrel, view sem comportamento, módulo só importa `useApp` e `AppStore` do `shell` (o `shell` importa módulos para registrá-los), e dos models só schema, tipos, constantes e o seed.
 2. **Envelope:** todo chamador de controller testa `"error" in result` e mostra o erro. Ignorar o erro é achado alto.
 3. **Persistência:** coluna nova em todos os pontos (migration, schema, `ItemRow`, `ITEM_COLUMNS`, `toItem`, `toRowValues`); migration já aplicada não foi editada.
 4. **Correção:** corrida em efeitos, estado velho, `id` ausente, lista vazia, `total: 0`, nota 0, texto longo.

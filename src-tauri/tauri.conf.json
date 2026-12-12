@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "vee",
+  "productName": "Vee",
   "version": "0.1.0",
   "identifier": "com.vee.app",
   "build": {
@@ -12,7 +12,8 @@
   "app": {
     "windows": [
       {
-        "title": "vee",
+        "title": "Vee",
+        "backgroundColor": "#0c0e12",
         "width": 1280,
         "height": 720,
         "minWidth": 1280,
@@ -37,18 +38,33 @@
       "dangerousDisableAssetCspModification": ["style-src"]
     }
   },
+  "plugins": {
+    "http": {
+      "scopeRedirects": true
+    }
+  },
   "bundle": {
     "active": true,
-    "targets": "all",
+    "targets": ["nsis"],
+    "publisher": "Ezequiel Nilo",
+    "copyright": "Copyright (c) 2026 Ezequiel Nilo",
+    "category": "Entertainment",
+    "license": "MIT",
+    "licenseFile": "../LICENSE",
+    "homepage": "https://github.com/niloodev/vee",
+    "shortDescription": "Personal library and journal for media and games",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico"
+      }
+    },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ],
-    "android": {
-      "debugApplicationIdSuffix": ".debug"
-    }
+    ]
   }
 }

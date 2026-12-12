@@ -5,6 +5,10 @@ const internalHost = process.env.TAURI_DEV_HOST || "localhost";
 
 const nextConfig: NextConfig = {
   output: "export",
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   images: {
     unoptimized: true,
   },

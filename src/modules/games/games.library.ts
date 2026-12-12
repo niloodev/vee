@@ -16,7 +16,7 @@ export const gamesLibrary: LibraryConfig = {
   types: GAME_TYPE_OPTIONS,
   tabs: {
     library: {
-      heading: "Game Library",
+      heading: "Game library",
       subtitle: "Everything in your collection",
       matches: (item) => item.status !== "archived",
     },

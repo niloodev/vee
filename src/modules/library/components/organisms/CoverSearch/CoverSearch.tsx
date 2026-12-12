@@ -19,7 +19,7 @@ export function CoverSearch(props: CoverSearchProps) {
           <div className="flex-1">
             <Input
               label="Title"
-              autoFocus
+              data-autofocus
               maxLength={200}
               prefix={<Icon name="search" size={14} />}
               value={query}

@@ -1,16 +1,13 @@
 "use client";
 
-import { useState } from "react";
-
 import { CoverSearch } from "@/modules/library/components/organisms/CoverSearch";
-import { coverKindOf } from "@/modules/library/services";
 import { Button, Icon } from "@/shared/components/atoms";
 
+import { useCoverButton } from "./CoverButton.hook";
 import type { CoverButtonProps } from "./CoverButton.types";
 
 export function CoverButton({ item, onPick }: CoverButtonProps) {
-  const [isOpen, setIsOpen] = useState(false);
-  const kind = coverKindOf(item);
+  const { kind, isOpen, open, close } = useCoverButton({ item });
 
   if (!kind) return null;
 
@@ -20,7 +17,7 @@ export function CoverButton({ item, onPick }: CoverButtonProps) {
         variant="secondary"
         size="sm"
         icon={<Icon name="search" size={14} />}
-        onClick={() => setIsOpen(true)}
+        onClick={open}
       >
         Search cover
       </Button>
@@ -29,7 +26,7 @@ export function CoverButton({ item, onPick }: CoverButtonProps) {
           kind={kind}
           title={item.title}
           onPick={onPick}
-          onClose={() => setIsOpen(false)}
+          onClose={close}
         />
       )}
     </>

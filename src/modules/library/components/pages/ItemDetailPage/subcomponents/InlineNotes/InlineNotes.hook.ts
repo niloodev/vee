@@ -7,6 +7,12 @@ import type { InlineNotesProps } from "./InlineNotes.types";
 
 export function useInlineNotes({ notes, onSave }: InlineNotesProps) {
   const [draft, setDraft] = useState(notes);
+  const [shown, setShown] = useState(notes);
+
+  if (notes !== shown) {
+    setShown(notes);
+    setDraft(notes);
+  }
 
   const save = () => {
     const next = draft.trim();

@@ -21,11 +21,17 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Vee shows the program and asks before running an imported launcher for the first time.
 - Cover search for films and series (TMDB) and games (SteamGridDB), with your own free keys.
 - Local MCP server, off by default: clients on this machine can search, add and update items and log progress with your key.
+- Your avatar shows in the sidebar, and Settings asks before discarding changes.
+- Opening Vee again focuses the window that is already open.
 
 ### Changed
 
 - The whole interface is in English (decision #7).
 - Secondary text is brighter and meets the WCAG AA contrast.
+- New app icon.
+- Featured rows show up to 12 items, the most recent first.
+- Motion is reduced when the system asks for it, and the keyboard focus is always visible.
+- The text over a custom accent color adapts to stay readable.
 
 ### Fixed
 

@@ -11,7 +11,13 @@ export function Rating({
 
   return (
     <span className="inline-flex items-center gap-2 font-mono">
-      <span className="inline-flex gap-0.5">
+      <span
+        className="inline-flex gap-0.5"
+        {...(!onChange && {
+          role: "img",
+          "aria-label": `Rated ${rounded} out of ${max}`,
+        })}
+      >
         {Array.from({ length: max }, (_, index) => {
           const on = index < rounded;
           const color = on ? "var(--vee-amber)" : "var(--vee-fg-faint)";

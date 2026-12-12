@@ -13,12 +13,14 @@ export function ItemList({ cards, onOpen }: ItemListProps) {
           <button
             type="button"
             aria-label={`Open ${card.title}`}
+            data-open-item={card.id}
             onClick={() => onOpen(card.id)}
             className="absolute inset-0 cursor-pointer focus-visible:-outline-offset-2"
           />
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="flex" style={{ color: card.typeChip.color }}>
               <Icon name={card.typeChip.icon} size={16} />
+              <span className="sr-only">{card.typeChip.value}</span>
             </span>
             <span className="truncate text-[14px] text-text-strong">
               {card.title}
@@ -34,7 +36,7 @@ export function ItemList({ cards, onOpen }: ItemListProps) {
             <ProgressBar
               value={card.progress.value}
               total={card.progress.total}
-              showCount={false}
+              unit={card.progress.unit}
             />
           ) : (
             <span className="truncate text-[11px] text-text-dim">
@@ -44,7 +46,7 @@ export function ItemList({ cards, onOpen }: ItemListProps) {
           {card.rating > 0 ? (
             <Rating value={card.rating} size={13} showValue={false} />
           ) : (
-            <span className="text-[11px] text-text-faint">unrated</span>
+            <span className="text-[11px] text-text-faint">Unrated</span>
           )}
         </li>
       ))}

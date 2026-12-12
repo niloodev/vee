@@ -1,6 +1,10 @@
-import { Icon } from "@/shared/components/atoms";
+import { Alert, Icon } from "@/shared/components/atoms";
+import { contrast } from "@/shared/utils";
 
 import type { AccentPickerProps } from "./AccentPicker.types";
+
+const CARD_COLOR = "#14171d";
+const MIN_CONTRAST = 4.5;
 
 export function AccentPicker({
   label,
@@ -12,6 +16,7 @@ export function AccentPicker({
   onReset,
 }: AccentPickerProps) {
   const current = value || fallback;
+  const isHardToRead = contrast(current, CARD_COLOR) < MIN_CONTRAST;
 
   return (
     <div className="flex flex-col gap-4 rounded-md border border-border-default bg-surface-raised p-4">
@@ -57,7 +62,7 @@ export function AccentPicker({
           );
         })}
 
-        <label className="relative grid h-[26px] w-[26px] flex-none cursor-pointer place-items-center overflow-hidden rounded-full border border-dashed border-border-strong text-text-dim">
+        <label className="relative grid h-[26px] w-[26px] flex-none cursor-pointer place-items-center overflow-hidden rounded-full border border-dashed has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent border-border-strong text-text-dim">
           <Icon name="upload" size={13} />
           <input
             type="color"
@@ -79,6 +84,11 @@ export function AccentPicker({
           </button>
         )}
       </div>
+      {isHardToRead && (
+        <Alert tone="warning">
+          This color is too dark for text in this color to be easy to read
+        </Alert>
+      )}
     </div>
   );
 }

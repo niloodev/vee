@@ -25,10 +25,3 @@ export const GENRE_SUGGESTIONS: Record<DomainId, string[]> = {
     "Indie",
   ],
 };
-
-export const LAUNCH_FIELDS = [
-  "gameType",
-  "launcher",
-  "emulator",
-  "launcherArgs",
-];

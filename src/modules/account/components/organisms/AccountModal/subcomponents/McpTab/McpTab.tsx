@@ -57,7 +57,7 @@ export function McpTab({ draft, onToggle, onRegen, onCopy }: McpTabProps) {
                 icon={<Icon name="refresh" size={14} />}
                 onClick={onRegen}
               >
-                New
+                New key
               </Button>
             }
           />

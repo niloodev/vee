@@ -1,1 +1,1 @@
-export { openGame } from "./launch";
+export { openGame, pickPath } from "./launch";

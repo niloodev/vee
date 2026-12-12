@@ -16,6 +16,7 @@ export function CopyField({ label, value, onCopy, action }: CopyFieldProps) {
           variant="secondary"
           size="sm"
           icon={<Icon name="note" size={14} />}
+          aria-label={`Copy ${label}`}
           onClick={() => onCopy(value)}
         >
           Copy

@@ -2,7 +2,8 @@ import type { IMediaItem } from "@/core/models/items";
 
 const statusFor = (item: IMediaItem, value: number, epMinute: number) => {
   if (item.total > 0 && value >= item.total) return "completed";
-  return value > 0 || epMinute > 0 ? "watching" : item.status;
+  if (value > 0 || epMinute > 0) return "watching";
+  return item.status === "completed" ? "backlog" : item.status;
 };
 
 const moveTo = (
@@ -23,7 +24,9 @@ const clampValue = (item: IMediaItem, value: number) =>
 export const minutesWatched = (item: IMediaItem) =>
   item.type === "Film"
     ? item.value
-    : item.value * item.epDuration + item.epMinute;
+    : item.epDuration > 0
+      ? item.value * item.epDuration + item.epMinute
+      : 0;
 
 export const stepEpisodes = (item: IMediaItem, episodes: number) =>
   moveTo(item, clampValue(item, item.value + episodes), 0);
@@ -47,7 +50,7 @@ export const stepMinutes = (item: IMediaItem, minutes: number): IMediaItem => {
 
 export const finishFilm = (item: IMediaItem): IMediaItem => ({
   ...item,
-  value: item.total,
+  value: item.total > 0 ? item.total : item.value,
   status: "completed",
 });
 

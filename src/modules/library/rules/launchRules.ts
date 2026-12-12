@@ -2,6 +2,8 @@ import type { IAccount } from "@/core/models/account";
 import type { IGameItem } from "@/core/models/items";
 import type { LaunchCommand } from "@/core/models/launcher";
 
+import { isSameLaunch } from "./itemRules";
+
 export const ROM_TOKEN = "{rom}";
 
 /** Splits a command line like Windows does for the common cases: spaces separate, double quotes group. */
@@ -81,11 +83,6 @@ export const trustAfterImport = (
   incoming: IGameItem,
   stored?: IGameItem,
 ): IGameItem => {
-  const isSame =
-    stored !== undefined &&
-    stored.gameType === incoming.gameType &&
-    stored.launcher === incoming.launcher &&
-    stored.emulator === incoming.emulator &&
-    stored.launcherArgs === incoming.launcherArgs;
+  const isSame = stored !== undefined && isSameLaunch(stored, incoming);
   return { ...incoming, launcherTrusted: isSame && stored.launcherTrusted };
 };

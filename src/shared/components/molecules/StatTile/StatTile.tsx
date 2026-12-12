@@ -13,7 +13,7 @@ export function StatTile({ icon, label, value, unit, accent }: StatTileProps) {
       </div>
       <div className="whitespace-nowrap font-pixel text-[40px] leading-[0.8] text-text-strong">
         {value}
-        {unit && (
+        {unit && value !== "-" && (
           <span className="ml-[3px] font-mono text-[13px] text-text-dim">
             {unit}
           </span>

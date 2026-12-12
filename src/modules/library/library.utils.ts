@@ -27,7 +27,7 @@ export const initialsOf = (title: string) =>
 
 export const averageRating = (items: IItem[]) => {
   const rated = items.filter((item) => item.rating > 0);
-  if (rated.length === 0) return "0.0";
+  if (rated.length === 0) return "-";
   const sum = rated.reduce((total, item) => total + item.rating, 0);
   return (sum / rated.length).toFixed(1);
 };
@@ -60,3 +60,5 @@ export const formatLastPlayed = (lastPlayed: string, now = new Date()) => {
     year: "numeric",
   });
 };
+
+export const ITEM_NOUN = { one: "item", many: "items" };

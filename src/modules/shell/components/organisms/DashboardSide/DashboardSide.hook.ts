@@ -58,6 +58,7 @@ export function useDashboardSide() {
     activeTabId,
     accountName: account.data?.displayName ?? "Guest",
     accountUsername: account.data?.username,
+    accountAvatar: account.data?.avatar || undefined,
     openAccountModal,
     selectModule,
     selectTab,

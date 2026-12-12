@@ -14,8 +14,8 @@ Contexto obrigatório: `docs/DESIGN.md`. Se a tela existe no protótipo, compare
 2. **Tema:** funciona com `data-domain` media e games e com as cores trocadas pelo usuário.
 3. **Teclado e foco:** tudo alcançável, foco visível, ordem lógica; Dialog prende e devolve o foco.
 4. **Nomes:** todo controle tem nome acessível; ícone decorativo não polui; hierarquia de títulos.
-5. **Contraste:** 4.5:1 em texto e 3:1 em gráficos. `text-dim` e `text-faint` em informação necessária é achado.
-6. **Nunca só cor;** movimento respeita `prefers-reduced-motion`.
+5. **Contraste:** 4.5:1 em texto e 3:1 em gráficos. Os tons `text-*` já passam; confira cor de destaque, de tipo e texto sobre imagem.
+6. **Nunca só cor;** movimento reduzido já vem de `base.css`; só é achado o que o contorna.
 7. **Estados:** vazio, carregando, erro e salvando desenhados; mudança de estado anunciada.
 8. **Dados difíceis:** título longo, sem capa, sem nota, `total: 0`, centenas de itens, janela de 1280 x 720.
 9. **Promessa falsa:** elemento que parece clicável e não faz nada.

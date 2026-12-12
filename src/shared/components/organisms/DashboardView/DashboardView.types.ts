@@ -7,6 +7,7 @@ export interface DashboardViewProps {
   eyebrow: string;
   heading: string;
   subtitle: string;
+  scrollKey: string;
   stats?: StatDef[];
   featured?: DashboardFeatured;
   onOpen: (id: number) => void;

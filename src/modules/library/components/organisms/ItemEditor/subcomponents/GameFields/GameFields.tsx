@@ -50,8 +50,7 @@ export function GameFields({ draft, change }: GameFieldsProps) {
       </div>
       {draft.status === "archived" ? (
         <p className="rounded-sm border border-dashed border-border-strong px-3 py-2.5 text-[12px] text-text-dim">
-          Archived games do not keep a launcher. Set the status to Installed to
-          add one.
+          Set the status to Installed to choose how the game is launched.
         </p>
       ) : (
         <>

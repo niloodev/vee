@@ -1,6 +1,8 @@
 export {
+  applyChanges,
   changeStatus,
   createBlankItem,
+  isSameLaunch,
   normalizeItem,
   restoreItem,
 } from "./itemRules";

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as controllers from "@/core/controllers/items";
 import { addProgress, getMonthMinutes } from "@/core/controllers/progress";
-import type { IGameItem, IMediaItem } from "@/core/models/items";
+import type { IGameItem, IItem, IMediaItem } from "@/core/models/items";
 import { itemsSeed } from "@/core/models/items";
 import { AppStoreProvider, useApp } from "@/modules/shell/store/appSlice";
 
@@ -37,6 +37,8 @@ const game = {
   title: "Delta",
 } as IGameItem;
 
+const library = new Map<number, IItem>();
+
 function Load() {
   const { setItems } = useApp();
   return <button onClick={() => setItems([media, game])}>load</button>;
@@ -49,10 +51,19 @@ const field = (name: string) => screen.getByLabelText(name);
 beforeEach(async () => {
   vi.mocked(controllers.createItem).mockReset();
   vi.mocked(controllers.deleteItem).mockReset();
-  vi.mocked(controllers.getItem).mockReset();
+  library.set(1, media).set(2, game);
+  vi.mocked(controllers.getItem)
+    .mockReset()
+    .mockImplementation(async (id) => ({
+      message: "",
+      payload: library.get(id)!,
+    }));
   vi.mocked(controllers.updateItem)
     .mockReset()
-    .mockImplementation(async (item) => ({ message: "", payload: item }));
+    .mockImplementation(async (item) => {
+      library.set(item.id!, item);
+      return { message: "", payload: item };
+    });
   render(
     <AppStoreProvider>
       <Load />
@@ -128,6 +139,20 @@ describe("opening a title", () => {
     await click("Open Alpha");
   });
 
+  it("moves the focus to the item and back to its card", async () => {
+    expect(screen.getByRole("heading", { name: "Alpha" })).toHaveFocus();
+
+    await userEvent.keyboard("{Escape}");
+
+    expect(button("Open Alpha")).toHaveFocus();
+  });
+
+  it("does not leave the page with Esc while a genre is being typed", async () => {
+    await userEvent.type(field("Add to Genres"), "Cri{Escape}");
+
+    expect(button("Edit")).toBeInTheDocument();
+  });
+
   it("changes rating and status, then goes back", async () => {
     await click("4 of 5");
     await userEvent.selectOptions(field("Status"), "dropped");
@@ -186,10 +211,6 @@ describe("opening a title", () => {
   it("shows the stored value again when a change fails", async () => {
     vi.mocked(controllers.updateItem).mockResolvedValue({
       error: "Could not save the item",
-    });
-    vi.mocked(controllers.getItem).mockResolvedValue({
-      message: "",
-      payload: media,
     });
 
     await userEvent.selectOptions(field("Status"), "dropped");

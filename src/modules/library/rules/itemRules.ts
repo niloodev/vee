@@ -1,4 +1,4 @@
-import type { IItem, IMediaItem } from "@/core/models/items";
+import type { IGameItem, IItem, IMediaItem } from "@/core/models/items";
 import type { DomainId } from "@/shared/types";
 
 const UNIT_OF_TYPE: Record<IMediaItem["type"], IMediaItem["unit"]> = {
@@ -53,8 +53,7 @@ export const createBlankItem = (domain: DomainId): IItem =>
 
 /** Applies the domain rules that depend on more than one field, before saving. */
 export const normalizeItem = (item: IItem): IItem => {
-  if (item.domain === "games")
-    return item.status === "archived" ? { ...item, launcher: "" } : item;
+  if (item.domain === "games") return item;
 
   const isFilm = item.type === "Film";
   return {
@@ -87,3 +86,34 @@ export const restoreItem = (item: IItem): IItem =>
     item,
     item.prevStatus ?? (item.domain === "media" ? "backlog" : "installed"),
   );
+
+const LAUNCH_FIELDS = [
+  "gameType",
+  "launcher",
+  "emulator",
+  "launcherArgs",
+] as const;
+
+export const isSameLaunch = (a: IGameItem, b: IGameItem) =>
+  LAUNCH_FIELDS.every((field) => a[field] === b[field]);
+
+const hasLaunchData = (game: IGameItem) =>
+  [game.launcher, game.emulator, game.launcherArgs].some(Boolean);
+
+/** What the person typed is trusted, unless part of the command came from outside and was never confirmed. */
+const trustAfterEdit = (before: IItem, after: IItem): IItem => {
+  if (before.domain !== "games" || after.domain !== "games") return after;
+  const launcherTrusted = isSameLaunch(before, after)
+    ? before.launcherTrusted
+    : before.launcherTrusted || !hasLaunchData(before);
+  return { ...after, launcherTrusted };
+};
+
+/** Applies changed fields over an item. A status goes through the same rules everywhere. */
+export const applyChanges = (item: IItem, changes: Partial<IItem>): IItem => {
+  const { status, ...fields } = changes;
+  const changed = trustAfterEdit(item, { ...item, ...fields } as IItem);
+  return status && status !== item.status
+    ? changeStatus(changed, status)
+    : changed;
+};

@@ -3,41 +3,34 @@
 import { useState } from "react";
 
 import type { IItem } from "@/core/models/items";
-import { changeStatus, createBlankItem } from "@/modules/library/rules";
+import { applyChanges, createBlankItem } from "@/modules/library/rules";
 import { addItem, changeItem } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
 
-import { LAUNCH_FIELDS } from "./ItemEditor.constants";
 import type { ItemEditorProps } from "./ItemEditor.types";
 
 export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
   const { upsertItem, openItem } = useApp();
   const [initial] = useState<IItem>(() => item ?? createBlankItem(domain));
-  const [draft, setDraft] = useState<IItem>(initial);
+  const [changes, setChanges] = useState<Partial<IItem>>({});
+  const draft = applyChanges(initial, changes);
   const [isSaving, setIsSaving] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const change = (update: Partial<IItem>) =>
-    setDraft((current) =>
-      update.status
-        ? changeStatus(current, update.status)
-        : ({
-            ...current,
-            ...update,
-            ...(LAUNCH_FIELDS.some((field) => field in update) && {
-              launcherTrusted: true,
-            }),
-          } as IItem),
-    );
+    setChanges((current) => ({ ...current, ...update }) as Partial<IItem>);
 
   const save = async () => {
     setIsSaving(true);
     setError(null);
-    const result = await (item ? changeItem : addItem)({
-      item: draft,
-      upsertItem,
-    });
+    const result = item?.id
+      ? await changeItem({
+          id: item.id,
+          change: (current) => applyChanges(current, changes),
+          upsertItem,
+        })
+      : await addItem({ item: draft, upsertItem });
     setIsSaving(false);
 
     if (!result.ok) {
@@ -56,7 +49,7 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
     isLeaving,
     canSave: draft.title.trim() !== "" && !isSaving,
     requestClose: () => {
-      if (draft === initial) onClose();
+      if (Object.keys(changes).length === 0) onClose();
       else setIsLeaving(true);
     },
     keepEditing: () => setIsLeaving(false),

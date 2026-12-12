@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { IItem, IMediaItem } from "@/core/models/items";
 import {
+  applyChanges,
   changeStatus as withStatus,
   finishFilm,
   restoreItem,
@@ -22,12 +23,17 @@ import type { ItemDetailPageProps } from "./ItemDetailPage.types";
 export function useItemDetailPage({ item }: ItemDetailPageProps) {
   const { upsertItem, removeItem, openItem, openEditor, setMonthMinutes } =
     useApp();
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
+  useEffect(() => titleRef.current?.focus(), []);
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      const typing = event.target instanceof HTMLTextAreaElement;
+      const typing =
+        event.target instanceof HTMLElement &&
+        event.target.matches("input, textarea");
       const covered = document.querySelector("[role=dialog]") !== null;
       if (event.key === "Escape" && !typing && !covered) openItem(null);
     };
@@ -35,18 +41,19 @@ export function useItemDetailPage({ item }: ItemDetailPageProps) {
     return () => document.removeEventListener("keydown", onKey);
   }, [openItem]);
 
-  const save = async (next: IItem) => {
+  const save = async (change: (current: IItem) => IItem) => {
+    if (!item.id) return;
     setError(null);
-    const result = await changeItem({ item: next, upsertItem });
+    const result = await changeItem({ id: item.id, change, upsertItem });
     if (!result.ok) setError(result.error);
   };
 
   const track = async (step: (current: IMediaItem) => IMediaItem) => {
-    if (item.domain !== "media") return;
+    if (!item.id) return;
     setError(null);
     const result = await trackProgress({
-      item,
-      next: step(item),
+      id: item.id,
+      step,
       upsertItem,
       setMonthMinutes,
     });
@@ -62,22 +69,25 @@ export function useItemDetailPage({ item }: ItemDetailPageProps) {
   };
 
   return {
+    titleRef,
     error,
     isDeleting,
     back: () => openItem(null),
     edit: () => openEditor(item.id ?? null),
-    patch: (change: Partial<IItem>) => save({ ...item, ...change } as IItem),
+    patch: (change: Partial<IItem>) =>
+      save((current) => applyChanges(current, change)),
     trackEpisodes: (episodes: number) =>
       track((current) => stepEpisodes(current, episodes)),
     trackMinutes: (minutes: number) =>
       track((current) => stepMinutes(current, minutes)),
     finish: () => track(finishFilm),
-    changeStatus: (status: string) => save(withStatus(item, status)),
+    changeStatus: (status: string) =>
+      save((current) => withStatus(current, status)),
     toggleArchive: () =>
-      save(
-        item.status === "archived"
-          ? restoreItem(item)
-          : withStatus(item, "archived"),
+      save((current) =>
+        current.status === "archived"
+          ? restoreItem(current)
+          : withStatus(current, "archived"),
       ),
     askToDelete: () => setIsDeleting(true),
     cancelDelete: () => setIsDeleting(false),

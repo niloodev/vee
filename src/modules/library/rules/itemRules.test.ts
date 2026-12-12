@@ -4,6 +4,7 @@ import type { IGameItem, IMediaItem } from "@/core/models/items";
 import { itemSchema } from "@/core/models/items";
 
 import {
+  applyChanges,
   changeStatus,
   createBlankItem,
   normalizeItem,
@@ -82,11 +83,61 @@ describe("item rules", () => {
     );
   });
 
-  it("clears the launcher of an archived game", () => {
+  it("keeps the launcher of an archived game for when it is restored", () => {
+    const launcher = "C:\\game.exe";
+    const archived = normalizeItem(
+      changeStatus({ ...game, launcher }, "archived"),
+    );
+
+    expect(restoreItem(archived)).toMatchObject({
+      status: "installed",
+      launcher,
+    });
+  });
+});
+
+describe("applyChanges", () => {
+  const imported: IGameItem = {
+    ...game,
+    gameType: "Emulated",
+    emulator: "C:\\Windows\\System32\\cmd.exe",
+    launcherArgs: "/c calc",
+    launcher: "D:\\missing.sfc",
+    launcherTrusted: false,
+  };
+
+  it("does not trust a command from outside because part of it was edited", () => {
+    const changed = applyChanges(imported, { launcher: "D:\\found.sfc" });
+
+    expect(changed).toMatchObject({ launcherTrusted: false });
+  });
+
+  it("trusts a launcher typed into a game that had none", () => {
+    expect(applyChanges(game, { launcher: "D:\\a.exe" })).toMatchObject({
+      launcherTrusted: true,
+    });
+  });
+
+  it("keeps the trust through later edits and never grants it for other fields", () => {
+    const trusted = { ...imported, launcherTrusted: true };
+
+    expect(applyChanges(trusted, { launcherArgs: "-f" })).toMatchObject({
+      launcherTrusted: true,
+    });
+    expect(applyChanges(imported, { title: "B" })).toMatchObject({
+      launcherTrusted: false,
+    });
+  });
+
+  it("applies fields and status together", () => {
     expect(
-      normalizeItem(
-        changeStatus({ ...game, launcher: "C:\\game.exe" }, "archived"),
+      applyChanges(
+        { ...media, status: "dropped" },
+        {
+          rating: 3,
+          status: "archived",
+        },
       ),
-    ).toMatchObject({ launcher: "" });
+    ).toMatchObject({ rating: 3, status: "archived", prevStatus: "dropped" });
   });
 });

@@ -1,17 +1,16 @@
 [package]
-name = "app"
+name = "vee"
 version = "0.1.0"
-description = "A Tauri App"
-authors = ["you"]
-license = ""
-repository = ""
+description = "Personal library and journal for media and games"
+authors = ["Ezequiel Nilo"]
+license = "MIT"
+repository = "https://github.com/niloodev/vee"
+publish = false
 edition = "2021"
 rust-version = "1.96"
 
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
-
 [lib]
-name = "app_lib"
+name = "vee_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
@@ -33,3 +32,4 @@ axum = { version = "0.8", default-features = false, features = ["http1", "tokio"
 tokio = { version = "1", features = ["sync", "net", "time", "rt", "macros"] }
 tokio-util = "0.7"
 futures = "0.3"
+tauri-plugin-single-instance = "2"

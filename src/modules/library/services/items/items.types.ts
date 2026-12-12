@@ -22,3 +22,12 @@ export interface ReplaceItemsProps {
 export interface ClearLibraryProps extends ReplaceItemsProps {
   setMonthMinutes: (minutes: number) => void;
 }
+
+export interface ChangeItemProps {
+  id: number;
+  change: (current: IItem) => IItem;
+  upsertItem: (item: IItem) => void;
+}
+
+export type ChangeItemResult =
+  { ok: true; item: IItem; previous: IItem } | { ok: false; error: string };

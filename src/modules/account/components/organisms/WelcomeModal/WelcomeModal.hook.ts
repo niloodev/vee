@@ -52,15 +52,22 @@ export function useWelcomeModal({ onComplete }: WelcomeModalProps) {
     setIsSaving(true);
     setError(null);
 
+    if (withSamples) {
+      const samples = await addSampleItems({ setItems });
+      setWithSamples(false);
+      if (!samples.ok) {
+        setIsSaving(false);
+        setError(`${samples.error}. Enter again to go on without the samples`);
+        return;
+      }
+    }
+
     const result = await createAccount({ data: draft, current, setAccount });
+    setIsSaving(false);
     if (!result.ok) {
-      setIsSaving(false);
       setError(result.error);
       return;
     }
-
-    if (withSamples) await addSampleItems({ setItems });
-    setIsSaving(false);
 
     onComplete?.();
   }, [draft, current, withSamples, setAccount, setItems, onComplete]);

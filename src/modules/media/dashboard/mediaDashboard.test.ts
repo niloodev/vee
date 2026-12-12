@@ -34,6 +34,20 @@ describe("buildMediaDashboard", () => {
     expect(featured?.items.map((item) => item.id)).toEqual([1]);
   });
 
+  it("features the last 12 touched titles, newest first", () => {
+    const items = Array.from({ length: 15 }, (_, index) =>
+      title(index, {
+        status: "watching",
+        updatedAt: new Date(2026, 0, index + 1).toISOString(),
+      }),
+    );
+
+    const { featured } = buildMediaDashboard(items, 0);
+
+    expect(featured?.items).toHaveLength(12);
+    expect(featured?.items[0].id).toBe(14);
+  });
+
   it("computes progress, capped at 100%", () => {
     const cards = [
       title(1, { value: 7, total: 24 }),

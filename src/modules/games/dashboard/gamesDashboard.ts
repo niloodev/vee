@@ -1,5 +1,6 @@
 import type { IGameItem, IItem } from "@/core/models/items";
 import { GAME_TYPE_OPTIONS } from "@/modules/games/games.constants";
+import { MAX_FEATURED } from "@/modules/library/library.constants";
 import type { LibraryDashboard } from "@/modules/library/library.types";
 import {
   averageRating,
@@ -94,7 +95,8 @@ export const buildGamesDashboard = (items: IItem[]): LibraryDashboard => {
   const games = items.filter(isGame);
   const installed = games
     .filter((item) => item.status === "installed")
-    .sort((a, b) => playedAt(b) - playedAt(a));
+    .sort((a, b) => playedAt(b) - playedAt(a))
+    .slice(0, MAX_FEATURED);
 
   return {
     stats: computeStats(games),

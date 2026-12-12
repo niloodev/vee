@@ -132,6 +132,29 @@ describe("AccountGate", () => {
     expect(createItem).toHaveBeenCalledTimes(itemsSeed.length);
   });
 
+  it("explains when the samples fail and goes on without them", async () => {
+    vi.mocked(createItem).mockResolvedValue({
+      error: "Could not save the item",
+    });
+    await renderGate((app) => app.setAccount(null));
+    await click("Get started");
+    await userEvent.type(screen.getByLabelText("Display name"), "New");
+    await userEvent.type(screen.getByLabelText("Username"), "new");
+    await userEvent.click(
+      screen.getByRole("switch", { name: "Add sample titles" }),
+    );
+
+    await click("Enter Vee");
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Could not save the item",
+    );
+    expect(saveAccount).not.toHaveBeenCalled();
+
+    await click("Enter Vee");
+    expect(await screen.findByText("the app")).toBeInTheDocument();
+    expect(createItem).toHaveBeenCalledTimes(1);
+  });
+
   it("keeps avatar, colors and key when the setup is replayed", async () => {
     await renderGate(replay);
 

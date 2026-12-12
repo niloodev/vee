@@ -5,13 +5,13 @@ import { describe, expect, it } from "vitest";
 
 import { Dialog } from "./Dialog";
 
-function Example() {
+function Example({ autofocus }: { autofocus?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <button onClick={() => setOpen(true)}>open</button>
       <Dialog open={open} onClose={() => setOpen(false)} title="demo.sh">
-        <button>first</button>
+        <button data-autofocus={autofocus}>first</button>
         <button>last</button>
       </Dialog>
     </>
@@ -30,6 +30,15 @@ describe("Dialog", () => {
     await openDialog();
 
     expect(screen.getByRole("dialog")).toHaveFocus();
+  });
+
+  it("starts in the marked field and still gives the focus back", async () => {
+    render(<Example autofocus />);
+    await userEvent.click(button("open"));
+    expect(button("first")).toHaveFocus();
+
+    await userEvent.keyboard("{Escape}");
+    expect(button("open")).toHaveFocus();
   });
 
   it("keeps Tab inside the dialog in both directions", async () => {

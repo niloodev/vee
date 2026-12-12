@@ -18,5 +18,5 @@ export async function updateAccount({
   if ("error" in result) return { ok: false, error: result.error };
 
   setAccount(result.payload);
-  return { ok: true };
+  return { ok: true, account: result.payload };
 }

@@ -10,7 +10,7 @@ export function Select({ label, options, className, ...props }: SelectProps) {
           {label}
         </span>
       )}
-      <span className="relative flex items-center rounded-sm border border-border-default bg-surface-well transition-colors focus-within:border-accent-dim focus-within:shadow-[0_0_0_3px_var(--vee-accent-glow)]">
+      <span className="relative flex items-center rounded-sm border border-border-default bg-surface-well transition-colors focus-within:border-accent focus-within:shadow-[0_0_0_3px_var(--vee-accent-glow)]">
         <select
           className={`w-full appearance-none bg-transparent py-[9px] pl-3 pr-9 text-[13px] text-text-strong outline-none ${className ?? ""}`}
           {...props}

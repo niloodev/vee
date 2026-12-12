@@ -81,7 +81,7 @@ export function ItemEditor(props: ItemEditorProps) {
           <Input
             label="Title"
             required
-            autoFocus
+            data-autofocus
             maxLength={300}
             value={draft.title}
             onChange={(event) => change({ title: event.target.value })}

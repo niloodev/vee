@@ -9,7 +9,7 @@ ENTRADA    src/app        rotas do App Router, finas: só compõem páginas e ga
 FEATURES   src/modules    shell, library, media, games, account, mcp
 DOMÍNIO    src/core       controllers > models > services, providers, tokens CSS
 FOLHA      src/shared     componentes e tipos genéricos, sem conhecer o domínio
-NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, servidor MCP, permissões
+NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, servidor MCP, instância única, permissões
 ```
 
 - As dependências só descem. `shared` não importa nenhuma outra camada.
@@ -27,7 +27,7 @@ NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, se
 | Erros | `core/controllers/<x>/<x>.errors.ts` | Catálogo de mensagens, referenciado por nome |
 | Nativo | `core/models/backup`, `launcher`, `covers`, `mcp` | Comando do Rust (`invoke`), plugin nativo e rede também só se usam em um model |
 | Conexão | `core/services/database` | Conexão única e preguiçosa com `sqlite:vee.db` |
-| Caso de uso | `modules/<x>/services` | Chama controllers e atualiza a store. Do model, só schema e tipos |
+| Caso de uso | `modules/<x>/services` | Chama controllers e atualiza a store. Do model, só schema, tipos, constantes e o seed; nunca funções |
 
 Envelope: `{ message, payload } | { error }` (`ControllerResult`). **O controller não lança exceção**: quem chama precisa testar `"error" in result`.
 
@@ -71,6 +71,10 @@ Cada módulo de biblioteca exporta um `LibraryModule` (`id`, `label`, `icon`, `d
 
 Módulo novo: pasta, descriptor, registro no `shell/shell.config.tsx`, slice (se precisar) em `shell/store/appSlice/appSlice.ts` e `appSlice.types.ts`, e uma linha aqui.
 
+### Gravar um item
+
+Sempre por `changeItem` (ou `trackProgress`), passando uma função do item atual para o novo. Nunca grave uma cópia que estava na tela: outra mudança pode ter chegado no meio. `inOrder` põe cada gravação na fila; não chame um service que usa `inOrder` de dentro de outro `inOrder`, porque trava.
+
 ### Servidor MCP
 
 `src-tauri/src/mcp.rs` cuida da rede e da chave e não conhece as ferramentas: recebe as definições da janela ao ligar e devolve cada pedido a ela (evento `mcp-request`, resposta em `mcp_answer`). Ferramenta nova: só em `modules/mcp/tools`, com `z.strictObject` e teste. Precisa da janela aberta.
@@ -93,6 +97,6 @@ Ordem de abertura: `GlobalProviders` (store > conta > tema > itens > MCP) > `Boo
 
 ## Alvo (dívida conhecida)
 
-- **Ciclo entre módulos:** `shell` importa `media`, `games` e `account` (registro e slices), e os três importam `useApp` do `shell`. Alvo: store e acessor em um ponto neutro, com o `shell` só consumindo. Não aumente o ciclo: um módulo só importa `useApp` e `AppStore` do `shell`. Só o `shell` importa outros módulos, para registrá-los; a exceção é `library`, base de `media` e `games` e dona das gravações que `account` e `mcp` usam.
-- **Controllers fora dos services:** `DataTab.hook`, `AccountProvider.hook` e `ItemsProvider.hook` chamam controllers direto. Código novo usa um service do módulo.
-- `applyAccent` está duplicado (`AccountModal.hook` e `ThemeProvider.hook`).
+- **Ciclo entre módulos:** o `shell` importa os outros módulos para registrá-los, e todos importam `useApp` ou `AppStore` do `shell`. Alvo: store e acessor em um ponto neutro. Não aumente o ciclo: do `shell`, só `useApp` e `AppStore`.
+- **Exceções entre módulos:** `library` é a base: `media`, `games`, `account` e `mcp` usam seus services, regras e componentes, e ela não conhece nenhum deles. `account` lê só `mcp.constants`.
+- **Controllers fora dos services:** `AccountProvider.hook`, `ItemsProvider.hook`, `McpProvider.hook` e `mcp/tools` chamam controllers direto. Código novo usa um service do módulo.

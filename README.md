@@ -19,10 +19,22 @@
 - **Local first**: no login, no server, no telemetry. The only thing that goes online is the cover search, and only when you use it. It lives on your machine in a frameless, draggable desktop window.
 - Per-domain states: Media flows through Watching / Backlog / Completed / Dropped / Archived; Games are Installed / Archived.
 - Retro **terminal / CRT** aesthetic: blueprint grid, a phosphor glow that follows your cursor, pixel display type, and an animated boot splash on every launch.
-- **Per-domain theming**: the accent swaps phosphor green (Media) and azure (Games) through a single `data-domain` switch, and both colors are meant to be customizable.
+- **Per-domain theming**: the accent swaps phosphor green (Media) and azure (Games) through a single `data-domain` switch, and both colors can be changed in Settings.
 - Structured following the Atomic Design methodology over a strict, one-way layered architecture.
 
-> **Status: early development.** The app tracks your library with tabs, search, filters, covers, ratings, notes and progress history, finds covers, launches your games and can serve the library to MCP clients. What is left for 1.0.0 is in the [roadmap](./docs/ROADMAP.md).
+| Library | Item | Games |
+|---|---|---|
+| ![Media library](./docs/assets/library.png) | ![Item page with progress](./docs/assets/item.png) | ![Game library](./docs/assets/games.png) |
+
+## Install
+
+1. Download `Vee_<version>_x64-setup.exe` from [Releases](https://github.com/niloodev/vee/releases). Windows 10 or 11, 64-bit.
+2. Run it. The installer has no code signing certificate, so Windows SmartScreen shows a warning: choose **More info**, then **Run anyway**. To be sure of the file, compare its SHA-256 with the one in the release (`Get-FileHash <file>` in PowerShell).
+3. To update, install the new version over the old one. Your library stays in `%APPDATA%\com.vee.app`, also after uninstalling, unless you choose to delete it.
+
+Cover search is optional and needs your own free keys from [TMDB](https://www.themoviedb.org/settings/api) and [SteamGridDB](https://www.steamgriddb.com/profile/preferences/api), in Settings > Covers.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## MCP server
 
@@ -39,20 +51,20 @@ Turn it on in Settings > MCP and copy the configuration into your MCP client. It
 
 ## Production
 
-Build the native app and installer for your current platform:
+Build the Windows installer:
 
 ```bash
 npm run tauri build
 ```
 
-The artifacts are written to `src-tauri/target/release/bundle/` (for example, the Windows `-setup.exe` / `.msi`).
+It is written to `src-tauri/target/release/bundle/nsis/`.
 
 ## Architecture
 
 Full guide in [`docs/ARCH.md`](./docs/ARCH.md) (docs for contributors and agents are in Portuguese).
 
 - **Entry** (`src/app`): a thin route layer (App Router, static export). A `(shell)` route group provides the window chrome to every screen.
-- **Features** (`src/modules/*`): vertical slices, `shell` (title bar, boot screen, navigation), `media`, `games` and `account`.
+- **Features** (`src/modules/*`): vertical slices, `shell` (title bar, boot screen, navigation), `library` (library and item screens), `media`, `games`, `account` and `mcp` (local server tools).
 - **Core** (`src/core`): domain layer (Zod schemas, SQLite models, controllers) and the design system tokens (`core/assets/styles`, split into colors / effects / theme / utilities / animations).
 - **Shared** (`src/shared`): cross-feature primitives such as the `PlayMark` brand mark and the `GridBackground`.
 - Components follow **Atomic Design** (atoms → molecules → organisms → pages) with co-located `.hook` / `.types` files, nested `subcomponents/`, and barrel exports, so dependencies flow one way (entry → features → core). ESLint enforces the layers.

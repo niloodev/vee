@@ -10,8 +10,9 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
       <button
         type="button"
         aria-label={`Open ${model.title}`}
+        data-open-item={model.id}
         onClick={onOpen}
-        className="absolute inset-0 z-[3] cursor-pointer rounded-md"
+        className="absolute inset-0 z-[3] cursor-pointer rounded-md focus-visible:-outline-offset-2"
       />
       <div className="relative aspect-[2/3] overflow-hidden bg-surface-well">
         {model.cover ? (
@@ -26,7 +27,7 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
               background: `radial-gradient(120% 120% at 50% 0%, color-mix(in srgb, ${model.typeChip.color} 26%, var(--vee-surface-3)), var(--vee-surface-1))`,
             }}
           >
-            <span className="font-pixel text-[58px] text-white/90">
+            <span className="font-pixel text-[58px] text-text-strong">
               {model.initials}
             </span>
           </div>
@@ -36,7 +37,7 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, transparent 45%, rgba(7,8,10,0.82) 100%)",
+              "linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--vee-black) 82%, transparent) 100%)",
           }}
         />
 
@@ -47,11 +48,12 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
         <div
           className="absolute right-2 top-2 z-[2] grid h-6 w-6 place-items-center rounded-sm border border-border-default text-[13px] backdrop-blur"
           style={{
-            background: "rgba(7,8,10,0.74)",
+            background: "color-mix(in srgb, var(--vee-black) 74%, transparent)",
             color: model.typeChip.color,
           }}
         >
           <Icon name={model.typeChip.icon} size={13} />
+          <span className="sr-only">{model.typeChip.value}</span>
         </div>
 
         {model.iconChip && (
@@ -73,7 +75,8 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
           <span
             className="absolute bottom-2.5 right-2.5 z-[2] inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[9px] uppercase tracking-[0.14em] backdrop-blur"
             style={{
-              background: "rgba(7,8,10,0.72)",
+              background:
+                "color-mix(in srgb, var(--vee-black) 72%, transparent)",
               borderColor: "var(--vee-accent-dim)",
               color: "var(--vee-accent)",
             }}
@@ -126,7 +129,7 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
         {model.rating > 0 ? (
           <Rating value={model.rating} size={14} showValue={!isGame} />
         ) : (
-          isGame && <span className="text-[11px] text-text-faint">unrated</span>
+          isGame && <span className="text-[11px] text-text-faint">Unrated</span>
         )}
       </div>
     </article>

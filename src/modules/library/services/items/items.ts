@@ -12,6 +12,8 @@ import { itemsSeed } from "@/core/models/items";
 import { normalizeItem } from "@/modules/library/rules";
 
 import type {
+  ChangeItemProps,
+  ChangeItemResult,
   ClearLibraryProps,
   ItemsResult,
   RemoveItemProps,
@@ -39,20 +41,22 @@ export async function addItem({
   return { ok: true, item: result.payload };
 }
 
-/** Shows the change at once and saves in the background, in order. If it fails, goes back to what is stored. */
+/** Reads, changes and stores an item as a single step, so no other change gets lost in between. */
 export async function changeItem({
-  item,
+  id,
+  change,
   upsertItem,
-}: SaveItemProps): Promise<SaveItemResult> {
-  const next = normalizeItem(item);
-  upsertItem(next);
+}: ChangeItemProps): Promise<ChangeItemResult> {
+  return inOrder(async () => {
+    const stored = await getItem(id);
+    if ("error" in stored) return { ok: false, error: stored.error };
 
-  const result = await inOrder(() => updateItem(next));
-  if (!("error" in result)) return { ok: true, item: result.payload };
+    const result = await updateItem(normalizeItem(change(stored.payload)));
+    if ("error" in result) return { ok: false, error: result.error };
 
-  const stored = next.id ? await getItem(next.id) : null;
-  if (stored && !("error" in stored)) upsertItem(stored.payload);
-  return { ok: false, error: result.error };
+    upsertItem(result.payload);
+    return { ok: true, item: result.payload, previous: stored.payload };
+  });
 }
 
 export async function deleteLibraryItem({
@@ -69,11 +73,13 @@ export async function deleteLibraryItem({
 export async function reloadItems({
   setItems,
 }: ReplaceItemsProps): Promise<ItemsResult> {
-  const result = await getItems();
-  if ("error" in result) return { ok: false, error: result.error };
+  return inOrder(async () => {
+    const result = await getItems();
+    if ("error" in result) return { ok: false, error: result.error };
 
-  setItems(result.payload);
-  return { ok: true };
+    setItems(result.payload);
+    return { ok: true };
+  });
 }
 
 /** Backs up the database, then deletes every item and the watch history. */
@@ -99,7 +105,10 @@ export async function addSampleItems({
 }: ReplaceItemsProps): Promise<ItemsResult> {
   for (const item of itemsSeed) {
     const result = await inOrder(() => createItem(item));
-    if ("error" in result) return { ok: false, error: result.error };
+    if ("error" in result) {
+      await reloadItems({ setItems });
+      return { ok: false, error: result.error };
+    }
   }
   return reloadItems({ setItems });
 }

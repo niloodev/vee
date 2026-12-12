@@ -56,6 +56,7 @@ export function useLibraryPage({
     eyebrow: `${config.label} · ${isHome ? "Dashboard" : "Filtered"}`,
     heading: query ? `“${query}”` : tab.heading,
     subtitle: `${tab.subtitle} · ${countOf(result.total, config.noun)}`,
+    scrollKey: `${activeTabId} ${result.page}`,
     stats: dashboard?.stats,
     featured: dashboard?.featured,
     total: result.total,

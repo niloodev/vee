@@ -2,6 +2,7 @@ mod backup;
 mod launcher;
 mod mcp;
 
+use tauri::Manager;
 use tauri_plugin_sql::{Migration, MigrationKind};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -100,15 +101,23 @@ pub fn run() {
     let schema_version = migrations.last().map_or(0, |migration| migration.version);
 
     tauri::Builder::default()
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            if let Some(window) = app.get_webview_window("main") {
+                let _ = window.unminimize();
+                let _ = window.set_focus();
+            }
+        }))
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_http::init())
         .manage(mcp::Mcp::default())
+        .manage(backup::SchemaVersion(schema_version))
         .plugin(
             tauri_plugin_sql::Builder::default()
                 .add_migrations("sqlite:vee.db", migrations)
                 .build(),
         )
         .invoke_handler(tauri::generate_handler![
+            backup::prepare_database,
             backup::storage_info,
             backup::new_backup,
             backup::prune_backups,
@@ -117,13 +126,7 @@ pub fn run() {
             mcp::mcp_stop,
             mcp::mcp_answer
         ])
-        .setup(move |app| {
-            let backup = backup::data_dir(app.handle()).and_then(|dir| {
-                backup::before_migrations(&dir, schema_version).map_err(|error| error.to_string())
-            });
-            if let Err(error) = backup {
-                eprintln!("backup before migrations failed: {error}");
-            }
+        .setup(|app| {
             if cfg!(debug_assertions) {
                 app.handle().plugin(
                     tauri_plugin_log::Builder::default()

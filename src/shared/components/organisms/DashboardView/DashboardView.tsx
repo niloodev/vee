@@ -1,6 +1,9 @@
+"use client";
+
 import { FeaturedRow } from "@/shared/components/organisms/FeaturedRow";
 import { StatsRow } from "@/shared/components/organisms/StatsRow";
 
+import { useDashboardView } from "./DashboardView.hook";
 import type { DashboardViewProps } from "./DashboardView.types";
 
 export function DashboardView({
@@ -8,14 +11,20 @@ export function DashboardView({
   eyebrow,
   heading,
   subtitle,
+  scrollKey,
   stats,
   featured,
   onOpen,
   onAction,
   children,
 }: DashboardViewProps) {
+  const { scrollRef } = useDashboardView(scrollKey);
+
   return (
-    <main className="relative flex flex-1 flex-col overflow-y-auto">
+    <main
+      ref={scrollRef}
+      className="relative flex flex-1 flex-col overflow-y-auto"
+    >
       {toolbar}
       <div className="mx-auto flex w-full max-w-[1200px] flex-col p-12">
         <div className="mb-8 flex flex-col gap-2">
@@ -32,7 +41,9 @@ export function DashboardView({
           <h1 className="font-pixel truncate text-[52px] leading-none text-text-strong">
             {heading}
           </h1>
-          <p className="text-[12.5px] text-text-dim">{subtitle}</p>
+          <p role="status" className="text-[12.5px] text-text-dim">
+            {subtitle}
+          </p>
         </div>
 
         {stats && (

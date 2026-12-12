@@ -1,7 +1,7 @@
 "use client";
 
 import { typeOf } from "@/modules/library/library.utils";
-import { Alert, Badge, Icon } from "@/shared/components/atoms";
+import { Badge, Icon } from "@/shared/components/atoms";
 import { ConfirmDialog, GridBackground } from "@/shared/components/molecules";
 
 import { useItemDetailPage } from "./ItemDetailPage.hook";
@@ -18,6 +18,7 @@ import {
 export function ItemDetailPage(props: ItemDetailPageProps) {
   const { config, item, onLaunch } = props;
   const {
+    titleRef,
     error,
     isDeleting,
     back,
@@ -45,6 +46,7 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
         <DetailToolbar
           section={config.label}
           title={item.title}
+          error={error}
           isArchived={item.status === "archived"}
           onBack={back}
           onEdit={edit}
@@ -56,12 +58,6 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
           <DetailPoster item={item} color={type.color} onPatch={patch} />
 
           <div className="min-w-0">
-            {error && (
-              <div className="mb-5">
-                <Alert tone="danger">{error}</Alert>
-              </div>
-            )}
-
             <div className="mb-3 flex flex-wrap items-center gap-2.5">
               <span className="flex" style={{ color: type.color }}>
                 <Icon name={type.icon} size={16} />
@@ -78,7 +74,11 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
               <Badge status={item.status} />
             </div>
 
-            <h1 className="mb-4 break-words font-pixel text-[56px] leading-[0.95] text-text-strong">
+            <h1
+              ref={titleRef}
+              tabIndex={-1}
+              className="mb-4 break-words outline-none font-pixel text-[56px] leading-[0.95] text-text-strong"
+            >
               {item.title}
             </h1>
             {summary && (
@@ -100,7 +100,6 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
             )}
             <DetailPanel item={item} onPatch={patch} onStatus={changeStatus} />
             <InlineNotes
-              key={item.notes}
               notes={item.notes}
               onSave={(notes) => patch({ notes })}
             />

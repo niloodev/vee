@@ -32,18 +32,18 @@ export function TagInput({
       <span className="text-[11px] uppercase tracking-[0.14em] text-text-dim">
         {label}
       </span>
-      <div className="flex min-h-[40px] flex-wrap items-center gap-[7px] rounded-sm border border-border-default bg-surface-well px-2.5 py-1.5 focus-within:border-accent-dim focus-within:shadow-[0_0_0_3px_var(--vee-accent-glow)]">
+      <div className="flex min-h-[40px] flex-wrap items-center gap-[7px] rounded-sm border border-border-default bg-surface-well px-2.5 py-1.5 focus-within:border-accent focus-within:shadow-[0_0_0_3px_var(--vee-accent-glow)]">
         {tags.map((tag) => (
           <span
             key={tag}
-            className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-accent-dim bg-accent-deep py-0.5 pl-2.5 pr-1.5 text-[12px] text-accent"
+            className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-accent-dim bg-accent-deep pl-2.5 pr-0.5 text-[12px] text-accent"
           >
             <span className="truncate">#{tag}</span>
             <button
               type="button"
               aria-label={`Remove ${tag}`}
               onClick={() => remove(tag)}
-              className="cursor-pointer"
+              className="grid h-6 w-6 cursor-pointer place-items-center"
             >
               <Icon name="x" size={12} />
             </button>
@@ -62,7 +62,7 @@ export function TagInput({
       </div>
       {available.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[10px] text-text-faint">suggested:</span>
+          <span className="text-[10px] text-text-faint">Suggested:</span>
           {available.map((tag) => (
             <button
               key={tag}

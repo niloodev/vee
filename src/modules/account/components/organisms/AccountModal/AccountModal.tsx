@@ -1,5 +1,6 @@
 "use client";
 
+import { countOf, ITEM_NOUN } from "@/modules/library/library.utils";
 import { ImportDialog } from "@/modules/library/components/organisms";
 import { Alert, Button, Icon } from "@/shared/components/atoms";
 import { ConfirmDialog, Dialog } from "@/shared/components/molecules";
@@ -17,7 +18,6 @@ import {
 } from "./subcomponents";
 
 function AccountModalContent() {
-  const { items } = useApp();
   const {
     draft,
     tab,
@@ -40,6 +40,10 @@ function AccountModalContent() {
     replayWelcome,
     save,
     close,
+    isLeaving,
+    discard,
+    stay,
+    itemCount,
   } = useAccountModal();
 
   return (
@@ -116,7 +120,7 @@ function AccountModalContent() {
             )}
             {tab === "data" && (
               <DataTab
-                itemCount={items.data.length}
+                itemCount={itemCount}
                 onExport={saveExport}
                 onImport={setImportFile}
                 onClear={askToClear}
@@ -128,14 +132,24 @@ function AccountModalContent() {
       </Dialog>
       {importFile && <ImportDialog file={importFile} onClose={closeImport} />}
       <ConfirmDialog
+        open={isLeaving}
+        title="discard-changes.sh"
+        confirmLabel="Discard"
+        cancelLabel="Keep editing"
+        onConfirm={discard}
+        onCancel={stay}
+      >
+        Your changes in Settings were not saved. Discard them?
+      </ConfirmDialog>
+      <ConfirmDialog
         open={isClearing}
         title="clear-library.sh"
         confirmLabel="Clear library"
         onConfirm={clearItems}
         onCancel={cancelClear}
       >
-        Delete all {items.data.length} items and the watch history? Your profile
-        stays. A backup is kept.
+        Delete everything ({countOf(itemCount, ITEM_NOUN)}) and the watch
+        history? Your profile stays. A backup is kept.
       </ConfirmDialog>
     </>
   );

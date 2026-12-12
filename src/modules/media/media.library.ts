@@ -19,7 +19,7 @@ export const mediaLibrary: LibraryConfig = {
   types: MEDIA_TYPE_OPTIONS,
   tabs: {
     library: {
-      heading: "The Library",
+      heading: "The library",
       subtitle: "Everything you're tracking",
       matches: (item) => item.status !== "archived",
     },

@@ -5,7 +5,7 @@ import type { IItem } from "@/core/models/items";
 import type { McpAnswer, McpToolDefinition } from "@/core/models/mcp";
 import { typeOf } from "@/modules/library/library.utils";
 import {
-  changeStatus,
+  applyChanges,
   createBlankItem,
   stepEpisodes,
   stepMinutes,
@@ -28,7 +28,8 @@ import {
 } from "./tools.schemas";
 import type { LibraryTool, ToolActions } from "./tools.types";
 
-type Found = { ok: true; item: IItem } | { ok: false; error: string };
+type Found =
+  { ok: true; id: number; item: IItem } | { ok: false; error: string };
 
 const defineTool = <T extends z.ZodType>(
   tool: Omit<LibraryTool, "schema" | "run"> & {
@@ -51,8 +52,8 @@ const findItem = async (uid: string): Promise<Found> => {
   const items = await readLibrary();
   if ("error" in items) return { ok: false, error: items.error };
   const item = items.payload.find((current) => current.uid === uid);
-  return item
-    ? { ok: true, item }
+  return item?.id
+    ? { ok: true, id: item.id, item }
     : { ok: false, error: "There is no item with this uid" };
 };
 
@@ -109,18 +110,10 @@ const matches = (
   );
 };
 
-/** Fields the person did not send stay as they are. A status goes through the same rules as in the app. */
-const merge = (item: IItem, changes: Record<string, unknown>): IItem => {
-  const sent = Object.fromEntries(
-    Object.entries(changes).filter(
-      ([key, value]) => key !== "status" && value !== undefined,
-    ),
-  );
-  const merged = { ...item, ...sent } as IItem;
-  return typeof changes.status === "string"
-    ? changeStatus(merged, changes.status)
-    : merged;
-};
+const onlySent = (changes: Record<string, unknown>) =>
+  Object.fromEntries(
+    Object.entries(changes).filter(([, value]) => value !== undefined),
+  ) as Partial<IItem>;
 
 const add = async (
   domain: IItem["domain"],
@@ -128,7 +121,7 @@ const add = async (
   { upsertItem }: ToolActions,
 ): Promise<McpAnswer> => {
   const result = await addItem({
-    item: merge(createBlankItem(domain), fields),
+    item: applyChanges(createBlankItem(domain), onlySent(fields)),
     upsertItem,
   });
   return result.ok ? { result: present(result.item) } : { error: result.error };
@@ -145,7 +138,8 @@ const update = async (
     return { error: `This item belongs to ${found.item.domain}` };
 
   const result = await changeItem({
-    item: merge(found.item, changes),
+    id: found.id,
+    change: (current) => applyChanges(current, onlySent(changes)),
     upsertItem,
   });
   return result.ok ? { result: present(result.item) } : { error: result.error };
@@ -217,8 +211,7 @@ export const LIBRARY_TOOLS: LibraryTool[] = [
   defineTool({
     name: "update_game",
     title: "Update a game",
-    description:
-      "Changes the given fields of a game and keeps the others. Archiving clears its launcher.",
+    description: "Changes the given fields of a game and keeps the others.",
     readOnly: false,
     schema: updateGameSchema,
     run: (input, actions) => update("games", input, actions),
@@ -241,12 +234,17 @@ export const LIBRARY_TOOLS: LibraryTool[] = [
       if (item.type === "Film" && minutes === undefined)
         return { error: "The progress of a film is in minutes" };
 
-      const next =
-        minutes === undefined
-          ? stepEpisodes(item, episodes ?? 0)
-          : stepMinutes(item, minutes);
-      const result = await trackProgress({ item, next, ...actions });
-      return result.ok ? { result: present(next) } : { error: result.error };
+      const result = await trackProgress({
+        id: found.id,
+        step: (current) =>
+          minutes === undefined
+            ? stepEpisodes(current, episodes ?? 0)
+            : stepMinutes(current, minutes),
+        ...actions,
+      });
+      return result.ok
+        ? { result: present(result.item) }
+        : { error: result.error };
     },
   }),
 ];

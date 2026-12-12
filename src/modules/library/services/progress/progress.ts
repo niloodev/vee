@@ -1,9 +1,14 @@
 import { addProgress, getMonthMinutes } from "@/core/controllers/progress";
+import { isMedia } from "@/modules/library/library.utils";
 import { minutesWatched } from "@/modules/library/rules";
 import { changeItem } from "@/modules/library/services/items";
 import type { ItemsResult } from "@/modules/library/services/items";
 
-import type { LoadProgressProps, TrackProgressProps } from "./progress.types";
+import type {
+  LoadProgressProps,
+  TrackProgressProps,
+  TrackProgressResult,
+} from "./progress.types";
 
 export async function loadMonthMinutes({
   setMonthMinutes,
@@ -17,19 +22,28 @@ export async function loadMonthMinutes({
 
 /** Saves a step made in the progress controls and records the minutes it represents. */
 export async function trackProgress({
-  item,
-  next,
+  id,
+  step,
   upsertItem,
   setMonthMinutes,
-}: TrackProgressProps): Promise<ItemsResult> {
-  const saved = await changeItem({ item: next, upsertItem });
+}: TrackProgressProps): Promise<TrackProgressResult> {
+  const saved = await changeItem({
+    id,
+    change: (current) => (isMedia(current) ? step(current) : current),
+    upsertItem,
+  });
   if (!saved.ok) return saved;
 
-  const minutes = minutesWatched(next) - minutesWatched(item);
-  if (minutes === 0 || !saved.item.uid) return { ok: true };
+  const { item, previous } = saved;
+  if (!isMedia(item) || !isMedia(previous) || !item.uid)
+    return { ok: true, item };
 
-  const logged = await addProgress({ itemUid: saved.item.uid, minutes });
+  const minutes = minutesWatched(item) - minutesWatched(previous);
+  if (minutes === 0) return { ok: true, item };
+
+  const logged = await addProgress({ itemUid: item.uid, minutes });
   if ("error" in logged) return { ok: false, error: logged.error };
 
-  return loadMonthMinutes({ setMonthMinutes });
+  await loadMonthMinutes({ setMonthMinutes });
+  return { ok: true, item };
 }

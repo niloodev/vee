@@ -16,7 +16,7 @@ export function AccountLoadError({ onRetry }: AccountLoadErrorProps) {
 
       <LoadError
         message={accountErrors.accountNotLoaded}
-        hint="Your profile and library were not changed. Close other copies of Vee and try again."
+        hint="Your profile and library were not changed. Check the free disk space, close other copies of Vee and try again."
         onRetry={onRetry}
       />
     </div>

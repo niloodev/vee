@@ -3,12 +3,7 @@
 import { useEffect } from "react";
 
 import { useApp } from "@/modules/shell/store/appSlice";
-
-const applyAccent = (token: "media" | "games", color: string) => {
-  const root = document.documentElement.style;
-  if (color) root.setProperty(`--vee-${token}`, color);
-  else root.removeProperty(`--vee-${token}`);
-};
+import { applyAccent } from "@/shared/utils";
 
 export function useThemeProvider() {
   const { account } = useApp();

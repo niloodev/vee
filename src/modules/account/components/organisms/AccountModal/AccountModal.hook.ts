@@ -7,16 +7,10 @@ import { generateMcpKey } from "@/modules/account/account.utils";
 import { updateAccount } from "@/modules/account/services";
 import { clearLibrary, exportLibrary } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
-import { downloadText } from "@/shared/utils";
+import { applyAccent, downloadText } from "@/shared/utils";
 
 import { EMPTY_ACCOUNT } from "./AccountModal.constants";
 import type { AccountNotice, AccountTab } from "./AccountModal.types";
-
-const applyAccent = (token: "media" | "games", color: string) => {
-  const root = document.documentElement.style;
-  if (color) root.setProperty(`--vee-${token}`, color);
-  else root.removeProperty(`--vee-${token}`);
-};
 
 export function useAccountModal() {
   const {
@@ -33,6 +27,7 @@ export function useAccountModal() {
   const saved = account.data;
   const [draft, setDraft] = useState<IAccount>(saved ?? EMPTY_ACCOUNT);
   const [tab, setTab] = useState<AccountTab>("profile");
+  const [leaving, setLeaving] = useState<(() => void) | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [importFile, setImportFile] = useState<File | null>(null);
   const [isClearing, setIsClearing] = useState(false);
@@ -78,8 +73,12 @@ export function useAccountModal() {
     setIsSaving(true);
     const result = await updateAccount({ data: draft, setAccount });
     setIsSaving(false);
-    if (result.ok) notify("Settings saved");
-    else notifyError(result.error);
+    if (!result.ok) {
+      notifyError(result.error);
+      return;
+    }
+    setDraft(result.account);
+    notify("Settings saved");
   }, [draft, setAccount, notify, notifyError]);
 
   const toggleMcp = useCallback(
@@ -129,10 +128,19 @@ export function useAccountModal() {
     notify("Library cleared");
   }, [setItems, setMonthMinutes, openItem, notify, notifyError]);
 
-  const replayWelcome = useCallback(() => {
+  const hasChanges = (Object.keys(draft) as (keyof IAccount)[]).some(
+    (key) => draft[key] !== (saved ?? EMPTY_ACCOUNT)[key],
+  );
+
+  const leave = (next: () => void) => {
+    if (hasChanges) setLeaving(() => next);
+    else next();
+  };
+
+  const replayWelcome = () => {
     close();
     setReplayWelcome(true);
-  }, [close, setReplayWelcome]);
+  };
 
   return {
     draft,
@@ -153,8 +161,12 @@ export function useAccountModal() {
     askToClear: () => setIsClearing(true),
     cancelClear: () => setIsClearing(false),
     clearItems,
-    replayWelcome,
+    replayWelcome: () => leave(replayWelcome),
     save,
-    close,
+    close: () => leave(close),
+    isLeaving: leaving !== null,
+    discard: () => leaving?.(),
+    stay: () => setLeaving(null),
+    itemCount: items.data.length,
   };
 }

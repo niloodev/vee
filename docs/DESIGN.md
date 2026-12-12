@@ -4,7 +4,7 @@ Fonte: skill `vee-design` (tokens, componentes e protótipo clicável em `ui_kit
 
 ## Tokens (`src/core/assets/styles`)
 
-Camadas: paleta (`--vee-*`) > apelidos semânticos (`--surface-*`, `--text-*`, `--border-*`) > troca por domínio (`[data-domain]`) > utilitários do Tailwind (`theme.css`). Código novo usa só os utilitários; `Badge`, `ItemCard`, `FeaturedCard`, `StatTile` e `ProgressBar` ainda têm `var(--vee-*)`, hex ou `rgba` soltos.
+Camadas: paleta (`--vee-*`) > apelidos semânticos (`--surface-*`, `--text-*`, `--border-*`) > troca por domínio (`[data-domain]`) > utilitários do Tailwind (`theme.css`). Código novo usa só os utilitários. Ainda há `var(--vee-*)` direto em vários componentes e `rgba` em sombras.
 
 | Uso | Utilitários |
 |---|---|
@@ -18,7 +18,7 @@ Camadas: paleta (`--vee-*`) > apelidos semânticos (`--surface-*`, `--text-*`, `
 | Movimento | `--vee-dur-fast` 110ms, `-med` 200ms, `-slow` 320ms, `--vee-ease-out`. Sem utilitário próprio: use `duration-(--vee-dur-med)`. O código atual usa `duration-200 ease-out` |
 
 - Media é verde `#4ee98a`, Games é azul `#4d8bff`. Use `accent` para a troca por `data-domain` funcionar. `media` e `games` direto, só em cor de tipo e no seletor de domínio.
-- O usuário pode trocar as duas cores: as variações saem de `--vee-media` e `--vee-games` por `color-mix`.
+- O usuário pode trocar as duas cores: as variações saem de `--vee-media` e `--vee-games` por `color-mix`, e o texto sobre a cor (`-on`) é escolhido por contraste em `applyAccent`.
 - Cores de tipo: Series verde, Film ciano, Podcast magenta, Video series âmbar, Native azul, Emulated âmbar.
 
 **Fontes mudam de nome no protótipo:** lá, `--font-display` é VT323 (aqui, `font-pixel`), `--font-pixel` é Silkscreen e `--font-mono` é JetBrains Mono. Silkscreen e JetBrains Mono não existem no app.
@@ -32,9 +32,9 @@ Caminhos relativos a `src/modules/<módulo>/components` (ou `src/shared/componen
 | `BootScreen` | `shell/organisms/BootScreen` | pronto |
 | `WelcomeModal` | `account/organisms/WelcomeModal` | pronto, sem o passo de pastas de jogos |
 | `TitleBar` | `shell/molecules/Titlebar` | pronto |
-| `Sidebar` | `shell/organisms/DashboardSide` | falta a imagem do avatar |
+| `Sidebar` | `shell/organisms/DashboardSide` | pronto |
 | `LibraryScreen` | `library/pages/LibraryPage` | pronto |
-| `SettingsModal` | `account/organisms/AccountModal` | pronto, com a aba Covers a mais |
+| `SettingsModal` | `account/organisms/AccountModal` | pronto, com a aba Covers a mais e sem as pastas padrão de jogos e ROMs |
 | `DetailScreen` | `library/pages/ItemDetailPage` | pronto |
 | `ContentModal` | `library/organisms/ItemEditor` | pronto, sem "Fill with AI" |
 | `TagInput` | `shared/molecules/TagInput` | pronto |
@@ -46,11 +46,9 @@ Regras para código novo:
 
 - Tudo funciona por teclado, com foco visível. Botão só com ícone tem `aria-label`.
 - Estado nunca só por cor: vem com texto ou ícone.
-- Animação com `motion-safe:`. Dialog fecha com Esc, prende o foco e o devolve.
+- Movimento reduzido vem de `base.css`; `motion-safe:` só se o estado final precisar ser outro.
+- Dialog fecha com Esc, prende o foco e o devolve; para começar num campo, use `data-autofocus`, não `autoFocus`.
 - Janela mínima de 1280 x 720; o texto precisa aguentar títulos longos.
-
 - Os quatro tons de texto têm pelo menos 4.5:1 sobre todas as superfícies. São mais claros que os do protótipo: não copie os valores de lá.
-
-Dívida: há movimento sem `motion-safe:` (etapa 8).
 
 A validação visual final é sempre do usuário.

@@ -16,7 +16,7 @@ description: Planeja e implementa uma mudança no Vee, camada por camada, com te
 
 Uma camada por vez, com os testes dela passando antes da próxima. Pule as que não se aplicam.
 
-1. **Banco:** migration nova em `src-tauri/src/lib.rs` (nunca edite as existentes).
+1. **Banco:** arquivo novo em `src-tauri/migrations/` e registro em `src-tauri/src/lib.rs` (nunca edite os existentes).
 2. **Model:** schema Zod, tipos derivados, conversão e SQL parametrizado.
 3. **Controller:** validação, envelope e erro no catálogo. Teste o sucesso, a entrada inválida e a falha do model.
 4. **Service e slice** do módulo: tratar `"error" in result`.

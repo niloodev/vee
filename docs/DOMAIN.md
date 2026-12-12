@@ -38,7 +38,8 @@ Tipos: Series, Film, Podcast, Video series. Estados: `watching`, `backlog`, `com
 - Film conta minutos: `value` assistidos, `total` de duração, `unit: "min"`.
 - Os demais contam episódios. `epMinute` e `epDuration` guardam a posição dentro do episódio atual.
 - Posição em minutos é contínua: passar da duração vai para o próximo episódio, e voltar do zero vai para o anterior. Chegar ao `total` marca `completed`.
-- Cada passo dado nos controles grava minutos em `progress_log`, inclusive negativos ao voltar. Sem `epDuration`, não há minutos para contar.
+- Cada passo dado nos controles ou pelo `log_progress` do MCP grava minutos em `progress_log`, inclusive negativos ao voltar. Sem `epDuration`, nada é contado.
+- Voltar ao zero um título `completed` o leva para `backlog`.
 - "Hours this month" soma os minutos desde o dia 1, no fuso da máquina.
 
 ## Games
@@ -55,5 +56,5 @@ Tipos: Native (executável) e Emulated (ROM por emulador). Estados: `installed`,
 - Item arquivado sai da grade da Library e continua no banco.
 - `prevStatus` guarda o estado anterior ao arquivar, e Restore volta para ele.
 - Título é obrigatório. `value` não passa de `total` quando há total.
-- Arquivar um jogo limpa o `launcher`.
+- Arquivar um jogo mantém o `launcher`, que só volta a abrir depois de restaurado.
 - `subtitle`, `playtime`, `installSize` e `installDir` existem no banco e não são editados pela interface.

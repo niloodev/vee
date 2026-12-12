@@ -1,6 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { createItem, getItems, updateItem } from "@/core/controllers/items";
+import {
+  createItem,
+  getItem,
+  getItems,
+  updateItem,
+} from "@/core/controllers/items";
 import { addProgress, getMonthMinutes } from "@/core/controllers/progress";
 import type { IGameItem, IItem, IMediaItem } from "@/core/models/items";
 import { itemsSeed } from "@/core/models/items";
@@ -44,10 +49,18 @@ beforeEach(() => {
     message: "",
     payload: [game, series],
   });
+  let library: IItem[] = [game, series];
+  vi.mocked(getItem).mockImplementation(async (id) => ({
+    message: "",
+    payload: library.find((item) => item.id === id)!,
+  }));
   vi.mocked(createItem).mockImplementation((item) =>
     echo({ ...item, id: 3, uid: "new" }),
   );
-  vi.mocked(updateItem).mockImplementation(echo);
+  vi.mocked(updateItem).mockImplementation(async (next) => {
+    library = library.map((item) => (item.id === next.id ? next : item));
+    return echo(next);
+  });
   vi.mocked(addProgress).mockImplementation(async (entry) => ({
     message: "",
     payload: entry,
@@ -148,7 +161,10 @@ describe("writing", () => {
     });
 
     await run("update_game", { uid: "game", status: "archived" });
-    expect(stored()).toMatchObject({ launcher: "" });
+    expect(stored()).toMatchObject({
+      status: "archived",
+      launcher: game.launcher,
+    });
   });
 
   it("does not mix the two domains", async () => {
@@ -159,6 +175,16 @@ describe("writing", () => {
 });
 
 describe("log_progress", () => {
+  it("loses nothing when the client sends several at once", async () => {
+    await Promise.all([
+      run("log_progress", { uid: "series", episodes: 1 }),
+      run("log_progress", { uid: "series", episodes: 1 }),
+      run("update_title", { uid: "series", rating: 1 }),
+    ]);
+
+    expect(stored()).toMatchObject({ value: series.value + 2, rating: 1 });
+  });
+
   it("moves the progress and records the minutes", async () => {
     expect(
       await run("log_progress", { uid: "series", episodes: 1 }),

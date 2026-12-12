@@ -1,4 +1,4 @@
-import { createBackup } from "@/core/controllers/backup";
+import { createBackup, getStorageInfo } from "@/core/controllers/backup";
 import { createItem, updateItem } from "@/core/controllers/items";
 import { addProgress, getProgress } from "@/core/controllers/progress";
 import type { IItem } from "@/core/models/items";
@@ -36,10 +36,14 @@ export async function readImport(
   if (file.size > MAX_FILE_SIZE)
     return { ok: false, error: "This file is larger than 200 MB" };
 
-  const content = parseLibraryFile(await file.text());
-  return content.ok
-    ? { ok: true, plan: planImport(content, current) }
-    : content;
+  try {
+    const content = parseLibraryFile(await file.text());
+    return content.ok
+      ? { ok: true, plan: planImport(content, current) }
+      : content;
+  } catch {
+    return { ok: false, error: "Could not read this file. Choose it again" };
+  }
 }
 
 /** Backs up the database, then stores the plan item by item and reports what could not be stored. */
@@ -78,3 +82,5 @@ export async function importLibrary({
 
   return { ok: true, report: { created, updated, failed } };
 }
+
+export const readStorage = () => getStorageInfo();

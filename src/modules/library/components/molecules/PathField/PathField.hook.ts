@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { pickFile } from "@/core/controllers/launcher";
+import { pickPath } from "@/modules/library/services";
 
 import type { PathFieldProps } from "./PathField.types";
 
@@ -13,7 +13,7 @@ export function usePathField({
   const [error, setError] = useState<string>();
 
   const browse = async () => {
-    const result = await pickFile(kind);
+    const result = await pickPath(kind);
     if ("error" in result) {
       setError(result.error);
       return;

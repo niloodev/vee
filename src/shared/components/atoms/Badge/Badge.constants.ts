@@ -9,13 +9,21 @@ export const BADGE_STATUSES: Record<
     border: "var(--vee-accent-dim)",
     label: "Watching",
   },
-  backlog: { color: "var(--vee-amber)", border: "#7a6328", label: "Backlog" },
+  backlog: {
+    color: "var(--vee-amber)",
+    border: "color-mix(in srgb, var(--vee-amber) 50%, transparent)",
+    label: "Backlog",
+  },
   completed: {
     color: "var(--vee-cyan)",
-    border: "#2c5e70",
+    border: "color-mix(in srgb, var(--vee-cyan) 50%, transparent)",
     label: "Completed",
   },
-  dropped: { color: "var(--vee-red)", border: "#7a3535", label: "Dropped" },
+  dropped: {
+    color: "var(--vee-red)",
+    border: "color-mix(in srgb, var(--vee-red) 50%, transparent)",
+    label: "Dropped",
+  },
   installed: {
     color: "var(--vee-accent)",
     border: "var(--vee-accent-dim)",

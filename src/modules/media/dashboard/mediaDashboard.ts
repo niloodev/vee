@@ -1,4 +1,5 @@
 import type { IItem, IMediaItem } from "@/core/models/items";
+import { MAX_FEATURED } from "@/modules/library/library.constants";
 import type { LibraryDashboard } from "@/modules/library/library.types";
 import {
   averageRating,
@@ -90,8 +91,8 @@ const toFeatured = (item: IMediaItem): FeaturedModel => ({
   eyebrowLabel: item.type,
   caption: progressLabel(item),
   progress: progressOf(item),
-  actionLabel: "Resume",
-  actionIcon: "play",
+  actionLabel: "Open",
+  actionIcon: "chevronRight",
 });
 
 export const buildMediaDashboard = (
@@ -99,7 +100,10 @@ export const buildMediaDashboard = (
   monthMinutes: number | null,
 ): LibraryDashboard => {
   const media = items.filter(isMedia);
-  const watching = media.filter((item) => item.status === "watching");
+  const watching = media
+    .filter((item) => item.status === "watching")
+    .sort((a, b) => (b.updatedAt ?? "").localeCompare(a.updatedAt ?? ""))
+    .slice(0, MAX_FEATURED);
 
   return {
     stats: computeStats(media, monthMinutes),

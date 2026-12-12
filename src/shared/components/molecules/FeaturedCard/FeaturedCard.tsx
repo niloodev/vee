@@ -19,7 +19,7 @@ export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
         type="button"
         aria-label={`Open ${model.title}`}
         onClick={onOpen}
-        className="absolute inset-0 z-[3] cursor-pointer rounded-md"
+        className="absolute inset-0 z-[3] cursor-pointer rounded-md focus-visible:-outline-offset-2"
       />
       {model.cover ? (
         <span
@@ -36,7 +36,7 @@ export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(90deg, rgba(7,8,10,0.86) 30%, transparent)",
+            "linear-gradient(90deg, color-mix(in srgb, var(--vee-black) 86%, transparent) 30%, transparent)",
         }}
       />
 

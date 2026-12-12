@@ -105,12 +105,35 @@ describe("stepMinutes", () => {
     });
     expect(finishFilm(film)).toMatchObject({ value: 120, status: "completed" });
   });
+
+  it("keeps the minutes of a film with no known runtime when it is finished", () => {
+    expect(finishFilm({ ...film, value: 90, total: 0 })).toMatchObject({
+      value: 90,
+      status: "completed",
+    });
+  });
+
+  it("is not completed any more when it goes back to the start", () => {
+    const done = { ...film, value: 120, status: "completed" } as const;
+
+    expect(stepMinutes(done, -200)).toMatchObject({
+      value: 0,
+      status: "backlog",
+    });
+  });
 });
 
 describe("minutesWatched", () => {
   it("adds finished episodes and the current position", () => {
     expect(minutesWatched(series)).toBe(170);
     expect(minutesWatched(film)).toBe(30);
+  });
+
+  it("counts nothing while the episode length is unknown", () => {
+    const unknown = { ...series, epDuration: 0 };
+
+    expect(minutesWatched(stepMinutes(unknown, 10))).toBe(0);
+    expect(minutesWatched(stepEpisodes(unknown, 1))).toBe(0);
   });
 
   it("counts only what was left when an episode is finished", () => {

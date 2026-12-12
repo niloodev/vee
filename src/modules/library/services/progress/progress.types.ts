@@ -1,5 +1,8 @@
 import type { IMediaItem } from "@/core/models/items";
-import type { SaveItemProps } from "@/modules/library/services/items/items.types";
+import type {
+  SaveItemProps,
+  SaveItemResult,
+} from "@/modules/library/services/items/items.types";
 
 export interface LoadProgressProps {
   setMonthMinutes: (minutes: number) => void;
@@ -7,6 +10,8 @@ export interface LoadProgressProps {
 
 export interface TrackProgressProps
   extends Pick<SaveItemProps, "upsertItem">, LoadProgressProps {
-  item: IMediaItem;
-  next: IMediaItem;
+  id: number;
+  step: (current: IMediaItem) => IMediaItem;
 }
+
+export type TrackProgressResult = SaveItemResult;

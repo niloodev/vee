@@ -10,7 +10,7 @@ npm run check
 npm run tauri build
 ```
 
-Saída em `src-tauri/target/release/bundle/` (`.msi` e `-setup.exe`). Sem assinatura de código: o SmartScreen avisa ao instalar. Não há release publicada nem atualização automática.
+Saída em `src-tauri/target/release/bundle/nsis/` (`Vee_<versão>_x64-setup.exe`), instalada por usuário. Sem assinatura de código: o SmartScreen avisa ao instalar. Não há release publicada nem atualização automática.
 
 ## Versão
 
@@ -22,7 +22,7 @@ O mesmo número em `package.json`, `src-tauri/tauri.conf.json` e `src-tauri/Carg
 |---|---|
 | Banco | `%APPDATA%\com.vee.app\vee.db` |
 | Backups | `%APPDATA%\com.vee.app\backups\`, os 3 últimos |
-| Logs e cache do WebView | `%LOCALAPPDATA%\com.vee.app\` |
+| Cache do WebView | `%LOCALAPPDATA%\com.vee.app\` |
 
 - **`npm run dev` usa outro banco**, em `%APPDATA%\com.vee.app.dev\` (`src-tauri/tauri.dev.conf.json`). Para testar com dados reais, feche os dois apps e copie o `vee.db` para lá; nunca o contrário.
 - `npm run tauri build` gera o app que abre o banco **real**. Para testar o binário sem tocar nele, acrescente `-- --config src-tauri/tauri.dev.conf.json`.

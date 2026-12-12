@@ -1,2 +1,7 @@
-export { exportLibrary, importLibrary, readImport } from "./transfer";
+export {
+  exportLibrary,
+  importLibrary,
+  readImport,
+  readStorage,
+} from "./transfer";
 export type { ImportPlan, ImportReport } from "./transfer.types";

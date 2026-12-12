@@ -20,7 +20,7 @@ const vt323 = VT323({
 });
 
 export const metadata: Metadata = {
-  title: "vee",
+  title: "Vee",
   description: "Local library and journal for media and games.",
   icons: { icon: "/favicon.ico" },
 };

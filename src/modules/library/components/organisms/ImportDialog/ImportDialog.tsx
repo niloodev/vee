@@ -50,6 +50,11 @@ export function ImportDialog(props: ImportDialogProps) {
 
         {(step.name === "ready" || step.name === "importing") && (
           <>
+            {step.name === "ready" && !canStart && (
+              <Alert tone="warning">
+                There is nothing to import in this file
+              </Alert>
+            )}
             <ImportCounts
               created={step.plan.created.length}
               updated={step.plan.updated.length}
@@ -60,8 +65,8 @@ export function ImportDialog(props: ImportDialogProps) {
             />
             {step.plan.rejectedProgress > 0 && (
               <p>
-                {step.plan.rejectedProgress} entries of the watch history are
-                not valid and will be left out.
+                Entries of the watch history that are not valid and will be left
+                out: {step.plan.rejectedProgress}
               </p>
             )}
             <p className="text-[12px] text-text-dim">

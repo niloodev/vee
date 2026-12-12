@@ -16,6 +16,8 @@ export const describeProgress = (item: IMediaItem) => {
   return {
     isFilm,
     isDone,
+    isAtStart: item.value === 0 && item.epMinute === 0,
+    isWatched: item.status === "completed" && (isDone || item.total === 0),
     noun,
     isArchived: item.status === "archived",
     heading: isFilm ? "Runtime" : `${noun}s`,

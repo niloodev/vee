@@ -31,6 +31,16 @@ describe("buildGamesDashboard", () => {
     expect(featured?.items.map((item) => item.id)).toEqual([1]);
   });
 
+  it("features the last played games first", () => {
+    const { featured } = buildGamesDashboard([
+      game(1, { status: "installed", lastPlayed: "" }),
+      game(2, { status: "installed", lastPlayed: "2026-01-01T00:00:00Z" }),
+      game(3, { status: "installed", lastPlayed: "2026-02-01T00:00:00Z" }),
+    ]);
+
+    expect(featured?.items.map((item) => item.id)).toEqual([3, 2, 1]);
+  });
+
   it("marks a game as ready only when installed with a launcher", () => {
     const cards = [
       game(1, { status: "installed", launcher: "steam://run/1" }),
