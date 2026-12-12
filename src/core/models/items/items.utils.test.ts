@@ -4,12 +4,11 @@ import { itemsSeed } from "./items.seed";
 import type { IItem, ItemRow } from "./items.types";
 import { ITEM_COLUMNS, toItem, toRowValues } from "./items.utils";
 
-const toRow = (item: IItem, id = 1): ItemRow => {
+const toRow = (item: IItem, id = 1) => {
   const values = toRowValues(item);
-  const columns = Object.fromEntries(
-    ITEM_COLUMNS.map((column, index) => [column, values[index]]),
-  );
-  return { id, ...columns } as unknown as ItemRow;
+  const entries = ITEM_COLUMNS.map((column, index) => [column, values[index]]);
+  const row: ItemRow = { id, ...Object.fromEntries(entries) };
+  return row;
 };
 
 const commonFields = {

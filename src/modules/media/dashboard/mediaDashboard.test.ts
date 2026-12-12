@@ -49,6 +49,18 @@ describe("buildMediaDashboard", () => {
     expect(cards[0].progress).toBeUndefined();
   });
 
+  it("averages rated titles and skips unrated ones", () => {
+    const { stats } = buildMediaDashboard([
+      title(1, { rating: 5 }),
+      title(2, { rating: 4 }),
+      title(3, { rating: 0 }),
+    ]);
+
+    expect(stats.find((stat) => stat.label === "Avg rating")?.value).toBe(
+      "4.5",
+    );
+  });
+
   it("handles an empty library", () => {
     const dashboard = buildMediaDashboard([]);
 
