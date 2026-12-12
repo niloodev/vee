@@ -10,11 +10,20 @@ npm run check
 npm run tauri build
 ```
 
-Saída em `src-tauri/target/release/bundle/nsis/` (`Vee_<versão>_x64-setup.exe`), instalada por usuário. Sem assinatura de código: o SmartScreen avisa ao instalar. Não há release publicada nem atualização automática.
+Saída em `src-tauri/target/release/bundle/nsis/` (`Vee_<versão>_x64-setup.exe`), instalada por usuário. Sem assinatura de código: o SmartScreen avisa ao instalar. Sem atualização automática.
 
 ## Versão
 
-O mesmo número em `package.json`, `src-tauri/tauri.conf.json` e `src-tauri/Cargo.toml`. Depois rode `npm install` e `cargo check` para atualizar `package-lock.json` e `Cargo.lock`: o CI usa `--locked` e falha se ficarem para trás. Junto, mova o `[Unreleased]` do `CHANGELOG.md` para a versão.
+O mesmo número em `package.json`, `src-tauri/tauri.conf.json` e `src-tauri/Cargo.toml`. Depois rode `npm install` e `cargo check` para atualizar `package-lock.json` e `Cargo.lock`: o CI usa `--locked` e falha se ficarem para trás. Junto, mova o `[Unreleased]` do `CHANGELOG.md` para `## [<versão>] - <data>`: vira o texto da release.
+
+## Publicar
+
+1. Suba a versão (acima) na `main` e espere o CI.
+2. `git tag v<versão>` e `git push origin v<versão>`. O workflow `release.yml` confere se a tag bate com todas as versões, roda as checagens, gera o instalador e cria uma release em **rascunho** com o SHA-256. Versão com `-` (ex.: `1.0.0-rc.1`) sai como pre-release.
+3. Baixe o instalador do rascunho, instale por cima da versão anterior e confira os dados.
+4. Publicar o rascunho é decisão do dono.
+
+Para testar um instalador sem tocar no app nem na biblioteca reais, gere com outro `productName` e outro `identifier` por `--config`.
 
 ## Dados do usuário
 

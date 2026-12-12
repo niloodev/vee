@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      RUST_VERSION: 1.96.0
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: The tag has to match every version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          test "$(node -p "require('./package.json').version")" = "$version"
+          test "$(node -p "require('./src-tauri/tauri.conf.json').version")" = "$version"
+          grep -qx "version = \"$version\"" src-tauri/Cargo.toml
+          grep -q "^## \[$version\]" CHANGELOG.md
+
+      - name: Install pinned Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --component clippy,rustfmt
+          rustup default "$RUST_VERSION"
+
+      - run: npm ci
+      - run: npm run check
+      - run: cargo test --locked
+        working-directory: src-tauri
+      - run: npx tauri build -- --locked
+
+      - name: Draft release with the installer and its checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          installer="Vee_${version}_x64-setup.exe"
+          cp "src-tauri/target/release/bundle/nsis/$installer" .
+          sha256sum "$installer" > "$installer.sha256"
+          awk -v v="$version" 'index($0, "## [" v "]") == 1 { on = 1; next } on && /^## \[/ { exit } on' CHANGELOG.md > notes.md
+          prerelease=""
+          case "$version" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" "$installer" "$installer.sha256" \
+            --draft $prerelease --verify-tag --title "Vee $version" --notes-file notes.md
