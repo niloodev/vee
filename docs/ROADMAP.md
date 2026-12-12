@@ -16,7 +16,7 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 | 6 | Busca de capas | Encontrar e salvar capa de filme, série e jogo | ✅ (validar) |
 | 7 | Servidor MCP, leitura e escrita | Um cliente local lista, cria e atualiza; sem a chave é negado | ✅ (validar) |
 | 8 | Acabamento | Ícone próprio, 1.000 itens sem travar, acessibilidade e textos revisados | ✅ (validar) |
-| 9 | Release 1.0.0 | Instalador baixado do GitHub instala, abre e mantém os dados | |
+| 9 | Release 1.0.0 | Instalador baixado do GitHub instala, abre e mantém os dados | ◐ |
 
 ## Definido para cada etapa
 
@@ -45,3 +45,4 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 | 2026-12-12 | 6 | pr-review: sem avisos; domínios e chave recusada conferidos contra os serviços reais | **Busca com resultado de verdade só testada com respostas simuladas: depende das chaves do usuário.** Podcast ficou sem busca (decisão #36) |
 | 2026-12-12 | 7 | pr-review: sem avisos; conferido com o cliente oficial do MCP no app compilado | Validação no app, com o cliente de sua preferência |
 | 2026-12-12 | 8 | quality, security, ui e docs: corrigir > corrigido (etapas 1 a 8 revisadas juntas) · pr-review: sem avisos | Validação no app. Ficaram abertos os achados abaixo |
+| 2026-12-12 | 9 | pr-review: sem avisos; instalador testado com nome e banco próprios (instalar, usar, instalar por cima, desinstalar) e migração conferida em cópia do banco real | `v1.0.0-rc.1` em rascunho no GitHub. Falta o dono validar e, com o ok, sair a `1.0.0`. Testar com chaves reais de capa, um jogo e um emulador |
