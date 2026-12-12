@@ -72,7 +72,7 @@ Módulo novo: pasta, descriptor, registro no `shell/shell.config.tsx`, slice (se
 
 Uma store Zustand por montagem (`AppStoreProvider`), composta de slices de cada módulo em `shell/store/appSlice` e lida por `useApp()`, que lança erro fora do provider. Cada slice separa `State` de `Actions`. Dados assíncronos têm `status`: `loading`, `ready` ou `error`.
 
-Ordem de abertura: `GlobalProviders` (store > conta > tema > itens) > `BootGate` > `AccountGate` (erro se a conta não carrega, boas-vindas no primeiro uso) > `ShellPage`.
+Ordem de abertura: `GlobalProviders` (store > conta > tema > itens) > `BootGate` > `AccountGate` (erro se a conta não carrega, boas-vindas no primeiro uso) > `ShellPage` (erro se os itens não carregam).
 
 ## Definition of Done
 

@@ -18,3 +18,10 @@ Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a ant
 | 12 | 2026-12-11 | Protótipo de design vira a skill `vee-design` | Versionado junto do código e carregado só quando necessário |
 | 13 | 2026-12-11 | Quatro revisores: quality, security, ui e docs | `ui` une visual e acessibilidade para manter a triagem curta |
 | 14 | 2026-12-11 | Guia genérico e apêndice do CMS saem de `docs/` | Eram ~136 KB em toda sessão; o guia vive no handbook |
+| 15 | 2026-12-12 | A 1.0.0 inclui MCP local com leitura e escrita, sem excluir nem alterar launcher | Um cliente não pode plantar um programa para o usuário abrir |
+| 16 | 2026-12-12 | O servidor MCP em Rust repassa os pedidos aos controllers TypeScript | Validação e SQL continuam em um lugar só |
+| 17 | 2026-12-12 | Capas por upload e por busca na web. Substitui o "offline" da #2: a busca é a única chamada externa, e só ao clicar | Capas à mão para cada título seriam inviáveis |
+| 18 | 2026-12-12 | Chaves das fontes de capa são do usuário, coladas em Settings | O repositório é público e não pode levar chave |
+| 19 | 2026-12-12 | Atualização manual pelo GitHub Releases | Sem chave de assinatura para guardar nem consulta à rede ao abrir |
+| 20 | 2026-12-12 | Histórico de progresso em tabela própria | "Hours this month" precisa saber quando o avanço aconteceu |
+| 21 | 2026-12-12 | `npm run dev` usa outro `identifier` | Desenvolver não pode mexer na biblioteca real |

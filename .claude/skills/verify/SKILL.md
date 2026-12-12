@@ -14,7 +14,7 @@ Rode todos os passos, mesmo se um falhar. **Nunca relate sucesso de um passo que
 | Front | `npm run check` (lint, formato, tipos, testes, build) |
 | Rust, se `src-tauri` mudou | em `src-tauri`: `cargo fmt --check` e `cargo clippy --all-targets -- -D warnings` |
 
-Um build do front não prova que o app abre. Se a mudança toca banco, janela ou permissões, rode `npm run dev` e confira. O banco é o **real do usuário**: copie o `vee.db` antes (`docs/DEPLOY.md`).
+Um build do front não prova que o app abre. Se a mudança toca banco, janela ou permissões, rode `npm run dev` e confira. Ele usa um banco separado; o app compilado usa o **real do usuário** (`docs/DEPLOY.md`). Mudança na CSP só aparece no app compilado.
 
 ## 2. Consistência do diff
 

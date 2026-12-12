@@ -13,9 +13,17 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 ### Changed
 
 - The whole interface is in English (decision #7).
+- Secondary text is brighter and meets the WCAG AA contrast.
 
 ### Fixed
 
 - Replaying the welcome setup starts from your current profile, can be canceled, and no longer erases avatar, colors and MCP key.
 - If the account cannot be loaded, Vee shows an error with a retry instead of the welcome setup, which could overwrite your profile.
 - Errors in Settings look like errors and stay visible.
+- If the library cannot be loaded, Vee says so instead of showing it empty.
+- Dialogs keep the keyboard focus inside and give it back when closed.
+
+### Security
+
+- A content security policy blocks external scripts, images and connections.
+- Next.js and Zod updated to versions without known vulnerabilities.

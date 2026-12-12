@@ -22,14 +22,14 @@
 - **Per-domain theming**: the accent swaps phosphor green (Media) and azure (Games) through a single `data-domain` switch, and both colors are meant to be customizable.
 - Structured following the Atomic Design methodology over a strict, one-way layered architecture.
 
-> **Status: early development.** The app currently browses a sample library. Filtered tabs, adding and editing items, launching games and the local MCP server are planned in the [roadmap](./docs/ROADMAP.md).
+> **Status: early development.** The app currently browses a sample library. Filtered tabs, adding and editing items, progress history, launching games, cover search and the local MCP server are planned for 1.0.0 in the [roadmap](./docs/ROADMAP.md).
 
 ## Setup
 
 - Follow the usual flow of a Tauri + Next.js project.
 - Node 26 (see [`.nvmrc`](./.nvmrc)), plus the [Rust toolchain](https://www.rust-lang.org/tools/install) (Tauri's prerequisites). On Windows you also need WebView2 (preinstalled on Windows 11).
 - Run (`npm install`) to install the packages.
-- Use (`npm run dev`) to launch the desktop app in development (Tauri and Next.js together).
+- Use (`npm run dev`) to launch the desktop app in development (Tauri and Next.js together). It keeps its own database, so it never touches the library of an installed Vee.
 - Prefer the browser? (`npm run dev:next`) runs just the Next.js frontend on port 3000 (no database, so it stops at the account error screen).
 - Run (`npm run check`) before every commit: lint, format, types, tests and build.
 

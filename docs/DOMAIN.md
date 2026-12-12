@@ -7,13 +7,16 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Na v1 | Estado |
 |---|---|
 | Biblioteca de Media e de Games com estatísticas e destaques | pronto |
-| Perfil, cores por domínio, exportar e importar JSON | pronto (importação: etapa 3) |
-| Abas por estado e tipo | etapa 1 |
+| Perfil e cores por domínio | pronto |
+| Abas, busca, filtros e ordenação | etapa 1 |
 | Detalhes, criar, editar e excluir | etapa 2 |
-| Abrir jogos pelo app | etapa 4 |
-| Servidor MCP local | etapa 5 |
+| Progresso com histórico e horas do mês | etapa 3 |
+| Exportar e importar JSON, backup do banco | existe; confiável na etapa 4 |
+| Abrir jogos pelo app | etapa 5 |
+| Capas por upload e busca na web | etapas 2 e 6 |
+| Servidor MCP local, leitura e escrita | etapa 7 |
 
-**Fora de escopo** (só com decisão registrada em `docs/DECISIONS.md`): conta online, sincronização, servidor remoto, telemetria, mobile, tradução da interface, importação automática de bibliotecas (Steam, Playnite).
+**Fora de escopo** (só com decisão registrada em `docs/DECISIONS.md`): conta online, sincronização, servidor remoto, telemetria, mobile, tradução da interface, importação automática de bibliotecas (Steam, Playnite), atualização automática, preenchimento por IA, tempo de jogo medido, instalador para Linux e macOS.
 
 ## Glossário
 

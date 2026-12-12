@@ -35,8 +35,8 @@ Caminhos relativos a `src/modules/<módulo>/components` (ou `src/shared/componen
 | `Sidebar` | `shell/organisms/DashboardSide` | faltam as contagens por aba e a imagem do avatar |
 | `LibraryScreen` | `shared/organisms/DashboardView` | só a aba Library; faltam busca, ordenação, filtros, lista, paginação e "Add title" |
 | `SettingsModal` | `account/organisms/AccountModal` | sem a aba Games, a prévia de importar e exportar e o "Quick start" do MCP |
-| `DetailScreen`, `ContentModal`, `TagInput` | não existe | etapa 2 |
-| `CoverSearch` | não existe | sem etapa |
+| `DetailScreen`, `ContentModal`, `TagInput` | não existe | etapa 2 (sem "Fill with AI") |
+| `CoverSearch` | não existe | etapa 6 |
 
 ## Acessibilidade (WCAG 2.2 AA)
 
@@ -47,6 +47,8 @@ Regras para código novo:
 - Animação com `motion-safe:`. Dialog fecha com Esc, prende o foco e o devolve.
 - Janela mínima de 1280 x 720; o texto precisa aguentar títulos longos.
 
-Dívida: o `Dialog` ainda não prende nem devolve o foco, a navegação não marca o item atual (`aria-current`) e há movimento sem `motion-safe:`. Contraste sobre `surface-card`: `text-dim` tem 3.1:1 e `text-faint` 1.8:1, abaixo dos 4.5:1 exigidos. Não use os dois em informação necessária até a paleta ser ajustada.
+- Os quatro tons de texto têm pelo menos 4.5:1 sobre todas as superfícies. São mais claros que os do protótipo: não copie os valores de lá.
+
+Dívida: há movimento sem `motion-safe:` (etapa 8).
 
 A validação visual final é sempre do usuário.
