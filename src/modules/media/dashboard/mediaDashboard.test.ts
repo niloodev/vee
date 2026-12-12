@@ -15,7 +15,10 @@ const games = itemsSeed.filter((item) => item.domain === "games");
 
 describe("buildMediaDashboard", () => {
   it("ignores the other domain", () => {
-    const { stats } = buildMediaDashboard([...games, title(1, { rating: 4 })]);
+    const { stats } = buildMediaDashboard(
+      [...games, title(1, { rating: 4 })],
+      0,
+    );
 
     expect(stats.find((stat) => stat.label === "Avg rating")?.value).toBe(
       "4.0",
@@ -23,10 +26,10 @@ describe("buildMediaDashboard", () => {
   });
 
   it("features titles being watched", () => {
-    const { featured } = buildMediaDashboard([
-      title(1, { status: "watching" }),
-      title(2, { status: "completed" }),
-    ]);
+    const { featured } = buildMediaDashboard(
+      [title(1, { status: "watching" }), title(2, { status: "completed" })],
+      0,
+    );
 
     expect(featured?.items.map((item) => item.id)).toEqual([1]);
   });
@@ -47,19 +50,33 @@ describe("buildMediaDashboard", () => {
   });
 
   it("averages rated titles and skips unrated ones", () => {
-    const { stats } = buildMediaDashboard([
-      title(1, { rating: 5 }),
-      title(2, { rating: 4 }),
-      title(3, { rating: 0 }),
-    ]);
+    const { stats } = buildMediaDashboard(
+      [
+        title(1, { rating: 5 }),
+        title(2, { rating: 4 }),
+        title(3, { rating: 0 }),
+      ],
+      0,
+    );
 
     expect(stats.find((stat) => stat.label === "Avg rating")?.value).toBe(
       "4.5",
     );
   });
 
+  it("shows the hours of the month, or a dash while they are unknown", () => {
+    const hours = (minutes: number | null) =>
+      buildMediaDashboard([], minutes).stats.find(
+        (stat) => stat.label === "Hours this month",
+      )?.value;
+
+    expect(hours(0)).toBe(0);
+    expect(hours(95)).toBe(1.6);
+    expect(hours(null)).toBe("-");
+  });
+
   it("handles an empty library", () => {
-    const dashboard = buildMediaDashboard([]);
+    const dashboard = buildMediaDashboard([], 0);
 
     expect(dashboard.featured).toBeUndefined();
     expect(dashboard.stats[0].value).toBe(0);

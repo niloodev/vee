@@ -25,6 +25,7 @@ export function useAccountModal() {
     items,
     setAccount,
     setItems,
+    setMonthMinutes,
     openItem,
     closeAccountModal,
     setReplayWelcome,
@@ -148,14 +149,14 @@ export function useAccountModal() {
 
   const clearItems = useCallback(async () => {
     setIsClearing(false);
-    const result = await clearLibrary({ setItems });
+    const result = await clearLibrary({ setItems, setMonthMinutes });
     if (!result.ok) {
       notifyError(result.error);
       return;
     }
     openItem(null);
     notify("Library cleared");
-  }, [setItems, openItem, notify, notifyError]);
+  }, [setItems, setMonthMinutes, openItem, notify, notifyError]);
 
   const replayWelcome = useCallback(() => {
     close();

@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as controllers from "@/core/controllers/items";
+import { addProgress, getMonthMinutes } from "@/core/controllers/progress";
 import type { IGameItem, IMediaItem } from "@/core/models/items";
 import { itemsSeed } from "@/core/models/items";
 import { AppStoreProvider, useApp } from "@/modules/shell/store/appSlice";
@@ -15,6 +16,11 @@ vi.mock("@/core/controllers/items", async (importOriginal) => ({
   deleteItem: vi.fn(),
   getItem: vi.fn(),
   updateItem: vi.fn(),
+}));
+
+vi.mock("@/core/controllers/progress", () => ({
+  addProgress: vi.fn(),
+  getMonthMinutes: vi.fn(),
 }));
 
 const media = {
@@ -132,6 +138,23 @@ describe("opening a title", () => {
 
     await userEvent.keyboard("{Escape}");
     expect(screen.queryByRole("button", { name: "Edit" })).toBeNull();
+  });
+
+  it("tracks progress and shows it in the hours of the month", async () => {
+    vi.mocked(addProgress).mockImplementation(async (entry) => ({
+      message: "",
+      payload: entry,
+    }));
+    vi.mocked(getMonthMinutes).mockResolvedValue({ message: "", payload: 90 });
+
+    await click("Finish episode 8");
+
+    expect(controllers.updateItem).toHaveBeenLastCalledWith(
+      expect.objectContaining({ value: 8, epMinute: 0, status: "watching" }),
+    );
+    expect(addProgress).toHaveBeenCalledWith({ itemUid: "one", minutes: 40 });
+    await userEvent.keyboard("{Escape}");
+    expect(await screen.findByText("1.5")).toBeInTheDocument();
   });
 
   it("saves the notes when leaving the field and discards them with Esc", async () => {

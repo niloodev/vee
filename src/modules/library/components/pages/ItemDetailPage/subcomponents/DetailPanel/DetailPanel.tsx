@@ -1,6 +1,6 @@
 import { GAME_STATUSES, MEDIA_STATUSES } from "@/core/models/items";
 import { toOptions } from "@/modules/library/library.utils";
-import { ProgressBar, Rating, Select } from "@/shared/components/atoms";
+import { Rating, Select } from "@/shared/components/atoms";
 import { TagInput } from "@/shared/components/molecules";
 
 import { DetailFacts } from "../DetailFacts";
@@ -14,14 +14,6 @@ export function DetailPanel({ item, onPatch, onStatus }: DetailPanelProps) {
       aria-label="Details"
       className="flex flex-col gap-5 rounded-md border border-border-default bg-surface-card p-[22px]"
     >
-      {item.domain === "media" && item.total > 0 && (
-        <ProgressBar
-          label="Progress"
-          value={item.value}
-          total={item.total}
-          unit={item.unit}
-        />
-      )}
       {item.domain === "games" && <DetailFacts game={item} />}
 
       <div className="grid grid-cols-2 items-start gap-5">

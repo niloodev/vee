@@ -31,3 +31,5 @@ Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a ant
 | 25 | 2026-12-12 | Imagens são reduzidas no app e guardadas no banco como `data:` WebP (capa até 480 x 720) | O banco continua sendo o único arquivo a copiar; a redução mantém cada capa em dezenas de KB |
 | 26 | 2026-12-12 | Migrations novas em arquivos `.sql`, testadas contra o SQLite do Node | O SQL dos models e o das migrations passam a ser verificados juntos |
 | 27 | 2026-12-12 | Exemplos só entram se a pessoa pedir no primeiro uso | Antes voltavam toda vez que a biblioteca ficava vazia |
+| 28 | 2026-12-12 | O histórico guarda minutos, não episódios, e só os passos dados nos controles | Corrigir um número no formulário não é assistir; voltar um passo desconta os minutos |
+| 29 | 2026-12-12 | Excluir um item mantém os minutos dele no histórico; Clear library apaga tudo | O tempo foi gasto de verdade, e limpar é recomeçar do zero |

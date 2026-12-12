@@ -18,3 +18,7 @@ export interface RemoveItemProps {
 export interface ReplaceItemsProps {
   setItems: (items: IItem[]) => void;
 }
+
+export interface ClearLibraryProps extends ReplaceItemsProps {
+  setMonthMinutes: (minutes: number) => void;
+}

@@ -13,6 +13,7 @@ export function useLibraryPage({ config, activeTabId }: LibraryPageProps) {
   const {
     items,
     library,
+    progress,
     browseLibrary,
     resetLibrarySearch,
     openItem,
@@ -38,8 +39,9 @@ export function useLibraryPage({ config, activeTabId }: LibraryPageProps) {
   const searching = query !== "" || countFilters(library.filters) > 0;
   const isHome = tab === config.tabs.library && !searching;
   const dashboard = useMemo(
-    () => (isHome ? config.buildDashboard(pool) : undefined),
-    [config, isHome, pool],
+    () =>
+      isHome ? config.buildDashboard(pool, progress.monthMinutes) : undefined,
+    [config, isHome, pool, progress.monthMinutes],
   );
 
   return {

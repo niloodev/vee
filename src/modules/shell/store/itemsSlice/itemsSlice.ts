@@ -22,6 +22,8 @@ export const createItemsSlice: StateCreator<AppStore, [], [], ItemsSlice> = (
         : [item, ...state.items.data];
       return { items: { ...state.items, data } };
     }),
+  setMonthMinutes: (monthMinutes) =>
+    set(() => ({ progress: { monthMinutes } })),
   removeItem: (id) =>
     set((state) => ({
       items: {

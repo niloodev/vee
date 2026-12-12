@@ -13,6 +13,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Item page with cover, status, rating, genres and notes; add, edit, archive, restore and delete.
 - Cover and icon upload. Images are reduced before they are stored.
 - Clear library, in Settings, and optional sample titles on first run.
+- Progress controls by episode and by minutes, with a watch history behind "Hours this month".
 
 ### Changed
 
@@ -24,6 +25,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Replaying the welcome setup starts from your current profile, can be canceled, and no longer erases avatar, colors and MCP key.
 - If the account cannot be loaded, Vee shows an error with a retry instead of the welcome setup, which could overwrite your profile.
 - Errors in Settings look like errors and stay visible.
+- "Hours this month" is calculated from what you watched, not a fixed number.
 - An empty library stays empty instead of getting the sample titles back.
 - If the library cannot be loaded, Vee says so instead of showing it empty.
 - Dialogs keep the keyboard focus inside and give it back when closed.

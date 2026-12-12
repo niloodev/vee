@@ -6,10 +6,12 @@ import {
   getItems,
   updateItem,
 } from "@/core/controllers/items";
+import { clearProgress } from "@/core/controllers/progress";
 import { itemsSeed } from "@/core/models/items";
 import { normalizeItem } from "@/modules/library/rules";
 
 import type {
+  ClearLibraryProps,
   ItemsResult,
   RemoveItemProps,
   ReplaceItemsProps,
@@ -75,11 +77,15 @@ export async function reloadItems({
 
 export async function clearLibrary({
   setItems,
-}: ReplaceItemsProps): Promise<ItemsResult> {
+  setMonthMinutes,
+}: ClearLibraryProps): Promise<ItemsResult> {
   const result = await inOrder(clearItems);
   if ("error" in result) return { ok: false, error: result.error };
-
   setItems([]);
+
+  const history = await clearProgress();
+  if ("error" in history) return { ok: false, error: history.error };
+  setMonthMinutes(0);
   return { ok: true };
 }
 

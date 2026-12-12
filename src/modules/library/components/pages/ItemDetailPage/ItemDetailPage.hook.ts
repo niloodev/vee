@@ -2,19 +2,33 @@
 
 import { useEffect, useState } from "react";
 
-import type { IItem } from "@/core/models/items";
+import type { IItem, IMediaItem } from "@/core/models/items";
 import {
   changeStatus as withStatus,
+  finishFilm,
   restoreItem,
+  stepEpisodes,
+  stepMinutes,
 } from "@/modules/library/rules";
-import { changeItem, deleteLibraryItem } from "@/modules/library/services";
+import {
+  changeItem,
+  deleteLibraryItem,
+  trackProgress,
+} from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
 
 import type { ItemDetailPageProps } from "./ItemDetailPage.types";
 
 export function useItemDetailPage({ item }: ItemDetailPageProps) {
-  const { library, ui, upsertItem, removeItem, openItem, openEditor } =
-    useApp();
+  const {
+    library,
+    ui,
+    upsertItem,
+    removeItem,
+    openItem,
+    openEditor,
+    setMonthMinutes,
+  } = useApp();
   const [error, setError] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const isCovered =
@@ -36,6 +50,18 @@ export function useItemDetailPage({ item }: ItemDetailPageProps) {
     if (!result.ok) setError(result.error);
   };
 
+  const track = async (step: (current: IMediaItem) => IMediaItem) => {
+    if (item.domain !== "media") return;
+    setError(null);
+    const result = await trackProgress({
+      item,
+      next: step(item),
+      upsertItem,
+      setMonthMinutes,
+    });
+    if (!result.ok) setError(result.error);
+  };
+
   const confirmDelete = async () => {
     setIsDeleting(false);
     if (!item.id) return;
@@ -50,6 +76,11 @@ export function useItemDetailPage({ item }: ItemDetailPageProps) {
     back: () => openItem(null),
     edit: () => openEditor(item.id ?? null),
     patch: (change: Partial<IItem>) => save({ ...item, ...change } as IItem),
+    trackEpisodes: (episodes: number) =>
+      track((current) => stepEpisodes(current, episodes)),
+    trackMinutes: (minutes: number) =>
+      track((current) => stepMinutes(current, minutes)),
+    finish: () => track(finishFilm),
     changeStatus: (status: string) => save(withStatus(item, status)),
     toggleArchive: () =>
       save(

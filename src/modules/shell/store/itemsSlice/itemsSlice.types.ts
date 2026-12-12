@@ -6,6 +6,9 @@ export interface ItemsState {
     status: LoadStatus;
     data: IItem[];
   };
+  progress: {
+    monthMinutes: number | null;
+  };
 }
 
 export interface ItemsActions {
@@ -13,6 +16,7 @@ export interface ItemsActions {
   setItemsStatus: (status: LoadStatus) => void;
   upsertItem: (item: IItem) => void;
   removeItem: (id: number) => void;
+  setMonthMinutes: (minutes: number) => void;
 }
 
 export type ItemsSlice = ItemsState & ItemsActions;

@@ -5,6 +5,7 @@ import {
   initialsOf,
   isMedia,
 } from "@/modules/library/library.utils";
+import { progressLabel } from "@/modules/library/rules";
 import { MEDIA_TYPE_OPTIONS } from "@/modules/media/media.constants";
 import type {
   CardModel,
@@ -28,7 +29,13 @@ const progressOf = (item: IMediaItem): CardProgress | undefined =>
       }
     : undefined;
 
-const computeStats = (media: IMediaItem[]): StatDef[] => [
+const hoursOf = (minutes: number | null) =>
+  minutes === null ? "-" : Math.round(minutes / 6) / 10;
+
+const computeStats = (
+  media: IMediaItem[],
+  monthMinutes: number | null,
+): StatDef[] => [
   {
     icon: "play",
     label: "Now watching",
@@ -38,7 +45,7 @@ const computeStats = (media: IMediaItem[]): StatDef[] => [
   {
     icon: "clock",
     label: "Hours this month",
-    value: 148,
+    value: hoursOf(monthMinutes),
     unit: "h",
     accent: "var(--vee-cyan)",
   },
@@ -68,7 +75,7 @@ export const toMediaCard = (item: IMediaItem): CardModel => {
     typeChip: chipOf(item),
     year: item.year,
     rating: item.rating,
-    subtitle: item.subtitle || undefined,
+    subtitle: progressLabel(item),
     progress: progressOf(item),
   };
 };
@@ -81,18 +88,21 @@ const toFeatured = (item: IMediaItem): FeaturedModel => ({
   accent: chipOf(item).color,
   eyebrowIcon: chipOf(item).icon,
   eyebrowLabel: item.type,
-  caption: item.subtitle || undefined,
+  caption: progressLabel(item),
   progress: progressOf(item),
   actionLabel: "Resume",
   actionIcon: "play",
 });
 
-export const buildMediaDashboard = (items: IItem[]): LibraryDashboard => {
+export const buildMediaDashboard = (
+  items: IItem[],
+  monthMinutes: number | null,
+): LibraryDashboard => {
   const media = items.filter(isMedia);
   const watching = media.filter((item) => item.status === "watching");
 
   return {
-    stats: computeStats(media),
+    stats: computeStats(media, monthMinutes),
     featured: watching.length
       ? {
           title: "Continue watching",

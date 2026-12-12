@@ -10,7 +10,7 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Perfil e cores por domínio | pronto |
 | Abas, busca, filtros e ordenação | pronto |
 | Detalhes, criar, editar e excluir | pronto |
-| Progresso com histórico e horas do mês | etapa 3 |
+| Progresso com histórico e horas do mês | pronto |
 | Exportar e importar JSON, backup do banco | existe; confiável na etapa 4 |
 | Abrir jogos pelo app | etapa 5 |
 | Capas por upload e busca na web | upload pronto; busca na etapa 6 |
@@ -36,6 +36,9 @@ Tipos: Series, Film, Podcast, Video series. Estados: `watching`, `backlog`, `com
 - Progresso é `value` / `total` em `unit` (`eps`, `videos`, `min`). `total: 0` quer dizer em andamento, sem porcentagem.
 - Film conta minutos: `value` assistidos, `total` de duração, `unit: "min"`.
 - Os demais contam episódios. `epMinute` e `epDuration` guardam a posição dentro do episódio atual.
+- Posição em minutos é contínua: passar da duração vai para o próximo episódio, e voltar do zero vai para o anterior. Chegar ao `total` marca `completed`.
+- Cada passo dado nos controles grava minutos em `progress_log`, inclusive negativos ao voltar. Sem `epDuration`, não há minutos para contar.
+- "Hours this month" soma os minutos desde o dia 1, no fuso da máquina.
 
 ## Games
 
@@ -51,5 +54,3 @@ Tipos: Native (executável) e Emulated (ROM por emulador). Estados: `installed`,
 - Título é obrigatório. `value` não passa de `total` quando há total.
 - Arquivar um jogo limpa o `launcher`.
 - `subtitle`, `playtime`, `installSize` e `installDir` existem no banco e não são editados pela interface.
-
-Regra do protótipo para a etapa 3: terminar um episódio passa para o próximo.

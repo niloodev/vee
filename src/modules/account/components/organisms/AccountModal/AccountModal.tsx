@@ -119,7 +119,7 @@ function AccountModalContent() {
         onConfirm={clearItems}
         onCancel={cancelClear}
       >
-        Delete all {items.data.length} items, media and games? Your profile
+        Delete all {items.data.length} items and the watch history? Your profile
         stays. Export your library first if you want to keep a copy.
       </ConfirmDialog>
     </>

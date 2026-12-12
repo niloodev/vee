@@ -36,7 +36,10 @@ export interface LibraryConfig {
   emptyHint: string;
   tabs: Record<string, LibraryTab>;
   types: LibraryTypeOption[];
-  buildDashboard: (items: IItem[]) => LibraryDashboard;
+  buildDashboard: (
+    items: IItem[],
+    monthMinutes: number | null,
+  ) => LibraryDashboard;
   toCards: (items: IItem[]) => CardModel[];
 }
 

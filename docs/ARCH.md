@@ -63,7 +63,7 @@ Cada módulo de biblioteca exporta um `LibraryModule` (`id`, `label`, `icon`, `d
 | Módulo | Papel |
 |---|---|
 | `shell` | Janela, boot, navegação, providers de itens e tema, store do app |
-| `library` | Telas da biblioteca e do item, iguais nos dois domínios. `browse/`: busca, filtros e páginas; `rules/`: regras do item; `services/`: gravações, uma por vez e em ordem |
+| `library` | Telas da biblioteca e do item, iguais nos dois domínios. `browse/`: busca, filtros e páginas; `rules/`: regras do item e do progresso; `services/`: gravações, uma por vez e em ordem |
 | `media` / `games` | `<x>.library.ts`: abas, tipos e textos do domínio; `dashboard/`: funções puras de `IItem[]` para view model |
 | `account` | Perfil, boas-vindas, modal de configurações |
 

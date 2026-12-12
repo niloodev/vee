@@ -67,6 +67,12 @@ pub fn run() {
             sql: include_str!("../migrations/0004_add_item_uid.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 5,
+            description: "create_progress_log",
+            sql: include_str!("../migrations/0005_create_progress_log.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
     tauri::Builder::default()

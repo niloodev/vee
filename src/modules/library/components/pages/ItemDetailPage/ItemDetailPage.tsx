@@ -11,6 +11,7 @@ import {
   DetailPoster,
   DetailToolbar,
   InlineNotes,
+  ProgressPanel,
 } from "./subcomponents";
 
 export function ItemDetailPage(props: ItemDetailPageProps) {
@@ -21,6 +22,9 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
     back,
     edit,
     patch,
+    trackEpisodes,
+    trackMinutes,
+    finish,
     changeStatus,
     toggleArchive,
     askToDelete,
@@ -82,6 +86,14 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
               </p>
             )}
 
+            {item.domain === "media" && (
+              <ProgressPanel
+                item={item}
+                onStepEpisodes={trackEpisodes}
+                onStepMinutes={trackMinutes}
+                onFinish={finish}
+              />
+            )}
             <DetailPanel item={item} onPatch={patch} onStatus={changeStatus} />
             <InlineNotes
               key={item.notes}

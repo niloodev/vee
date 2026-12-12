@@ -5,4 +5,7 @@ export const defaultItemsState: ItemsState = {
     status: "loading",
     data: [],
   },
+  progress: {
+    monthMinutes: null,
+  },
 };

@@ -3,10 +3,11 @@
 import { useEffect } from "react";
 
 import { getItems } from "@/core/controllers/items";
+import { loadMonthMinutes } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
 
 export function useItemsProvider() {
-  const { setItems, setItemsStatus } = useApp();
+  const { setItems, setItemsStatus, setMonthMinutes } = useApp();
 
   useEffect(() => {
     let active = true;
@@ -17,8 +18,10 @@ export function useItemsProvider() {
       else setItems(result.payload);
     });
 
+    loadMonthMinutes({ setMonthMinutes });
+
     return () => {
       active = false;
     };
-  }, [setItems, setItemsStatus]);
+  }, [setItems, setItemsStatus, setMonthMinutes]);
 }
