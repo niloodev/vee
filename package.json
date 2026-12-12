@@ -6,8 +6,8 @@
     "*.css"
   ],
   "scripts": {
-    "dev": "tauri dev",
-    "dev:next": "next dev --webpack",
+    "dev": "tauri dev --config src-tauri/tauri.dev.conf.json",
+    "dev:next": "next dev --webpack -H localhost",
     "build": "next build --webpack",
     "start": "next start --webpack",
     "lint": "eslint src --max-warnings 0",
