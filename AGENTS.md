@@ -1,6 +1,6 @@
 # Vee
 
-Biblioteca e diário pessoal de mídia e jogos: app desktop local, offline e com visual retrô CRT. Estado: pré-alfa, só leitura na interface (ver `docs/ROADMAP.md`).
+Biblioteca e diário pessoal de mídia e jogos: app desktop local, offline e com visual retrô CRT. Estado: pré-alfa, ainda sem criar nem editar itens pela interface (ver `docs/ROADMAP.md`).
 
 Stack: Tauri 2 + Next 16 (export estático) + React 19, TypeScript strict, Tailwind 4, Zustand, Zod, SQLite.
 
@@ -30,7 +30,7 @@ Esta versão tem mudanças incompatíveis com o que você conhece. Leia o guia e
 
 ```bash
 npm run dev       # app desktop (Tauri + Next)
-npm run dev:next  # só o front, sem SQLite
+npm run dev:next  # só o front; sem SQLite, para na tela de boas-vindas
 npm run check     # lint, formato, tipos, testes e build
 npm run format    # Prettier
 cargo fmt --check && cargo clippy --all-targets -- -D warnings  # em src-tauri, depois do build do front

@@ -6,7 +6,7 @@ user-invocable: true
 
 Read the `readme.md` file within this skill, and explore the other available files (`styles.css` + `tokens/` for the visual foundations, `components/` for the React primitives, `ui_kits/vee-app/` for full-screen recreations).
 
-**In this repository the production code wins.** The tokens in use are in `src/core/assets/styles` and `docs/DESIGN.md` maps each prototype screen to its component. Reuse `src/shared/components` before porting a `.jsx`: the prototype uses inline styles and other token names, so translate them to the Tailwind utilities. To see the prototype, serve this folder over HTTP and open `ui_kits/vee-app/index.html`.
+**In this repository the production code wins.** The tokens in use are in `src/core/assets/styles` and `docs/DESIGN.md` maps each prototype screen to its component. Reuse `src/shared/components` before porting a `.jsx`: the prototype uses inline styles and other token names, so translate them to the Tailwind utilities. **Fonts differ too:** the app has only Geist Mono and VT323, and `font-pixel` there means VT323 (see `docs/DESIGN.md`). To see the prototype, serve this folder over HTTP and open `ui_kits/vee-app/index.html`.
 
 If creating visual artifacts (slides, mocks, throwaway prototypes, etc), copy assets out and create static HTML files for the user to view. If working on production code, you can copy assets and read the rules here to become an expert in designing with this brand.
 

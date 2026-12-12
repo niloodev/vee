@@ -14,7 +14,7 @@ NATIVO     src-tauri      janela, migrations do SQLite, permissões
 
 - As dependências só descem. `shared` não importa nenhuma outra camada.
 - Exceção única: `src/core/providers` compõe providers dos módulos (`GlobalProviders`).
-- Garantido por `no-restricted-imports` em `eslint.config.mjs`.
+- O ESLint (`no-restricted-imports`) garante as camadas e impede módulo de importar `core/services`. Ele não vê `import()` dinâmico, nem import entre módulos, nem módulo que chama função de model: isso é da revisão.
 
 ## Camada de dados
 
@@ -26,7 +26,7 @@ NATIVO     src-tauri      janela, migrations do SQLite, permissões
 | Controller | `core/controllers/<x>/<x>.ts` | Valida com o schema, chama o model, traduz exceção e devolve o envelope |
 | Erros | `core/controllers/<x>/<x>.errors.ts` | Catálogo de mensagens, referenciado por nome |
 | Conexão | `core/services/database` | Conexão única e preguiçosa com `sqlite:vee.db` |
-| Caso de uso | `modules/<x>/services` | Chama controllers e atualiza a store. Nunca chama o model |
+| Caso de uso | `modules/<x>/services` | Chama controllers e atualiza a store. Do model, só schema e tipos |
 
 Envelope: `{ message, payload } | { error }` (`ControllerResult`). **O controller não lança exceção**: quem chama precisa testar `"error" in result`.
 
@@ -66,7 +66,7 @@ Cada módulo de biblioteca exporta um `ModuleDescriptor` (`id`, `label`, `icon`,
 | `media` / `games` | Página e montagem do dashboard (`dashboard/`, funções puras de `IItem[]` para view model) |
 | `account` | Perfil, boas-vindas, modal de configurações |
 
-Módulo novo: pasta, descriptor, slice (se precisar), registro no `shell.config.tsx` e uma linha aqui.
+Módulo novo: pasta, descriptor, registro no `shell/shell.config.tsx`, slice (se precisar) em `shell/store/appSlice/appSlice.ts` e `appSlice.types.ts`, e uma linha aqui.
 
 ## Estado
 
@@ -86,5 +86,6 @@ Ordem de abertura: `GlobalProviders` (store > conta > tema > itens) > `BootGate`
 
 ## Alvo (dívida conhecida)
 
-- **Ciclo entre módulos:** `shell` importa `media`, `games` e `account` (registro e slices), e os três importam `useApp` do `shell`. Alvo: store e acessor em um ponto neutro, com o `shell` só consumindo. Não aumente o ciclo: import novo entre módulos, só o de `useApp`.
+- **Ciclo entre módulos:** `shell` importa `media`, `games` e `account` (registro e slices), e os três importam `useApp` do `shell`. Alvo: store e acessor em um ponto neutro, com o `shell` só consumindo. Não aumente o ciclo: um módulo só importa `useApp` e `AppStore` do `shell`, e só o `shell` importa outros módulos, para registrá-los.
+- **Controllers fora dos services:** `AccountModal.hook`, `AccountProvider.hook` e `ItemsProvider.hook` chamam controllers direto. Código novo usa um service do módulo.
 - `applyAccent` está duplicado (`AccountModal.hook` e `ThemeProvider.hook`), assim como `initialsOf` e `avgRating` nos dois dashboards.

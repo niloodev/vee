@@ -30,7 +30,7 @@
 - Node 26 (see [`.nvmrc`](./.nvmrc)), plus the [Rust toolchain](https://www.rust-lang.org/tools/install) (Tauri's prerequisites). On Windows you also need WebView2 (preinstalled on Windows 11).
 - Run (`npm install`) to install the packages.
 - Use (`npm run dev`) to launch the desktop app in development (Tauri and Next.js together).
-- Prefer the browser? (`npm run dev:next`) runs just the Next.js frontend on port 3000 (no database, so the library stays empty).
+- Prefer the browser? (`npm run dev:next`) runs just the Next.js frontend on port 3000 (no database, so it stops at the welcome screen).
 - Run (`npm run check`) before every commit: lint, format, types, tests and build.
 
 ## Production

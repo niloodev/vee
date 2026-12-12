@@ -8,7 +8,7 @@ Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a ant
 | 2 | 2026-06-16 | SQLite local pelo plugin do Tauri, sem servidor | Local e offline por princípio |
 | 3 | 2026-06-16 | Zod como fonte da verdade, com MVC e envelope uniforme | Um lugar só para validação e tipos |
 | 4 | 2026-06-29 | Uma tabela `items` para os dois domínios | Busca e exportação simples; colunas do outro domínio ficam nulas |
-| 5 | 2026-12-11 | Harness tamanho M do `bootstrap-architecture-atomic`, sem o Stop gate | Produto com usuários e um app só; o `/close-stage` já garante a revisão |
+| 5 | 2026-12-11 | Harness tamanho M do `bootstrap-architecture-atomic`, sem o Stop gate | Produto para usuários finais e um app só; o `/close-stage` já garante a revisão |
 | 6 | 2026-12-11 | Uma branch por etapa e PR para a `main`, com merge do dono | CI e revisão antes de entrar na `main` |
 | 7 | 2026-12-11 | Interface em inglês, sem i18n | Combina com o design de terminal; antes misturava dois idiomas |
 | 8 | 2026-12-11 | Docs, agentes e respostas em pt-BR; código, commits e README em inglês | Mesmo padrão dos outros projetos |

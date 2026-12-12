@@ -14,7 +14,7 @@ Saída em `src-tauri/target/release/bundle/` (`.msi` e `-setup.exe`). Sem assina
 
 ## Versão
 
-O mesmo número em três lugares: `package.json`, `src-tauri/tauri.conf.json` e `src-tauri/Cargo.toml`. Junto, mova o `[Unreleased]` do `CHANGELOG.md` para a versão.
+O mesmo número em `package.json`, `src-tauri/tauri.conf.json` e `src-tauri/Cargo.toml`. Depois rode `npm install` e `cargo check` para atualizar `package-lock.json` e `Cargo.lock`: o CI usa `--locked` e falha se ficarem para trás. Junto, mova o `[Unreleased]` do `CHANGELOG.md` para a versão.
 
 ## Dados do usuário
 
