@@ -29,8 +29,8 @@ export function ThemeTab({ draft, setAccent }: ThemeTabProps) {
       />
 
       <p className="text-[11.5px] leading-relaxed text-text-dim">
-        Accents apply instantly across the whole app and persist on this machine.
-        Switch domains in the sidebar to preview each one live.
+        Accents apply instantly across the whole app and persist on this
+        machine. Switch domains in the sidebar to preview each one live.
       </p>
     </div>
   );

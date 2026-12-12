@@ -11,8 +11,18 @@ export const gamesNav: ModuleNavSection[] = [
   {
     label: "Types",
     items: [
-      { id: "native", label: "Native", icon: "monitor", accentColor: "var(--vee-games)" },
-      { id: "emulated", label: "Emulated", icon: "cpu", accentColor: "var(--vee-amber)" },
+      {
+        id: "native",
+        label: "Native",
+        icon: "monitor",
+        accentColor: "var(--vee-games)",
+      },
+      {
+        id: "emulated",
+        label: "Emulated",
+        icon: "cpu",
+        accentColor: "var(--vee-amber)",
+      },
     ],
   },
 ];

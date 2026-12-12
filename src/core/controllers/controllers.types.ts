@@ -8,5 +8,4 @@ export interface BaseError<T extends string> {
 }
 
 export type ControllerResult<T, E extends string> =
-  | BaseResponse<T>
-  | BaseError<E>;
+  BaseResponse<T> | BaseError<E>;

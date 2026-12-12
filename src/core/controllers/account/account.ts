@@ -18,7 +18,9 @@ export const getAccount: IAccountController["getAccount"] = async () => {
   }
 };
 
-export const saveAccount: IAccountController["saveAccount"] = async (account) => {
+export const saveAccount: IAccountController["saveAccount"] = async (
+  account,
+) => {
   const parsed = accountSchema.safeParse(account);
   if (!parsed.success) return { error: accountErrors.accountNotValid };
   try {

@@ -34,7 +34,8 @@ export const itemsSeed: IItem[] = [
     year: 2022,
     subtitle: "S1 · E4",
     genres: ["Sci-Fi", "Thriller"],
-    synopsis: "Office workers surgically divide their work and personal memories.",
+    synopsis:
+      "Office workers surgically divide their work and personal memories.",
     notes: "",
     cover: "",
   },
@@ -52,7 +53,8 @@ export const itemsSeed: IItem[] = [
     year: 2017,
     subtitle: "2h 44m",
     genres: ["Sci-Fi"],
-    synopsis: "A young blade runner uncovers a secret that could plunge society into chaos.",
+    synopsis:
+      "A young blade runner uncovers a secret that could plunge society into chaos.",
     notes: "Denis Villeneuve at his best.",
     cover: "",
   },
@@ -70,7 +72,8 @@ export const itemsSeed: IItem[] = [
     year: 2021,
     subtitle: "Queued",
     genres: ["Sci-Fi"],
-    synopsis: "A band of exiles races to save humanity across a crumbling galactic empire.",
+    synopsis:
+      "A band of exiles races to save humanity across a crumbling galactic empire.",
     notes: "",
     cover: "",
   },
@@ -173,7 +176,8 @@ export const itemsSeed: IItem[] = [
     installDir: "",
     launcher: "",
     icon: "",
-    description: "A monster hunter searches a war-torn world for his adopted daughter.",
+    description:
+      "A monster hunter searches a war-torn world for his adopted daughter.",
     notes: "",
     cover: "",
   },

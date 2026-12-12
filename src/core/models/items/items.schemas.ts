@@ -8,7 +8,12 @@ export const MEDIA_STATUSES = [
   "archived",
 ] as const;
 export const GAME_STATUSES = ["installed", "archived"] as const;
-export const MEDIA_TYPES = ["Series", "Film", "Podcast", "Video series"] as const;
+export const MEDIA_TYPES = [
+  "Series",
+  "Film",
+  "Podcast",
+  "Video series",
+] as const;
 export const GAME_TYPES = ["Native", "Emulated"] as const;
 export const MEDIA_UNITS = ["eps", "videos", "min"] as const;
 

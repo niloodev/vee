@@ -1,2 +1,5 @@
 export * from "./SegmentedControl";
-export type { SegmentedItem, SegmentedControlProps } from "./SegmentedControl.types";
+export type {
+  SegmentedItem,
+  SegmentedControlProps,
+} from "./SegmentedControl.types";

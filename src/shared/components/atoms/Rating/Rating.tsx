@@ -32,7 +32,11 @@ export function Rating({
           }
 
           return (
-            <span key={index} className="leading-none" style={{ fontSize: size, color }}>
+            <span
+              key={index}
+              className="leading-none"
+              style={{ fontSize: size, color }}
+            >
               {glyph}
             </span>
           );

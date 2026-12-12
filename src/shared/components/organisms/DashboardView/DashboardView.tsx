@@ -22,7 +22,10 @@ export function DashboardView({
           <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-accent">
             <span
               className="h-1.5 w-1.5"
-              style={{ background: "var(--vee-accent)", boxShadow: "0 0 8px var(--vee-accent-glow)" }}
+              style={{
+                background: "var(--vee-accent)",
+                boxShadow: "0 0 8px var(--vee-accent-glow)",
+              }}
             />
             {eyebrow}
           </div>
@@ -36,7 +39,9 @@ export function DashboardView({
           <StatsRow stats={stats} />
         </div>
 
-        {featured && featured.items.length > 0 && <FeaturedRow featured={featured} />}
+        {featured && featured.items.length > 0 && (
+          <FeaturedRow featured={featured} />
+        )}
 
         <SectionHead icon="grid" title={gridTitle} count={cards.length} />
 

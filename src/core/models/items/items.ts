@@ -24,7 +24,9 @@ const getItem: IItemModels["getItem"] = async (id) => {
 
 const createItem: IItemModels["createItem"] = async (item) => {
   const database = await getDatabase();
-  const placeholders = ITEM_COLUMNS.map((_, index) => `$${index + 1}`).join(", ");
+  const placeholders = ITEM_COLUMNS.map((_, index) => `$${index + 1}`).join(
+    ", ",
+  );
   const result = await database.execute(
     `INSERT INTO items (${ITEM_COLUMNS.join(", ")}) VALUES (${placeholders})`,
     toRowValues(item),

@@ -97,7 +97,11 @@ export function useAccountModal() {
 
   const exportLibrary = useCallback(() => {
     const payload = JSON.stringify(
-      { exportedAt: new Date().toISOString(), account: draft, items: items.data },
+      {
+        exportedAt: new Date().toISOString(),
+        account: draft,
+        items: items.data,
+      },
       null,
       2,
     );

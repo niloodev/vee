@@ -11,7 +11,9 @@ export function McpTab({ draft, onToggle, onRegen, onCopy }: McpTabProps) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-3 rounded-md border border-border-default bg-surface-raised p-4">
-        <span className={`flex ${draft.mcpEnabled ? "text-accent" : "text-text-dim"}`}>
+        <span
+          className={`flex ${draft.mcpEnabled ? "text-accent" : "text-text-dim"}`}
+        >
           <Icon name="terminal" size={21} />
         </span>
         <div className="flex-1">
@@ -20,13 +22,21 @@ export function McpTab({ draft, onToggle, onRegen, onCopy }: McpTabProps) {
             Expose your library as MCP tools for local clients.
           </div>
         </div>
-        <Switch checked={draft.mcpEnabled} onChange={onToggle} label="Enable MCP server" />
+        <Switch
+          checked={draft.mcpEnabled}
+          onChange={onToggle}
+          label="Enable MCP server"
+        />
       </div>
 
       {draft.mcpEnabled ? (
         <div className="flex flex-col gap-4">
           <SectionLabel>Connection</SectionLabel>
-          <CopyField label="Server endpoint" value={MCP_ENDPOINT} onCopy={onCopy} />
+          <CopyField
+            label="Server endpoint"
+            value={MCP_ENDPOINT}
+            onCopy={onCopy}
+          />
           <div className="flex flex-col gap-1.5">
             <span className="text-[10px] uppercase tracking-[0.14em] text-text-faint">
               Access key · required

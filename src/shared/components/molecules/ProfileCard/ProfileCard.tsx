@@ -26,9 +26,13 @@ export function ProfileCard({
           />
           <div className="absolute inset-x-3 bottom-[calc(100%-4px)] z-40 overflow-hidden rounded-md border border-border-strong bg-surface-raised shadow-[0_16px_48px_rgba(0,0,0,0.6)]">
             <div className="border-b border-border-default px-3 py-2.5">
-              <div className="truncate text-[12px] text-text-strong">{name}</div>
+              <div className="truncate text-[12px] text-text-strong">
+                {name}
+              </div>
               {username && (
-                <div className="truncate text-[10.5px] text-accent">@{username}</div>
+                <div className="truncate text-[10.5px] text-accent">
+                  @{username}
+                </div>
               )}
             </div>
             <button

@@ -13,7 +13,11 @@ import {
 } from "./BootScreen.constants";
 import type { BootScreenProps } from "./BootScreen.types";
 
-export function useBootScreen({ ready = true, onExit, onDone }: BootScreenProps) {
+export function useBootScreen({
+  ready = true,
+  onExit,
+  onDone,
+}: BootScreenProps) {
   const prefersReducedMotion = useMemo(
     () =>
       typeof window !== "undefined" &&
@@ -21,7 +25,9 @@ export function useBootScreen({ ready = true, onExit, onDone }: BootScreenProps)
     [],
   );
 
-  const [shown, setShown] = useState(prefersReducedMotion ? BOOT_LINES.length : 0);
+  const [shown, setShown] = useState(
+    prefersReducedMotion ? BOOT_LINES.length : 0,
+  );
   const [animationDone, setAnimationDone] = useState(false);
 
   const exiting = animationDone && ready;
@@ -30,17 +36,23 @@ export function useBootScreen({ ready = true, onExit, onDone }: BootScreenProps)
     const timers: ReturnType<typeof setTimeout>[] = [];
 
     if (prefersReducedMotion) {
-      timers.push(setTimeout(() => setAnimationDone(true), BOOT_REDUCED_HOLD_MS));
+      timers.push(
+        setTimeout(() => setAnimationDone(true), BOOT_REDUCED_HOLD_MS),
+      );
       return () => timers.forEach(clearTimeout);
     }
 
     BOOT_LINES.forEach((_, index) => {
       timers.push(
-        setTimeout(() => setShown(index + 1), BOOT_START_DELAY_MS + index * BOOT_STEP_MS),
+        setTimeout(
+          () => setShown(index + 1),
+          BOOT_START_DELAY_MS + index * BOOT_STEP_MS,
+        ),
       );
     });
 
-    const doneAt = BOOT_START_DELAY_MS + BOOT_LINES.length * BOOT_STEP_MS + BOOT_HOLD_MS;
+    const doneAt =
+      BOOT_START_DELAY_MS + BOOT_LINES.length * BOOT_STEP_MS + BOOT_HOLD_MS;
     timers.push(setTimeout(() => setAnimationDone(true), doneAt));
 
     return () => timers.forEach(clearTimeout);
@@ -63,7 +75,9 @@ export function useBootScreen({ ready = true, onExit, onDone }: BootScreenProps)
   const phase = current?.domain ?? "media";
   const waiting = animationDone && !ready;
   const complete = revealed >= BOOT_LINES.length && ready;
-  const pct = complete ? 100 : Math.min(Math.round((revealed / BOOT_LINES.length) * 100), 99);
+  const pct = complete
+    ? 100
+    : Math.min(Math.round((revealed / BOOT_LINES.length) * 100), 99);
   const caption = complete
     ? "Ready"
     : waiting

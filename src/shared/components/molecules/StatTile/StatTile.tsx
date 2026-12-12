@@ -2,7 +2,14 @@ import { Icon } from "@/shared/components/atoms";
 
 import type { StatTileProps } from "./StatTile.types";
 
-export function StatTile({ icon, label, value, unit, accent, bars }: StatTileProps) {
+export function StatTile({
+  icon,
+  label,
+  value,
+  unit,
+  accent,
+  bars,
+}: StatTileProps) {
   const max = Math.max(...bars, 1);
 
   return (
@@ -16,7 +23,11 @@ export function StatTile({ icon, label, value, unit, accent, bars }: StatTilePro
       <div className="flex items-end justify-between gap-2.5">
         <div className="shrink-0 whitespace-nowrap font-pixel text-[40px] leading-[0.8] text-text-strong">
           {value}
-          {unit && <span className="ml-[3px] font-mono text-[13px] text-text-dim">{unit}</span>}
+          {unit && (
+            <span className="ml-[3px] font-mono text-[13px] text-text-dim">
+              {unit}
+            </span>
+          )}
         </div>
         <div className="flex h-[26px] shrink-0 items-end gap-[3px]">
           {bars.map((bar, index) => (

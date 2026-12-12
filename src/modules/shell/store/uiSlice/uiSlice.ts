@@ -4,7 +4,9 @@ import type { AppStore } from "@/modules/shell/store/appSlice";
 
 import type { UiSlice } from "./uiSlice.types";
 
-export const createUiSlice: StateCreator<AppStore, [], [], UiSlice> = (set) => ({
+export const createUiSlice: StateCreator<AppStore, [], [], UiSlice> = (
+  set,
+) => ({
   ui: {
     accountModalOpen: false,
     replayWelcome: false,
