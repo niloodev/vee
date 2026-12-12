@@ -12,6 +12,7 @@ const forbidLayers = (layers, message) => ({
           group: layers.flatMap((layer) => [
             `@/${layer}`,
             `@/${layer}/**`,
+            `**/../${layer}`,
             `**/../${layer}/**`,
           ]),
           message,
@@ -39,6 +40,13 @@ const eslintConfig = defineConfig([
     ),
   },
   {
+    files: ["src/core/providers/**/*.{ts,tsx}"],
+    rules: forbidLayers(
+      ["app"],
+      "core/providers can only compose modules. See docs/ARCH.md.",
+    ),
+  },
+  {
     files: ["src/shared/**/*.{ts,tsx}"],
     rules: forbidLayers(
       ["core", "modules", "app"],
@@ -48,8 +56,8 @@ const eslintConfig = defineConfig([
   {
     files: ["src/modules/**/*.{ts,tsx}"],
     rules: forbidLayers(
-      ["app"],
-      "modules cannot depend on app. See docs/ARCH.md.",
+      ["app", "core/services"],
+      "modules cannot depend on app nor skip the controllers. See docs/ARCH.md.",
     ),
   },
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
