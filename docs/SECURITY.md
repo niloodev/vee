@@ -1,6 +1,6 @@
 # Segurança
 
-App local de um usuário. As entradas não confiáveis são o JSON importado, as imagens e, no futuro, o servidor MCP e o launcher.
+App local de um usuário. As entradas não confiáveis são o JSON importado (inclusive o launcher dentro dele), as imagens e, no futuro, o servidor MCP.
 
 ## Controles
 
@@ -13,6 +13,7 @@ App local de um usuário. As entradas não confiáveis são o JSON importado, as
 | Servidor de desenvolvimento | Só em `localhost` | `package.json` |
 | Imagens de item | Só `data:` PNG, JPEG, WebP ou GIF, até 3 MB; URL externa e SVG são recusados | `imageSchema` em `items.schemas.ts` |
 | Importação | Até 200 MB, cada item validado pelo schema, prévia antes de gravar e backup antes de mudar | `library/services/transfer` |
+| Abrir jogos | Sem shell, argumentos separados; só `.exe` em letra de unidade ou `steam://run`, `rungameid` e `launch` com número. Launcher de fora pede confirmação | `src-tauri/src/launcher.rs`, `launchRules.ts` |
 | Segredos | Nenhum no repositório; `.env*` fora do git | `.gitignore` |
 
 ## Pontos abertos

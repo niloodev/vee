@@ -12,6 +12,8 @@ export interface AccountRow {
   gamesColor: string;
   mcpEnabled: number;
   mcpKey: string;
+  emulator: string;
+  emulatorArgs: string;
 }
 
 export interface IAccountModels {

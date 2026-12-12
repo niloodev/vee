@@ -7,7 +7,13 @@ import { useApp } from "@/modules/shell/store/appSlice";
 
 import { ACCOUNT_TABS } from "./AccountModal.constants";
 import { useAccountModal } from "./AccountModal.hook";
-import { DataTab, McpTab, ProfileTab, ThemeTab } from "./subcomponents";
+import {
+  DataTab,
+  GamesTab,
+  McpTab,
+  ProfileTab,
+  ThemeTab,
+} from "./subcomponents";
 
 function AccountModalContent() {
   const { items } = useApp();
@@ -92,6 +98,7 @@ function AccountModalContent() {
             {tab === "profile" && (
               <ProfileTab draft={draft} setField={setField} />
             )}
+            {tab === "games" && <GamesTab draft={draft} setField={setField} />}
             {tab === "theme" && (
               <ThemeTab draft={draft} setAccent={setAccent} />
             )}

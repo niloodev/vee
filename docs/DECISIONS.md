@@ -36,3 +36,6 @@ Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a ant
 | 30 | 2026-12-12 | A exportação leva itens e histórico, sem o perfil | O perfil carrega chaves, e refazê-lo leva segundos |
 | 31 | 2026-12-12 | Backup com `VACUUM INTO` antes de importar ou limpar, e cópia dos arquivos antes de aplicar um schema novo; ficam os 3 últimos | `VACUUM INTO` dá uma cópia consistente com o banco aberto. Antes das migrations ainda não há conexão, e copiar basta |
 | 32 | 2026-12-12 | Na importação, o item do arquivo substitui o da biblioteca com o mesmo `uid` | É o que se espera ao restaurar uma exportação; o backup cobre o engano |
+| 33 | 2026-12-12 | Jogo abre por comando próprio em Rust, sem shell: só `.exe` em disco local ou `steam://` com número | Cobre os dois tipos de jogo com a menor superfície; rede, `.bat` e atalhos ficam de fora |
+| 34 | 2026-12-12 | O primeiro lançamento de um launcher que não foi escolhido no formulário pede confirmação com o comando à vista (`launcherTrusted`) | Importar uma biblioteca não pode virar executar um programa |
+| 35 | 2026-12-12 | `rust-version` 1.96, a mesma do CI | A 1.77 fazia o cargo travar versões antigas do Tauri |

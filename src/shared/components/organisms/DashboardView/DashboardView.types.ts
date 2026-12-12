@@ -10,5 +10,6 @@ export interface DashboardViewProps {
   stats?: StatDef[];
   featured?: DashboardFeatured;
   onOpen: (id: number) => void;
+  onAction: (id: number) => void;
   children: ReactNode;
 }

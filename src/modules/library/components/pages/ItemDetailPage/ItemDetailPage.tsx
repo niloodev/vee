@@ -11,11 +11,12 @@ import {
   DetailPoster,
   DetailToolbar,
   InlineNotes,
+  LaunchPanel,
   ProgressPanel,
 } from "./subcomponents";
 
 export function ItemDetailPage(props: ItemDetailPageProps) {
-  const { config, item } = props;
+  const { config, item, onLaunch } = props;
   const {
     error,
     isDeleting,
@@ -93,6 +94,9 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
                 onStepMinutes={trackMinutes}
                 onFinish={finish}
               />
+            )}
+            {item.domain === "games" && (
+              <LaunchPanel game={item} onLaunch={() => onLaunch(item)} />
             )}
             <DetailPanel item={item} onPatch={patch} onStatus={changeStatus} />
             <InlineNotes

@@ -2,9 +2,9 @@
 
 import { useApp } from "@/modules/shell/store/appSlice";
 
-import type { LibraryPageProps } from "../LibraryPage/LibraryPage.types";
+import type { LibraryScreenProps } from "./LibraryScreen.types";
 
-export function useLibraryScreen({ config }: LibraryPageProps) {
+export function useLibraryScreen({ config }: LibraryScreenProps) {
   const { items, library, closeEditor } = useApp();
 
   const find = (id: number | null) =>

@@ -3,9 +3,11 @@ import { GAME_TYPE_OPTIONS } from "@/modules/games/games.constants";
 import type { LibraryDashboard } from "@/modules/library/library.types";
 import {
   averageRating,
+  formatLastPlayed,
   initialsOf,
   isGame,
 } from "@/modules/library/library.utils";
+import { canLaunch } from "@/modules/library/rules";
 import type {
   CardModel,
   FeaturedModel,
@@ -16,6 +18,8 @@ import type {
 const chipOf = (item: IGameItem): TypeChip =>
   GAME_TYPE_OPTIONS.find((option) => option.value === item.gameType) ??
   GAME_TYPE_OPTIONS[0];
+
+const playedAt = (item: IGameItem) => Date.parse(item.lastPlayed) || 0;
 
 const subtitleOf = (item: IGameItem) =>
   [item.gameType, item.platform, item.year]
@@ -65,8 +69,8 @@ export const toGameCard = (item: IGameItem): CardModel => ({
   rating: item.rating,
   subtitle: subtitleOf(item),
   meta: metaOf(item),
-  iconChip: { initials: initialsOf(item.title) },
-  ready: item.status === "installed" && Boolean(item.launcher),
+  iconChip: { src: item.icon || undefined, initials: initialsOf(item.title) },
+  ready: canLaunch(item),
 });
 
 const toFeatured = (item: IGameItem): FeaturedModel => ({
@@ -77,24 +81,26 @@ const toFeatured = (item: IGameItem): FeaturedModel => ({
   accent: chipOf(item).color,
   eyebrowLabel: item.gameType,
   caption: item.platform || undefined,
-  iconChip: { initials: initialsOf(item.title) },
+  iconChip: { src: item.icon || undefined, initials: initialsOf(item.title) },
   meta: {
     genres: item.genres.slice(0, 2).join(" · ") || item.platform || undefined,
-    lastPlayed: item.lastPlayed || undefined,
+    lastPlayed: item.lastPlayed ? formatLastPlayed(item.lastPlayed) : undefined,
   },
-  actionLabel: "Launch",
-  actionIcon: "play",
+  actionLabel: canLaunch(item) ? "Launch" : "Open",
+  actionIcon: canLaunch(item) ? "play" : "chevronRight",
 });
 
 export const buildGamesDashboard = (items: IItem[]): LibraryDashboard => {
   const games = items.filter(isGame);
-  const installed = games.filter((item) => item.status === "installed");
+  const installed = games
+    .filter((item) => item.status === "installed")
+    .sort((a, b) => playedAt(b) - playedAt(a));
 
   return {
     stats: computeStats(games),
     featured: installed.length
       ? {
-          title: "Ready to play",
+          title: "Jump back in",
           icon: "zap",
           items: installed.map(toFeatured),
         }

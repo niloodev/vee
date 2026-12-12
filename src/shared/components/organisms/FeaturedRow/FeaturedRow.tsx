@@ -2,7 +2,7 @@ import { FeaturedCard, SectionHead } from "@/shared/components/molecules";
 
 import type { FeaturedRowProps } from "./FeaturedRow.types";
 
-export function FeaturedRow({ featured, onOpen }: FeaturedRowProps) {
+export function FeaturedRow({ featured, onOpen, onAction }: FeaturedRowProps) {
   return (
     <section className="mb-[34px]">
       <SectionHead
@@ -16,6 +16,7 @@ export function FeaturedRow({ featured, onOpen }: FeaturedRowProps) {
             key={item.id}
             model={item}
             onOpen={() => onOpen(item.id)}
+            onAction={() => onAction(item.id)}
           />
         ))}
       </div>

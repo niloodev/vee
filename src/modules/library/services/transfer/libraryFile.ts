@@ -2,7 +2,7 @@ import type { IItem } from "@/core/models/items";
 import { itemSchema } from "@/core/models/items";
 import type { IProgressEntry } from "@/core/models/progress";
 import { progressEntrySchema } from "@/core/models/progress";
-import { normalizeItem } from "@/modules/library/rules";
+import { normalizeItem, trustAfterImport } from "@/modules/library/rules";
 
 import type { ImportPlan, LibraryFileResult } from "./transfer.types";
 
@@ -85,8 +85,15 @@ export const planImport = (
     const stored = item.uid
       ? byUid.get(item.uid)
       : byKey.get(describeKey(item));
+    const trusted =
+      item.domain === "games"
+        ? trustAfterImport(
+            item,
+            stored?.domain === "games" ? stored : undefined,
+          )
+        : item;
     planned.set(stored?.uid ?? item.uid ?? describeKey(item), {
-      ...item,
+      ...trusted,
       id: stored?.id,
       uid: stored?.uid ?? item.uid,
       createdAt: item.createdAt ?? stored?.createdAt,

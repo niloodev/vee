@@ -11,6 +11,7 @@ export function DashboardView({
   stats,
   featured,
   onOpen,
+  onAction,
   children,
 }: DashboardViewProps) {
   return (
@@ -41,7 +42,11 @@ export function DashboardView({
         )}
 
         {featured && featured.items.length > 0 && (
-          <FeaturedRow featured={featured} onOpen={onOpen} />
+          <FeaturedRow
+            featured={featured}
+            onOpen={onOpen}
+            onAction={onAction}
+          />
         )}
 
         {children}

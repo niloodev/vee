@@ -20,6 +20,8 @@ const account: IAccount = {
   gamesColor: "",
   mcpEnabled: false,
   mcpKey: "",
+  emulator: "",
+  emulatorArgs: "",
 };
 const failure = new Error("database is locked");
 

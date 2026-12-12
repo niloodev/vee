@@ -9,7 +9,7 @@ ENTRADA    src/app        rotas do App Router, finas: só compõem páginas e ga
 FEATURES   src/modules    shell, library, media, games, account
 DOMÍNIO    src/core       controllers > models > services, providers, tokens CSS
 FOLHA      src/shared     componentes e tipos genéricos, sem conhecer o domínio
-NATIVO     src-tauri      janela, migrations do SQLite, backups, permissões
+NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, permissões
 ```
 
 - As dependências só descem. `shared` não importa nenhuma outra camada.
@@ -25,7 +25,7 @@ NATIVO     src-tauri      janela, migrations do SQLite, backups, permissões
 | Conversão | `core/models/<x>/<x>.utils.ts` | Linha do SQLite <> item do domínio |
 | Controller | `core/controllers/<x>/<x>.ts` | Valida com o schema, chama o model, traduz exceção e devolve o envelope |
 | Erros | `core/controllers/<x>/<x>.errors.ts` | Catálogo de mensagens, referenciado por nome |
-| Nativo | `core/models/backup` | Comando do Rust (`invoke`) também só se chama de um model |
+| Nativo | `core/models/backup`, `launcher` | Comando do Rust (`invoke`) também só se chama de um model |
 | Conexão | `core/services/database` | Conexão única e preguiçosa com `sqlite:vee.db` |
 | Caso de uso | `modules/<x>/services` | Chama controllers e atualiza a store. Do model, só schema e tipos |
 
@@ -64,7 +64,7 @@ Cada módulo de biblioteca exporta um `LibraryModule` (`id`, `label`, `icon`, `d
 | Módulo | Papel |
 |---|---|
 | `shell` | Janela, boot, navegação, providers de itens e tema, store do app |
-| `library` | Telas da biblioteca e do item, iguais nos dois domínios. `browse/`: busca, filtros e páginas; `rules/`: regras do item e do progresso; `services/`: gravações, uma por vez e em ordem |
+| `library` | Telas da biblioteca e do item, iguais nos dois domínios. `browse/`: busca, filtros e páginas; `rules/`: regras do item, do progresso e de abrir jogos; `services/`: gravações, uma por vez e em ordem |
 | `media` / `games` | `<x>.library.ts`: abas, tipos e textos do domínio; `dashboard/`: funções puras de `IItem[]` para view model |
 | `account` | Perfil, boas-vindas, modal de configurações |
 

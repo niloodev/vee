@@ -30,6 +30,8 @@ const account: IAccount = {
   gamesColor: "#a06bff",
   mcpEnabled: true,
   mcpKey: "vee_sk_saved",
+  emulator: "",
+  emulatorArgs: "",
 };
 
 function LoadedGate({ run }: { run: (app: AppStore) => void }) {

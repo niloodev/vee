@@ -7,6 +7,7 @@ import { changeStatus, createBlankItem } from "@/modules/library/rules";
 import { addItem, changeItem } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
 
+import { LAUNCH_FIELDS } from "./ItemEditor.constants";
 import type { ItemEditorProps } from "./ItemEditor.types";
 
 export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
@@ -21,7 +22,13 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
     setDraft((current) =>
       update.status
         ? changeStatus(current, update.status)
-        : ({ ...current, ...update } as IItem),
+        : ({
+            ...current,
+            ...update,
+            ...(LAUNCH_FIELDS.some((field) => field in update) && {
+              launcherTrusted: true,
+            }),
+          } as IItem),
     );
 
   const save = async () => {

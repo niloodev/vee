@@ -8,4 +8,6 @@ export const toAccount = (row: AccountRow): IAccount => ({
   gamesColor: row.gamesColor,
   mcpEnabled: row.mcpEnabled === 1,
   mcpKey: row.mcpKey,
+  emulator: row.emulator,
+  emulatorArgs: row.emulatorArgs,
 });

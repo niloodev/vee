@@ -20,29 +20,20 @@ import { useApp } from "@/modules/shell/store/appSlice";
 import type { ItemDetailPageProps } from "./ItemDetailPage.types";
 
 export function useItemDetailPage({ item }: ItemDetailPageProps) {
-  const {
-    library,
-    ui,
-    upsertItem,
-    removeItem,
-    openItem,
-    openEditor,
-    setMonthMinutes,
-  } = useApp();
+  const { upsertItem, removeItem, openItem, openEditor, setMonthMinutes } =
+    useApp();
   const [error, setError] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
-  const isCovered =
-    library.editor !== null || ui.accountModalOpen || isDeleting;
 
   useEffect(() => {
-    if (isCovered) return;
     const onKey = (event: KeyboardEvent) => {
       const typing = event.target instanceof HTMLTextAreaElement;
-      if (event.key === "Escape" && !typing) openItem(null);
+      const covered = document.querySelector("[role=dialog]") !== null;
+      if (event.key === "Escape" && !typing && !covered) openItem(null);
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [isCovered, openItem]);
+  }, [openItem]);
 
   const save = async (next: IItem) => {
     setError(null);

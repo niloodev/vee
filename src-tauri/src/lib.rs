@@ -1,4 +1,5 @@
 mod backup;
+mod launcher;
 
 use tauri_plugin_sql::{Migration, MigrationKind};
 
@@ -75,11 +76,18 @@ pub fn run() {
             sql: include_str!("../migrations/0005_create_progress_log.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 6,
+            description: "add_launch_options",
+            sql: include_str!("../migrations/0006_add_launch_options.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
     let schema_version = migrations.last().map_or(0, |migration| migration.version);
 
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .plugin(
             tauri_plugin_sql::Builder::default()
                 .add_migrations("sqlite:vee.db", migrations)
@@ -88,7 +96,8 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             backup::storage_info,
             backup::new_backup,
-            backup::prune_backups
+            backup::prune_backups,
+            launcher::launch_game
         ])
         .setup(move |app| {
             let backup = backup::data_dir(app.handle()).and_then(|dir| {

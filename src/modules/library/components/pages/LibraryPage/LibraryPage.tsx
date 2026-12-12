@@ -33,6 +33,7 @@ export function LibraryPage(props: LibraryPageProps) {
     isEmpty,
     searching,
     openItem,
+    runFeatured,
     add,
     clearSearch,
     pagination,
@@ -49,6 +50,7 @@ export function LibraryPage(props: LibraryPageProps) {
         stats={stats}
         featured={featured}
         onOpen={openItem}
+        onAction={runFeatured}
       >
         {isHome && (
           <SectionHead icon="grid" title={config.gridTitle} count={total} />

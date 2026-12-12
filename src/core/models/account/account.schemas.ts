@@ -8,4 +8,6 @@ export const accountSchema = z.object({
   gamesColor: z.string().default(""),
   mcpEnabled: z.boolean().default(false),
   mcpKey: z.string().default(""),
+  emulator: z.string().trim().max(2000).default(""),
+  emulatorArgs: z.string().trim().max(2000).default(""),
 });

@@ -34,6 +34,9 @@ export interface ItemRow {
   installSize: number | null;
   installDir: string | null;
   launcher: string | null;
+  emulator: string | null;
+  launcherArgs: string | null;
+  launcherTrusted: number | null;
   icon: string | null;
   description: string | null;
   prevStatus: string | null;

@@ -12,7 +12,7 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Detalhes, criar, editar e excluir | pronto |
 | Progresso com histórico e horas do mês | pronto |
 | Exportar e importar JSON, backup do banco | pronto |
-| Abrir jogos pelo app | etapa 5 |
+| Abrir jogos pelo app | pronto |
 | Capas por upload e busca na web | upload pronto; busca na etapa 6 |
 | Servidor MCP local, leitura e escrita | etapa 7 |
 
@@ -26,7 +26,8 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Item | Qualquer título da biblioteca | `IItem`, união de `IMediaItem` e `IGameItem` |
 | Módulo | Área da sidebar ligada a um domínio | `ModuleDescriptor` |
 | Aba | Filtro dentro do módulo | `activeTabId` |
-| Launcher | Link ou caminho que abre o jogo | `launcher` |
+| Launcher | Programa ou link `steam://` de um jogo Native; a ROM, de um Emulated | `launcher` |
+| Argumentos | Linha de argumentos; `{rom}` vira o caminho da ROM | `launcherArgs` |
 | Operator | O dono da instalação | `IAccount` |
 
 ## Media
@@ -44,7 +45,9 @@ Tipos: Series, Film, Podcast, Video series. Estados: `watching`, `backlog`, `com
 
 Tipos: Native (executável) e Emulated (ROM por emulador). Estados: `installed`, `archived`.
 
-- Jogo com `launcher` e instalado aparece como "Ready".
+- Jogo com `launcher` e instalado aparece como "Ready" e pode ser aberto.
+- Emulated usa o `emulator` e os argumentos do jogo; vazios, usa os de Settings. Se os argumentos não citam `{rom}`, ela entra no fim.
+- Abrir grava `lastPlayed`. O tempo de jogo não é medido.
 
 ## Regras comuns
 

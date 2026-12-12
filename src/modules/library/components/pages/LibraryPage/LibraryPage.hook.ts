@@ -4,12 +4,17 @@ import { useMemo } from "react";
 
 import { browseItems, countFilters, genresOf } from "@/modules/library/browse";
 import { countOf } from "@/modules/library/library.utils";
+import { canLaunch } from "@/modules/library/rules";
 import { PAGE_SIZES } from "@/modules/library/store/librarySlice";
 import { useApp } from "@/modules/shell/store/appSlice";
 
 import type { LibraryPageProps } from "./LibraryPage.types";
 
-export function useLibraryPage({ config, activeTabId }: LibraryPageProps) {
+export function useLibraryPage({
+  config,
+  activeTabId,
+  onLaunch,
+}: LibraryPageProps) {
   const {
     items,
     library,
@@ -58,6 +63,11 @@ export function useLibraryPage({ config, activeTabId }: LibraryPageProps) {
     isEmpty: pool.length === 0,
     searching,
     openItem,
+    runFeatured: (id: number) => {
+      const item = pool.find((current) => current.id === id);
+      if (item?.domain === "games" && canLaunch(item)) onLaunch(item);
+      else openItem(id);
+    },
     add: () => openEditor(null),
     clearSearch: resetLibrarySearch,
     pagination: {

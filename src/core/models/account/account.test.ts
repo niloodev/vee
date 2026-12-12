@@ -1,0 +1,38 @@
+// @vitest-environment node
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { createMemoryDatabase } from "@/core/services/database/testing/memoryDatabase";
+
+import { getAccount, saveAccount } from "./account";
+import { accountSchema } from "./account.schemas";
+import type { IAccount } from "./account.types";
+
+const state = vi.hoisted(() => ({ database: {} as object }));
+
+vi.mock("@/core/services/database", () => ({
+  getDatabase: async () => state.database,
+}));
+
+const account = Object.fromEntries(
+  Object.keys(accountSchema.shape).map((key) => [key, `a ${key}`]),
+) as unknown as IAccount;
+account.mcpEnabled = true;
+
+beforeEach(() => {
+  state.database = createMemoryDatabase();
+});
+
+describe("account model on the real schema", () => {
+  it("has no account on the first run", async () => {
+    expect(await getAccount()).toBeNull();
+  });
+
+  it("stores every field and replaces the only account", async () => {
+    await saveAccount(account);
+    expect(await getAccount()).toEqual(account);
+
+    const changed = { ...account, displayName: "Other", mcpEnabled: false };
+    await saveAccount(changed);
+    expect(await getAccount()).toEqual(changed);
+  });
+});

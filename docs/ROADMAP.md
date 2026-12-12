@@ -12,7 +12,7 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 | 2 | Detalhes, criar, editar e excluir, com upload de capa | A mudança persiste ao reabrir; biblioteca vazia continua vazia | ✅ (validar) |
 | 3 | Progresso e histórico | Avançar um episódio muda "Hours this month" com o valor certo | ✅ (validar) |
 | 4 | Importar, exportar e backup | Exportar, limpar e importar devolve a mesma biblioteca; reimportar não duplica | ✅ (validar) |
-| 5 | Abrir jogos | Um jogo Native e um Emulated abrem pelo app | |
+| 5 | Abrir jogos | Um jogo Native e um Emulated abrem pelo app | ✅ (validar) |
 | 6 | Busca de capas | Encontrar e salvar capa de filme, série, podcast e jogo | |
 | 7 | Servidor MCP, leitura e escrita | Um cliente local lista, cria e atualiza; sem a chave é negado | |
 | 8 | Acabamento | Ícone próprio, 1.000 itens sem travar, acessibilidade e textos revisados | |
@@ -22,7 +22,6 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 
 | Etapa | Ponto |
 |---|---|
-| 5 | Sem shell; só `.exe` existente ou `steam://`. Emulador, ROM e argumentos por jogo. Launcher importado pede confirmação |
 | 6 | TMDB e SteamGridDB com a chave do usuário, iTunes sem chave. Rede só ao clicar em buscar, só para esses domínios |
 | 7 | Rust cuida da rede e da chave e repassa aos controllers TypeScript. Sem excluir e sem mexer em launcher, emulador ou argumentos. Chave nova, por cabeçalho |
 | 8 | `tauri icon`, metadados do `Cargo.toml`, instância única, cores soltas para tokens, `motion-safe:` |
@@ -44,3 +43,4 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 | 2026-12-12 | 2 | pr-review: sem avisos; migration conferida em cópia do banco real | Validação no app |
 | 2026-12-12 | 3 | pr-review: sem avisos; minutos conferidos no app compilado | Validação no app |
 | 2026-12-12 | 4 | pr-review: 1 aviso, corrigido (a importação e a limpeza agora param se o backup falhar) | Validação no app |
+| 2026-12-12 | 5 | pr-review: 1 sugestão, corrigida (Esc de um diálogo também fechava a tela do item) | Validação no app, com um jogo e um emulador de verdade |

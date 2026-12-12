@@ -34,9 +34,9 @@ Caminhos relativos a `src/modules/<módulo>/components` (ou `src/shared/componen
 | `TitleBar` | `shell/molecules/Titlebar` | pronto |
 | `Sidebar` | `shell/organisms/DashboardSide` | falta a imagem do avatar |
 | `LibraryScreen` | `library/pages/LibraryPage` | pronto |
-| `SettingsModal` | `account/organisms/AccountModal` | sem a aba Games e o "Quick start" do MCP |
-| `DetailScreen` | `library/pages/ItemDetailPage` | falta abrir jogo |
-| `ContentModal` | `library/organisms/ItemEditor` | pronto, sem "Fill with AI" e sem os campos de launcher |
+| `SettingsModal` | `account/organisms/AccountModal` | sem o "Quick start" do MCP |
+| `DetailScreen` | `library/pages/ItemDetailPage` | pronto |
+| `ContentModal` | `library/organisms/ItemEditor` | pronto, sem "Fill with AI" |
 | `TagInput` | `shared/molecules/TagInput` | pronto |
 | `CoverSearch` | não existe | etapa 6 |
 

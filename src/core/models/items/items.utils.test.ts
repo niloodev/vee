@@ -54,6 +54,9 @@ const fullGame: IItem = {
   installSize: 66,
   installDir: "a directory",
   launcher: "a launcher",
+  emulator: "an emulator",
+  launcherArgs: "some args",
+  launcherTrusted: true,
   icon: "icon.png",
   description: "a description",
 };

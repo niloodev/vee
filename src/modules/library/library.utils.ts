@@ -40,3 +40,23 @@ export const toOptions = (values: readonly string[]) =>
     value,
     label: value[0].toUpperCase() + value.slice(1),
   }));
+
+const DAY = 24 * 60 * 60 * 1000;
+
+const startOfDay = (date: Date) =>
+  new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+
+export const formatLastPlayed = (lastPlayed: string, now = new Date()) => {
+  const date = new Date(lastPlayed);
+  if (Number.isNaN(date.getTime())) return lastPlayed;
+
+  const days = Math.round((startOfDay(now) - startOfDay(date)) / DAY);
+  if (days <= 0) return "today";
+  if (days === 1) return "yesterday";
+  if (days < 30) return `${days} days ago`;
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+};

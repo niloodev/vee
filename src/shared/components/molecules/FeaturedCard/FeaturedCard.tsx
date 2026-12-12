@@ -4,7 +4,7 @@ import { Button, Icon, ProgressBar } from "@/shared/components/atoms";
 
 import type { FeaturedCardProps } from "./FeaturedCard.types";
 
-export function FeaturedCard({ model, onOpen }: FeaturedCardProps) {
+export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
   return (
     <article
       style={
@@ -120,7 +120,7 @@ export function FeaturedCard({ model, onOpen }: FeaturedCardProps) {
       <div className="absolute right-3.5 top-3.5 z-[4] opacity-0 transition-opacity duration-200 ease-out group-focus-within:opacity-100 group-hover:opacity-100">
         <Button
           aria-label={`${model.actionLabel} ${model.title}`}
-          onClick={onOpen}
+          onClick={onAction}
           variant="primary"
           size="sm"
           icon={<Icon name={model.actionIcon ?? "play"} size={13} />}

@@ -22,7 +22,7 @@
 - **Per-domain theming**: the accent swaps phosphor green (Media) and azure (Games) through a single `data-domain` switch, and both colors are meant to be customizable.
 - Structured following the Atomic Design methodology over a strict, one-way layered architecture.
 
-> **Status: early development.** The app tracks your library with tabs, search, filters, covers, ratings, notes and progress history. Launching games, cover search and the local MCP server are planned for 1.0.0 in the [roadmap](./docs/ROADMAP.md).
+> **Status: early development.** The app tracks your library with tabs, search, filters, covers, ratings, notes and progress history, and launches your games. Cover search and the local MCP server are planned for 1.0.0 in the [roadmap](./docs/ROADMAP.md).
 
 ## Setup
 

@@ -44,6 +44,9 @@ export const createBlankItem = (domain: DomainId): IItem =>
         installSize: 0,
         installDir: "",
         launcher: "",
+        emulator: "",
+        launcherArgs: "",
+        launcherTrusted: false,
         icon: "",
         description: "",
       };

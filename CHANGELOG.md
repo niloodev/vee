@@ -17,6 +17,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Import shows what will be added, updated and left out before changing anything.
 - Library export and import as JSON, with the watch history.
 - Automatic backups before importing, clearing or updating the database. The last 3 are kept.
+- Launch native games, Steam links and ROMs. The emulator and its arguments can be set per game, with a default in Settings.
+- Vee shows the program and asks before running an imported launcher for the first time.
 
 ### Changed
 

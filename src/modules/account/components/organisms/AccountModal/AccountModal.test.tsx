@@ -25,6 +25,8 @@ function OpenModal() {
       gamesColor: "",
       mcpEnabled: false,
       mcpKey: "",
+      emulator: "",
+      emulatorArgs: "",
     });
     openAccountModal();
   }, [setAccount, openAccountModal]);
