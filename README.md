@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/assets/vee-banner.png" alt="Vee — personal library & journal for media and games" width="100%">
+  <img src="./docs/assets/vee-banner.png" alt="Vee: personal library & journal for media and games" width="100%">
 </p>
 
 <h4 align="center">A local-first desktop app to track and journal your media & games library, Playnite-inspired and wrapped in a retro CRT aesthetic. Built with <a href="https://tauri.app/" target="_blank">Tauri</a> and <a href="https://nextjs.org/" target="_blank">Next</a>.</h4>
@@ -22,13 +22,16 @@
 - **Per-domain theming**: the accent swaps phosphor green (Media) and azure (Games) through a single `data-domain` switch, and both colors are meant to be customizable.
 - Structured following the Atomic Design methodology over a strict, one-way layered architecture.
 
+> **Status: early development.** The app currently browses a sample library. Filtered tabs, adding and editing items, launching games and the local MCP server are planned in the [roadmap](./docs/ROADMAP.md).
+
 ## Setup
 
 - Follow the usual flow of a Tauri + Next.js project.
-- Node version 20 or above, plus the [Rust toolchain](https://www.rust-lang.org/tools/install) (Tauri's prerequisites). On Windows you also need WebView2 (preinstalled on Windows 11).
+- Node 26 (see [`.nvmrc`](./.nvmrc)), plus the [Rust toolchain](https://www.rust-lang.org/tools/install) (Tauri's prerequisites). On Windows you also need WebView2 (preinstalled on Windows 11).
 - Run (`npm install`) to install the packages.
 - Use (`npm run dev`) to launch the desktop app in development (Tauri and Next.js together).
-- Prefer the browser? (`npm run dev:next`) runs just the Next.js frontend on port 3000.
+- Prefer the browser? (`npm run dev:next`) runs just the Next.js frontend on port 3000 (no database, so the library stays empty).
+- Run (`npm run check`) before every commit: lint, format, types, tests and build.
 
 ## Production
 
@@ -42,11 +45,13 @@ The artifacts are written to `src-tauri/target/release/bundle/` (for example, th
 
 ## Architecture
 
+Full guide in [`docs/ARCH.md`](./docs/ARCH.md) (docs for contributors and agents are in Portuguese).
+
 - **Entry** (`src/app`): a thin route layer (App Router, static export). A `(shell)` route group provides the window chrome to every screen.
-- **Features** (`src/modules/*`): self-contained vertical slices, `shell` (title bar, boot screen, navigation), `media`, and `games`.
-- **Core** (`src/core`): domain layer and the design system tokens (`core/assets/styles`, split into colors / effects / theme / utilities / animations).
+- **Features** (`src/modules/*`): vertical slices, `shell` (title bar, boot screen, navigation), `media`, `games` and `account`.
+- **Core** (`src/core`): domain layer (Zod schemas, SQLite models, controllers) and the design system tokens (`core/assets/styles`, split into colors / effects / theme / utilities / animations).
 - **Shared** (`src/shared`): cross-feature primitives such as the `PlayMark` brand mark and the `GridBackground`.
-- Components follow **Atomic Design** (atoms → molecules → organisms → pages) with co-located `.hook` / `.types` files, nested `subcomponents/`, and barrel exports, so dependencies flow one way (entry → features → core).
+- Components follow **Atomic Design** (atoms → molecules → organisms → pages) with co-located `.hook` / `.types` files, nested `subcomponents/`, and barrel exports, so dependencies flow one way (entry → features → core). ESLint enforces the layers.
 
 ## Tools
 
@@ -63,9 +68,17 @@ This application uses the following open-source packages:
 
 - [Tailwind CSS](https://tailwindcss.com/) (Utility-first CSS framework, with a token-driven design system)
 
+##### Data and state.
+
+- [SQLite](https://www.sqlite.org/) through the [Tauri SQL plugin](https://v2.tauri.app/plugin/sql/) (Local persistence)
+- [Zod](https://zod.dev/) (Schemas, validation and inferred types)
+- [Zustand](https://zustand.docs.pmnd.rs/) (State management)
+
 ##### Code formatter, and other environment development tools.
 
 - [ESLint](https://eslint.org/) (Javascript [linter](https://sourcelevel.io/blog/what-is-a-linter-and-why-your-team-should-use-it))
+- [Prettier](https://prettier.io/) (Code formatter)
+- [Vitest](https://vitest.dev/) and [Testing Library](https://testing-library.com/) (Unit and component tests)
 
 ## Author
 

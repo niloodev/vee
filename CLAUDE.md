@@ -1,4 +1,4 @@
-@docs/AGENTS.md
+@AGENTS.md
 @docs/ARCH.md
-@docs/APPENDIX-A.md
 @docs/RULES.md
+@docs/DESIGN.md
