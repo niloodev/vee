@@ -1,0 +1,80 @@
+import { createBackup } from "@/core/controllers/backup";
+import { createItem, updateItem } from "@/core/controllers/items";
+import { addProgress, getProgress } from "@/core/controllers/progress";
+import type { IItem } from "@/core/models/items";
+import { inOrder, reloadItems } from "@/modules/library/services/items";
+import { loadMonthMinutes } from "@/modules/library/services/progress";
+
+import { buildLibraryFile, parseLibraryFile, planImport } from "./libraryFile";
+import type {
+  ExportResult,
+  ImportLibraryProps,
+  ImportResult,
+  ReadImportResult,
+} from "./transfer.types";
+
+const MAX_FILE_SIZE = 200 * 1024 * 1024;
+
+export async function exportLibrary(items: IItem[]): Promise<ExportResult> {
+  const progress = await getProgress();
+  if ("error" in progress) return { ok: false, error: progress.error };
+
+  return {
+    ok: true,
+    content: buildLibraryFile(
+      items,
+      progress.payload,
+      new Date().toISOString(),
+    ),
+  };
+}
+
+export async function readImport(
+  file: File,
+  current: IItem[],
+): Promise<ReadImportResult> {
+  if (file.size > MAX_FILE_SIZE)
+    return { ok: false, error: "This file is larger than 200 MB" };
+
+  const content = parseLibraryFile(await file.text());
+  return content.ok
+    ? { ok: true, plan: planImport(content, current) }
+    : content;
+}
+
+/** Backs up the database, then stores the plan item by item and reports what could not be stored. */
+export async function importLibrary({
+  plan,
+  setItems,
+  setMonthMinutes,
+}: ImportLibraryProps): Promise<ImportResult> {
+  const backup = await inOrder(createBackup);
+  if ("error" in backup) return { ok: false, error: backup.error };
+
+  const failed: string[] = [];
+  const store = async (item: IItem, save: typeof createItem) => {
+    const result = await inOrder(() => save(item));
+    if ("error" in result) failed.push(item.title);
+    return !("error" in result);
+  };
+
+  let created = 0;
+  for (const item of plan.created.toReversed())
+    if (await store(item, createItem)) created += 1;
+  let updated = 0;
+  for (const item of plan.updated)
+    if (await store(item, updateItem)) updated += 1;
+
+  let history = true;
+  for (const entry of plan.progress) {
+    const result = await addProgress(entry);
+    if ("error" in result) history = false;
+  }
+  if (!history) failed.push("Part of the watch history");
+
+  const reloaded = await reloadItems({ setItems });
+  if (!reloaded.ok) return reloaded;
+  await loadMonthMinutes({ setMonthMinutes });
+
+  return { ok: true, report: { created, updated, failed } };
+}

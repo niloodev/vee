@@ -92,6 +92,7 @@ dependencies = [
  "tauri-build",
  "tauri-plugin-log",
  "tauri-plugin-sql",
+ "time",
 ]
 
 [[package]]

@@ -12,14 +12,14 @@ App local de um usuário. As entradas não confiáveis são o JSON importado, as
 | CSP | Só conteúdo do próprio app; imagens também de `data:` e `blob:`. `style-src` aceita inline, e por isso o Tauri não injeta nonce nele | `src-tauri/tauri.conf.json` |
 | Servidor de desenvolvimento | Só em `localhost` | `package.json` |
 | Imagens de item | Só `data:` PNG, JPEG, WebP ou GIF, até 3 MB; URL externa e SVG são recusados | `imageSchema` em `items.schemas.ts` |
+| Importação | Até 200 MB, cada item validado pelo schema, prévia antes de gravar e backup antes de mudar | `library/services/transfer` |
 | Segredos | Nenhum no repositório; `.env*` fora do git | `.gitignore` |
 
 ## Pontos abertos
 
 | Ponto | Risco | Resolver em |
 |---|---|---|
-| Importação sem limite de tamanho | Arquivo grande trava a interface | 4 |
-| `mcpKey` gerada com `Math.random` e guardada em texto puro; a exportação leva a chave junto | Chave previsível ou vazada | 4 (exportação) e 7 |
+| `mcpKey` gerada com `Math.random` e guardada em texto puro | Chave previsível | 7 |
 
 Nenhum servidor MCP existe ainda, então a chave hoje não protege nada.
 

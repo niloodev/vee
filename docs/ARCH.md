@@ -9,7 +9,7 @@ ENTRADA    src/app        rotas do App Router, finas: só compõem páginas e ga
 FEATURES   src/modules    shell, library, media, games, account
 DOMÍNIO    src/core       controllers > models > services, providers, tokens CSS
 FOLHA      src/shared     componentes e tipos genéricos, sem conhecer o domínio
-NATIVO     src-tauri      janela, migrations do SQLite, permissões
+NATIVO     src-tauri      janela, migrations do SQLite, backups, permissões
 ```
 
 - As dependências só descem. `shared` não importa nenhuma outra camada.
@@ -25,6 +25,7 @@ NATIVO     src-tauri      janela, migrations do SQLite, permissões
 | Conversão | `core/models/<x>/<x>.utils.ts` | Linha do SQLite <> item do domínio |
 | Controller | `core/controllers/<x>/<x>.ts` | Valida com o schema, chama o model, traduz exceção e devolve o envelope |
 | Erros | `core/controllers/<x>/<x>.errors.ts` | Catálogo de mensagens, referenciado por nome |
+| Nativo | `core/models/backup` | Comando do Rust (`invoke`) também só se chama de um model |
 | Conexão | `core/services/database` | Conexão única e preguiçosa com `sqlite:vee.db` |
 | Caso de uso | `modules/<x>/services` | Chama controllers e atualiza a store. Do model, só schema e tipos |
 
@@ -88,5 +89,5 @@ Ordem de abertura: `GlobalProviders` (store > conta > tema > itens) > `BootGate`
 ## Alvo (dívida conhecida)
 
 - **Ciclo entre módulos:** `shell` importa `media`, `games` e `account` (registro e slices), e os três importam `useApp` do `shell`. Alvo: store e acessor em um ponto neutro, com o `shell` só consumindo. Não aumente o ciclo: um módulo só importa `useApp` e `AppStore` do `shell`. Só o `shell` importa outros módulos, para registrá-los; a exceção é `library`, base de `media` e `games` e dona das gravações que `account` usa.
-- **Controllers fora dos services:** `AccountModal.hook` (importação), `AccountProvider.hook` e `ItemsProvider.hook` chamam controllers direto. Código novo usa um service do módulo.
+- **Controllers fora dos services:** `DataTab.hook`, `AccountProvider.hook` e `ItemsProvider.hook` chamam controllers direto. Código novo usa um service do módulo.
 - `applyAccent` está duplicado (`AccountModal.hook` e `ThemeProvider.hook`).

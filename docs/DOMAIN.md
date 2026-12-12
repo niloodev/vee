@@ -11,7 +11,7 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Abas, busca, filtros e ordenação | pronto |
 | Detalhes, criar, editar e excluir | pronto |
 | Progresso com histórico e horas do mês | pronto |
-| Exportar e importar JSON, backup do banco | existe; confiável na etapa 4 |
+| Exportar e importar JSON, backup do banco | pronto |
 | Abrir jogos pelo app | etapa 5 |
 | Capas por upload e busca na web | upload pronto; busca na etapa 6 |
 | Servidor MCP local, leitura e escrita | etapa 7 |

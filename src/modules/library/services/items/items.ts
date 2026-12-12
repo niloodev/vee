@@ -1,3 +1,4 @@
+import { createBackup } from "@/core/controllers/backup";
 import {
   clearItems,
   createItem,
@@ -21,7 +22,7 @@ import type {
 
 let lastWrite: Promise<unknown> = Promise.resolve();
 
-const inOrder = <T>(write: () => Promise<T>): Promise<T> => {
+export const inOrder = <T>(write: () => Promise<T>): Promise<T> => {
   const result = lastWrite.then(write);
   lastWrite = result.catch(() => {});
   return result;
@@ -75,10 +76,14 @@ export async function reloadItems({
   return { ok: true };
 }
 
+/** Backs up the database, then deletes every item and the watch history. */
 export async function clearLibrary({
   setItems,
   setMonthMinutes,
 }: ClearLibraryProps): Promise<ItemsResult> {
+  const backup = await inOrder(createBackup);
+  if ("error" in backup) return { ok: false, error: backup.error };
+
   const result = await inOrder(clearItems);
   if ("error" in result) return { ok: false, error: result.error };
   setItems([]);

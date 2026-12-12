@@ -54,3 +54,4 @@ jobs:
       - name: Placeholder front-end required by the Tauri build
         run: mkdir -p ../out && echo "<html></html>" > ../out/index.html
       - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked

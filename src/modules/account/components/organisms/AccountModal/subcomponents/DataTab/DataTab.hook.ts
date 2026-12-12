@@ -1,10 +1,21 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
+
+import { getStorageInfo } from "@/core/controllers/backup";
+import type { StorageInfo } from "@/core/models/backup";
 
 export function useDataTab(onImport: (file: File) => void) {
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const [storage, setStorage] = useState<StorageInfo | null>(null);
+
+  useEffect(() => {
+    getStorageInfo().then((result) => {
+      if (!("error" in result)) setStorage(result.payload);
+    });
+  }, []);
 
   const openPicker = () => inputRef.current?.click();
 
@@ -14,5 +25,5 @@ export function useDataTab(onImport: (file: File) => void) {
     event.target.value = "";
   };
 
-  return { inputRef, openPicker, handleChange };
+  return { storage, inputRef, openPicker, handleChange };
 }

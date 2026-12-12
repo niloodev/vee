@@ -28,7 +28,6 @@ export const GAMES_PRESETS = [
 ];
 
 export const MCP_ENDPOINT = "localhost:2215/mcp";
-export const STORAGE_PATH = "%APPDATA%\\com.vee.app\\vee.db";
 
 export const EMPTY_ACCOUNT: IAccount = {
   username: "",

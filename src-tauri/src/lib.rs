@@ -1,3 +1,5 @@
+mod backup;
+
 use tauri_plugin_sql::{Migration, MigrationKind};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -75,13 +77,26 @@ pub fn run() {
         },
     ];
 
+    let schema_version = migrations.last().map_or(0, |migration| migration.version);
+
     tauri::Builder::default()
         .plugin(
             tauri_plugin_sql::Builder::default()
                 .add_migrations("sqlite:vee.db", migrations)
                 .build(),
         )
-        .setup(|app| {
+        .invoke_handler(tauri::generate_handler![
+            backup::storage_info,
+            backup::new_backup,
+            backup::prune_backups
+        ])
+        .setup(move |app| {
+            let backup = backup::data_dir(app.handle()).and_then(|dir| {
+                backup::before_migrations(&dir, schema_version).map_err(|error| error.to_string())
+            });
+            if let Err(error) = backup {
+                eprintln!("backup before migrations failed: {error}");
+            }
             if cfg!(debug_assertions) {
                 app.handle().plugin(
                     tauri_plugin_log::Builder::default()

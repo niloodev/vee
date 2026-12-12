@@ -21,9 +21,11 @@ O mesmo número em `package.json`, `src-tauri/tauri.conf.json` e `src-tauri/Carg
 | O quê | Onde (Windows) |
 |---|---|
 | Banco | `%APPDATA%\com.vee.app\vee.db` |
+| Backups | `%APPDATA%\com.vee.app\backups\`, os 3 últimos |
 | Logs e cache do WebView | `%LOCALAPPDATA%\com.vee.app\` |
 
 - **`npm run dev` usa outro banco**, em `%APPDATA%\com.vee.app.dev\` (`src-tauri/tauri.dev.conf.json`). Para testar com dados reais, feche os dois apps e copie o `vee.db` para lá; nunca o contrário.
 - `npm run tauri build` gera o app que abre o banco **real**. Para testar o binário sem tocar nele, acrescente `-- --config src-tauri/tauri.dev.conf.json`.
+- Antes de aplicar um schema novo, de importar ou de limpar, o app copia o banco (`src-tauri/src/backup.rs`). Para restaurar: feche o app, apague `vee.db`, `vee.db-wal` e `vee.db-shm`, e copie o backup como `vee.db` (se ele tiver um `-wal`, copie junto como `vee.db-wal`).
 - As migrations rodam ao abrir o banco e só andam para a frente. O plugin confere o conteúdo de cada uma: editar uma migration já aplicada impede o banco de abrir.
 - Trocar o `identifier` do `tauri.conf.json` muda a pasta e "some" com os dados.

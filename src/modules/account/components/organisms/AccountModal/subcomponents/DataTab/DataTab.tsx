@@ -1,6 +1,5 @@
 import { Button, Icon } from "@/shared/components/atoms";
 
-import { STORAGE_PATH } from "../../AccountModal.constants";
 import { SectionLabel } from "../SectionLabel";
 import { useDataTab } from "./DataTab.hook";
 import type { DataTabProps } from "./DataTab.types";
@@ -12,7 +11,7 @@ export function DataTab({
   onClear,
   onReplay,
 }: DataTabProps) {
-  const { inputRef, openPicker, handleChange } = useDataTab(onImport);
+  const { inputRef, openPicker, handleChange, storage } = useDataTab(onImport);
 
   return (
     <div className="flex flex-col gap-4">
@@ -23,7 +22,7 @@ export function DataTab({
         <div className="flex-1">
           <div className="text-[13px] text-text-strong">Export library</div>
           <div className="text-[11px] text-text-dim">
-            {itemCount} items + profile as JSON
+            {itemCount} items and the watch history, as JSON
           </div>
         </div>
         <Button
@@ -41,7 +40,7 @@ export function DataTab({
         <div className="flex-1">
           <div className="text-[13px] text-text-strong">Import library</div>
           <div className="text-[11px] text-text-dim">
-            Merge items from a .json export
+            Merge a .json export into your library
           </div>
         </div>
         <Button
@@ -84,12 +83,22 @@ export function DataTab({
       <div className="flex items-center gap-3 rounded-md border border-border-default bg-surface-raised p-4">
         <Icon name="folder" size={18} className="text-text-dim" />
         <div className="min-w-0 flex-1">
-          <code className="block truncate font-mono text-[12px] text-text-body">
-            {STORAGE_PATH}
-          </code>
-          <div className="text-[11px] text-text-dim">
-            Your library lives here on this machine
-          </div>
+          {storage ? (
+            <>
+              <code className="block break-all font-mono text-[12px] text-text-body">
+                {storage.database}
+              </code>
+              <div className="mt-1 text-[11px] text-text-dim">
+                The last 3 automatic backups are in the{" "}
+                <span className="text-text-body">backups</span> folder next to
+                it
+              </div>
+            </>
+          ) : (
+            <div className="text-[12px] text-text-dim">
+              The library folder is not available right now
+            </div>
+          )}
         </div>
       </div>
 

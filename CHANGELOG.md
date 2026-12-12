@@ -8,12 +8,15 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 - Animated boot screen, first-run setup and custom title bar.
 - Media and Games libraries with stats, featured titles and cards.
-- Account settings: profile, accent color per domain, JSON export and import.
+- Account settings: profile, accent color per domain.
 - Library tabs, search, filters (genre, type, rating and year), sorting, list view and pagination, with a count per tab and a new Dropped tab.
 - Item page with cover, status, rating, genres and notes; add, edit, archive, restore and delete.
 - Cover and icon upload. Images are reduced before they are stored.
 - Clear library, in Settings, and optional sample titles on first run.
 - Progress controls by episode and by minutes, with a watch history behind "Hours this month".
+- Import shows what will be added, updated and left out before changing anything.
+- Library export and import as JSON, with the watch history.
+- Automatic backups before importing, clearing or updating the database. The last 3 are kept.
 
 ### Changed
 
@@ -26,6 +29,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - If the account cannot be loaded, Vee shows an error with a retry instead of the welcome setup, which could overwrite your profile.
 - Errors in Settings look like errors and stay visible.
 - "Hours this month" is calculated from what you watched, not a fixed number.
+- Importing the same file twice no longer duplicates items, and broken items are reported instead of counted as imported.
 - An empty library stays empty instead of getting the sample titles back.
 - If the library cannot be loaded, Vee says so instead of showing it empty.
 - Dialogs keep the keyboard focus inside and give it back when closed.
@@ -34,3 +38,4 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 - A content security policy blocks external scripts, images and connections.
 - Next.js and Zod updated to versions without known vulnerabilities.
+- Exported files no longer carry the MCP key.

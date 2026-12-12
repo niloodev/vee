@@ -2,13 +2,12 @@
 
 import { useCallback, useRef, useState } from "react";
 
-import { createItem, getItems } from "@/core/controllers/items";
 import type { IAccount } from "@/core/models/account";
-import type { IItem } from "@/core/models/items";
 import { generateMcpKey } from "@/modules/account/account.utils";
 import { updateAccount } from "@/modules/account/services";
-import { clearLibrary } from "@/modules/library/services";
+import { clearLibrary, exportLibrary } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
+import { downloadText } from "@/shared/utils";
 
 import { EMPTY_ACCOUNT } from "./AccountModal.constants";
 import type { AccountNotice, AccountTab } from "./AccountModal.types";
@@ -35,6 +34,7 @@ export function useAccountModal() {
   const [draft, setDraft] = useState<IAccount>(saved ?? EMPTY_ACCOUNT);
   const [tab, setTab] = useState<AccountTab>("profile");
   const [isSaving, setIsSaving] = useState(false);
+  const [importFile, setImportFile] = useState<File | null>(null);
   const [isClearing, setIsClearing] = useState(false);
   const [flash, setFlash] = useState<AccountNotice | null>(null);
   const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -105,47 +105,16 @@ export function useAccountModal() {
     [notify],
   );
 
-  const exportLibrary = useCallback(() => {
-    const payload = JSON.stringify(
-      {
-        exportedAt: new Date().toISOString(),
-        account: draft,
-        items: items.data,
-      },
-      null,
-      2,
-    );
-    const blob = new Blob([payload], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = `vee-export-${new Date().toISOString().slice(0, 10)}.json`;
-    anchor.click();
-    URL.revokeObjectURL(url);
-    notify("Library exported");
-  }, [draft, items.data, notify]);
-
-  const importLibrary = useCallback(
-    async (file: File) => {
-      try {
-        const text = await file.text();
-        const parsed = JSON.parse(text) as { items?: IItem[] };
-        const incoming = Array.isArray(parsed.items) ? parsed.items : null;
-        if (!incoming) throw new Error("invalid");
-
-        for (const item of incoming) {
-          await createItem(item);
-        }
-
-        const result = await getItems();
-        if (!("error" in result)) setItems(result.payload);
-        notify(`Imported ${incoming.length} items`);
-      } catch {
-        notifyError("Invalid import file");
-      }
-    },
-    [setItems, notify, notifyError],
-  );
+  const saveExport = useCallback(async () => {
+    const result = await exportLibrary(items.data);
+    if (!result.ok) {
+      notifyError(result.error);
+      return;
+    }
+    const day = new Date().toISOString().slice(0, 10);
+    downloadText(`vee-export-${day}.json`, result.content, "application/json");
+    notify("Exported to your Downloads folder");
+  }, [items.data, notify, notifyError]);
 
   const clearItems = useCallback(async () => {
     setIsClearing(false);
@@ -174,8 +143,10 @@ export function useAccountModal() {
     toggleMcp,
     regenKey,
     copy,
-    exportLibrary,
-    importLibrary,
+    saveExport,
+    importFile,
+    setImportFile,
+    closeImport: () => setImportFile(null),
     isClearing,
     askToClear: () => setIsClearing(true),
     cancelClear: () => setIsClearing(false),

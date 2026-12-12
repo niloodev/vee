@@ -12,7 +12,7 @@ Rode todos os passos, mesmo se um falhar. **Nunca relate sucesso de um passo que
 |---|---|
 | Node | `node -v` igual ao `.nvmrc` |
 | Front | `npm run check` (lint, formato, tipos, testes, build) |
-| Rust, se `src-tauri` mudou | em `src-tauri`: `cargo fmt --check` e `cargo clippy --all-targets -- -D warnings` |
+| Rust, se `src-tauri` mudou | em `src-tauri`: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` e `cargo test` |
 
 Um build do front não prova que o app abre. Se a mudança toca banco, janela ou permissões, rode `npm run dev` e confira. Ele usa um banco separado; o app compilado usa o **real do usuário** (`docs/DEPLOY.md`). Mudança na CSP só aparece no app compilado.
 

@@ -33,3 +33,6 @@ Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a ant
 | 27 | 2026-12-12 | Exemplos só entram se a pessoa pedir no primeiro uso | Antes voltavam toda vez que a biblioteca ficava vazia |
 | 28 | 2026-12-12 | O histórico guarda minutos, não episódios, e só os passos dados nos controles | Corrigir um número no formulário não é assistir; voltar um passo desconta os minutos |
 | 29 | 2026-12-12 | Excluir um item mantém os minutos dele no histórico; Clear library apaga tudo | O tempo foi gasto de verdade, e limpar é recomeçar do zero |
+| 30 | 2026-12-12 | A exportação leva itens e histórico, sem o perfil | O perfil carrega chaves, e refazê-lo leva segundos |
+| 31 | 2026-12-12 | Backup com `VACUUM INTO` antes de importar ou limpar, e cópia dos arquivos antes de aplicar um schema novo; ficam os 3 últimos | `VACUUM INTO` dá uma cópia consistente com o banco aberto. Antes das migrations ainda não há conexão, e copiar basta |
+| 32 | 2026-12-12 | Na importação, o item do arquivo substitui o da biblioteca com o mesmo `uid` | É o que se espera ao restaurar uma exportação; o backup cobre o engano |

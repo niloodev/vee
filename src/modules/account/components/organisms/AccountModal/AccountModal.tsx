@@ -1,5 +1,6 @@
 "use client";
 
+import { ImportDialog } from "@/modules/library/components/organisms";
 import { Alert, Button, Icon } from "@/shared/components/atoms";
 import { ConfirmDialog, Dialog } from "@/shared/components/molecules";
 import { useApp } from "@/modules/shell/store/appSlice";
@@ -21,8 +22,10 @@ function AccountModalContent() {
     toggleMcp,
     regenKey,
     copy,
-    exportLibrary,
-    importLibrary,
+    saveExport,
+    importFile,
+    setImportFile,
+    closeImport,
     isClearing,
     askToClear,
     cancelClear,
@@ -103,8 +106,8 @@ function AccountModalContent() {
             {tab === "data" && (
               <DataTab
                 itemCount={items.data.length}
-                onExport={exportLibrary}
-                onImport={importLibrary}
+                onExport={saveExport}
+                onImport={setImportFile}
                 onClear={askToClear}
                 onReplay={replayWelcome}
               />
@@ -112,6 +115,7 @@ function AccountModalContent() {
           </div>
         </div>
       </Dialog>
+      {importFile && <ImportDialog file={importFile} onClose={closeImport} />}
       <ConfirmDialog
         open={isClearing}
         title="clear-library.sh"
@@ -120,7 +124,7 @@ function AccountModalContent() {
         onCancel={cancelClear}
       >
         Delete all {items.data.length} items and the watch history? Your profile
-        stays. Export your library first if you want to keep a copy.
+        stays. A backup is kept.
       </ConfirmDialog>
     </>
   );
