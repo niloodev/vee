@@ -10,8 +10,11 @@
     "dev:next": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start --webpack",
-    "lint": "eslint src",
-    "tauri": "tauri"
+    "lint": "eslint src --max-warnings 0",
+    "tauri": "tauri",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.11.0",
@@ -31,6 +34,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.2",
     "tailwindcss": "^4",
     "typescript": "^5"
   },
