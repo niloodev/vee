@@ -1,9 +1,8 @@
 "use client";
 
-import { SegmentedControl } from "@niloodev/frog-ui";
+import { Logo, SegmentedControl, Sidebar, UserMenu } from "@niloodev/frog-ui";
 
-import { Icon } from "@/shared/components/atoms";
-import { Logo, NavList, ProfileCard } from "@/shared/components/molecules";
+import { PlayMark } from "@/shared/components/atoms";
 
 import { useDashboardSide } from "./DashboardSide.hook";
 
@@ -11,41 +10,49 @@ export function DashboardSide() {
   const {
     moduleItems,
     domainsLabel,
+    placesLabel,
     nav,
     activeModuleId,
     activeTabId,
-    accountName,
-    accountUsername,
-    accountAvatar,
-    openAccountModal,
+    account,
+    menuLabel,
+    menuItems,
     selectModule,
     selectTab,
   } = useDashboardSide();
 
   return (
-    <aside className="flex h-full min-h-0 w-[248px] flex-none flex-col border-r border-border-default bg-surface-card font-mono">
-      <div className="border-b border-border-default px-4 py-3.5">
-        <Logo size={20} />
-      </div>
-      <div className="px-3 pt-3">
-        <SegmentedControl
-          label={domainsLabel}
-          fill="solid"
-          block
-          items={moduleItems.map(({ icon, ...item }) => ({
-            ...item,
-            icon: <Icon name={icon} size={14} />,
-          }))}
-          value={activeModuleId}
-          onValueChange={selectModule}
-        />
-      </div>
-      <NavList sections={nav} activeId={activeTabId} onSelect={selectTab} />
-      <ProfileCard
-        name={accountName}
-        username={accountUsername}
-        avatar={accountAvatar}
-        onOpenSettings={openAccountModal}
+    <aside className="flex h-full min-h-0 flex-none border-r border-border-default">
+      <Sidebar
+        label={placesLabel}
+        sections={nav}
+        activeId={activeTabId}
+        onSelect={selectTab}
+        header={
+          <div className="flex flex-col gap-4">
+            <Logo name="VEE" mark={<PlayMark size={16} />} size="sm" cursor />
+            <SegmentedControl
+              label={domainsLabel}
+              fill="solid"
+              block
+              items={moduleItems}
+              value={activeModuleId}
+              onValueChange={selectModule}
+            />
+          </div>
+        }
+        footer={
+          <UserMenu
+            name={account.name}
+            detail={account.detail}
+            src={account.avatar}
+            initials={account.initials}
+            label={menuLabel}
+            items={menuItems}
+            side="top"
+            align="start"
+          />
+        }
       />
     </aside>
   );

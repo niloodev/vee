@@ -1,6 +1,9 @@
 "use client";
 
-import { GridBackground, Logo } from "@/shared/components/molecules";
+import { Logo } from "@niloodev/frog-ui";
+
+import { PlayMark } from "@/shared/components/atoms";
+import { GridBackground } from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
 
 import { useBootScreen } from "./BootScreen.hook";
@@ -44,7 +47,12 @@ export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
       />
 
       <div className="relative z-[6] flex w-[440px] max-w-[88vw] flex-col items-center gap-7">
-        <Logo size={40} animated />
+        <Logo
+          name="VEE"
+          mark={<PlayMark size={32} animated />}
+          size="lg"
+          cursor
+        />
 
         <div className="w-full rounded-md border border-border-default bg-surface-card/80 px-[18px] py-[16px] shadow-[0_6px_20px_rgba(0,0,0,0.5)]">
           <BootLog lines={visibleLines} complete={complete} />

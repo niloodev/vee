@@ -1,4 +1,6 @@
-import { Logo } from "@/shared/components/molecules";
+import { Logo } from "@niloodev/frog-ui";
+
+import { PlayMark } from "@/shared/components/atoms";
 
 import {
   FeatureList,
@@ -15,7 +17,12 @@ export function WelcomeIntro(props: WelcomeIntroProps) {
 
   return (
     <div className="flex flex-col items-center gap-[18px] text-center">
-      <Logo size={40} animated />
+      <Logo
+        name="VEE"
+        mark={<PlayMark size={32} animated />}
+        size="lg"
+        cursor
+      />
       <h1 className="font-pixel text-[38px] leading-none tracking-tight text-text-strong">
         {t(messages.title)}
       </h1>

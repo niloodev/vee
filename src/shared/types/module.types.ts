@@ -1,3 +1,4 @@
+import type { Tone } from "@niloodev/frog-ui";
 import type { ComponentType } from "react";
 
 import type { IconName } from "@/shared/components/atoms/Icon/Icon.types";
@@ -9,7 +10,8 @@ export interface ModuleNavItem {
   id: string;
   label: Message;
   icon: IconName;
-  accentColor?: string;
+  /** Colors the icon while the place is not the active one. */
+  tone?: Tone;
   count?: number;
 }
 

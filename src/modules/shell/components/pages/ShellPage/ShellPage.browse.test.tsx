@@ -101,7 +101,9 @@ describe("browsing the library", () => {
   it("keeps the items when switching to the list view", async () => {
     await click("List view");
 
-    const list = screen.getByRole("list");
+    const [list] = screen
+      .getAllByRole("list")
+      .filter((element) => !element.closest("nav"));
     expect(within(list).getByText("Alpha")).toBeInTheDocument();
   });
 
