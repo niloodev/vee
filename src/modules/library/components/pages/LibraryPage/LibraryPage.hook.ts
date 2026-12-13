@@ -9,6 +9,7 @@ import { PAGE_SIZES } from "@/modules/library/store/librarySlice";
 import { useApp } from "@/modules/shell/store/appSlice";
 import { useText } from "@/shared/i18n";
 
+import { RESULT_NOUN } from "./LibraryPage.constants";
 import { messages } from "./LibraryPage.messages";
 import type { LibraryPageProps } from "./LibraryPage.types";
 
@@ -60,7 +61,9 @@ export function useLibraryPage({
     view: library.view,
     eyebrow: `${t(config.label)} · ${t(isHome ? messages.dashboard : messages.filtered)}`,
     heading: query ? `“${query}”` : t(tab.heading),
-    subtitle: `${t(tab.subtitle)} · ${t(countOf(result.total, config.noun))}`,
+    subtitle: searching
+      ? t(countOf(result.total, RESULT_NOUN))
+      : `${t(tab.subtitle)} · ${t(countOf(result.total, config.noun))}`,
     scrollKey: `${activeTabId} ${result.page}`,
     stats: dashboard?.stats,
     featured: dashboard?.featured,

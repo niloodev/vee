@@ -1,11 +1,13 @@
 "use client";
 
-import { countFilters } from "@/modules/library/browse";
+import { countFilters, genreKey } from "@/modules/library/browse";
 import { EMPTY_FILTERS } from "@/modules/library/store/librarySlice";
 import type { LibraryFilters } from "@/modules/library/store/librarySlice";
 import { useApp } from "@/modules/shell/store/appSlice";
 
 const parseYear = (value: string) => (value === "" ? null : Number(value));
+
+const sameGenre = (a: string) => (b: string) => genreKey(a) === genreKey(b);
 
 export function useFilterPanel() {
   const { library, browseLibrary } = useApp();
@@ -17,10 +19,11 @@ export function useFilterPanel() {
   return {
     filters,
     filterCount: countFilters(filters),
+    isGenreSelected: (genre: string) => filters.genres.some(sameGenre(genre)),
     toggleGenre: (genre: string) =>
       change({
-        genres: filters.genres.includes(genre)
-          ? filters.genres.filter((current) => current !== genre)
+        genres: filters.genres.some(sameGenre(genre))
+          ? filters.genres.filter((current) => !sameGenre(genre)(current))
           : [...filters.genres, genre],
       }),
     pickType: (type: string | null) => change({ type }),

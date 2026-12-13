@@ -69,7 +69,7 @@ Tipos: Native (executável) e Emulated (ROM por emulador). Estados: `installed`,
 ## Regras comuns
 
 - `rating` vai de 0 a 5; 0 é "sem nota" e não entra na média.
-- Item arquivado sai da grade da Library e continua no banco.
+- Item arquivado sai da grade da Library e das abas de tipo, e continua no banco: aparece só em Archived, onde o filtro de tipo ainda funciona.
 - `prevStatus` guarda o estado anterior ao arquivar, e Restore volta para ele.
 - Título é obrigatório. `value` não passa de `total` quando há total.
 - Arquivar um jogo mantém o `launcher`, que só volta a abrir depois de restaurado.

@@ -22,6 +22,7 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
   const { config, item, onLaunch } = props;
   const {
     titleRef,
+    titleSize,
     error,
     isDeleting,
     back,
@@ -80,7 +81,7 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
             <h1
               ref={titleRef}
               tabIndex={-1}
-              className="mb-4 break-words outline-none font-pixel text-[56px] leading-[0.95] text-text-strong"
+              className={`mb-4 break-words outline-none font-pixel leading-[0.95] text-text-strong ${titleSize}`}
             >
               {item.title}
             </h1>

@@ -157,6 +157,7 @@ export function useAccountModal() {
 
   return {
     draft,
+    hasChanges,
     tab,
     setTab,
     isSaving,

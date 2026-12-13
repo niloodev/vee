@@ -69,6 +69,16 @@ describe("browseItems", () => {
     expect(filtered(items, { genres: ["Sci-Fi", "Drama"] })).toEqual([1]);
   });
 
+  it("finds a genre in any case", () => {
+    const items = [
+      title(1, { genres: ["Sci-fi"] }),
+      title(2, { genres: ["Sci-Fi"] }),
+      title(3, { genres: ["Drama"] }),
+    ];
+
+    expect(filtered(items, { genres: ["Sci-fi"] })).toEqual([1, 2]);
+  });
+
   it("filters by type and minimum rating", () => {
     const items = [
       title(1, { type: "Film", rating: 5 }),
@@ -158,5 +168,21 @@ describe("genresOf", () => {
     expect(
       genresOf([title(1, { genres: ["b", "a"] }), title(2, { genres: ["a"] })]),
     ).toEqual(["a", "b"]);
+  });
+
+  it("joins genres that differ only in case", () => {
+    expect(
+      genresOf([
+        title(1, { genres: ["Sci-fi"] }),
+        title(2, { genres: ["Sci-Fi", "Drama"] }),
+      ]),
+    ).toEqual(["Drama", "Sci-fi"]);
+  });
+
+  it("picks the same spelling whatever the order of the items", () => {
+    const first = title(1, { genres: ["Sci-Fi"] });
+    const second = title(2, { genres: ["Sci-fi"] });
+
+    expect(genresOf([first, second])).toEqual(genresOf([second, first]));
   });
 });

@@ -84,7 +84,11 @@ describe("adding a title", () => {
       message: "",
       payload: { ...item, id: 9, uid: "nine" },
     }));
-    expect(button("Add")).toBeDisabled();
+    await click("Add");
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Give it a title to save",
+    );
+    expect(controllers.createItem).not.toHaveBeenCalled();
 
     await userEvent.type(field("Title"), "Arrival");
     await userEvent.selectOptions(field("Type"), "Film");

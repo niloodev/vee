@@ -20,6 +20,7 @@ import { useApp } from "@/modules/shell/store/appSlice";
 import type { Message } from "@/shared/i18n";
 
 import type { ItemDetailPageProps } from "./ItemDetailPage.types";
+import { titleSizeOf } from "./ItemDetailPage.utils";
 
 export function useItemDetailPage({ item }: ItemDetailPageProps) {
   const { upsertItem, removeItem, openItem, openEditor, setMonthMinutes } =
@@ -71,6 +72,7 @@ export function useItemDetailPage({ item }: ItemDetailPageProps) {
 
   return {
     titleRef,
+    titleSize: titleSizeOf(item.title),
     error,
     isDeleting,
     back: () => openItem(null),

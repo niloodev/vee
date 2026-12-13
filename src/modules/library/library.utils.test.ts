@@ -1,10 +1,15 @@
 import { describe, expect, it } from "vitest";
 
+import { itemsSeed } from "@/core/models/items";
+import type { IMediaItem } from "@/core/models/items";
+import { untranslated } from "@/shared/i18n";
+
 import {
   countOf,
   formatLastPlayed,
   formatNumber,
   ITEM_NOUN,
+  typeTab,
 } from "./library.utils";
 
 const now = new Date(2026, 11, 12, 9, 0);
@@ -33,5 +38,15 @@ describe("text in Portuguese", () => {
     expect(formatNumber(4.5, 1)["pt-BR"]).toBe("4,5");
     expect(countOf(1, ITEM_NOUN)["pt-BR"]).toBe("1 item");
     expect(countOf(0, ITEM_NOUN)["pt-BR"]).toBe("0 itens");
+  });
+});
+
+describe("typeTab", () => {
+  const film = itemsSeed.find((item) => item.domain === "media") as IMediaItem;
+  const tab = typeTab(film.type, untranslated("Type"));
+
+  it("lists the titles of the type that are not archived", () => {
+    expect(tab.matches({ ...film, status: "watching" })).toBe(true);
+    expect(tab.matches({ ...film, status: "archived" })).toBe(false);
   });
 });

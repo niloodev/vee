@@ -56,6 +56,8 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
   const [isSaving, setIsSaving] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
   const [error, setError] = useState<Message | null>(null);
+  const [titleMissing, setTitleMissing] = useState(false);
+  const titleRef = useRef<HTMLInputElement>(null);
 
   const merge = (update: Partial<IItem>) =>
     setEdited(({ changes, filled }) => ({
@@ -78,6 +80,7 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
   };
 
   const change = (update: Partial<IItem>) => {
+    if ("title" in update) setTitleMissing(false);
     if ("launcher" in update || "icon" in update) {
       lastRead.current += 1;
       setIsReading(false);
@@ -116,6 +119,11 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
   };
 
   const save = async () => {
+    if (draft.title.trim() === "") {
+      setTitleMissing(true);
+      titleRef.current?.focus();
+      return;
+    }
     setIsSaving(true);
     setError(null);
     const result = item?.id
@@ -137,6 +145,7 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
 
   return {
     draft,
+    titleRef,
     dialogLabel: dialogLabelOf(domain, item !== undefined),
     suggestions: GENRE_SUGGESTIONS[domain].filter(
       (genre) => !isTagged(genre, draft.genres),
@@ -150,7 +159,9 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
     save,
     error,
     isLeaving,
-    canSave: draft.title.trim() !== "" && !isSaving && !isReading,
+    titleError:
+      titleMissing && draft.title.trim() === "" ? messages.titleRequired : null,
+    canSave: !isSaving && !isReading,
     requestClose: () => {
       if (Object.keys(changes).length === 0) onClose();
       else setIsLeaving(true);

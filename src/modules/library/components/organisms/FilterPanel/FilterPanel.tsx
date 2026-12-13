@@ -14,6 +14,7 @@ export function FilterPanel({ types, genres }: FilterPanelProps) {
     filters,
     filterCount,
     toggleGenre,
+    isGenreSelected,
     pickType,
     pickRating,
     changeYearFrom,
@@ -29,7 +30,7 @@ export function FilterPanel({ types, genres }: FilterPanelProps) {
             <Chip
               key={genre}
               label={genre}
-              selected={filters.genres.includes(genre)}
+              selected={isGenreSelected(genre)}
               onClick={() => toggleGenre(genre)}
             />
           ))}

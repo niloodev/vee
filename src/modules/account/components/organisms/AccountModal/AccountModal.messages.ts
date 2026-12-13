@@ -11,6 +11,7 @@ export const messages = {
   mcp: untranslated("MCP"),
   data: message("Data", "Dados"),
   cancel: message("Cancel", "Cancelar"),
+  close: message("Close", "Fechar"),
   save: message("Save", "Salvar"),
   discard: message("Discard", "Descartar"),
   keepEditing: message("Keep editing", "Continuar editando"),

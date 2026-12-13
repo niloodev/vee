@@ -21,8 +21,14 @@ const matchesQuery = (item: IItem, query: string) => {
   );
 };
 
+/** Genres that differ only in case are the same genre. */
+export const genreKey = (genre: string) => genre.toLocaleLowerCase();
+
+const hasGenre = (item: IItem, genre: string) =>
+  item.genres.some((tagged) => genreKey(tagged) === genreKey(genre));
+
 const matchesFilters = (item: IItem, filters: LibraryFilters) =>
-  filters.genres.every((genre) => item.genres.includes(genre)) &&
+  filters.genres.every((genre) => hasGenre(item, genre)) &&
   item.rating >= filters.minRating &&
   (filters.yearFrom === null ||
     (item.year !== undefined && item.year >= filters.yearFrom)) &&
@@ -39,10 +45,16 @@ export const countFilters = (filters: LibraryFilters) =>
     filters.type !== null,
   ].filter(Boolean).length;
 
-export const genresOf = (items: IItem[]) =>
-  [...new Set(items.flatMap((item) => item.genres))].sort((a, b) =>
-    a.localeCompare(b),
-  );
+/** Each genre once, whatever its case. The spelling that sorts first wins, so it does not change with the order of the items. */
+export const genresOf = (items: IItem[]) => {
+  const byKey = new Map<string, string>();
+  for (const genre of items.flatMap((item) => item.genres)) {
+    const known = byKey.get(genreKey(genre));
+    if (known === undefined || genre.localeCompare(known) < 0)
+      byKey.set(genreKey(genre), genre);
+  }
+  return [...byKey.values()].sort((a, b) => a.localeCompare(b));
+};
 
 export const browseItems = (
   items: IItem[],

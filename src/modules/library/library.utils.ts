@@ -16,8 +16,8 @@ export const typeOf = (item: IItem) =>
 
 export const typeTab = (type: string, heading: Message): LibraryTab => ({
   heading,
-  subtitle: messages.everyStatus,
-  matches: (item) => typeOf(item) === type,
+  subtitle: messages.archivedElsewhere,
+  matches: (item) => typeOf(item) === type && item.status !== "archived",
 });
 
 export const initialsOf = (title: string) =>

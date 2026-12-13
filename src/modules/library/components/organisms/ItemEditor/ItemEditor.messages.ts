@@ -25,6 +25,7 @@ export const messages = {
   ),
   icon: message("Icon", "Ícone"),
   title: message("Title", "Título"),
+  titleRequired: message("Give it a title to save", "Dê um título para salvar"),
   gameExample: message("e.g. Hollow Knight", "ex.: Hollow Knight"),
   titleExample: message("e.g. The Expanse", "ex.: The Expanse"),
   year: message("Year", "Ano"),

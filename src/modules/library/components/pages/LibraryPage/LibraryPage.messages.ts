@@ -9,4 +9,6 @@ export const messages = {
     "Mude a busca ou os filtros.",
   ),
   clearSearch: message("Clear search", "Limpar busca"),
+  result: message("result", "resultado"),
+  results: message("results", "resultados"),
 };

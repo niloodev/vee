@@ -1,1 +1,1 @@
-export { browseItems, countFilters, genresOf } from "./browseItems";
+export { browseItems, countFilters, genreKey, genresOf } from "./browseItems";

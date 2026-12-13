@@ -23,6 +23,7 @@ function AccountModalContent() {
   const t = useText();
   const {
     draft,
+    hasChanges,
     tab,
     setTab,
     isSaving,
@@ -67,7 +68,7 @@ function AccountModalContent() {
             )}
             <div className="ml-auto flex gap-2">
               <Button variant="ghost" onClick={close}>
-                {t(messages.cancel)}
+                {t(hasChanges ? messages.cancel : messages.close)}
               </Button>
               <Button
                 variant="primary"
