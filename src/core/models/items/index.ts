@@ -8,6 +8,7 @@ export {
   clearItems,
 } from "./items";
 export {
+  colorSchema,
   imageSchema,
   itemSchema,
   mediaItemSchema,

@@ -2,6 +2,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
+import { CDP_PORT } from "./critic.constants.mjs";
+
 const USAGE = `Drives and photographs the Vee window opened by npm run dev:critic.
 
   node scripts/critic/capture.mjs [--out <file.png>] [options]
@@ -12,7 +14,7 @@ const USAGE = `Drives and photographs the Vee window opened by npm run dev:criti
   --upload <css>     file input to fill, with --file
   --file <path>      file to put in the --upload input
   --wait <ms>        pause after each action (default 400)
-  --port <n>         DevTools port (default 9222)
+  --port <n>         DevTools port (default ${CDP_PORT})
 
 Actions run in this order: --upload, then --eval, then the shot.`;
 
@@ -24,7 +26,7 @@ const { values } = parseArgs({
     upload: { type: "string" },
     file: { type: "string" },
     wait: { type: "string", default: "400" },
-    port: { type: "string", default: "9222" },
+    port: { type: "string", default: String(CDP_PORT) },
     help: { type: "boolean", default: false },
   },
 });

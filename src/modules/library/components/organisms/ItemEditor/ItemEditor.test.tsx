@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { itemsSeed } from "@/core/models/items";
+import type { IItem, IMediaItem } from "@/core/models/items";
 import { addItem, changeItem } from "@/modules/library/services";
 import { AppStoreProvider } from "@/modules/shell/store/appSlice";
 
@@ -14,7 +15,7 @@ vi.mock("@/modules/library/services", async (importOriginal) => ({
   changeItem: vi.fn(),
 }));
 
-const renderEditor = (item?: (typeof itemsSeed)[number]) =>
+const renderEditor = (item?: IItem) =>
   render(
     <AppStoreProvider>
       <ItemEditor domain="media" item={item} onClose={() => {}} />
@@ -61,11 +62,10 @@ describe("ItemEditor title", () => {
 
 describe("ItemEditor title of a saved item", () => {
   it("does not save a title that was erased", async () => {
-    const saved = {
-      ...itemsSeed.find((item) => item.domain === "media"),
-      id: 3,
-    };
-    renderEditor(saved as (typeof itemsSeed)[number]);
+    const media = itemsSeed.find(
+      (item) => item.domain === "media",
+    ) as IMediaItem;
+    renderEditor({ ...media, id: 3 });
 
     await userEvent.clear(screen.getByRole("textbox", { name: /Title/ }));
     await userEvent.click(screen.getByRole("button", { name: "Save" }));

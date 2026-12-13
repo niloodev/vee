@@ -3,7 +3,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const CDP_PORT = 9222;
+import { CDP_PORT } from "./critic.constants.mjs";
+
 const WRY_DEFAULT_ARGS =
   "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection";
 

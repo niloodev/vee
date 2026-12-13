@@ -29,7 +29,7 @@ Camadas do Vee, em `styles/`:
 | Arquivo | Papel |
 |---|---|
 | `tokens/domains.css` | `--vee-media` (verde) e `--vee-games` (azul) e a troca por domínio |
-| `theme.css` | Utilitários `media` e `games` (só no seletor de domínio e em cor de tipo) e as animações do boot |
+| `theme.css` | As animações próprias do Vee (abertura, brilho da grade, cursor) como utilitários `animate-*` |
 | `tokens/legacy.css` | Nomes antigos (`--vee-*`, `--surface-*`, `--text-*`) apontando para o pacote. **Só diminui**: some na etapa frog 5 |
 | `base.css` | Anel de foco de todo controle (`--frog-focus-ring`, na cor do domínio) e movimento reduzido |
 | `utilities.css`, `animations.css` | Efeitos que o pacote ainda não substituiu no Vee |

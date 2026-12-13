@@ -1,7 +1,4 @@
 @theme inline {
-  --color-media: var(--vee-media);
-  --color-games: var(--vee-games);
-
   --animate-grid-glow-pulse: vee-glow-pulse 2.4s var(--frog-ease-in-out)
     infinite;
   --animate-boot-power: vee-boot-power 1s var(--frog-ease-out) both;
