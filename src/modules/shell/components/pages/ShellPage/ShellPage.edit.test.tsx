@@ -104,7 +104,7 @@ describe("adding a title", () => {
       }),
     );
     expect(
-      await screen.findByRole("heading", { name: "Arrival" }),
+      await screen.findByRole("heading", { level: 1, name: "Arrival" }),
     ).toBeInTheDocument();
   });
 
@@ -141,15 +141,17 @@ describe("adding a title", () => {
 
 describe("opening a title", () => {
   beforeEach(async () => {
-    await click("Open Alpha");
+    await click("Alpha");
   });
 
   it("moves the focus to the item and back to its card", async () => {
-    expect(screen.getByRole("heading", { name: "Alpha" })).toHaveFocus();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Alpha" }),
+    ).toHaveFocus();
 
     await userEvent.keyboard("{Escape}");
 
-    expect(button("Open Alpha")).toHaveFocus();
+    expect(button("Alpha")).toHaveFocus();
   });
 
   it("does not leave the page with Esc while a genre is being typed", async () => {
@@ -254,7 +256,7 @@ describe("opening a title", () => {
     await click("Save");
 
     expect(
-      await screen.findByRole("heading", { name: "Beta" }),
+      await screen.findByRole("heading", { level: 1, name: "Beta" }),
     ).toBeInTheDocument();
   });
 
@@ -283,10 +285,10 @@ describe("color of a game", () => {
   it("is saved, shows on the card and can be removed", async () => {
     await userEvent.click(screen.getByRole("radio", { name: "Games" }));
     await click(/^Archived/);
-    const card = () => button("Open Delta").closest("article");
+    const card = () => button("Delta").closest("article");
     expect(card()?.style.getPropertyValue("--item-color")).toBe("");
 
-    await click("Open Delta");
+    await click("Delta");
     await click("Edit");
     await click("Choose Game color");
     await click("#a06bff");
@@ -297,7 +299,7 @@ describe("color of a game", () => {
     await userEvent.keyboard("{Escape}");
     expect(card()?.style.getPropertyValue("--item-color")).toBe("#a06bff");
 
-    await click("Open Delta");
+    await click("Delta");
     await click("Edit");
     await click("Clear Game color");
     await click("Save");
@@ -307,7 +309,7 @@ describe("color of a game", () => {
   });
 
   it("is not offered for titles", async () => {
-    await click("Open Alpha");
+    await click("Alpha");
     await click("Edit");
 
     expect(
@@ -322,7 +324,7 @@ describe("icon of a game", () => {
     library.set(2, { ...game, icon });
     await userEvent.click(screen.getByRole("radio", { name: "Games" }));
     await click(/^Archived/);
-    await click("Open Delta");
+    await click("Delta");
     await userEvent.type(field("Notes"), "!");
     await userEvent.tab();
     await waitFor(() =>

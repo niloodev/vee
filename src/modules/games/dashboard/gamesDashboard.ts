@@ -20,10 +20,10 @@ import type {
 } from "@/shared/types";
 
 const chipOf = (item: IGameItem, t: Translate): TypeChip => {
-  const { label, icon, color } =
+  const { label, icon, color, tone } =
     GAME_TYPE_OPTIONS.find((option) => option.value === item.gameType) ??
     GAME_TYPE_OPTIONS[0];
-  return { label: t(label), icon, color };
+  return { label: t(label), icon, color, tone };
 };
 
 const playedAt = (item: IGameItem) => Date.parse(item.lastPlayed) || 0;

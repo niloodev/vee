@@ -10,24 +10,28 @@ export const MEDIA_TYPE_OPTIONS: LibraryTypeOption[] = [
     label: TYPE_LABELS.Series,
     icon: "tv",
     color: "var(--vee-media)",
+    tone: "accent",
   },
   {
     value: "Film",
     label: TYPE_LABELS.Film,
     icon: "film",
     color: "var(--vee-cyan)",
+    tone: "info",
   },
   {
     value: "Podcast",
     label: TYPE_LABELS.Podcast,
     icon: "mic",
     color: "var(--vee-magenta)",
+    tone: "highlight",
   },
   {
     value: "Video series",
     label: TYPE_LABELS["Video series"],
     icon: "layers",
     color: "var(--vee-amber)",
+    tone: "warning",
   },
 ];
 

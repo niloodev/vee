@@ -14,6 +14,7 @@ export interface TypeChip {
   label: string;
   icon: IconName;
   color: string;
+  tone: Tone;
 }
 
 export interface CardProgress {
