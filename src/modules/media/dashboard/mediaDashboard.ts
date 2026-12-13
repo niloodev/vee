@@ -56,27 +56,27 @@ const computeStats = (
     icon: "play",
     label: t(messages.nowWatching),
     value: media.filter((item) => item.status === "watching").length,
-    accent: "var(--vee-media)",
+    tone: "accent",
   },
   {
     icon: "clock",
     label: t(messages.hours),
     value: t(hoursOf(monthMinutes)),
     unit: "h",
-    accent: "var(--vee-cyan)",
+    tone: "info",
   },
   {
     icon: "check",
     label: t(messages.completed),
     value: media.filter((item) => item.status === "completed").length,
-    accent: "var(--vee-magenta)",
+    tone: "highlight",
   },
   {
     icon: "star",
     label: t(messages.avgRating),
     value: t(averageRating(media)),
     unit: "/5",
-    accent: "var(--vee-amber)",
+    tone: "warning",
   },
 ];
 

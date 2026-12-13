@@ -1,4 +1,7 @@
-import { FeaturedCard, SectionHead } from "@/shared/components/molecules";
+import { SectionHead } from "@niloodev/frog-ui";
+
+import { Icon } from "@/shared/components/atoms";
+import { FeaturedCard } from "@/shared/components/molecules";
 
 import type { FeaturedRowProps } from "./FeaturedRow.types";
 
@@ -6,7 +9,8 @@ export function FeaturedRow({ featured, onOpen, onAction }: FeaturedRowProps) {
   return (
     <section className="mb-[34px]">
       <SectionHead
-        icon={featured.icon}
+        level={2}
+        icon={<Icon name={featured.icon} size={16} />}
         title={featured.title}
         count={featured.items.length}
       />

@@ -1,10 +1,15 @@
 "use client";
 
-import { Button, EmptyState, GridBackground } from "@niloodev/frog-ui";
+import {
+  Button,
+  EmptyState,
+  GridBackground,
+  SectionHead,
+} from "@niloodev/frog-ui";
 
 import { LibraryToolbar } from "@/modules/library/components/organisms";
 import { Icon } from "@/shared/components/atoms";
-import { Pagination, SectionHead } from "@/shared/components/molecules";
+import { Pagination } from "@/shared/components/molecules";
 import {
   DashboardView,
   ItemGrid,
@@ -63,7 +68,12 @@ export function LibraryPage(props: LibraryPageProps) {
         onAction={runFeatured}
       >
         {isHome && (
-          <SectionHead icon="grid" title={t(config.gridTitle)} count={total} />
+          <SectionHead
+            level={2}
+            icon={<Icon name="grid" size={16} />}
+            title={t(config.gridTitle)}
+            count={total}
+          />
         )}
 
         {total === 0 && searching && (

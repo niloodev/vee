@@ -96,14 +96,17 @@ describe("browsing the library", () => {
     await click("Backlog1");
 
     expect(screen.getByText("Alpha")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Next page" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
   });
 
   it("keeps the items when switching to the list view", async () => {
     await click("List view");
 
-    const list = within(screen.getByRole("main")).getByRole("list");
-    expect(within(list).getByText("Alpha")).toBeInTheDocument();
+    const lists = within(screen.getByRole("main")).getAllByRole("list");
+    expect(lists.some((list) => within(list).queryByText("Alpha"))).toBe(true);
   });
 
   it("drops the search when the domain changes", async () => {

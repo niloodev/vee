@@ -41,26 +41,26 @@ const computeStats = (games: IGameItem[], t: Translate): StatDef[] => [
     icon: "hardDrive",
     label: t(messages.installed),
     value: games.filter((item) => item.status === "installed").length,
-    accent: "var(--vee-games)",
+    tone: "accent",
   },
   {
     icon: "layers",
     label: t(messages.genres),
     value: new Set(games.flatMap((item) => item.genres)).size,
-    accent: "var(--vee-cyan)",
+    tone: "info",
   },
   {
     icon: "archive",
     label: t(messages.archived),
     value: games.filter((item) => item.status === "archived").length,
-    accent: "var(--vee-magenta)",
+    tone: "highlight",
   },
   {
     icon: "star",
     label: t(messages.avgRating),
     value: t(averageRating(games)),
     unit: "/5",
-    accent: "var(--vee-amber)",
+    tone: "warning",
   },
 ];
 

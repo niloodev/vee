@@ -1,3 +1,5 @@
+import type { Tone } from "@niloodev/frog-ui";
+
 import type { BadgeStatus, IconName } from "@/shared/components/atoms";
 
 export interface StatDef {
@@ -5,7 +7,7 @@ export interface StatDef {
   label: string;
   value: string | number;
   unit?: string;
-  accent: string;
+  tone: Tone;
 }
 
 export interface TypeChip {
