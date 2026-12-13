@@ -11,7 +11,7 @@ App local de um usuário. As entradas não confiáveis são o JSON importado (in
 | Entrada | Schema Zod no controller antes do banco | `src/core/controllers` |
 | CSP | Só conteúdo do próprio app; imagens também de `data:` e `blob:`. `style-src` aceita inline, e por isso o Tauri não injeta nonce nele | `src-tauri/tauri.conf.json` |
 | Servidor de desenvolvimento | Só em `localhost` | `package.json` |
-| Imagens de item | Só `data:` PNG, JPEG, WebP ou GIF, até 3 MB; URL externa e SVG são recusados | `imageSchema` em `items.schemas.ts` |
+| Imagens de item e avatar | Só `data:` PNG, JPEG, WebP ou GIF, até 3 MB; URL externa e SVG são recusados. Antes de decodificar, até 20 MB de arquivo e 50 milhões de pixels | `imageSchema` em `items.schemas.ts`, `readImage` em `shared/utils` |
 | Importação | Até 200 MB, cada item validado pelo schema, prévia antes de gravar e backup antes de mudar | `src/modules/library/services/transfer` |
 | Abrir jogos | Sem shell, argumentos separados; só `.exe` em letra de unidade ou `steam://run`, `rungameid` e `launch` com número. Launcher de fora (importado ou com argumentos de atalho) pede confirmação, mesmo editado em parte | `src-tauri/src/launcher.rs`, `launchRules.ts` |
 | Navegador | A janela só escolhe as palavras; o endereço da busca é montado no Rust. Imagem colada passa pelo recorte e é recodificada | `src-tauri/src/browser.rs` |

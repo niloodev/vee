@@ -4,9 +4,8 @@ import { useRef, useState } from "react";
 import type { ClipboardEvent } from "react";
 
 import type { Message } from "@/shared/i18n";
-import { findPastedImage, readImage } from "@/shared/utils";
+import { findPastedImage, MAX_IMAGE_BYTES, readImage } from "@/shared/utils";
 
-import { MAX_IMAGE_FILE } from "./ImagePicker.constants";
 import { messages } from "./ImagePicker.messages";
 import type { ImagePickerProps } from "./ImagePicker.types";
 
@@ -38,7 +37,7 @@ export function useImagePicker({
       emit("");
       return;
     }
-    if (file.size > MAX_IMAGE_FILE) {
+    if (file.size > MAX_IMAGE_BYTES) {
       setError(messages.tooLargeShort);
       return;
     }

@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { fitWithin } from "./readImage";
+import { fitWithin, readImage } from "./readImage";
 
 const limits = { maxWidth: 480, maxHeight: 720 };
 
@@ -12,5 +12,32 @@ describe("fitWithin", () => {
     ["an extreme strip", 100000, 10, 480, 1],
   ])("keeps the proportion of %s", (_name, width, height, w, h) => {
     expect(fitWithin(width, height, limits)).toEqual({ width: w, height: h });
+  });
+});
+
+describe("readImage", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("refuses a file over 20 MB before decoding it", async () => {
+    const decode = vi.fn();
+    vi.stubGlobal("createImageBitmap", decode);
+    const huge = new Blob(["x"]);
+    Object.defineProperty(huge, "size", { value: 21 * 1024 * 1024 });
+
+    await expect(readImage(huge, limits)).rejects.toThrow("too large");
+    expect(decode).not.toHaveBeenCalled();
+  });
+
+  it("refuses a small file that unfolds into too many pixels", async () => {
+    const close = vi.fn();
+    vi.stubGlobal(
+      "createImageBitmap",
+      vi.fn(async () => ({ width: 10_000, height: 10_000, close })),
+    );
+
+    await expect(readImage(new Blob(["x"]), limits)).rejects.toThrow("pixels");
+    expect(close).toHaveBeenCalled();
   });
 });
