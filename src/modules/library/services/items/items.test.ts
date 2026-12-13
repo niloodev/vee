@@ -5,6 +5,7 @@ import { createBackup } from "@/core/controllers/backup";
 import { clearProgress } from "@/core/controllers/progress";
 import type { IItem, IMediaItem } from "@/core/models/items";
 import { itemsSeed } from "@/core/models/items";
+import { untranslated } from "@/shared/i18n";
 
 import {
   addItem,
@@ -28,7 +29,7 @@ vi.mock("@/core/controllers/progress", () => ({ clearProgress: vi.fn() }));
 
 const item = { ...itemsSeed[0], id: 1, uid: "u" } as IMediaItem;
 const saved = (payload: IItem) => ({ message: "", payload });
-const failure = { error: "Could not save the item" } as const;
+const failure = { error: untranslated("Could not save the item") } as const;
 const upsertItem = vi.fn();
 
 beforeEach(() => {
@@ -89,7 +90,7 @@ describe("library item services", () => {
 
   it("does not bring back an item that was deleted meanwhile", async () => {
     vi.mocked(controllers.getItem).mockResolvedValue({
-      error: "Item not found",
+      error: untranslated("Item not found"),
     });
 
     expect(
@@ -101,7 +102,7 @@ describe("library item services", () => {
 
   it("clears nothing when the backup fails", async () => {
     vi.mocked(createBackup).mockResolvedValue({
-      error: "Could not find the library folder",
+      error: untranslated("Could not find the library folder"),
     });
 
     expect(
@@ -128,7 +129,7 @@ describe("library item services", () => {
   it("keeps an item that could not be deleted", async () => {
     const removeItem = vi.fn();
     vi.mocked(controllers.deleteItem).mockResolvedValue({
-      error: "Could not delete the item",
+      error: untranslated("Could not delete the item"),
     });
 
     expect(await deleteLibraryItem({ id: 1, removeItem })).toMatchObject({

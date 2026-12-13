@@ -11,6 +11,7 @@ import {
   BOOT_START_DELAY_MS,
   BOOT_STEP_MS,
 } from "./BootScreen.constants";
+import { messages } from "./BootScreen.messages";
 import type { BootScreenProps } from "./BootScreen.types";
 
 export function useBootScreen({
@@ -79,10 +80,10 @@ export function useBootScreen({
     ? 100
     : Math.min(Math.round((revealed / BOOT_LINES.length) * 100), 99);
   const caption = complete
-    ? "Ready"
+    ? messages.done
     : waiting
-      ? "Syncing local data"
-      : (current?.label ?? "Booting local library");
+      ? messages.syncing
+      : (current?.label ?? messages.booting);
 
   return { visibleLines, pct, exiting, phase, caption, complete };
 }

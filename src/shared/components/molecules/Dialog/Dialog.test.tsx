@@ -10,7 +10,12 @@ function Example({ autofocus }: { autofocus?: boolean }) {
   return (
     <>
       <button onClick={() => setOpen(true)}>open</button>
-      <Dialog open={open} onClose={() => setOpen(false)} title="demo.sh">
+      <Dialog
+        label="Example"
+        open={open}
+        onClose={() => setOpen(false)}
+        title="demo.sh"
+      >
         <button data-autofocus={autofocus}>first</button>
         <button>last</button>
       </Dialog>

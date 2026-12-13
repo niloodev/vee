@@ -1,6 +1,8 @@
 import { countOf, ITEM_NOUN } from "@/modules/library/library.utils";
 import { Button, Icon } from "@/shared/components/atoms";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./DataTab.messages";
 import { SectionLabel } from "../SectionLabel";
 import { useDataTab } from "./DataTab.hook";
 import type { DataTabProps } from "./DataTab.types";
@@ -12,18 +14,21 @@ export function DataTab({
   onClear,
   onReplay,
 }: DataTabProps) {
+  const t = useText();
   const { inputRef, openPicker, handleChange, storage } = useDataTab(onImport);
 
   return (
     <div className="flex flex-col gap-4">
-      <SectionLabel>Library file</SectionLabel>
+      <SectionLabel>{t(messages.file)}</SectionLabel>
 
       <div className="flex items-center gap-3 rounded-md border border-border-default bg-surface-raised p-4">
         <Icon name="upload" size={18} className="rotate-180 text-text-dim" />
         <div className="flex-1">
-          <div className="text-[13px] text-text-strong">Export library</div>
+          <div className="text-[13px] text-text-strong">
+            {t(messages.exportTitle)}
+          </div>
           <div className="text-[11px] text-text-dim">
-            {countOf(itemCount, ITEM_NOUN)} and the watch history, as JSON
+            {t(messages.exportHint(countOf(itemCount, ITEM_NOUN)))}
           </div>
         </div>
         <Button
@@ -32,16 +37,18 @@ export function DataTab({
           icon={<Icon name="upload" size={14} className="rotate-180" />}
           onClick={onExport}
         >
-          Export
+          {t(messages.export)}
         </Button>
       </div>
 
       <div className="flex items-center gap-3 rounded-md border border-border-default bg-surface-raised p-4">
         <Icon name="upload" size={18} className="text-text-dim" />
         <div className="flex-1">
-          <div className="text-[13px] text-text-strong">Import library</div>
+          <div className="text-[13px] text-text-strong">
+            {t(messages.importTitle)}
+          </div>
           <div className="text-[11px] text-text-dim">
-            Merge a .json export into your library
+            {t(messages.importHint)}
           </div>
         </div>
         <Button
@@ -50,7 +57,7 @@ export function DataTab({
           icon={<Icon name="upload" size={14} />}
           onClick={openPicker}
         >
-          Import
+          {t(messages.import)}
         </Button>
         <input
           ref={inputRef}
@@ -64,9 +71,11 @@ export function DataTab({
       <div className="flex items-center gap-3 rounded-md border border-border-default bg-surface-raised p-4">
         <Icon name="trash" size={18} className="text-text-dim" />
         <div className="flex-1">
-          <div className="text-[13px] text-text-strong">Clear library</div>
+          <div className="text-[13px] text-text-strong">
+            {t(messages.clearTitle)}
+          </div>
           <div className="text-[11px] text-text-dim">
-            Delete every title and game, keep the profile
+            {t(messages.clearHint)}
           </div>
         </div>
         <Button
@@ -76,11 +85,11 @@ export function DataTab({
           onClick={onClear}
           disabled={itemCount === 0}
         >
-          Clear
+          {t(messages.clear)}
         </Button>
       </div>
 
-      <SectionLabel>Storage location</SectionLabel>
+      <SectionLabel>{t(messages.storage)}</SectionLabel>
       <div className="flex items-center gap-3 rounded-md border border-border-default bg-surface-raised p-4">
         <Icon name="folder" size={18} className="text-text-dim" />
         <div className="min-w-0 flex-1">
@@ -90,28 +99,26 @@ export function DataTab({
                 {storage.database}
               </code>
               <div className="mt-1 text-[11px] text-text-dim">
-                The last 3 automatic backups are in the{" "}
-                <span className="text-text-body">backups</span> folder next to
-                it
+                {t(messages.backups)}
               </div>
             </>
           ) : (
             <div className="text-[12px] text-text-dim">
-              The library folder is not available right now
+              {t(messages.noStorage)}
             </div>
           )}
         </div>
       </div>
 
-      <SectionLabel>First-run setup</SectionLabel>
+      <SectionLabel>{t(messages.setup)}</SectionLabel>
       <div className="flex items-center gap-3 rounded-md border border-border-default bg-surface-raised p-4">
         <Icon name="refresh" size={18} className="text-text-dim" />
         <div className="flex-1">
           <div className="text-[13px] text-text-strong">
-            Replay welcome setup
+            {t(messages.replayTitle)}
           </div>
           <div className="text-[11px] text-text-dim">
-            Run the first-time configuration wizard again
+            {t(messages.replayHint)}
           </div>
         </div>
         <Button
@@ -120,13 +127,12 @@ export function DataTab({
           icon={<Icon name="refresh" size={14} />}
           onClick={onReplay}
         >
-          Replay
+          {t(messages.replay)}
         </Button>
       </div>
 
       <p className="text-[11.5px] leading-relaxed text-text-dim">
-        Your library stays on this device. Cover search sends only the title you
-        search for.
+        {t(messages.privacy)}
       </p>
     </div>
   );

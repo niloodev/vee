@@ -7,6 +7,7 @@ import { addProgress, getMonthMinutes } from "@/core/controllers/progress";
 import type { IGameItem, IItem, IMediaItem } from "@/core/models/items";
 import { itemsSeed } from "@/core/models/items";
 import { AppStoreProvider, useApp } from "@/modules/shell/store/appSlice";
+import { untranslated } from "@/shared/i18n";
 
 import { ShellPage } from "./ShellPage";
 
@@ -105,7 +106,7 @@ describe("adding a title", () => {
 
   it("keeps the form open and explains when it cannot save", async () => {
     vi.mocked(controllers.createItem).mockResolvedValue({
-      error: "Could not save the item",
+      error: untranslated("Could not save the item"),
     });
 
     await userEvent.type(field("Title"), "Arrival");
@@ -210,7 +211,7 @@ describe("opening a title", () => {
 
   it("shows the stored value again when a change fails", async () => {
     vi.mocked(controllers.updateItem).mockResolvedValue({
-      error: "Could not save the item",
+      error: untranslated("Could not save the item"),
     });
 
     await userEvent.selectOptions(field("Status"), "dropped");
@@ -249,6 +250,32 @@ describe("opening a title", () => {
     expect(controllers.deleteItem).toHaveBeenCalledWith(1);
     await waitFor(() =>
       expect(screen.queryByText("Alpha")).not.toBeInTheDocument(),
+    );
+  });
+});
+
+describe("icon of a game", () => {
+  it("can be picked by hand and removed in the form", async () => {
+    const icon = "data:image/png;base64,AAAA";
+    library.set(2, { ...game, icon });
+    await userEvent.click(screen.getByRole("button", { name: "Games" }));
+    await click(/^Archived/);
+    await click("Open Delta");
+    await userEvent.type(field("Notes"), "!");
+    await userEvent.tab();
+    await waitFor(() =>
+      expect(controllers.updateItem).toHaveBeenCalledWith(
+        expect.objectContaining({ icon }),
+      ),
+    );
+
+    await click("Edit");
+    expect(button("Upload icon")).toBeEnabled();
+    await click("Remove icon");
+    await click("Save");
+
+    expect(controllers.updateItem).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: 2, icon: "" }),
     );
   });
 });

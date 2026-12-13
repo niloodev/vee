@@ -1,8 +1,11 @@
 import type { AccountDraft } from "@/modules/account/account.types";
+import type { LanguageSelectProps } from "@/modules/account/components/molecules";
 
 export interface WelcomeModalProps {
   onComplete?: () => void;
 }
+
+export type WelcomeIntroProps = LanguageSelectProps;
 
 export interface WelcomeStepProps {
   draft: AccountDraft;

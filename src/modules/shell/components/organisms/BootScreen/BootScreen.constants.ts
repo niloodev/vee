@@ -1,33 +1,36 @@
+import { untranslated } from "@/shared/i18n";
+
+import { messages } from "./BootScreen.messages";
 import type { BootLine } from "./BootScreen.types";
 
 export const BOOT_LINES: BootLine[] = [
-  { label: "vee boot --local", domain: "media" },
+  { label: untranslated("vee boot --local"), domain: "media" },
   {
-    label: "mounting library.db",
+    label: messages.mounting,
     dots: " ............ ",
     ok: true,
     domain: "media",
   },
-  { label: "indexing titles", dots: " ......... ", ok: true, domain: "media" },
+  { label: messages.indexing, dots: " ......... ", ok: true, domain: "media" },
   {
-    label: "loading media module",
+    label: messages.media,
     dots: " .......... ",
     ok: true,
     domain: "media",
   },
   {
-    label: "loading games module",
+    label: messages.games,
     dots: " .......... ",
     ok: true,
     domain: "games",
   },
   {
-    label: "calibrating phosphor display",
+    label: messages.display,
     dots: " ... ",
     ok: true,
     domain: "games",
   },
-  { label: "ready", ready: true, domain: "games" },
+  { label: messages.ready, ready: true, domain: "games" },
 ];
 
 export const BOOT_START_DELAY_MS = 300;

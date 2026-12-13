@@ -3,11 +3,16 @@ import { MAX_FEATURED } from "@/modules/library/library.constants";
 import type { LibraryDashboard } from "@/modules/library/library.types";
 import {
   averageRating,
+  formatNumber,
   initialsOf,
   isMedia,
 } from "@/modules/library/library.utils";
+import { UNIT_LABELS } from "@/modules/library/library.messages";
 import { progressLabel } from "@/modules/library/rules";
 import { MEDIA_TYPE_OPTIONS } from "@/modules/media/media.constants";
+import { messages } from "@/modules/media/media.messages";
+import { untranslated } from "@/shared/i18n";
+import type { Translate } from "@/shared/i18n";
 import type {
   CardModel,
   CardProgress,
@@ -16,56 +21,65 @@ import type {
   TypeChip,
 } from "@/shared/types";
 
-const chipOf = (item: IMediaItem): TypeChip =>
-  MEDIA_TYPE_OPTIONS.find((option) => option.value === item.type) ??
-  MEDIA_TYPE_OPTIONS[0];
+const chipOf = (item: IMediaItem, t: Translate): TypeChip => {
+  const { label, icon, color } =
+    MEDIA_TYPE_OPTIONS.find((option) => option.value === item.type) ??
+    MEDIA_TYPE_OPTIONS[0];
+  return { label: t(label), icon, color };
+};
 
-const progressOf = (item: IMediaItem): CardProgress | undefined =>
+const progressOf = (
+  item: IMediaItem,
+  t: Translate,
+): CardProgress | undefined =>
   item.total > 0
     ? {
         value: item.value,
         total: item.total,
-        unit: item.unit,
+        unit: t(UNIT_LABELS[item.unit]),
         pct: Math.min(100, Math.round((item.value / item.total) * 100)),
       }
     : undefined;
 
 const hoursOf = (minutes: number | null) =>
-  minutes === null ? "-" : Math.round(minutes / 6) / 10;
+  minutes === null
+    ? untranslated("-")
+    : formatNumber(Math.round(minutes / 6) / 10);
 
 const computeStats = (
   media: IMediaItem[],
   monthMinutes: number | null,
+  t: Translate,
 ): StatDef[] => [
   {
     icon: "play",
-    label: "Now watching",
+    label: t(messages.nowWatching),
     value: media.filter((item) => item.status === "watching").length,
     accent: "var(--vee-media)",
   },
   {
     icon: "clock",
-    label: "Hours this month",
-    value: hoursOf(monthMinutes),
+    label: t(messages.hours),
+    value: t(hoursOf(monthMinutes)),
     unit: "h",
     accent: "var(--vee-cyan)",
   },
   {
     icon: "check",
-    label: "Completed",
+    label: t(messages.completed),
     value: media.filter((item) => item.status === "completed").length,
     accent: "var(--vee-magenta)",
   },
   {
     icon: "star",
-    label: "Avg rating",
-    value: averageRating(media),
+    label: t(messages.avgRating),
+    value: t(averageRating(media)),
     unit: "/5",
     accent: "var(--vee-amber)",
   },
 ];
 
-export const toMediaCard = (item: IMediaItem): CardModel => {
+export const toMediaCard = (item: IMediaItem, t: Translate): CardModel => {
   return {
     id: item.id ?? 0,
     kind: "media",
@@ -73,30 +87,31 @@ export const toMediaCard = (item: IMediaItem): CardModel => {
     cover: item.cover || undefined,
     initials: initialsOf(item.title),
     status: item.status,
-    typeChip: chipOf(item),
+    typeChip: chipOf(item, t),
     year: item.year,
     rating: item.rating,
-    subtitle: progressLabel(item),
-    progress: progressOf(item),
+    subtitle: t(progressLabel(item)),
+    progress: progressOf(item, t),
   };
 };
 
-const toFeatured = (item: IMediaItem): FeaturedModel => ({
+const toFeatured = (item: IMediaItem, t: Translate): FeaturedModel => ({
   id: item.id ?? 0,
   title: item.title,
   cover: item.cover || undefined,
   initials: initialsOf(item.title),
-  accent: chipOf(item).color,
-  eyebrowIcon: chipOf(item).icon,
-  eyebrowLabel: item.type,
-  caption: progressLabel(item),
-  progress: progressOf(item),
-  actionLabel: "Open",
+  accent: chipOf(item, t).color,
+  eyebrowIcon: chipOf(item, t).icon,
+  eyebrowLabel: chipOf(item, t).label,
+  caption: t(progressLabel(item)),
+  progress: progressOf(item, t),
+  actionLabel: t(messages.open),
   actionIcon: "chevronRight",
 });
 
 export const buildMediaDashboard = (
   items: IItem[],
+  t: Translate,
   monthMinutes: number | null,
 ): LibraryDashboard => {
   const media = items.filter(isMedia);
@@ -106,12 +121,12 @@ export const buildMediaDashboard = (
     .slice(0, MAX_FEATURED);
 
   return {
-    stats: computeStats(media, monthMinutes),
+    stats: computeStats(media, monthMinutes, t),
     featured: watching.length
       ? {
-          title: "Continue watching",
+          title: t(messages.continue),
           icon: "zap",
-          items: watching.map(toFeatured),
+          items: watching.map((item) => toFeatured(item, t)),
         }
       : undefined,
   };

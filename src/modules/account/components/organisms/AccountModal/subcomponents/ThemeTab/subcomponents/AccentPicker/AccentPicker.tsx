@@ -1,6 +1,8 @@
 import { Alert, Icon } from "@/shared/components/atoms";
+import { useText } from "@/shared/i18n";
 import { contrast } from "@/shared/utils";
 
+import { messages } from "./AccentPicker.messages";
 import type { AccentPickerProps } from "./AccentPicker.types";
 
 const CARD_COLOR = "#14171d";
@@ -15,6 +17,7 @@ export function AccentPicker({
   onPick,
   onReset,
 }: AccentPickerProps) {
+  const t = useText();
   const current = value || fallback;
   const isHardToRead = contrast(current, CARD_COLOR) < MIN_CONTRAST;
 
@@ -66,7 +69,7 @@ export function AccentPicker({
           <Icon name="upload" size={13} />
           <input
             type="color"
-            aria-label={`${label}: custom color`}
+            aria-label={t(messages.custom(label))}
             value={current}
             onChange={(event) => onPick(event.target.value)}
             className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
@@ -76,19 +79,15 @@ export function AccentPicker({
         {value && (
           <button
             type="button"
-            aria-label={`Reset ${label}`}
+            aria-label={t(messages.resetLabel(label))}
             onClick={onReset}
             className="ml-auto inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] text-link"
           >
-            <Icon name="refresh" size={12} /> Reset
+            <Icon name="refresh" size={12} /> {t(messages.reset)}
           </button>
         )}
       </div>
-      {isHardToRead && (
-        <Alert tone="warning">
-          This color is too dark for text in this color to be easy to read
-        </Alert>
-      )}
+      {isHardToRead && <Alert tone="warning">{t(messages.tooDark)}</Alert>}
     </div>
   );
 }

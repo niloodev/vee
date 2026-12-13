@@ -1,6 +1,9 @@
 import type { IGameItem, IItem, IMediaItem } from "@/core/models/items";
+import { message, perLocale, untranslated } from "@/shared/i18n";
+import type { Message, Translate } from "@/shared/i18n";
 
-import type { LibraryTab } from "./library.types";
+import { messages } from "./library.messages";
+import type { LibraryNoun, LibraryTab } from "./library.types";
 
 export const isMedia = (item: IItem): item is IMediaItem =>
   item.domain === "media";
@@ -11,9 +14,9 @@ export const isGame = (item: IItem): item is IGameItem =>
 export const typeOf = (item: IItem) =>
   item.domain === "media" ? item.type : item.gameType;
 
-export const typeTab = (type: string): LibraryTab => ({
-  heading: type,
-  subtitle: "Every status included",
+export const typeTab = (type: string, heading: Message): LibraryTab => ({
+  heading,
+  subtitle: messages.everyStatus,
   matches: (item) => typeOf(item) === type,
 });
 
@@ -25,21 +28,31 @@ export const initialsOf = (title: string) =>
     .join("")
     .toUpperCase();
 
+/** Writes a number with at most one decimal place, or exactly the minimum asked for. */
+export const formatNumber = (value: number, minimumFractionDigits = 0) =>
+  perLocale((locale) =>
+    value.toLocaleString(locale, {
+      minimumFractionDigits,
+      maximumFractionDigits: 1,
+      useGrouping: false,
+    }),
+  );
+
 export const averageRating = (items: IItem[]) => {
   const rated = items.filter((item) => item.rating > 0);
-  if (rated.length === 0) return "-";
+  if (rated.length === 0) return untranslated("-");
   const sum = rated.reduce((total, item) => total + item.rating, 0);
-  return (sum / rated.length).toFixed(1);
+  return formatNumber(sum / rated.length, 1);
 };
 
-export const countOf = (count: number, noun: { one: string; many: string }) =>
-  `${count} ${count === 1 ? noun.one : noun.many}`;
+export const countOf = (count: number, { one, many }: LibraryNoun) =>
+  perLocale((locale) => `${count} ${(count === 1 ? one : many)[locale]}`);
 
-export const toOptions = (values: readonly string[]) =>
-  values.map((value) => ({
-    value,
-    label: value[0].toUpperCase() + value.slice(1),
-  }));
+export const toOptions = <T extends string>(
+  values: readonly T[],
+  labels: Record<T, Message>,
+  t: Translate,
+) => values.map((value) => ({ value, label: t(labels[value]) }));
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -48,17 +61,22 @@ const startOfDay = (date: Date) =>
 
 export const formatLastPlayed = (lastPlayed: string, now = new Date()) => {
   const date = new Date(lastPlayed);
-  if (Number.isNaN(date.getTime())) return lastPlayed;
+  if (Number.isNaN(date.getTime())) return untranslated(lastPlayed);
 
   const days = Math.round((startOfDay(now) - startOfDay(date)) / DAY);
-  if (days <= 0) return "today";
-  if (days === 1) return "yesterday";
-  if (days < 30) return `${days} days ago`;
-  return date.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+  if (days <= 0) return messages.today;
+  if (days === 1) return messages.yesterday;
+  if (days < 30) return messages.daysAgo(days);
+  return perLocale((locale) =>
+    date.toLocaleDateString(locale, {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    }),
+  );
 };
 
-export const ITEM_NOUN = { one: "item", many: "items" };
+export const ITEM_NOUN: LibraryNoun = {
+  one: untranslated("item"),
+  many: message("items", "itens"),
+};

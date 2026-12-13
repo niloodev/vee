@@ -1,31 +1,44 @@
+import { TYPE_LABELS } from "@/modules/library/library.messages";
 import type { LibraryTypeOption } from "@/modules/library/library.types";
 import type { ModuleNavSection } from "@/shared/types";
 
+import { messages } from "./games.messages";
+
 export const GAME_TYPE_OPTIONS: LibraryTypeOption[] = [
-  { value: "Native", icon: "monitor", color: "var(--vee-games)" },
-  { value: "Emulated", icon: "cpu", color: "var(--vee-amber)" },
+  {
+    value: "Native",
+    label: TYPE_LABELS.Native,
+    icon: "monitor",
+    color: "var(--vee-games)",
+  },
+  {
+    value: "Emulated",
+    label: TYPE_LABELS.Emulated,
+    icon: "cpu",
+    color: "var(--vee-amber)",
+  },
 ];
 
 export const gamesNav: ModuleNavSection[] = [
   {
     items: [
-      { id: "library", label: "Library", icon: "grid" },
-      { id: "installed", label: "Installed", icon: "hardDrive" },
-      { id: "archived", label: "Archived", icon: "archive" },
+      { id: "library", label: messages.library, icon: "grid" },
+      { id: "installed", label: messages.installed, icon: "hardDrive" },
+      { id: "archived", label: messages.archived, icon: "archive" },
     ],
   },
   {
-    label: "Types",
+    label: messages.types,
     items: [
       {
         id: "native",
-        label: "Native",
+        label: messages.native,
         icon: "monitor",
         accentColor: "var(--vee-games)",
       },
       {
         id: "emulated",
-        label: "Emulated",
+        label: messages.emulated,
         icon: "cpu",
         accentColor: "var(--vee-amber)",
       },

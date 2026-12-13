@@ -19,7 +19,7 @@ Contexto obrigatório: `docs/DESIGN.md`. Se a tela existe no protótipo, compare
 7. **Estados:** vazio, carregando, erro e salvando desenhados; mudança de estado anunciada.
 8. **Dados difíceis:** título longo, sem capa, sem nota, `total: 0`, centenas de itens, janela de 1280 x 720.
 9. **Promessa falsa:** elemento que parece clicável e não faz nada.
-10. **Texto:** inglês, segunda pessoa, sentence case, sem emoji, termos de `docs/DOMAIN.md`.
+10. **Texto:** inglês e pt-BR em `X.messages.ts`, nunca solto em atributo (exceções em `docs/ARCH.md`, Idiomas), segunda pessoa, sentence case, sem emoji, termos de `docs/DOMAIN.md`.
 
 ## Relatório
 

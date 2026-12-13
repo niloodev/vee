@@ -1,10 +1,14 @@
 import type { CSSProperties } from "react";
 
 import { Button, Icon, ProgressBar } from "@/shared/components/atoms";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./FeaturedCard.messages";
 import type { FeaturedCardProps } from "./FeaturedCard.types";
 
 export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
+  const t = useText();
+
   return (
     <article
       style={
@@ -17,7 +21,7 @@ export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
     >
       <button
         type="button"
-        aria-label={`Open ${model.title}`}
+        aria-label={t(messages.open(model.title))}
         onClick={onOpen}
         className="absolute inset-0 z-[3] cursor-pointer rounded-md focus-visible:-outline-offset-2"
       />

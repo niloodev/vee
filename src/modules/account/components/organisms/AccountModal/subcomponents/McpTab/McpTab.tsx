@@ -2,13 +2,16 @@
 
 import { MCP_URL } from "@/modules/mcp/mcp.constants";
 import { Alert, Button, Icon, Switch } from "@/shared/components/atoms";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./McpTab.messages";
 import { SectionLabel } from "../SectionLabel";
 import { useMcpTab } from "./McpTab.hook";
 import type { McpTabProps } from "./McpTab.types";
 import { CopyField } from "./subcomponents";
 
 export function McpTab({ draft, onToggle, onRegen, onCopy }: McpTabProps) {
+  const t = useText();
   const { mcp, isSaved, clientConfig } = useMcpTab({ draft });
 
   return (
@@ -20,34 +23,34 @@ export function McpTab({ draft, onToggle, onRegen, onCopy }: McpTabProps) {
           <Icon name="terminal" size={21} />
         </span>
         <div className="flex-1">
-          <div className="text-[13px] text-text-strong">Enable MCP server</div>
+          <div className="text-[13px] text-text-strong">
+            {t(messages.enable)}
+          </div>
           <div className="text-[11px] leading-relaxed text-text-dim">
-            Lets AI clients on this machine read, add and update your library
-            while Vee is open. They cannot delete items or change how games are
-            launched.
+            {t(messages.about)}
           </div>
         </div>
         <Switch
           checked={draft.mcpEnabled}
           onChange={onToggle}
-          label="Enable MCP server"
+          label={t(messages.enable)}
         />
       </div>
 
-      {!isSaved && <Alert tone="info">Save to apply this change</Alert>}
+      {!isSaved && <Alert tone="info">{t(messages.unsaved)}</Alert>}
       {isSaved && mcp.status === "running" && (
-        <Alert tone="success">The server is running</Alert>
+        <Alert tone="success">{t(messages.running)}</Alert>
       )}
       {isSaved && mcp.status === "error" && (
-        <Alert tone="danger">{mcp.error}</Alert>
+        <Alert tone="danger">{t(mcp.error)}</Alert>
       )}
 
       {draft.mcpEnabled && (
         <>
-          <SectionLabel>Connection</SectionLabel>
-          <CopyField label="Server URL" value={MCP_URL} onCopy={onCopy} />
+          <SectionLabel>{t(messages.connection)}</SectionLabel>
+          <CopyField label={t(messages.url)} value={MCP_URL} onCopy={onCopy} />
           <CopyField
-            label="Access key · sent as a Bearer token"
+            label={t(messages.key)}
             value={draft.mcpKey}
             onCopy={onCopy}
             action={
@@ -57,15 +60,14 @@ export function McpTab({ draft, onToggle, onRegen, onCopy }: McpTabProps) {
                 icon={<Icon name="refresh" size={14} />}
                 onClick={onRegen}
               >
-                New key
+                {t(messages.newKey)}
               </Button>
             }
           />
 
-          <SectionLabel>Quick start</SectionLabel>
+          <SectionLabel>{t(messages.quickStart)}</SectionLabel>
           <p className="text-[12px] leading-relaxed text-text-dim">
-            Add this to the settings of your MCP client. Whoever has the key can
-            change your library, so do not share it.
+            {t(messages.share)}
           </p>
           <pre className="overflow-x-auto rounded-sm border border-border-strong bg-surface-well p-3 font-mono text-[11.5px] leading-relaxed text-text-body">
             {clientConfig}
@@ -77,7 +79,7 @@ export function McpTab({ draft, onToggle, onRegen, onCopy }: McpTabProps) {
               icon={<Icon name="note" size={14} />}
               onClick={() => onCopy(clientConfig)}
             >
-              Copy configuration
+              {t(messages.copy)}
             </Button>
           </div>
         </>

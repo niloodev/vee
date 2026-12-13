@@ -1,0 +1,20 @@
+import { message } from "@/shared/i18n";
+import type { Message } from "@/shared/i18n";
+
+export const messages = {
+  name: message("Name your operator profile", "Dê um nome ao seu perfil"),
+  local: message(
+    "Everything stays on this machine",
+    "Tudo fica neste computador",
+  ),
+  cancel: message("Cancel", "Cancelar"),
+  back: message("Back", "Voltar"),
+  start: message("Get started", "Começar"),
+  next: message("Next", "Avançar"),
+  enter: message("Enter Vee", "Entrar"),
+  samplesFailed: (error: Message) =>
+    message(
+      `${error.en}. Enter again to go on without the samples`,
+      `${error["pt-BR"]}. Entre de novo para seguir sem os exemplos`,
+    ),
+};

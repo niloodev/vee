@@ -4,8 +4,11 @@ import { addProgress, getProgress } from "@/core/controllers/progress";
 import type { IItem } from "@/core/models/items";
 import { inOrder, reloadItems } from "@/modules/library/services/items";
 import { loadMonthMinutes } from "@/modules/library/services/progress";
+import { untranslated } from "@/shared/i18n";
+import type { Message } from "@/shared/i18n";
 
 import { buildLibraryFile, parseLibraryFile, planImport } from "./libraryFile";
+import { messages } from "./transfer.messages";
 import type {
   ExportResult,
   ImportLibraryProps,
@@ -33,8 +36,7 @@ export async function readImport(
   file: File,
   current: IItem[],
 ): Promise<ReadImportResult> {
-  if (file.size > MAX_FILE_SIZE)
-    return { ok: false, error: "This file is larger than 200 MB" };
+  if (file.size > MAX_FILE_SIZE) return { ok: false, error: messages.tooLarge };
 
   try {
     const content = parseLibraryFile(await file.text());
@@ -42,7 +44,7 @@ export async function readImport(
       ? { ok: true, plan: planImport(content, current) }
       : content;
   } catch {
-    return { ok: false, error: "Could not read this file. Choose it again" };
+    return { ok: false, error: messages.notRead };
   }
 }
 
@@ -55,10 +57,10 @@ export async function importLibrary({
   const backup = await inOrder(createBackup);
   if ("error" in backup) return { ok: false, error: backup.error };
 
-  const failed: string[] = [];
+  const failed: Message[] = [];
   const store = async (item: IItem, save: typeof createItem) => {
     const result = await inOrder(() => save(item));
-    if ("error" in result) failed.push(item.title);
+    if ("error" in result) failed.push(untranslated(item.title));
     return !("error" in result);
   };
 
@@ -74,7 +76,7 @@ export async function importLibrary({
     const result = await addProgress(entry);
     if ("error" in result) history = false;
   }
-  if (!history) failed.push("Part of the watch history");
+  if (!history) failed.push(messages.history);
 
   const reloaded = await reloadItems({ setItems });
   if (!reloaded.ok) return reloaded;

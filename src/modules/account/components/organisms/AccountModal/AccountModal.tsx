@@ -5,8 +5,10 @@ import { ImportDialog } from "@/modules/library/components/organisms";
 import { Alert, Button, Icon } from "@/shared/components/atoms";
 import { ConfirmDialog, Dialog } from "@/shared/components/molecules";
 import { useApp } from "@/modules/shell/store/appSlice";
+import { useText } from "@/shared/i18n";
 
 import { ACCOUNT_TABS } from "./AccountModal.constants";
+import { messages } from "./AccountModal.messages";
 import { useAccountModal } from "./AccountModal.hook";
 import {
   CoversTab,
@@ -18,6 +20,7 @@ import {
 } from "./subcomponents";
 
 function AccountModalContent() {
+  const t = useText();
   const {
     draft,
     tab,
@@ -26,6 +29,7 @@ function AccountModalContent() {
     flash,
     setField,
     setAccent,
+    setLanguage,
     toggleMcp,
     regenKey,
     copy,
@@ -52,17 +56,18 @@ function AccountModalContent() {
         open
         onClose={close}
         title="settings.sh"
+        label={t(messages.settingsDialog)}
         width={680}
         footer={
           <div className="flex items-center gap-3">
             {flash && (
-              <Alert key={flash.message} tone={flash.tone}>
-                {flash.message}
+              <Alert key={flash.message.en} tone={flash.tone}>
+                {t(flash.message)}
               </Alert>
             )}
             <div className="ml-auto flex gap-2">
               <Button variant="ghost" onClick={close}>
-                Cancel
+                {t(messages.cancel)}
               </Button>
               <Button
                 variant="primary"
@@ -70,7 +75,7 @@ function AccountModalContent() {
                 onClick={save}
                 disabled={isSaving}
               >
-                Save
+                {t(messages.save)}
               </Button>
             </div>
           </div>
@@ -93,7 +98,7 @@ function AccountModalContent() {
                   }`}
                 >
                   <Icon name={item.icon} size={15} />
-                  {item.label}
+                  {t(item.label)}
                 </button>
               );
             })}
@@ -101,7 +106,11 @@ function AccountModalContent() {
 
           <div className="min-w-0 flex-1 p-5">
             {tab === "profile" && (
-              <ProfileTab draft={draft} setField={setField} />
+              <ProfileTab
+                draft={draft}
+                setField={setField}
+                setLanguage={setLanguage}
+              />
             )}
             {tab === "games" && <GamesTab draft={draft} setField={setField} />}
             {tab === "covers" && (
@@ -134,22 +143,23 @@ function AccountModalContent() {
       <ConfirmDialog
         open={isLeaving}
         title="discard-changes.sh"
-        confirmLabel="Discard"
-        cancelLabel="Keep editing"
+        label={t(messages.discardDialog)}
+        confirmLabel={t(messages.discard)}
+        cancelLabel={t(messages.keepEditing)}
         onConfirm={discard}
         onCancel={stay}
       >
-        Your changes in Settings were not saved. Discard them?
+        {t(messages.discardQuestion)}
       </ConfirmDialog>
       <ConfirmDialog
         open={isClearing}
         title="clear-library.sh"
-        confirmLabel="Clear library"
+        label={t(messages.clearLibrary)}
+        confirmLabel={t(messages.clearLibrary)}
         onConfirm={clearItems}
         onCancel={cancelClear}
       >
-        Delete everything ({countOf(itemCount, ITEM_NOUN)}) and the watch
-        history? Your profile stays. A backup is kept.
+        {t(messages.clearQuestion(countOf(itemCount, ITEM_NOUN)))}
       </ConfirmDialog>
     </>
   );

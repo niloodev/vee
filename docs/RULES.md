@@ -19,7 +19,8 @@
 | Onde | Idioma |
 |---|---|
 | Código, commits, branches, PRs, README, CHANGELOG | Inglês |
-| Textos da interface, erros e `aria-label` | Inglês |
+| Textos da interface, erros e `aria-label` | Inglês e pt-BR (`docs/ARCH.md`, Idiomas) |
+| Respostas do servidor MCP | Inglês |
 | `AGENTS.md`, `docs/`, agentes, skills e respostas | pt-BR |
 
 - Nunca use o travessão (U+2014). Use ponto, vírgula, parênteses, `>` ou `-`.

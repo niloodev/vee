@@ -1,5 +1,7 @@
 import { IconButton } from "@/shared/components/atoms";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./Pagination.messages";
 import type { PaginationProps } from "./Pagination.types";
 
 export function Pagination({
@@ -13,27 +15,29 @@ export function Pagination({
   onPage,
   onPageSize,
 }: PaginationProps) {
+  const t = useText();
+
   return (
     <nav
-      aria-label="Pagination"
+      aria-label={t(messages.pagination)}
       className="mt-[26px] flex flex-wrap items-center justify-between gap-4 font-mono"
     >
       <span className="text-[11.5px] text-text-dim">
-        Showing{" "}
+        {t(messages.showing)}{" "}
         <span className="text-text-strong">
           {first}-{last}
         </span>{" "}
-        of {total}
+        {t(messages.of(total))}
       </span>
 
       <div className="flex flex-wrap items-center gap-[18px]">
         <div
           role="group"
-          aria-label="Items per page"
+          aria-label={t(messages.itemsPerPage)}
           className="flex items-center gap-2"
         >
           <span className="text-[10px] uppercase tracking-[0.14em] text-text-faint">
-            Per page
+            {t(messages.perPage)}
           </span>
           <div className="flex overflow-hidden rounded-sm border border-border-strong">
             {pageSizes.map((size) => (
@@ -57,16 +61,17 @@ export function Pagination({
         <div className="flex items-center gap-2.5">
           <IconButton
             icon="chevronLeft"
-            label="Previous page"
+            label={t(messages.previous)}
             disabled={page <= 1}
             onClick={() => onPage(page - 1)}
           />
           <span className="whitespace-nowrap text-[12px] text-text-body">
-            Page <span className="text-text-strong">{page}</span> / {pageCount}
+            {t(messages.page)} <span className="text-text-strong">{page}</span>{" "}
+            / {pageCount}
           </span>
           <IconButton
             icon="chevronRight"
-            label="Next page"
+            label={t(messages.next)}
             disabled={page >= pageCount}
             onClick={() => onPage(page + 1)}
           />

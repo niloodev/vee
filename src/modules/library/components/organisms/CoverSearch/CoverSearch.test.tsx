@@ -88,7 +88,7 @@ describe("CoverSearch", () => {
     await search();
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      coverErrors.missingKey,
+      coverErrors.missingKey.en,
     );
   });
 

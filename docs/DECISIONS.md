@@ -50,3 +50,6 @@ Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a ant
 | 44 | 2026-12-12 | Arquivar um jogo mantém o launcher. Muda a regra do protótipo | Restaurar volta a funcionar sem refazer nada, e um cliente MCP não consegue apagá-lo |
 | 45 | 2026-12-12 | Editar parte de um comando importado não o torna confiável | O resto do comando continuaria sem ninguém ter visto |
 | 46 | 2026-12-12 | Se o backup antes das migrations falha, o banco não é aberto | Migrar sem cópia arrisca a biblioteca; a tela de erro explica e tenta de novo |
+| 47 | 2026-12-12 | Interface em inglês e pt-BR; vazio segue o idioma do Windows. Substitui a #7. Código, MCP, README e CHANGELOG seguem em inglês | Pedido do dono depois do primeiro usuário |
+| 48 | 2026-12-12 | Textos em um mecanismo próprio e tipado (`shared/i18n`), sem biblioteca | Dois idiomas e nenhum carregamento remoto: o TypeScript já acusa texto faltando |
+| 49 | 2026-12-12 | Gênero é texto livre e não é traduzido: "Sci-Fi" e "Ficção científica" são dois filtros. A sugestão some se o item já tem o gênero em outro idioma | Quem cria os gêneros é a pessoa; traduzir só os conhecidos deixaria a lista misturada |

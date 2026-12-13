@@ -1,5 +1,6 @@
 import type { IGameItem, IItem } from "@/core/models/items";
 import { GAME_TYPE_OPTIONS } from "@/modules/games/games.constants";
+import { messages } from "@/modules/games/games.messages";
 import { MAX_FEATURED } from "@/modules/library/library.constants";
 import type { LibraryDashboard } from "@/modules/library/library.types";
 import {
@@ -8,7 +9,9 @@ import {
   initialsOf,
   isGame,
 } from "@/modules/library/library.utils";
+import { TYPE_LABELS } from "@/modules/library/library.messages";
 import { canLaunch } from "@/modules/library/rules";
+import type { Translate } from "@/shared/i18n";
 import type {
   CardModel,
   FeaturedModel,
@@ -16,82 +19,90 @@ import type {
   TypeChip,
 } from "@/shared/types";
 
-const chipOf = (item: IGameItem): TypeChip =>
-  GAME_TYPE_OPTIONS.find((option) => option.value === item.gameType) ??
-  GAME_TYPE_OPTIONS[0];
+const chipOf = (item: IGameItem, t: Translate): TypeChip => {
+  const { label, icon, color } =
+    GAME_TYPE_OPTIONS.find((option) => option.value === item.gameType) ??
+    GAME_TYPE_OPTIONS[0];
+  return { label: t(label), icon, color };
+};
 
 const playedAt = (item: IGameItem) => Date.parse(item.lastPlayed) || 0;
 
-const subtitleOf = (item: IGameItem) =>
-  [item.gameType, item.platform, item.year]
+const subtitleOf = (item: IGameItem, t: Translate) =>
+  [t(TYPE_LABELS[item.gameType]), item.platform, item.year]
     .filter((part) => part !== "" && part != null)
     .join(" · ");
 
 const metaOf = (item: IGameItem) =>
   item.genres.slice(0, 2).join(" · ") || item.platform || undefined;
 
-const computeStats = (games: IGameItem[]): StatDef[] => [
+const computeStats = (games: IGameItem[], t: Translate): StatDef[] => [
   {
     icon: "hardDrive",
-    label: "Installed",
+    label: t(messages.installed),
     value: games.filter((item) => item.status === "installed").length,
     accent: "var(--vee-games)",
   },
   {
     icon: "layers",
-    label: "Genres",
+    label: t(messages.genres),
     value: new Set(games.flatMap((item) => item.genres)).size,
     accent: "var(--vee-cyan)",
   },
   {
     icon: "archive",
-    label: "Archived",
+    label: t(messages.archived),
     value: games.filter((item) => item.status === "archived").length,
     accent: "var(--vee-magenta)",
   },
   {
     icon: "star",
-    label: "Avg rating",
-    value: averageRating(games),
+    label: t(messages.avgRating),
+    value: t(averageRating(games)),
     unit: "/5",
     accent: "var(--vee-amber)",
   },
 ];
 
-export const toGameCard = (item: IGameItem): CardModel => ({
+export const toGameCard = (item: IGameItem, t: Translate): CardModel => ({
   id: item.id ?? 0,
   kind: "games",
   title: item.title,
   cover: item.cover || undefined,
   initials: initialsOf(item.title),
   status: item.status,
-  typeChip: chipOf(item),
+  typeChip: chipOf(item, t),
   year: item.year,
   rating: item.rating,
-  subtitle: subtitleOf(item),
+  subtitle: subtitleOf(item, t),
   meta: metaOf(item),
   iconChip: { src: item.icon || undefined, initials: initialsOf(item.title) },
   ready: canLaunch(item),
 });
 
-const toFeatured = (item: IGameItem): FeaturedModel => ({
+const toFeatured = (item: IGameItem, t: Translate): FeaturedModel => ({
   id: item.id ?? 0,
   title: item.title,
   cover: item.cover || undefined,
   initials: initialsOf(item.title),
-  accent: chipOf(item).color,
-  eyebrowLabel: item.gameType,
+  accent: chipOf(item, t).color,
+  eyebrowLabel: chipOf(item, t).label,
   caption: item.platform || undefined,
   iconChip: { src: item.icon || undefined, initials: initialsOf(item.title) },
   meta: {
     genres: item.genres.slice(0, 2).join(" · ") || item.platform || undefined,
-    lastPlayed: item.lastPlayed ? formatLastPlayed(item.lastPlayed) : undefined,
+    lastPlayed: item.lastPlayed
+      ? t(formatLastPlayed(item.lastPlayed))
+      : undefined,
   },
-  actionLabel: canLaunch(item) ? "Launch" : "Open",
+  actionLabel: t(canLaunch(item) ? messages.launch : messages.open),
   actionIcon: canLaunch(item) ? "play" : "chevronRight",
 });
 
-export const buildGamesDashboard = (items: IItem[]): LibraryDashboard => {
+export const buildGamesDashboard = (
+  items: IItem[],
+  t: Translate,
+): LibraryDashboard => {
   const games = items.filter(isGame);
   const installed = games
     .filter((item) => item.status === "installed")
@@ -99,12 +110,12 @@ export const buildGamesDashboard = (items: IItem[]): LibraryDashboard => {
     .slice(0, MAX_FEATURED);
 
   return {
-    stats: computeStats(games),
+    stats: computeStats(games, t),
     featured: installed.length
       ? {
-          title: "Jump back in",
+          title: t(messages.jumpBack),
           icon: "zap",
-          items: installed.map(toFeatured),
+          items: installed.map((item) => toFeatured(item, t)),
         }
       : undefined,
   };

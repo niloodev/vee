@@ -112,7 +112,7 @@ describe("launching a game", () => {
     await click("Launch Alpha");
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      launcherErrors.programNotFound,
+      launcherErrors.programNotFound.en,
     );
     expect(updateItem).not.toHaveBeenCalled();
   });

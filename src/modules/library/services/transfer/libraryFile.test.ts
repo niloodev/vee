@@ -23,7 +23,7 @@ describe("library file", () => {
   it("brings everything back into an empty library", () => {
     const text = buildLibraryFile(library, [entry], "2026-12-12T00:00:00.000Z");
     const file = parseLibraryFile(text);
-    if (!file.ok) throw new Error(file.error);
+    if (!file.ok) throw new Error(file.error.en);
 
     const result = planImport(file, []);
 
@@ -71,7 +71,7 @@ describe("library file", () => {
       library[1],
     ]);
 
-    expect(rejected).toEqual([
+    expect(rejected.map(({ en }) => en)).toEqual([
       library[0].title,
       "Item 2, with no title",
       "Item 3, with no title",
@@ -97,7 +97,7 @@ describe("library file", () => {
   ])("explains why it refuses %s", (text, reason) => {
     expect(parseLibraryFile(text)).toMatchObject({
       ok: false,
-      error: expect.stringContaining(reason),
+      error: { en: expect.stringContaining(reason) },
     });
   });
 });

@@ -1,5 +1,6 @@
 import type { IItem } from "@/core/models/items";
 import type { IconName } from "@/shared/components/atoms";
+import type { Message, Translate } from "@/shared/i18n";
 import type {
   CardModel,
   DashboardFeatured,
@@ -8,14 +9,20 @@ import type {
   StatDef,
 } from "@/shared/types";
 
+export interface LibraryNoun {
+  one: Message;
+  many: Message;
+}
+
 export interface LibraryTab {
-  heading: string;
-  subtitle: string;
+  heading: Message;
+  subtitle: Message;
   matches: (item: IItem) => boolean;
 }
 
 export interface LibraryTypeOption {
   value: string;
+  label: Message;
   icon: IconName;
   color: string;
 }
@@ -27,20 +34,21 @@ export interface LibraryDashboard {
 
 export interface LibraryConfig {
   domain: DomainId;
-  label: string;
-  noun: { one: string; many: string };
-  searchLabel: string;
-  addLabel: string;
-  gridTitle: string;
-  emptyLabel: string;
-  emptyHint: string;
+  label: Message;
+  noun: LibraryNoun;
+  searchLabel: Message;
+  addLabel: Message;
+  gridTitle: Message;
+  emptyLabel: Message;
+  emptyHint: Message;
   tabs: Record<string, LibraryTab>;
   types: LibraryTypeOption[];
   buildDashboard: (
     items: IItem[],
+    t: Translate,
     monthMinutes: number | null,
   ) => LibraryDashboard;
-  toCards: (items: IItem[]) => CardModel[];
+  toCards: (items: IItem[], t: Translate) => CardModel[];
 }
 
 export interface LibraryModule extends ModuleDescriptor {

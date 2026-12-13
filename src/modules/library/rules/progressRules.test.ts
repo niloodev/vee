@@ -153,6 +153,14 @@ describe("progressLabel", () => {
     [{ ...film, total: 45 }, "45m"],
     [{ ...film, total: 0 }, "Film"],
   ])("describes the progress (%#)", (item, label) => {
-    expect(progressLabel(item)).toBe(label);
+    expect(progressLabel(item).en).toBe(label);
+  });
+
+  it.each([
+    [series, "Próximo: 4 de 10"],
+    [{ ...series, total: 0, value: 1 }, "1 ep até agora"],
+    [{ ...series, total: 0, value: 0 }, "Não começou"],
+  ])("describes it in Portuguese (%#)", (item, label) => {
+    expect(progressLabel(item)["pt-BR"]).toBe(label);
   });
 });

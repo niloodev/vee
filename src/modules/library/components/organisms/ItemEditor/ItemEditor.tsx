@@ -10,17 +10,21 @@ import {
   Textarea,
 } from "@/shared/components/atoms";
 import { ConfirmDialog, Dialog, TagInput } from "@/shared/components/molecules";
+import { useText } from "@/shared/i18n";
 import { COVER_LIMITS, ICON_LIMITS } from "@/shared/utils";
 
-import { GENRE_SUGGESTIONS } from "./ItemEditor.constants";
+import { messages } from "./ItemEditor.messages";
 import { useItemEditor } from "./ItemEditor.hook";
 import type { ItemEditorProps } from "./ItemEditor.types";
 import { GameFields, ImageField, MediaFields } from "./subcomponents";
 
 export function ItemEditor(props: ItemEditorProps) {
+  const t = useText();
   const { domain, item, onClose } = props;
   const {
     draft,
+    dialogLabel,
+    suggestions,
     change,
     save,
     error,
@@ -35,14 +39,15 @@ export function ItemEditor(props: ItemEditorProps) {
       <Dialog
         open
         onClose={requestClose}
+        label={t(dialogLabel)}
         width={600}
         title={`${item ? "edit" : "add"}-${domain === "games" ? "game" : "title"}.sh`}
         footer={
           <div className="flex items-center gap-3">
-            {error && <Alert tone="danger">{error}</Alert>}
+            {error && <Alert tone="danger">{t(error)}</Alert>}
             <div className="ml-auto flex gap-2">
               <Button variant="ghost" onClick={requestClose}>
-                Cancel
+                {t(messages.cancel)}
               </Button>
               <Button
                 variant="primary"
@@ -50,7 +55,7 @@ export function ItemEditor(props: ItemEditorProps) {
                 onClick={save}
                 disabled={!canSave}
               >
-                {item ? "Save" : "Add"}
+                {t(item ? messages.save : messages.add)}
               </Button>
             </div>
           </div>
@@ -59,7 +64,7 @@ export function ItemEditor(props: ItemEditorProps) {
         <div className="flex flex-col gap-4 p-5">
           <div className="flex items-start gap-6">
             <ImageField
-              label="Cover"
+              label={t(messages.cover)}
               shape="cover"
               image={draft.cover}
               limits={COVER_LIMITS}
@@ -69,7 +74,7 @@ export function ItemEditor(props: ItemEditorProps) {
             </ImageField>
             {draft.domain === "games" && (
               <ImageField
-                label="Icon"
+                label={t(messages.icon)}
                 shape="icon"
                 image={draft.icon}
                 limits={ICON_LIMITS}
@@ -79,15 +84,15 @@ export function ItemEditor(props: ItemEditorProps) {
           </div>
 
           <Input
-            label="Title"
+            label={t(messages.title)}
             required
             data-autofocus
             maxLength={300}
             value={draft.title}
             onChange={(event) => change({ title: event.target.value })}
-            placeholder={
-              domain === "games" ? "e.g. Hollow Knight" : "e.g. The Expanse"
-            }
+            placeholder={t(
+              domain === "games" ? messages.gameExample : messages.titleExample,
+            )}
           />
 
           {draft.domain === "media" ? (
@@ -98,7 +103,7 @@ export function ItemEditor(props: ItemEditorProps) {
 
           <div className="grid grid-cols-[140px_1fr] gap-4">
             <Input
-              label="Year"
+              label={t(messages.year)}
               type="number"
               min={0}
               max={9999}
@@ -112,9 +117,9 @@ export function ItemEditor(props: ItemEditorProps) {
                 })
               }
             />
-            <div role="group" aria-label="Your rating">
+            <div role="group" aria-label={t(messages.rating)}>
               <span className="text-[11px] uppercase tracking-[0.14em] text-text-dim">
-                Your rating
+                {t(messages.rating)}
               </span>
               <div className="pt-2.5">
                 <Rating
@@ -129,18 +134,22 @@ export function ItemEditor(props: ItemEditorProps) {
           </div>
 
           <TagInput
-            label="Genres"
+            label={t(messages.genres)}
             tags={draft.genres}
             onChange={(genres) => change({ genres })}
-            placeholder="add a genre, Enter to confirm"
-            suggestions={GENRE_SUGGESTIONS[domain]}
+            placeholder={t(messages.genresHint)}
+            suggestions={suggestions.map(t)}
           />
 
           <Textarea
-            label={draft.domain === "media" ? "Synopsis" : "Description"}
+            label={t(
+              draft.domain === "media"
+                ? messages.synopsis
+                : messages.description,
+            )}
             rows={3}
             maxLength={10000}
-            placeholder="What's it about?"
+            placeholder={t(messages.about)}
             value={
               draft.domain === "media" ? draft.synopsis : draft.description
             }
@@ -153,10 +162,10 @@ export function ItemEditor(props: ItemEditorProps) {
             }
           />
           <Textarea
-            label="Notes"
+            label={t(messages.notes)}
             rows={2}
             maxLength={10000}
-            placeholder="Private notes"
+            placeholder={t(messages.privateNotes)}
             value={draft.notes}
             onChange={(event) => change({ notes: event.target.value })}
           />
@@ -166,12 +175,13 @@ export function ItemEditor(props: ItemEditorProps) {
       <ConfirmDialog
         open={isLeaving}
         title="discard-changes.sh"
-        confirmLabel="Discard"
-        cancelLabel="Keep editing"
+        label={t(messages.discardDialog)}
+        confirmLabel={t(messages.discard)}
+        cancelLabel={t(messages.keepEditing)}
         onConfirm={onClose}
         onCancel={keepEditing}
       >
-        Your changes were not saved. Discard them?
+        {t(messages.question)}
       </ConfirmDialog>
     </>
   );

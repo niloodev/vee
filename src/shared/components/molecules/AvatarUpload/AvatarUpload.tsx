@@ -1,8 +1,10 @@
 import { Button } from "@/shared/components/atoms/Button";
 import { Icon } from "@/shared/components/atoms/Icon";
 import { ImageUpload } from "@/shared/components/molecules/ImageUpload";
+import { useText } from "@/shared/i18n";
 import { AVATAR_LIMITS } from "@/shared/utils";
 
+import { messages } from "./AvatarUpload.messages";
 import type { AvatarUploadProps } from "./AvatarUpload.types";
 
 export function AvatarUpload({
@@ -11,6 +13,8 @@ export function AvatarUpload({
   onUpload,
   onRemove,
 }: AvatarUploadProps) {
+  const t = useText();
+
   return (
     <div className="flex items-center gap-4">
       <span className="grid h-[60px] w-[60px] shrink-0 place-items-center overflow-hidden rounded-md border border-border-strong bg-surface-well font-pixel text-[19px] text-accent">
@@ -23,7 +27,7 @@ export function AvatarUpload({
 
       <div className="flex flex-wrap items-center gap-2">
         <ImageUpload
-          label="Upload icon"
+          label={t(messages.upload)}
           limits={AVATAR_LIMITS}
           onUpload={onUpload}
         />
@@ -34,7 +38,7 @@ export function AvatarUpload({
             icon={<Icon name="x" size={14} />}
             onClick={onRemove}
           >
-            Remove
+            {t(messages.remove)}
           </Button>
         )}
       </div>

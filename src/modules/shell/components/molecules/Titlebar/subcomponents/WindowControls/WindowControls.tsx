@@ -1,3 +1,6 @@
+import { useText } from "@/shared/i18n";
+
+import { messages } from "./WindowControls.messages";
 import { WindowControlButton } from "./subcomponents";
 import type { WindowControlsProps } from "./WindowControls.types";
 
@@ -7,11 +10,13 @@ export function WindowControls({
   onToggleMaximize,
   onClose,
 }: WindowControlsProps) {
+  const t = useText();
+
   return (
     <div className="ml-auto flex h-full">
       <WindowControlButton
-        aria-label="Minimize"
-        title="Minimize"
+        aria-label={t(messages.minimize)}
+        title={t(messages.minimize)}
         onClick={onMinimize}
       >
         <svg
@@ -25,8 +30,8 @@ export function WindowControls({
       </WindowControlButton>
 
       <WindowControlButton
-        aria-label={isMaximized ? "Restore" : "Maximize"}
-        title={isMaximized ? "Restore" : "Maximize"}
+        aria-label={t(isMaximized ? messages.restore : messages.maximize)}
+        title={t(isMaximized ? messages.restore : messages.maximize)}
         onClick={onToggleMaximize}
       >
         {isMaximized ? (
@@ -78,8 +83,8 @@ export function WindowControls({
 
       <WindowControlButton
         intent="close"
-        aria-label="Close"
-        title="Close"
+        aria-label={t(messages.close)}
+        title={t(messages.close)}
         onClick={onClose}
       >
         <svg width="12" height="12" viewBox="0 0 12 12">

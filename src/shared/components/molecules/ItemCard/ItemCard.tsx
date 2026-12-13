@@ -1,15 +1,18 @@
 import { Badge, Icon, ProgressBar, Rating } from "@/shared/components/atoms";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./ItemCard.messages";
 import type { ItemCardProps } from "./ItemCard.types";
 
 export function ItemCard({ model, onOpen }: ItemCardProps) {
+  const t = useText();
   const isGame = model.kind === "games";
 
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-md border border-border-default bg-surface-card transition-all duration-200 ease-out hover:-translate-y-[3px] hover:border-border-strong hover:shadow-[0_6px_20px_rgba(0,0,0,0.5)]">
       <button
         type="button"
-        aria-label={`Open ${model.title}`}
+        aria-label={t(messages.open(model.title))}
         data-open-item={model.id}
         onClick={onOpen}
         className="absolute inset-0 z-[3] cursor-pointer rounded-md focus-visible:-outline-offset-2"
@@ -53,7 +56,7 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
           }}
         >
           <Icon name={model.typeChip.icon} size={13} />
-          <span className="sr-only">{model.typeChip.value}</span>
+          <span className="sr-only">{model.typeChip.label}</span>
         </div>
 
         {model.iconChip && (
@@ -88,7 +91,7 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
                 boxShadow: "0 0 6px var(--vee-accent-glow)",
               }}
             />
-            Ready
+            {t(messages.ready)}
           </span>
         )}
       </div>
@@ -129,7 +132,11 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
         {model.rating > 0 ? (
           <Rating value={model.rating} size={14} showValue={!isGame} />
         ) : (
-          isGame && <span className="text-[11px] text-text-faint">Unrated</span>
+          isGame && (
+            <span className="text-[11px] text-text-faint">
+              {t(messages.unrated)}
+            </span>
+          )
         )}
       </div>
     </article>

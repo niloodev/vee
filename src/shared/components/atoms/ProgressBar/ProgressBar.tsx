@@ -1,3 +1,6 @@
+import { useText } from "@/shared/i18n";
+
+import { messages } from "./ProgressBar.messages";
 import type { ProgressBarProps } from "./ProgressBar.types";
 
 export function ProgressBar({
@@ -7,6 +10,7 @@ export function ProgressBar({
   showCount = true,
   unit = "",
 }: ProgressBarProps) {
+  const t = useText();
   const pct = total > 0 ? Math.min(100, Math.round((value / total) * 100)) : 0;
   const done = pct >= 100;
 
@@ -28,7 +32,7 @@ export function ProgressBar({
       )}
       <div
         role="progressbar"
-        aria-label={label ?? "Progress"}
+        aria-label={label ?? t(messages.progress)}
         aria-valuenow={Math.min(value, total)}
         aria-valuemin={0}
         aria-valuemax={total}

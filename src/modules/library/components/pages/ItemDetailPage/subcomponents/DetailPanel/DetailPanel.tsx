@@ -1,31 +1,34 @@
 import { GAME_STATUSES, MEDIA_STATUSES } from "@/core/models/items";
 import { toOptions } from "@/modules/library/library.utils";
-import { Rating, Select } from "@/shared/components/atoms";
+import { Rating, Select, STATUS_LABELS } from "@/shared/components/atoms";
 import { TagInput } from "@/shared/components/molecules";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./DetailPanel.messages";
 import { DetailFacts } from "../DetailFacts";
 import type { DetailPanelProps } from "./DetailPanel.types";
 
 export function DetailPanel({ item, onPatch, onStatus }: DetailPanelProps) {
+  const t = useText();
   const statuses = item.domain === "media" ? MEDIA_STATUSES : GAME_STATUSES;
 
   return (
     <section
-      aria-label="Details"
+      aria-label={t(messages.details)}
       className="flex flex-col gap-5 rounded-md border border-border-default bg-surface-card p-[22px]"
     >
       {item.domain === "games" && <DetailFacts game={item} />}
 
       <div className="grid grid-cols-2 items-start gap-5">
         <Select
-          label="Status"
-          options={toOptions(statuses)}
+          label={t(messages.status)}
+          options={toOptions(statuses, STATUS_LABELS, t)}
           value={item.status}
           onChange={(event) => onStatus(event.target.value)}
         />
-        <div role="group" aria-label="Your rating">
+        <div role="group" aria-label={t(messages.rating)}>
           <span className="text-[11px] uppercase tracking-[0.14em] text-text-dim">
-            Your rating
+            {t(messages.rating)}
           </span>
           <div className="pt-2.5">
             <Rating
@@ -40,10 +43,10 @@ export function DetailPanel({ item, onPatch, onStatus }: DetailPanelProps) {
       </div>
 
       <TagInput
-        label="Genres"
+        label={t(messages.genres)}
         tags={item.genres}
         onChange={(genres) => onPatch({ genres })}
-        placeholder="add a genre, Enter to confirm"
+        placeholder={t(messages.genresHint)}
       />
     </section>
   );

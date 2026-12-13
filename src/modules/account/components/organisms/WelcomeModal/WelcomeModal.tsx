@@ -4,13 +4,16 @@ import { Alert, Button, Icon } from "@/shared/components/atoms";
 import { GridBackground } from "@/shared/components/molecules";
 
 import { Stepper } from "@/modules/account/components/molecules";
+import { useText } from "@/shared/i18n";
 
 import { STEP_COUNT } from "./WelcomeModal.constants";
 import { useWelcomeModal } from "./WelcomeModal.hook";
+import { messages } from "./WelcomeModal.messages";
 import type { WelcomeModalProps } from "./WelcomeModal.types";
 import { WelcomeIntro, WelcomeProfile } from "./subcomponents";
 
 export function WelcomeModal({ onComplete }: WelcomeModalProps) {
+  const t = useText();
   const {
     step,
     draft,
@@ -19,6 +22,8 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
     isSaving,
     error,
     setField,
+    setLanguage,
+    leave,
     canAdvance,
     back,
     next,
@@ -42,7 +47,9 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
 
       <div className="relative z-[1] flex w-[500px] max-w-[90vw] flex-col gap-6 rounded-lg border border-border-default bg-surface-card/90 p-7 shadow-[0_6px_20px_rgba(0,0,0,0.5)]">
         <div className="min-h-[260px]">
-          {step === 0 && <WelcomeIntro />}
+          {step === 0 && (
+            <WelcomeIntro value={draft.language} onChange={setLanguage} />
+          )}
           {step === 1 && (
             <WelcomeProfile
               draft={draft}
@@ -56,15 +63,15 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
           )}
         </div>
 
-        {error && <Alert tone="danger">{error}</Alert>}
+        {error && <Alert tone="danger">{t(error)}</Alert>}
 
         <div className="flex items-center gap-3">
           <Stepper steps={STEP_COUNT} current={step} />
 
           <div className="ml-auto flex gap-2">
             {canCancel && (
-              <Button variant="ghost" onClick={onComplete} disabled={isSaving}>
-                Cancel
+              <Button variant="ghost" onClick={leave} disabled={isSaving}>
+                {t(messages.cancel)}
               </Button>
             )}
 
@@ -75,7 +82,7 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
                 onClick={back}
                 disabled={isSaving}
               >
-                Back
+                {t(messages.back)}
               </Button>
             )}
 
@@ -86,7 +93,7 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
                 onClick={next}
                 disabled={!canAdvance}
               >
-                {step === 0 ? "Get started" : "Next"}
+                {t(step === 0 ? messages.start : messages.next)}
               </Button>
             )}
 
@@ -97,7 +104,7 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
                 onClick={handleSubmit}
                 disabled={isSaving || !canAdvance}
               >
-                Enter Vee
+                {t(messages.enter)}
               </Button>
             )}
           </div>

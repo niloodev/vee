@@ -2,12 +2,15 @@
 
 import { Alert, Button, Icon } from "@/shared/components/atoms";
 import { Dialog } from "@/shared/components/molecules";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./ImportDialog.messages";
 import { useImportDialog } from "./ImportDialog.hook";
 import type { ImportDialogProps } from "./ImportDialog.types";
 import { ImportCounts, ProblemList } from "./subcomponents";
 
 export function ImportDialog(props: ImportDialogProps) {
+  const t = useText();
   const { file } = props;
   const { step, start, isBusy, canStart, close } = useImportDialog(props);
   const isOver = step.name === "done" || step.name === "failed";
@@ -17,6 +20,7 @@ export function ImportDialog(props: ImportDialogProps) {
       open
       onClose={close}
       title="import-library.sh"
+      label={t(messages.dialog)}
       width={480}
       footer={
         <div className="flex justify-end gap-2">
@@ -25,7 +29,7 @@ export function ImportDialog(props: ImportDialogProps) {
             onClick={close}
             disabled={isBusy}
           >
-            {isOver ? "Close" : "Cancel"}
+            {t(isOver ? messages.close : messages.cancel)}
           </Button>
           {!isOver && (
             <Button
@@ -34,7 +38,7 @@ export function ImportDialog(props: ImportDialogProps) {
               onClick={start}
               disabled={!canStart}
             >
-              {isBusy ? "Importing…" : "Import"}
+              {t(isBusy ? messages.importing : messages.import)}
             </Button>
           )}
         </div>
@@ -45,46 +49,38 @@ export function ImportDialog(props: ImportDialogProps) {
           {file.name}
         </p>
 
-        {step.name === "reading" && <p role="status">Reading the file…</p>}
-        {step.name === "failed" && <Alert tone="danger">{step.error}</Alert>}
+        {step.name === "reading" && <p role="status">{t(messages.reading)}</p>}
+        {step.name === "failed" && <Alert tone="danger">{t(step.error)}</Alert>}
 
         {(step.name === "ready" || step.name === "importing") && (
           <>
             {step.name === "ready" && !canStart && (
-              <Alert tone="warning">
-                There is nothing to import in this file
-              </Alert>
+              <Alert tone="warning">{t(messages.nothing)}</Alert>
             )}
             <ImportCounts
               created={step.plan.created.length}
               updated={step.plan.updated.length}
             />
             <ProblemList
-              title="Will be left out, because the data is not valid"
+              title={t(messages.leftOut)}
               names={step.plan.rejected}
             />
             {step.plan.rejectedProgress > 0 && (
-              <p>
-                Entries of the watch history that are not valid and will be left
-                out: {step.plan.rejectedProgress}
-              </p>
+              <p>{t(messages.historyLeftOut(step.plan.rejectedProgress))}</p>
             )}
-            <p className="text-[12px] text-text-dim">
-              Items that already exist are replaced by the ones in the file.
-              Everything else stays. Your library is backed up first.
-            </p>
+            <p className="text-[12px] text-text-dim">{t(messages.about)}</p>
           </>
         )}
 
         {step.name === "done" && (
           <>
-            <Alert tone="success">Import finished</Alert>
+            <Alert tone="success">{t(messages.done)}</Alert>
             <ImportCounts
               created={step.report.created}
               updated={step.report.updated}
             />
             <ProblemList
-              title="Could not be saved"
+              title={t(messages.notSaved)}
               names={step.report.failed}
             />
           </>

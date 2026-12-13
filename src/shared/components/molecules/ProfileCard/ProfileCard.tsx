@@ -1,7 +1,9 @@
 "use client";
 
 import { Icon } from "@/shared/components/atoms";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./ProfileCard.messages";
 import { useProfileCard } from "./ProfileCard.hook";
 import type { ProfileCardProps } from "./ProfileCard.types";
 
@@ -9,9 +11,10 @@ export function ProfileCard({
   name,
   username,
   avatar,
-  caption = "Local profile",
+  caption,
   onOpenSettings,
 }: ProfileCardProps) {
+  const t = useText();
   const {
     menuOpen,
     toggleRef,
@@ -43,7 +46,9 @@ export function ProfileCard({
         </span>
         <div className="min-w-0 flex-1">
           <div className="truncate text-[12px] text-text-strong">{name}</div>
-          <div className="text-[10px] text-text-dim">{caption}</div>
+          <div className="text-[10px] text-text-dim">
+            {caption ?? t(messages.caption)}
+          </div>
         </div>
         <Icon
           name="chevronDown"
@@ -72,7 +77,7 @@ export function ProfileCard({
               className="flex w-full cursor-pointer items-center gap-2.5 px-3 py-2.5 text-left text-[12.5px] text-text-body transition-colors hover:bg-surface-well"
             >
               <Icon name="settings" size={15} />
-              <span>Settings</span>
+              <span>{t(messages.settings)}</span>
             </button>
           </div>
         </>

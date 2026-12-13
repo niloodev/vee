@@ -1,19 +1,20 @@
 import type { ComponentType } from "react";
 
 import type { IconName } from "@/shared/components/atoms/Icon/Icon.types";
+import type { Message } from "@/shared/i18n";
 
 export type DomainId = "media" | "games";
 
 export interface ModuleNavItem {
   id: string;
-  label: string;
+  label: Message;
   icon: IconName;
   accentColor?: string;
   count?: number;
 }
 
 export interface ModuleNavSection {
-  label?: string;
+  label?: Message;
   items: ModuleNavItem[];
 }
 
@@ -23,7 +24,7 @@ export interface ModulePageProps {
 
 export interface ModuleDescriptor {
   id: string;
-  label: string;
+  label: Message;
   icon: IconName;
   domain: DomainId;
   nav: ModuleNavSection[];

@@ -1,48 +1,52 @@
 import type { IGameItem } from "@/core/models/items";
 import { GAME_STATUSES, GAME_TYPES } from "@/core/models/items";
 import { PathField } from "@/modules/library/components/molecules";
+import { TYPE_LABELS } from "@/modules/library/library.messages";
 import { toOptions } from "@/modules/library/library.utils";
-import { Input, Select } from "@/shared/components/atoms";
+import { Input, Select, STATUS_LABELS } from "@/shared/components/atoms";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./GameFields.messages";
 import type { GameFieldsProps } from "../../ItemEditor.types";
 
 export function GameFields({ draft, change }: GameFieldsProps) {
+  const t = useText();
   const isEmulated = draft.gameType === "Emulated";
 
   return (
     <>
       <div className="grid grid-cols-2 gap-4">
         <Select
-          label="Type"
-          options={toOptions(GAME_TYPES)}
+          label={t(messages.type)}
+          options={toOptions(GAME_TYPES, TYPE_LABELS, t)}
           value={draft.gameType}
           onChange={(event) =>
             change({ gameType: event.target.value as IGameItem["gameType"] })
           }
         />
         <Select
-          label="Status"
-          options={toOptions(GAME_STATUSES)}
+          label={t(messages.status)}
+          options={toOptions(GAME_STATUSES, STATUS_LABELS, t)}
           value={draft.status}
           onChange={(event) =>
             change({ status: event.target.value as IGameItem["status"] })
           }
         />
         <Input
-          label="Platform"
+          label={t(messages.platform)}
           maxLength={300}
           placeholder="PC, SNES, PS2…"
           value={draft.platform}
           onChange={(event) => change({ platform: event.target.value })}
         />
         <Input
-          label="Developer"
+          label={t(messages.developer)}
           maxLength={300}
           value={draft.developer}
           onChange={(event) => change({ developer: event.target.value })}
         />
         <Input
-          label="Publisher"
+          label={t(messages.publisher)}
           maxLength={300}
           value={draft.publisher}
           onChange={(event) => change({ publisher: event.target.value })}
@@ -50,32 +54,30 @@ export function GameFields({ draft, change }: GameFieldsProps) {
       </div>
       {draft.status === "archived" ? (
         <p className="rounded-sm border border-dashed border-border-strong px-3 py-2.5 text-[12px] text-text-dim">
-          Set the status to Installed to choose how the game is launched.
+          {t(messages.archived)}
         </p>
       ) : (
         <>
           {isEmulated && (
             <PathField
-              label="Emulator"
+              label={t(messages.emulator)}
               kind="program"
               value={draft.emulator}
               onChange={(emulator) => change({ emulator })}
-              placeholder="Empty uses the default one in Settings"
+              placeholder={t(messages.emulatorHint)}
             />
           )}
           <PathField
-            label={isEmulated ? "ROM" : "Launcher"}
+            label={t(isEmulated ? messages.rom : messages.launcher)}
             kind={isEmulated ? "rom" : "program"}
             value={draft.launcher}
             onChange={(launcher) => change({ launcher })}
             placeholder={
-              isEmulated
-                ? "D:\\ROMs\\game.sfc"
-                : "D:\\Games\\game.exe or steam://run/400"
+              isEmulated ? "D:\\ROMs\\game.sfc" : t(messages.launcherExample)
             }
           />
           <Input
-            label="Arguments"
+            label={t(messages.args)}
             mono
             maxLength={2000}
             spellCheck={false}
@@ -84,11 +86,7 @@ export function GameFields({ draft, change }: GameFieldsProps) {
             placeholder={
               isEmulated ? '-L "cores\\snes9x_libretro.dll" "{rom}"' : ""
             }
-            hint={
-              isEmulated
-                ? "{rom} is replaced by the ROM path. Empty uses the default in Settings"
-                : "Optional"
-            }
+            hint={isEmulated ? t(messages.argsHint) : t(messages.optional)}
           />
         </>
       )}

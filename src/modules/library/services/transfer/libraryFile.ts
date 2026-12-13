@@ -3,7 +3,10 @@ import { itemSchema } from "@/core/models/items";
 import type { IProgressEntry } from "@/core/models/progress";
 import { progressEntrySchema } from "@/core/models/progress";
 import { normalizeItem, trustAfterImport } from "@/modules/library/rules";
+import { untranslated } from "@/shared/i18n";
+import type { Message } from "@/shared/i18n";
 
+import { messages } from "./transfer.messages";
 import type { ImportPlan, LibraryFileResult } from "./transfer.types";
 
 const FILE_VERSION = 1;
@@ -40,11 +43,11 @@ export const parseLibraryFile = (text: string): LibraryFileResult => {
   try {
     const content: unknown = JSON.parse(text);
     if (!isRecord(content) || !Array.isArray(content.items))
-      return { ok: false, error: "This file is not a Vee export" };
+      return { ok: false, error: messages.notAnExport };
     if (typeof content.version === "number" && content.version > FILE_VERSION)
       return {
         ok: false,
-        error: "This file comes from a newer version of Vee. Update the app",
+        error: messages.newerVersion,
       };
     return {
       ok: true,
@@ -52,15 +55,15 @@ export const parseLibraryFile = (text: string): LibraryFileResult => {
       progress: Array.isArray(content.progress) ? content.progress : [],
     };
   } catch {
-    return { ok: false, error: "This file is not valid JSON" };
+    return { ok: false, error: messages.notJson };
   }
 };
 
 const titleOf = (raw: unknown, index: number) => {
   const title = isRecord(raw) ? raw.title : undefined;
   return typeof title === "string" && title.trim()
-    ? title.trim().slice(0, 80)
-    : `Item ${index + 1}, with no title`;
+    ? untranslated(title.trim().slice(0, 80))
+    : messages.noTitle(index + 1);
 };
 
 /** Matches each item of the file with the library: by uid, or by domain, type, title and year when the file has no uid. */
@@ -71,7 +74,7 @@ export const planImport = (
   const byUid = new Map(current.map((item) => [item.uid, item]));
   const byKey = new Map(current.map((item) => [describeKey(item), item]));
   const planned = new Map<string, IItem>();
-  const rejected: string[] = [];
+  const rejected: Message[] = [];
 
   file.items.forEach((raw, index) => {
     const parsed = itemSchema.safeParse(

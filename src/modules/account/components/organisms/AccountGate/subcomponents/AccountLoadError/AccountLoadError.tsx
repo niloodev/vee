@@ -1,9 +1,13 @@
 import { accountErrors } from "@/core/controllers/account";
 import { GridBackground, LoadError } from "@/shared/components/molecules";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./AccountLoadError.messages";
 import type { AccountLoadErrorProps } from "./AccountLoadError.types";
 
 export function AccountLoadError({ onRetry }: AccountLoadErrorProps) {
+  const t = useText();
+
   return (
     <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden bg-background p-8 font-mono">
       <GridBackground />
@@ -15,8 +19,8 @@ export function AccountLoadError({ onRetry }: AccountLoadErrorProps) {
       />
 
       <LoadError
-        message={accountErrors.accountNotLoaded}
-        hint="Your profile and library were not changed. Check the free disk space, close other copies of Vee and try again."
+        message={t(accountErrors.accountNotLoaded)}
+        hint={t(messages.hint)}
         onRetry={onRetry}
       />
     </div>

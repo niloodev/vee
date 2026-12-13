@@ -7,7 +7,9 @@ import { countOf } from "@/modules/library/library.utils";
 import { canLaunch } from "@/modules/library/rules";
 import { PAGE_SIZES } from "@/modules/library/store/librarySlice";
 import { useApp } from "@/modules/shell/store/appSlice";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./LibraryPage.messages";
 import type { LibraryPageProps } from "./LibraryPage.types";
 
 export function useLibraryPage({
@@ -15,6 +17,7 @@ export function useLibraryPage({
   activeTabId,
   onLaunch,
 }: LibraryPageProps) {
+  const t = useText();
   const {
     items,
     library,
@@ -36,8 +39,8 @@ export function useLibraryPage({
     [pool, tab, library],
   );
   const cards = useMemo(
-    () => config.toCards(result.visible),
-    [config, result.visible],
+    () => config.toCards(result.visible, t),
+    [config, result.visible, t],
   );
 
   const query = library.query.trim();
@@ -45,17 +48,19 @@ export function useLibraryPage({
   const isHome = tab === config.tabs.library && !searching;
   const dashboard = useMemo(
     () =>
-      isHome ? config.buildDashboard(pool, progress.monthMinutes) : undefined,
-    [config, isHome, pool, progress.monthMinutes],
+      isHome
+        ? config.buildDashboard(pool, t, progress.monthMinutes)
+        : undefined,
+    [config, isHome, pool, progress.monthMinutes, t],
   );
 
   return {
     genres,
     cards,
     view: library.view,
-    eyebrow: `${config.label} · ${isHome ? "Dashboard" : "Filtered"}`,
-    heading: query ? `“${query}”` : tab.heading,
-    subtitle: `${tab.subtitle} · ${countOf(result.total, config.noun)}`,
+    eyebrow: `${t(config.label)} · ${t(isHome ? messages.dashboard : messages.filtered)}`,
+    heading: query ? `“${query}”` : t(tab.heading),
+    subtitle: `${t(tab.subtitle)} · ${t(countOf(result.total, config.noun))}`,
     scrollKey: `${activeTabId} ${result.page}`,
     stats: dashboard?.stats,
     featured: dashboard?.featured,

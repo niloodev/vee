@@ -15,8 +15,9 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Abrir jogos pelo app | pronto |
 | Capas por upload e busca na web | pronto (busca só para Film, Series e jogos) |
 | Servidor MCP local, leitura e escrita | pronto |
+| Interface em inglês e pt-BR | pronto |
 
-**Fora de escopo** (só com decisão registrada em `docs/DECISIONS.md`): conta online, sincronização, servidor remoto, telemetria, mobile, tradução da interface, importação automática de bibliotecas (Steam, Playnite), atualização automática, preenchimento por IA, tempo de jogo medido, instalador para Linux e macOS.
+**Fora de escopo** (só com decisão registrada em `docs/DECISIONS.md`): conta online, sincronização, servidor remoto, telemetria, mobile, importação automática de bibliotecas (Steam, Playnite), atualização automática, preenchimento por IA, tempo de jogo medido, instalador para Linux e macOS.
 
 ## Glossário
 
@@ -29,6 +30,17 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Launcher | Programa ou link `steam://` de um jogo Native; a ROM, de um Emulated | `launcher` |
 | Argumentos | Linha de argumentos; `{rom}` vira o caminho da ROM | `launcherArgs` |
 | Operator | O dono da instalação | `IAccount` |
+
+### Termos da interface
+
+| Inglês | pt-BR |
+|---|---|
+| Operator | Operador |
+| Watching, Backlog, Completed, Dropped, Archived | Assistindo, Na fila, Concluído, Abandonado, Arquivado |
+| Installed, Ready | Instalado, Pronto |
+| Launch (iniciar o jogo), Open (ver a página) | Jogar, Abrir |
+| Rating, Notes | Nota, Anotações |
+| Restore | Restaurar |
 
 ## Media
 

@@ -3,6 +3,7 @@ import type { CoverKeys, CoverKind } from "@/core/models/covers";
 import type { IItem } from "@/core/models/items";
 import { COVER_LIMITS, readImage } from "@/shared/utils";
 
+import { messages } from "./covers.messages";
 import type {
   CoverOption,
   CoverResult,
@@ -49,6 +50,6 @@ export async function downloadCover(option: CoverOption): Promise<CoverResult> {
   try {
     return { ok: true, cover: await readImage(image.payload, COVER_LIMITS) };
   } catch {
-    return { ok: false, error: "This cover is not a valid image" };
+    return { ok: false, error: messages.notAnImage };
   }
 }

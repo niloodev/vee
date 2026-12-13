@@ -1,5 +1,8 @@
+import { UNIT_LABELS } from "@/modules/library/library.messages";
 import { Button, Icon, ProgressBar } from "@/shared/components/atoms";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./ProgressPanel.messages";
 import type { ProgressPanelProps } from "./ProgressPanel.types";
 import { describeProgress } from "./ProgressPanel.utils";
 
@@ -11,42 +14,39 @@ export function ProgressPanel({
   onStepMinutes,
   onFinish,
 }: ProgressPanelProps) {
+  const t = useText();
   const view = describeProgress(item);
 
   return (
     <section
-      aria-label="Progress"
+      aria-label={t(messages.progress)}
       className="mb-5 flex flex-col gap-5 rounded-md border border-border-default bg-surface-card p-[22px]"
     >
       {item.total > 0 ? (
         <ProgressBar
-          label={view.heading}
+          label={t(view.heading)}
           value={item.value}
           total={item.total}
-          unit={item.unit}
+          unit={t(UNIT_LABELS[item.unit])}
         />
       ) : (
         <div className="flex items-baseline justify-between text-[11px]">
           <span className="uppercase tracking-wide text-text-dim">
-            {view.heading}
+            {t(view.heading)}
           </span>
-          <span className="text-text-strong">{view.openEnded}</span>
+          <span className="text-text-strong">{t(view.openEnded)}</span>
         </div>
       )}
 
       {!view.isFilm && !view.isDone && (
         <div className="flex items-center justify-between text-[12px] text-text-body">
-          <span>
-            Now on {view.noun} {item.value + 1}
-          </span>
-          <span>{view.position}</span>
+          <span>{t(view.noun.nowOn(item.value + 1))}</span>
+          <span>{t(view.position)}</span>
         </div>
       )}
 
       {view.isArchived && (
-        <p className="text-[12px] text-text-dim">
-          Restore this title to track its progress.
-        </p>
+        <p className="text-[12px] text-text-dim">{t(messages.restore)}</p>
       )}
 
       {!view.isArchived && (
@@ -59,7 +59,7 @@ export function ProgressPanel({
               disabled={view.isWatched}
               onClick={onFinish}
             >
-              Mark as watched
+              {t(messages.markWatched)}
             </Button>
           ) : (
             <>
@@ -70,9 +70,11 @@ export function ProgressPanel({
                 disabled={view.isDone}
                 onClick={() => onStepEpisodes(1)}
               >
-                {view.isDone
-                  ? "All finished"
-                  : `Finish ${view.noun} ${item.value + 1}`}
+                {t(
+                  view.isDone
+                    ? messages.allFinished
+                    : view.noun.finish(item.value + 1),
+                )}
               </Button>
               <Button
                 variant="secondary"
@@ -80,13 +82,13 @@ export function ProgressPanel({
                 disabled={view.isAtStart}
                 onClick={() => onStepEpisodes(view.stepBack)}
               >
-                Back one
+                {t(messages.backOne)}
               </Button>
             </>
           )}
           <div
             role="group"
-            aria-label="Move by minutes"
+            aria-label={t(messages.moveByMinutes)}
             className="ml-auto flex gap-2"
           >
             {MINUTE_STEPS.map((minutes) => (
@@ -105,7 +107,7 @@ export function ProgressPanel({
       )}
 
       {view.footer && (
-        <p className="text-[11px] text-text-dim">{view.footer}</p>
+        <p className="text-[11px] text-text-dim">{t(view.footer)}</p>
       )}
     </section>
   );

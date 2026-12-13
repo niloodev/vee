@@ -1,7 +1,9 @@
 "use client";
 
 import { Button, Icon, Input } from "@/shared/components/atoms";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./PathField.messages";
 import { usePathField } from "./PathField.hook";
 import type { PathFieldProps } from "./PathField.types";
 
@@ -13,6 +15,7 @@ export function PathField({
   placeholder,
   hint,
 }: PathFieldProps) {
+  const t = useText();
   const { error, browse } = usePathField({ kind, onChange });
 
   return (
@@ -27,17 +30,17 @@ export function PathField({
           onChange={(event) => onChange(event.target.value)}
           placeholder={placeholder}
           hint={hint}
-          error={error}
+          error={error && t(error)}
         />
       </div>
       <Button
         variant="secondary"
         className="mt-[24px]"
         icon={<Icon name="folder" size={14} />}
-        aria-label={`Browse for ${label}`}
+        aria-label={t(messages.browseFor(label))}
         onClick={browse}
       >
-        Browse
+        {t(messages.browse)}
       </Button>
     </div>
   );

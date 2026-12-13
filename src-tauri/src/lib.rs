@@ -96,6 +96,12 @@ pub fn run() {
             sql: include_str!("../migrations/0008_reset_mcp_key.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 9,
+            description: "add_language",
+            sql: include_str!("../migrations/0009_add_language.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
     let schema_version = migrations.last().map_or(0, |migration| migration.version);

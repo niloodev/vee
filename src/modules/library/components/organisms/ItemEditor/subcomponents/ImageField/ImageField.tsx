@@ -1,6 +1,8 @@
 import { Button, Icon } from "@/shared/components/atoms";
 import { ImageUpload } from "@/shared/components/molecules";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./ImageField.messages";
 import type { ImageFieldProps } from "./ImageField.types";
 
 const SHAPES = { cover: "aspect-[2/3] w-[96px]", icon: "h-[48px] w-[48px]" };
@@ -13,6 +15,8 @@ export function ImageField({
   onChange,
   children,
 }: ImageFieldProps) {
+  const t = useText();
+
   return (
     <div role="group" aria-label={label} className="flex items-center gap-4">
       <span
@@ -29,7 +33,7 @@ export function ImageField({
           {label}
         </span>
         <ImageUpload
-          label={`Upload ${label.toLowerCase()}`}
+          label={t(messages.upload(label.toLowerCase()))}
           limits={limits}
           onUpload={onChange}
         />
@@ -39,10 +43,10 @@ export function ImageField({
             variant="ghost"
             size="sm"
             icon={<Icon name="x" size={14} />}
-            aria-label={`Remove ${label.toLowerCase()}`}
+            aria-label={t(messages.removeLabel(label.toLowerCase()))}
             onClick={() => onChange("")}
           >
-            Remove
+            {t(messages.remove)}
           </Button>
         )}
       </div>

@@ -9,6 +9,7 @@ import type { IAccount } from "@/core/models/account";
 import { itemsSeed } from "@/core/models/items";
 import { AppStoreProvider, useApp } from "@/modules/shell/store/appSlice";
 import type { AppStore } from "@/modules/shell/store/appSlice";
+import { untranslated } from "@/shared/i18n";
 
 import { AccountGate } from "./AccountGate";
 
@@ -34,6 +35,7 @@ const account: IAccount = {
   emulatorArgs: "",
   tmdbToken: "",
   steamGridDbKey: "",
+  language: "",
 };
 
 function LoadedGate({ run }: { run: (app: AppStore) => void }) {
@@ -134,7 +136,7 @@ describe("AccountGate", () => {
 
   it("explains when the samples fail and goes on without them", async () => {
     vi.mocked(createItem).mockResolvedValue({
-      error: "Could not save the item",
+      error: untranslated("Could not save the item"),
     });
     await renderGate((app) => app.setAccount(null));
     await click("Get started");

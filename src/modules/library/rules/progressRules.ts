@@ -1,4 +1,9 @@
 import type { IMediaItem } from "@/core/models/items";
+import { TYPE_LABELS, unitLabel } from "@/modules/library/library.messages";
+import { untranslated } from "@/shared/i18n";
+import type { Message } from "@/shared/i18n";
+
+import { messages } from "./progressRules.messages";
 
 const statusFor = (item: IMediaItem, value: number, epMinute: number) => {
   if (item.total > 0 && value >= item.total) return "completed";
@@ -59,12 +64,16 @@ const formatMinutes = (minutes: number) => {
   return hours > 0 ? `${hours}h ${minutes % 60}m` : `${minutes}m`;
 };
 
-export const progressLabel = (item: IMediaItem) => {
+export const progressLabel = (item: IMediaItem): Message => {
   if (item.type === "Film")
-    return item.total > 0 ? formatMinutes(item.total) : "Film";
+    return item.total > 0
+      ? untranslated(formatMinutes(item.total))
+      : TYPE_LABELS.Film;
   if (item.total > 0)
     return item.value < item.total
-      ? `Next: ${item.value + 1} of ${item.total}`
-      : `${item.total} ${item.unit}`;
-  return item.value > 0 ? `${item.value} ${item.unit} so far` : "Not started";
+      ? messages.next(item.value + 1, item.total)
+      : messages.all(item.total, unitLabel(item.unit, item.total));
+  return item.value > 0
+    ? messages.soFar(item.value, unitLabel(item.unit, item.value))
+    : messages.notStarted;
 };

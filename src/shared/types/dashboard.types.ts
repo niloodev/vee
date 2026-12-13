@@ -9,7 +9,7 @@ export interface StatDef {
 }
 
 export interface TypeChip {
-  value: string;
+  label: string;
   icon: IconName;
   color: string;
 }

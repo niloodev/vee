@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { LOCALES } from "@/shared/i18n";
+
 export const accountSchema = z.object({
   username: z.string().min(1, "Username is required"),
   displayName: z.string().min(1, "Display name is required"),
@@ -12,4 +14,5 @@ export const accountSchema = z.object({
   emulatorArgs: z.string().trim().max(2000).default(""),
   tmdbToken: z.string().trim().max(2000).default(""),
   steamGridDbKey: z.string().trim().max(200).default(""),
+  language: z.enum(["", ...LOCALES]).default(""),
 });

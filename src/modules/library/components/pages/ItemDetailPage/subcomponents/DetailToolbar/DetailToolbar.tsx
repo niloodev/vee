@@ -1,5 +1,7 @@
 import { Alert, Button, Icon } from "@/shared/components/atoms";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./DetailToolbar.messages";
 import type { DetailToolbarProps } from "./DetailToolbar.types";
 
 export function DetailToolbar({
@@ -12,6 +14,8 @@ export function DetailToolbar({
   onToggleArchive,
   onDelete,
 }: DetailToolbarProps) {
+  const t = useText();
+
   return (
     <div className="sticky top-0 z-[5] flex flex-col gap-3 border-b border-border-default bg-background/90 px-12 py-3 backdrop-blur-md">
       <div className="flex items-center gap-3">
@@ -33,7 +37,7 @@ export function DetailToolbar({
             icon={<Icon name="pencil" size={14} />}
             onClick={onEdit}
           >
-            Edit
+            {t(messages.edit)}
           </Button>
           <Button
             variant="secondary"
@@ -41,7 +45,7 @@ export function DetailToolbar({
             icon={<Icon name={isArchived ? "refresh" : "archive"} size={14} />}
             onClick={onToggleArchive}
           >
-            {isArchived ? "Restore" : "Archive"}
+            {t(isArchived ? messages.restore : messages.archive)}
           </Button>
           <Button
             variant="danger"
@@ -49,11 +53,11 @@ export function DetailToolbar({
             icon={<Icon name="trash" size={14} />}
             onClick={onDelete}
           >
-            Delete
+            {t(messages.delete)}
           </Button>
         </div>
       </div>
-      {error && <Alert tone="danger">{error}</Alert>}
+      {error && <Alert tone="danger">{t(error)}</Alert>}
     </div>
   );
 }

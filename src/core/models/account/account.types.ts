@@ -16,6 +16,7 @@ export interface AccountRow {
   emulatorArgs: string;
   tmdbToken: string;
   steamGridDbKey: string;
+  language: string;
 }
 
 export interface IAccountModels {

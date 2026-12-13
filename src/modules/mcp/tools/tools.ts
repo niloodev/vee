@@ -50,7 +50,7 @@ const readLibrary = () => inOrder(getItems);
 
 const findItem = async (uid: string): Promise<Found> => {
   const items = await readLibrary();
-  if ("error" in items) return { ok: false, error: items.error };
+  if ("error" in items) return { ok: false, error: items.error.en };
   const item = items.payload.find((current) => current.uid === uid);
   return item?.id
     ? { ok: true, id: item.id, item }
@@ -124,7 +124,9 @@ const add = async (
     item: applyChanges(createBlankItem(domain), onlySent(fields)),
     upsertItem,
   });
-  return result.ok ? { result: present(result.item) } : { error: result.error };
+  return result.ok
+    ? { result: present(result.item) }
+    : { error: result.error.en };
 };
 
 const update = async (
@@ -142,7 +144,9 @@ const update = async (
     change: (current) => applyChanges(current, onlySent(changes)),
     upsertItem,
   });
-  return result.ok ? { result: present(result.item) } : { error: result.error };
+  return result.ok
+    ? { result: present(result.item) }
+    : { error: result.error.en };
 };
 
 export const LIBRARY_TOOLS: LibraryTool[] = [
@@ -155,7 +159,7 @@ export const LIBRARY_TOOLS: LibraryTool[] = [
     schema: searchSchema,
     run: async (input) => {
       const items = await readLibrary();
-      if ("error" in items) return { error: items.error };
+      if ("error" in items) return { error: items.error.en };
       const found = items.payload.filter((item) => matches(item, input));
       return {
         result: {
@@ -244,7 +248,7 @@ export const LIBRARY_TOOLS: LibraryTool[] = [
       });
       return result.ok
         ? { result: present(result.item) }
-        : { error: result.error };
+        : { error: result.error.en };
     },
   }),
 ];

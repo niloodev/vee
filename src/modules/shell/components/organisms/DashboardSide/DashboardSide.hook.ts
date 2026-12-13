@@ -4,8 +4,12 @@ import { useActiveModule } from "@/modules/shell/hooks/useActiveModule";
 import { shellModules } from "@/modules/shell/shell.config";
 import { useApp } from "@/modules/shell/store/appSlice";
 import type { SegmentedItem } from "@/shared/components/molecules";
+import { useText } from "@/shared/i18n";
+
+import { messages } from "./DashboardSide.messages";
 
 export function useDashboardSide() {
+  const t = useText();
   const {
     account,
     items,
@@ -20,7 +24,7 @@ export function useDashboardSide() {
 
   const moduleItems: SegmentedItem[] = shellModules.map((module) => ({
     id: module.id,
-    label: module.label,
+    label: t(module.label),
     icon: module.icon,
     accentColor: `var(--vee-${module.domain})`,
   }));
@@ -56,7 +60,7 @@ export function useDashboardSide() {
     nav,
     activeModuleId: activeModule.id,
     activeTabId,
-    accountName: account.data?.displayName ?? "Guest",
+    accountName: account.data?.displayName ?? t(messages.guest),
     accountUsername: account.data?.username,
     accountAvatar: account.data?.avatar || undefined,
     openAccountModal,

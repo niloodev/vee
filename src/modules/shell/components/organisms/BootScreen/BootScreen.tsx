@@ -1,12 +1,14 @@
 "use client";
 
 import { GridBackground, Logo } from "@/shared/components/molecules";
+import { useText } from "@/shared/i18n";
 
 import { useBootScreen } from "./BootScreen.hook";
 import type { BootScreenProps } from "./BootScreen.types";
 import { BootLog, BootProgress } from "./subcomponents";
 
 export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
+  const t = useText();
   const { visibleLines, pct, exiting, phase, caption, complete } =
     useBootScreen({
       ready,
@@ -49,7 +51,7 @@ export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
         </div>
 
         <p className="font-pixel text-[10px] uppercase tracking-[0.14em] text-accent">
-          {caption}
+          {t(caption)}
         </p>
       </div>
     </div>

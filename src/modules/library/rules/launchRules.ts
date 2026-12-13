@@ -1,8 +1,10 @@
 import type { IAccount } from "@/core/models/account";
 import type { IGameItem } from "@/core/models/items";
 import type { LaunchCommand } from "@/core/models/launcher";
+import type { Message } from "@/shared/i18n";
 
 import { isSameLaunch } from "./itemRules";
+import { messages } from "./launchRules.messages";
 
 export const ROM_TOKEN = "{rom}";
 
@@ -36,7 +38,7 @@ export const canLaunch = (game: IGameItem) =>
 type EmulatorDefaults = Pick<IAccount, "emulator" | "emulatorArgs">;
 
 export type LaunchCommandResult =
-  { ok: true; command: LaunchCommand } | { ok: false; error: string };
+  { ok: true; command: LaunchCommand } | { ok: false; error: Message };
 
 /** Builds what will be run. Empty emulator fields of the game fall back to the ones in Settings. */
 export const launchCommandOf = (
@@ -53,7 +55,7 @@ export const launchCommandOf = (
   if (!program)
     return {
       ok: false,
-      error: "Choose an emulator for this game, or a default one in Settings",
+      error: messages.noEmulator,
     };
 
   const args = splitArgs(

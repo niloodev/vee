@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createBackup } from "@/core/controllers/backup";
 import { createItem, getItems, updateItem } from "@/core/controllers/items";
 import { itemsSeed } from "@/core/models/items";
+import { untranslated } from "@/shared/i18n";
 
 import { importLibrary } from "./transfer";
 import type { ImportPlan } from "./transfer.types";
@@ -45,7 +46,7 @@ beforeEach(() => {
 describe("importLibrary", () => {
   it("changes nothing when the backup fails", async () => {
     vi.mocked(createBackup).mockResolvedValue({
-      error: "Could not find the library folder",
+      error: untranslated("Could not find the library folder"),
     });
 
     expect(await run()).toMatchObject({ ok: false });
@@ -66,12 +67,16 @@ describe("importLibrary", () => {
 
   it("reports what could not be stored and goes on", async () => {
     vi.mocked(createItem).mockResolvedValueOnce({
-      error: "Could not save the item",
+      error: untranslated("Could not save the item"),
     });
 
     expect(await run()).toEqual({
       ok: true,
-      report: { created: 1, updated: 1, failed: [itemsSeed[1].title] },
+      report: {
+        created: 1,
+        updated: 1,
+        failed: [untranslated(itemsSeed[1].title)],
+      },
     });
   });
 });

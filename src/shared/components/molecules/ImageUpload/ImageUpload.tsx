@@ -1,11 +1,19 @@
 "use client";
 
 import { Button, Icon } from "@/shared/components/atoms";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./ImageUpload.messages";
 import { useImageUpload } from "./ImageUpload.hook";
 import type { ImageUploadProps } from "./ImageUpload.types";
 
-export function ImageUpload({ label, limits, onUpload }: ImageUploadProps) {
+export function ImageUpload({
+  label,
+  text = label,
+  limits,
+  onUpload,
+}: ImageUploadProps) {
+  const t = useText();
   const { inputRef, failed, openPicker, handleChange } = useImageUpload({
     limits,
     onUpload,
@@ -17,9 +25,10 @@ export function ImageUpload({ label, limits, onUpload }: ImageUploadProps) {
         variant="secondary"
         size="sm"
         icon={<Icon name="upload" size={14} />}
+        aria-label={label}
         onClick={openPicker}
       >
-        {label}
+        {text}
       </Button>
       <input
         ref={inputRef}
@@ -31,7 +40,7 @@ export function ImageUpload({ label, limits, onUpload }: ImageUploadProps) {
       />
       {failed && (
         <span role="alert" className="text-[11px] text-red">
-          Could not read this image
+          {t(messages.notRead)}
         </span>
       )}
     </>

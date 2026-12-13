@@ -1,7 +1,9 @@
+import type { Message } from "@/shared/i18n";
+
 export type BootDomain = "media" | "games";
 
 export interface BootLine {
-  label: string;
+  label: Message;
   dots?: string;
   ok?: boolean;
   ready?: boolean;

@@ -1,11 +1,16 @@
+import { useText } from "@/shared/i18n";
+
+import { messages } from "./ImportCounts.messages";
 import type { ImportCountsProps } from "./ImportCounts.types";
 
 export function ImportCounts({ created, updated }: ImportCountsProps) {
+  const t = useText();
+
   return (
     <dl className="grid grid-cols-2 gap-3">
       {[
-        { label: "New", value: created },
-        { label: "Updated", value: updated },
+        { label: t(messages.created), value: created },
+        { label: t(messages.updated), value: updated },
       ].map(({ label, value }) => (
         <div
           key={label}

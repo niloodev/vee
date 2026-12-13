@@ -13,11 +13,14 @@ import {
   ItemGrid,
   ItemList,
 } from "@/shared/components/organisms";
+import { useText } from "@/shared/i18n";
 
 import { useLibraryPage } from "./LibraryPage.hook";
+import { messages } from "./LibraryPage.messages";
 import type { LibraryPageProps } from "./LibraryPage.types";
 
 export function LibraryPage(props: LibraryPageProps) {
+  const t = useText();
   const { config } = props;
   const {
     genres,
@@ -55,28 +58,28 @@ export function LibraryPage(props: LibraryPageProps) {
         onAction={runFeatured}
       >
         {isHome && (
-          <SectionHead icon="grid" title={config.gridTitle} count={total} />
+          <SectionHead icon="grid" title={t(config.gridTitle)} count={total} />
         )}
 
         {total === 0 && searching && (
           <EmptyState
-            label="No matches"
-            hint="Nothing here matches your search and filters."
+            label={t(messages.noMatches)}
+            hint={t(messages.noMatchesHint)}
           >
             <Button variant="secondary" size="sm" onClick={clearSearch}>
-              Clear search
+              {t(messages.clearSearch)}
             </Button>
           </EmptyState>
         )}
         {total === 0 && !searching && (
-          <EmptyState label={config.emptyLabel} hint={config.emptyHint}>
+          <EmptyState label={t(config.emptyLabel)} hint={t(config.emptyHint)}>
             {isEmpty && (
               <Button
                 variant="primary"
                 icon={<Icon name="plus" size={15} />}
                 onClick={add}
               >
-                {config.addLabel}
+                {t(config.addLabel)}
               </Button>
             )}
           </EmptyState>

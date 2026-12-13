@@ -6,6 +6,7 @@ import { createBackup } from "@/core/controllers/backup";
 import { createItem, getItems } from "@/core/controllers/items";
 import { itemsSeed } from "@/core/models/items";
 import { AppStoreProvider } from "@/modules/shell/store/appSlice";
+import { untranslated } from "@/shared/i18n";
 
 import { ImportDialog } from "./ImportDialog";
 
@@ -66,7 +67,7 @@ describe("ImportDialog", () => {
 
   it("stops with an error when the backup fails", async () => {
     vi.mocked(createBackup).mockResolvedValue({
-      error: "Could not find the library folder",
+      error: untranslated("Could not find the library folder"),
     });
     open(library);
 

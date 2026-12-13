@@ -4,6 +4,7 @@ import { getItem, updateItem } from "@/core/controllers/items";
 import { addProgress, getMonthMinutes } from "@/core/controllers/progress";
 import type { IMediaItem } from "@/core/models/items";
 import { createBlankItem, stepEpisodes } from "@/modules/library/rules";
+import { untranslated } from "@/shared/i18n";
 
 import { trackProgress } from "./progress";
 
@@ -69,7 +70,7 @@ describe("trackProgress", () => {
 
   it("records nothing when the item could not be saved", async () => {
     vi.mocked(updateItem).mockResolvedValue({
-      error: "Could not save the item",
+      error: untranslated("Could not save the item"),
     });
 
     expect(await track(next)).toMatchObject({ ok: false });

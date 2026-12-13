@@ -2,11 +2,15 @@ import { initialsOf } from "@/modules/library/library.utils";
 import { CoverButton } from "@/modules/library/components/organisms";
 import { IconButton } from "@/shared/components/atoms";
 import { ImageUpload } from "@/shared/components/molecules";
+import { useText } from "@/shared/i18n";
 import { COVER_LIMITS } from "@/shared/utils";
 
+import { messages } from "./DetailPoster.messages";
 import type { DetailPosterProps } from "./DetailPoster.types";
 
 export function DetailPoster({ item, color, onPatch }: DetailPosterProps) {
+  const t = useText();
+
   return (
     <div>
       <div
@@ -18,7 +22,7 @@ export function DetailPoster({ item, color, onPatch }: DetailPosterProps) {
         {item.cover ? (
           <img
             src={item.cover}
-            alt={`Cover of ${item.title}`}
+            alt={t(messages.alt(item.title))}
             className="h-full w-full object-cover"
           />
         ) : (
@@ -29,7 +33,8 @@ export function DetailPoster({ item, color, onPatch }: DetailPosterProps) {
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <ImageUpload
-          label={item.cover ? "Change cover" : "Upload cover"}
+          label={t(item.cover ? messages.change : messages.upload)}
+          text={t(item.cover ? messages.changeShort : messages.uploadShort)}
           limits={COVER_LIMITS}
           onUpload={(cover) => onPatch({ cover })}
         />
@@ -37,7 +42,7 @@ export function DetailPoster({ item, color, onPatch }: DetailPosterProps) {
         {item.cover && (
           <IconButton
             icon="x"
-            label="Remove cover"
+            label={t(messages.remove)}
             onClick={() => onPatch({ cover: "" })}
           />
         )}

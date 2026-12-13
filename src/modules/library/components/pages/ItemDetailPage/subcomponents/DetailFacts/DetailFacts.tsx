@@ -1,10 +1,14 @@
+import { useText } from "@/shared/i18n";
+
+import { messages } from "./DetailFacts.messages";
 import type { DetailFactsProps } from "./DetailFacts.types";
 
 export function DetailFacts({ game }: DetailFactsProps) {
+  const t = useText();
   const facts = [
-    { label: "Platform", value: game.platform },
-    { label: "Developer", value: game.developer },
-    { label: "Publisher", value: game.publisher },
+    { label: t(messages.platform), value: game.platform },
+    { label: t(messages.developer), value: game.developer },
+    { label: t(messages.publisher), value: game.publisher },
   ];
 
   return (
@@ -15,7 +19,7 @@ export function DetailFacts({ game }: DetailFactsProps) {
             {label}
           </dt>
           <dd className="truncate text-[13px] text-text-strong" title={value}>
-            {value || "Not set"}
+            {value || t(messages.notSet)}
           </dd>
         </div>
       ))}

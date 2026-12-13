@@ -2,23 +2,32 @@
 
 import { Alert, Button, Icon, Input } from "@/shared/components/atoms";
 import { Dialog, EmptyState } from "@/shared/components/molecules";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./CoverSearch.messages";
 import { useCoverSearch } from "./CoverSearch.hook";
 import type { CoverSearchProps } from "./CoverSearch.types";
 
 export function CoverSearch(props: CoverSearchProps) {
+  const t = useText();
   const { kind, onClose } = props;
   const { query, setQuery, options, isBusy, error, search, pick } =
     useCoverSearch(props);
   const source = kind === "game" ? "SteamGridDB" : "TMDB";
 
   return (
-    <Dialog open onClose={onClose} title="search-covers.sh" width={720}>
+    <Dialog
+      open
+      onClose={onClose}
+      title="search-covers.sh"
+      label={t(messages.dialog)}
+      width={720}
+    >
       <div className="flex min-h-[340px] flex-col gap-4 p-5">
         <form onSubmit={search} className="flex items-end gap-2">
           <div className="flex-1">
             <Input
-              label="Title"
+              label={t(messages.title)}
               data-autofocus
               maxLength={200}
               prefix={<Icon name="search" size={14} />}
@@ -31,26 +40,22 @@ export function CoverSearch(props: CoverSearchProps) {
             variant="primary"
             disabled={isBusy || query.trim() === ""}
           >
-            {isBusy ? "Loading…" : "Search"}
+            {t(isBusy ? messages.loading : messages.search)}
           </Button>
         </form>
         <p className="text-[11px] text-text-dim">
-          Only this title is sent to {source}, and only when you search. The
-          cover you pick is saved on this machine.
+          {t(messages.privacy(source))}
         </p>
 
-        {error && <Alert tone="danger">{error}</Alert>}
+        {error && <Alert tone="danger">{t(error)}</Alert>}
 
         {options?.length === 0 && !error && (
-          <EmptyState
-            label="No covers"
-            hint="Try the original title, or a shorter one."
-          />
+          <EmptyState label={t(messages.none)} hint={t(messages.noneHint)} />
         )}
 
         {options && options.length > 0 && (
           <ul
-            aria-label="Covers found"
+            aria-label={t(messages.found)}
             aria-busy={isBusy}
             className="grid grid-cols-6 gap-3"
           >

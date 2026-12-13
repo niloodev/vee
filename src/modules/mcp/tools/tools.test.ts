@@ -9,6 +9,7 @@ import {
 import { addProgress, getMonthMinutes } from "@/core/controllers/progress";
 import type { IGameItem, IItem, IMediaItem } from "@/core/models/items";
 import { itemsSeed } from "@/core/models/items";
+import { message } from "@/shared/i18n";
 
 import { runTool, toDefinitions } from "./tools";
 
@@ -164,6 +165,16 @@ describe("writing", () => {
     expect(stored()).toMatchObject({
       status: "archived",
       launcher: game.launcher,
+    });
+  });
+
+  it("answers errors in English, whatever the language of the interface", async () => {
+    vi.mocked(updateItem).mockResolvedValueOnce({
+      error: message("Not saved", "Não salvo"),
+    });
+
+    expect(await run("update_title", { uid: "series", rating: 1 })).toEqual({
+      error: "Not saved",
     });
   });
 

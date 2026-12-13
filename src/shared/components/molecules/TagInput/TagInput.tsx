@@ -1,7 +1,9 @@
 "use client";
 
 import { Icon } from "@/shared/components/atoms";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./TagInput.messages";
 import { MAX_TAG_LENGTH } from "./TagInput.constants";
 import { useTagInput } from "./TagInput.hook";
 import type { TagInputProps } from "./TagInput.types";
@@ -13,6 +15,7 @@ export function TagInput({
   placeholder,
   suggestions,
 }: TagInputProps) {
+  const t = useText();
   const {
     draft,
     setDraft,
@@ -41,7 +44,7 @@ export function TagInput({
             <span className="truncate">#{tag}</span>
             <button
               type="button"
-              aria-label={`Remove ${tag}`}
+              aria-label={t(messages.remove(tag))}
               onClick={() => remove(tag)}
               className="grid h-6 w-6 cursor-pointer place-items-center"
             >
@@ -50,7 +53,7 @@ export function TagInput({
           </span>
         ))}
         <input
-          aria-label={`Add to ${label}`}
+          aria-label={t(messages.addTo(label))}
           value={draft}
           maxLength={MAX_TAG_LENGTH}
           onChange={(event) => setDraft(event.target.value)}
@@ -62,7 +65,9 @@ export function TagInput({
       </div>
       {available.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[10px] text-text-faint">Suggested:</span>
+          <span className="text-[10px] text-text-faint">
+            {t(messages.suggested)}
+          </span>
           {available.map((tag) => (
             <button
               key={tag}

@@ -8,7 +8,7 @@ Adaptação do guia agnóstico de stack do [bootstrap-architecture-atomic](https
 ENTRADA    src/app        rotas do App Router, finas: só compõem páginas e gates
 FEATURES   src/modules    shell, library, media, games, account, mcp
 DOMÍNIO    src/core       controllers > models > services, providers, tokens CSS
-FOLHA      src/shared     componentes e tipos genéricos, sem conhecer o domínio
+FOLHA      src/shared     componentes, tipos e idiomas (i18n), sem conhecer o domínio
 NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, servidor MCP, instância única, permissões
 ```
 
@@ -24,7 +24,7 @@ NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, se
 | Model | `core/models/<x>/<x>.ts` | Único lugar com SQL. Implementa `I<X>Models`. Sempre com parâmetros `$n` |
 | Conversão | `core/models/<x>/<x>.utils.ts` | Linha do SQLite <> item do domínio |
 | Controller | `core/controllers/<x>/<x>.ts` | Valida com o schema, chama o model, traduz exceção e devolve o envelope |
-| Erros | `core/controllers/<x>/<x>.errors.ts` | Catálogo de mensagens, referenciado por nome |
+| Erros | `core/controllers/<x>/<x>.errors.ts` | Catálogo de `Message`, referenciado por nome |
 | Nativo | `core/models/backup`, `launcher`, `covers`, `mcp` | Comando do Rust (`invoke`), plugin nativo e rede também só se usam em um model |
 | Conexão | `core/services/database` | Conexão única e preguiçosa com `sqlite:vee.db` |
 | Caso de uso | `modules/<x>/services` | Chama controllers e atualiza a store. Do model, só schema, tipos, constantes e o seed; nunca funções |
@@ -38,6 +38,7 @@ Os controllers rodam no cliente (export estático) e falam com o SQLite pelo plu
 1. Migration nova: arquivo em `src-tauri/migrations/` e registro em `src-tauri/src/lib.rs`. Nunca edite uma já publicada.
 2. Schema Zod, `ItemRow`, `ITEM_COLUMNS`, `toItem` e `toRowValues`.
 3. O teste de ida e volta em `items.utils.test.ts` precisa cobrir o campo. `items.test.ts` roda as migrations e os models num SQLite real e falha se uma coluna ficar de fora.
+4. Campo na tela: rótulo em `X.messages.ts`. Lista fechada: rótulos em `*_LABELS`.
 
 `items` é uma tabela só para os dois domínios: as colunas do outro domínio ficam `NULL`.
 
@@ -47,10 +48,11 @@ Cada unidade é uma pasta, acessada pelo `index.ts`.
 
 | Arquivo | Papel | Quando |
 |---|---|---|
-| `X.tsx` | View: só marcação, sem estado, efeito ou cálculo | sempre |
+| `X.tsx` | View: só marcação, sem estado, efeito ou cálculo. Pode chamar `useText` direto | sempre |
 | `X.hook.ts` | Estado, efeitos, dados derivados e handlers; exporta um `useX` | quando há comportamento |
 | `X.types.ts` | Props e contratos | quando há tipos próprios |
 | `X.constants.ts` | Valores fixos e mapas de variantes | opcional |
+| `X.messages.ts` | Textos da unidade em todos os idiomas | quando há texto |
 | `X.test.ts(x)` | Testes ao lado da unidade | quando há lógica |
 | `subcomponents/` | Filhos usados só por X, nunca exportados | opcional |
 | `index.ts` | Única porta de entrada | sempre |
@@ -63,7 +65,7 @@ Cada módulo de biblioteca exporta um `LibraryModule` (`id`, `label`, `icon`, `d
 
 | Módulo | Papel |
 |---|---|
-| `shell` | Janela, boot, navegação, providers de itens e tema, store do app |
+| `shell` | Janela, boot, navegação, providers de itens, tema e idioma, store do app |
 | `library` | Telas da biblioteca e do item, iguais nos dois domínios. `browse/`: busca, filtros e páginas; `rules/`: regras do item, do progresso e de abrir jogos; `services/`: gravações, uma por vez e em ordem |
 | `media` / `games` | `<x>.library.ts`: abas, tipos e textos do domínio; `dashboard/`: funções puras de `IItem[]` para view model |
 | `mcp` | Ferramentas do servidor MCP (`tools/`) e o provider que o liga e desliga |
@@ -79,11 +81,31 @@ Sempre por `changeItem` (ou `trackProgress`), passando uma função do item atua
 
 `src-tauri/src/mcp.rs` cuida da rede e da chave e não conhece as ferramentas: recebe as definições da janela ao ligar e devolve cada pedido a ela (evento `mcp-request`, resposta em `mcp_answer`). Ferramenta nova: só em `modules/mcp/tools`, com `z.strictObject` e teste. Precisa da janela aberta.
 
+## Idiomas
+
+Interface em inglês e pt-BR, sem biblioteca: tudo em `@/shared/i18n`.
+
+| Peça | Regra |
+|---|---|
+| `Message` | Um texto em todos os idiomas. Crie com `message("English", "Português")`; texto com variável é uma função que devolve `Message` |
+| `perLocale`, `untranslated` | Datas e números pelo `Intl`; texto igual em todos, como um título digitado |
+| `useText()` | Devolve o `t(message)`. Traduza só ao mostrar: services, regras, store e controllers passam `Message` adiante |
+| Funções puras de view model | Recebem `t` (`dashboard/`) |
+| `LanguageProvider` | Escolhe o idioma: prévia em Settings > conta > Windows |
+
+- O valor no banco não muda com o idioma: `status`, `type` e `unit` têm rótulo em `STATUS_LABELS`, `TYPE_LABELS` e `UNIT_LABELS`.
+- No MCP, use `error.en`.
+- Texto repetido entre unidades mora em um catálogo comum: `fieldMessages` e `domainMessages` (`library`), `profileMessages` (`account`), `cardMessages` (`shared/components`).
+- O ESLint recusa texto solto no JSX, mas não vê atributos (`label`, `aria-label`) nem ternários: isso é da revisão.
+- O `title` de um `Dialog` é estilo terminal (`settings.sh`) e não é traduzido; o `label`, lido pelo leitor de tela, é.
+- Em pt-BR, prefira a versão curta: o texto costuma crescer uns 20%, e a janela mínima é de 1280 x 720.
+- Idioma novo: `LOCALES`, `message` e `perLocale` (o TypeScript aponta os textos que faltam). Ele não vê `resolveLocale`, `LANGUAGE_OPTIONS` nem `nsis.languages` do `tauri.conf.json`.
+
 ## Estado
 
 Uma store Zustand por montagem (`AppStoreProvider`), composta de slices de cada módulo em `shell/store/appSlice` e lida por `useApp()`, que lança erro fora do provider. Cada slice separa `State` de `Actions`. Dados assíncronos têm `status`: `loading`, `ready` ou `error`.
 
-Ordem de abertura: `GlobalProviders` (store > conta > tema > itens > MCP) > `BootGate` > `AccountGate` (erro se a conta não carrega, boas-vindas no primeiro uso) > `ShellPage` (erro se os itens não carregam).
+Ordem de abertura: `GlobalProviders` (store > idioma > conta > tema > itens > MCP) > `BootGate` > `AccountGate` (erro se a conta não carrega, boas-vindas no primeiro uso) > `ShellPage` (erro se os itens não carregam).
 
 ## Definition of Done
 

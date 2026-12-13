@@ -1,52 +1,60 @@
 import type { IMediaItem } from "@/core/models/items";
 import { MEDIA_STATUSES, MEDIA_TYPES } from "@/core/models/items";
+import { TYPE_LABELS } from "@/modules/library/library.messages";
 import { toOptions } from "@/modules/library/library.utils";
-import { NumberInput, Select } from "@/shared/components/atoms";
+import { NumberInput, Select, STATUS_LABELS } from "@/shared/components/atoms";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./MediaFields.messages";
 import type { MediaFieldsProps } from "../../ItemEditor.types";
 
 export function MediaFields({ draft, change }: MediaFieldsProps) {
+  const t = useText();
   const isFilm = draft.type === "Film";
-  const unit = draft.type === "Video series" ? "videos" : "episodes";
+  const isVideos = draft.type === "Video series";
+  const finished = isVideos
+    ? messages.finishedVideos
+    : messages.finishedEpisodes;
+  const total = isVideos ? messages.totalVideos : messages.totalEpisodes;
 
   return (
     <div className="grid grid-cols-2 gap-4">
       <Select
-        label="Type"
-        options={toOptions(MEDIA_TYPES)}
+        label={t(messages.type)}
+        options={toOptions(MEDIA_TYPES, TYPE_LABELS, t)}
         value={draft.type}
         onChange={(event) =>
           change({ type: event.target.value as IMediaItem["type"] })
         }
       />
       <Select
-        label="Status"
-        options={toOptions(MEDIA_STATUSES)}
+        label={t(messages.status)}
+        options={toOptions(MEDIA_STATUSES, STATUS_LABELS, t)}
         value={draft.status}
         onChange={(event) =>
           change({ status: event.target.value as IMediaItem["status"] })
         }
       />
       <NumberInput
-        label={isFilm ? "Minutes watched" : `Finished ${unit}`}
+        label={t(isFilm ? messages.minutesWatched : finished)}
         value={draft.value}
         onChange={(value) => change({ value })}
       />
       <NumberInput
-        label={isFilm ? "Runtime (min)" : `Total ${unit}`}
-        hint={isFilm ? undefined : "0 = ongoing"}
+        label={t(isFilm ? messages.runtime : total)}
+        hint={isFilm ? undefined : t(messages.ongoing)}
         value={draft.total}
         onChange={(total) => change({ total })}
       />
       {!isFilm && (
         <>
           <NumberInput
-            label="Minute in current one"
+            label={t(messages.minute)}
             value={draft.epMinute}
             onChange={(epMinute) => change({ epMinute })}
           />
           <NumberInput
-            label="Length of each (min)"
+            label={t(messages.length)}
             value={draft.epDuration}
             onChange={(epDuration) => change({ epDuration })}
           />

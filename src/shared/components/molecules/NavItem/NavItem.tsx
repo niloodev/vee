@@ -1,10 +1,13 @@
 import type { CSSProperties } from "react";
 
 import { Icon } from "@/shared/components/atoms";
+import { useText } from "@/shared/i18n";
 
 import type { NavItemProps } from "./NavItem.types";
 
 export function NavItem({ item, active, onSelect }: NavItemProps) {
+  const t = useText();
+
   return (
     <button
       type="button"
@@ -24,7 +27,7 @@ export function NavItem({ item, active, onSelect }: NavItemProps) {
       >
         <Icon name={item.icon} size={16} />
       </span>
-      <span className="flex-1">{item.label}</span>
+      <span className="flex-1">{t(item.label)}</span>
       {item.count !== undefined && (
         <span className={`text-[11px] ${active ? "" : "text-text-dim"}`}>
           {item.count}

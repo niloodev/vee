@@ -8,12 +8,15 @@ import {
   Input,
   Select,
 } from "@/shared/components/atoms";
+import { useText } from "@/shared/i18n";
 
 import { SORT_OPTIONS } from "./LibraryToolbar.constants";
 import { useLibraryToolbar } from "./LibraryToolbar.hook";
+import { messages } from "./LibraryToolbar.messages";
 import type { LibraryToolbarProps } from "./LibraryToolbar.types";
 
 export function LibraryToolbar({ config, genres, onAdd }: LibraryToolbarProps) {
+  const t = useText();
   const {
     query,
     sort,
@@ -33,8 +36,8 @@ export function LibraryToolbar({ config, genres, onAdd }: LibraryToolbarProps) {
         <div role="search" className="max-w-[400px] flex-1">
           <Input
             type="search"
-            aria-label={config.searchLabel}
-            placeholder={`${config.searchLabel}…`}
+            aria-label={t(config.searchLabel)}
+            placeholder={`${t(config.searchLabel)}…`}
             prefix={<Icon name="search" size={15} />}
             value={query}
             onChange={(event) => search(event.target.value)}
@@ -49,24 +52,28 @@ export function LibraryToolbar({ config, genres, onAdd }: LibraryToolbarProps) {
             aria-expanded={filtersOpen}
             onClick={toggleFilters}
           >
-            Filters{filterCount > 0 && ` · ${filterCount}`}
+            {t(messages.filters)}
+            {filterCount > 0 && ` · ${filterCount}`}
           </Button>
           <IconButton
             icon="grid"
-            label="Grid view"
+            label={t(messages.grid)}
             active={view === "grid"}
             onClick={showGrid}
           />
           <IconButton
             icon="list"
-            label="List view"
+            label={t(messages.list)}
             active={view === "list"}
             onClick={showList}
           />
           <div className="w-[170px]">
             <Select
-              aria-label="Sort by"
-              options={SORT_OPTIONS}
+              aria-label={t(messages.sortBy)}
+              options={SORT_OPTIONS.map(({ value, label }) => ({
+                value,
+                label: t(label),
+              }))}
               value={sort}
               onChange={(event) => sortBy(event.target.value)}
             />
@@ -77,7 +84,7 @@ export function LibraryToolbar({ config, genres, onAdd }: LibraryToolbarProps) {
             icon={<Icon name="plus" size={15} />}
             onClick={onAdd}
           >
-            {config.addLabel}
+            {t(config.addLabel)}
           </Button>
         </div>
       </div>

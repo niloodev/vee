@@ -1,14 +1,15 @@
 import type { IAccount } from "@/core/models/account";
 
+import { messages } from "./AccountModal.messages";
 import type { AccountTabDef } from "./AccountModal.types";
 
 export const ACCOUNT_TABS: AccountTabDef[] = [
-  { id: "profile", label: "Profile", icon: "settings" },
-  { id: "games", label: "Games", icon: "gamepad" },
-  { id: "covers", label: "Covers", icon: "image" },
-  { id: "theme", label: "Theme", icon: "layers" },
-  { id: "mcp", label: "MCP", icon: "terminal" },
-  { id: "data", label: "Data", icon: "folder" },
+  { id: "profile", label: messages.profile, icon: "settings" },
+  { id: "games", label: messages.games, icon: "gamepad" },
+  { id: "covers", label: messages.covers, icon: "image" },
+  { id: "theme", label: messages.theme, icon: "layers" },
+  { id: "mcp", label: messages.mcp, icon: "terminal" },
+  { id: "data", label: messages.data, icon: "folder" },
 ];
 
 export const MEDIA_PRESETS = [
@@ -41,4 +42,5 @@ export const EMPTY_ACCOUNT: IAccount = {
   emulatorArgs: "",
   tmdbToken: "",
   steamGridDbKey: "",
+  language: "",
 };

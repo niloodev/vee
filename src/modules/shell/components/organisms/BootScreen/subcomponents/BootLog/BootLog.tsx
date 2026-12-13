@@ -1,6 +1,10 @@
+import { useText } from "@/shared/i18n";
+
 import type { BootLogProps } from "./BootLog.types";
 
 export function BootLog({ lines, complete }: BootLogProps) {
+  const t = useText();
+
   return (
     <div className="min-h-[156px] text-[12px] leading-[1.85]">
       {lines.map((line, index) => {
@@ -9,7 +13,7 @@ export function BootLog({ lines, complete }: BootLogProps) {
 
         return (
           <div
-            key={line.label}
+            key={index}
             className={`flex items-baseline motion-safe:animate-boot-line ${
               highlight ? "text-accent" : "text-text-dim"
             }`}
@@ -20,7 +24,7 @@ export function BootLog({ lines, complete }: BootLogProps) {
               {">"}
             </span>
             <span className="whitespace-pre">
-              {line.label}
+              {t(line.label)}
               {line.dots}
             </span>
             {line.ok && (

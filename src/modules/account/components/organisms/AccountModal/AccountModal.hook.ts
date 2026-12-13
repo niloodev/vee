@@ -7,9 +7,11 @@ import { generateMcpKey } from "@/modules/account/account.utils";
 import { updateAccount } from "@/modules/account/services";
 import { clearLibrary, exportLibrary } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
+import type { LanguagePreference, Message } from "@/shared/i18n";
 import { applyAccent, downloadText } from "@/shared/utils";
 
 import { EMPTY_ACCOUNT } from "./AccountModal.constants";
+import { messages } from "./AccountModal.messages";
 import type { AccountNotice, AccountTab } from "./AccountModal.types";
 
 export function useAccountModal() {
@@ -22,6 +24,7 @@ export function useAccountModal() {
     openItem,
     closeAccountModal,
     setReplayWelcome,
+    setPreviewLanguage,
   } = useApp();
 
   const saved = account.data;
@@ -34,13 +37,13 @@ export function useAccountModal() {
   const [flash, setFlash] = useState<AccountNotice | null>(null);
   const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const notify = useCallback((message: string) => {
+  const notify = useCallback((message: Message) => {
     setFlash({ message, tone: "success" });
     if (flashTimer.current) clearTimeout(flashTimer.current);
     flashTimer.current = setTimeout(() => setFlash(null), 2400);
   }, []);
 
-  const notifyError = useCallback((message: string) => {
+  const notifyError = useCallback((message: Message) => {
     if (flashTimer.current) clearTimeout(flashTimer.current);
     setFlash({ message, tone: "danger" });
   }, []);
@@ -59,15 +62,24 @@ export function useAccountModal() {
     [setField],
   );
 
-  const restoreSavedAccents = useCallback(() => {
+  const setLanguage = useCallback(
+    (language: LanguagePreference) => {
+      setField("language", language);
+      setPreviewLanguage(language);
+    },
+    [setField, setPreviewLanguage],
+  );
+
+  const restoreSavedLook = useCallback(() => {
+    setPreviewLanguage(null);
     applyAccent("media", saved?.mediaColor ?? "");
     applyAccent("games", saved?.gamesColor ?? "");
-  }, [saved]);
+  }, [saved, setPreviewLanguage]);
 
   const close = useCallback(() => {
-    restoreSavedAccents();
+    restoreSavedLook();
     closeAccountModal();
-  }, [restoreSavedAccents, closeAccountModal]);
+  }, [restoreSavedLook, closeAccountModal]);
 
   const save = useCallback(async () => {
     setIsSaving(true);
@@ -78,8 +90,9 @@ export function useAccountModal() {
       return;
     }
     setDraft(result.account);
-    notify("Settings saved");
-  }, [draft, setAccount, notify, notifyError]);
+    setPreviewLanguage(null);
+    notify(messages.saved);
+  }, [draft, setAccount, setPreviewLanguage, notify, notifyError]);
 
   const toggleMcp = useCallback(
     (enabled: boolean) =>
@@ -93,14 +106,14 @@ export function useAccountModal() {
 
   const regenKey = useCallback(() => {
     setField("mcpKey", generateMcpKey());
-    notify("New key ready. Save to apply it");
+    notify(messages.newKey);
   }, [setField, notify]);
 
   const copy = useCallback(
     (value: string) => {
       navigator.clipboard.writeText(value).then(
-        () => notify("Copied"),
-        () => notifyError("Could not copy. Select the text instead"),
+        () => notify(messages.copied),
+        () => notifyError(messages.notCopied),
       );
     },
     [notify, notifyError],
@@ -114,7 +127,7 @@ export function useAccountModal() {
     }
     const day = new Date().toISOString().slice(0, 10);
     downloadText(`vee-export-${day}.json`, result.content, "application/json");
-    notify("Exported to your Downloads folder");
+    notify(messages.exported);
   }, [items.data, notify, notifyError]);
 
   const clearItems = useCallback(async () => {
@@ -125,7 +138,7 @@ export function useAccountModal() {
       return;
     }
     openItem(null);
-    notify("Library cleared");
+    notify(messages.cleared);
   }, [setItems, setMonthMinutes, openItem, notify, notifyError]);
 
   const hasChanges = (Object.keys(draft) as (keyof IAccount)[]).some(
@@ -150,6 +163,7 @@ export function useAccountModal() {
     flash,
     setField,
     setAccent,
+    setLanguage,
     toggleMcp,
     regenKey,
     copy,

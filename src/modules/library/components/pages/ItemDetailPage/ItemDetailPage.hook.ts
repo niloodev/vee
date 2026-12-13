@@ -17,6 +17,7 @@ import {
   trackProgress,
 } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
+import type { Message } from "@/shared/i18n";
 
 import type { ItemDetailPageProps } from "./ItemDetailPage.types";
 
@@ -24,7 +25,7 @@ export function useItemDetailPage({ item }: ItemDetailPageProps) {
   const { upsertItem, removeItem, openItem, openEditor, setMonthMinutes } =
     useApp();
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<Message | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => titleRef.current?.focus(), []);

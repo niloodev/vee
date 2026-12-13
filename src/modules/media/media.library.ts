@@ -2,6 +2,7 @@ import type { IItem } from "@/core/models/items";
 import type { LibraryConfig } from "@/modules/library/library.types";
 import { isMedia, typeTab } from "@/modules/library/library.utils";
 
+import { messages } from "./media.messages";
 import { buildMediaDashboard, toMediaCard } from "./dashboard/mediaDashboard";
 import { MEDIA_TYPE_OPTIONS } from "./media.constants";
 
@@ -9,50 +10,51 @@ const ofStatus = (status: string) => (item: IItem) => item.status === status;
 
 export const mediaLibrary: LibraryConfig = {
   domain: "media",
-  label: "Media",
-  noun: { one: "title", many: "titles" },
-  searchLabel: "Search your library",
-  addLabel: "Add title",
-  gridTitle: "All titles",
-  emptyLabel: "No titles",
-  emptyHint: "Nothing here yet.",
+  label: messages.media,
+  noun: { one: messages.one, many: messages.many },
+  searchLabel: messages.search,
+  addLabel: messages.add,
+  gridTitle: messages.all,
+  emptyLabel: messages.none,
+  emptyHint: messages.emptyHint,
   types: MEDIA_TYPE_OPTIONS,
   tabs: {
     library: {
-      heading: "The library",
-      subtitle: "Everything you're tracking",
+      heading: messages.heading,
+      subtitle: messages.librarySubtitle,
       matches: (item) => item.status !== "archived",
     },
     watching: {
-      heading: "Watching",
-      subtitle: "Pick up where you left off",
+      heading: messages.watching,
+      subtitle: messages.watchingSubtitle,
       matches: ofStatus("watching"),
     },
     backlog: {
-      heading: "Backlog",
-      subtitle: "Queued up for later",
+      heading: messages.backlog,
+      subtitle: messages.backlogSubtitle,
       matches: ofStatus("backlog"),
     },
     completed: {
-      heading: "Completed",
-      subtitle: "Done and rated",
+      heading: messages.completed,
+      subtitle: messages.completedSubtitle,
       matches: ofStatus("completed"),
     },
     dropped: {
-      heading: "Dropped",
-      subtitle: "Not for you, at least for now",
+      heading: messages.dropped,
+      subtitle: messages.droppedSubtitle,
       matches: ofStatus("dropped"),
     },
     archived: {
-      heading: "Archived",
-      subtitle: "Out of sight, kept on record",
+      heading: messages.archived,
+      subtitle: messages.archivedSubtitle,
       matches: ofStatus("archived"),
     },
-    series: typeTab("Series"),
-    film: typeTab("Film"),
-    podcast: typeTab("Podcast"),
-    "video-series": typeTab("Video series"),
+    series: typeTab("Series", messages.series),
+    film: typeTab("Film", messages.film),
+    podcast: typeTab("Podcast", messages.podcast),
+    "video-series": typeTab("Video series", messages.videoSeries),
   },
   buildDashboard: buildMediaDashboard,
-  toCards: (items) => items.filter(isMedia).map(toMediaCard),
+  toCards: (items, t) =>
+    items.filter(isMedia).map((item) => toMediaCard(item, t)),
 };

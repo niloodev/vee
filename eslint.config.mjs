@@ -32,6 +32,36 @@ const eslintConfig = defineConfig([
     },
   },
   {
+    files: ["src/**/*.tsx"],
+    ignores: ["src/**/*.test.tsx"],
+    rules: {
+      "react/jsx-no-literals": [
+        "error",
+        {
+          noStrings: true,
+          ignoreProps: true,
+          allowedStrings: [
+            ":",
+            ">",
+            "·",
+            "/",
+            "/ ",
+            "-",
+            "%",
+            "#",
+            "@",
+            "+",
+            "?",
+            "_",
+            "ok",
+            "vee",
+            "VEE",
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ["src/core/**/*.{ts,tsx}"],
     ignores: ["src/core/providers/**"],
     rules: forbidLayers(

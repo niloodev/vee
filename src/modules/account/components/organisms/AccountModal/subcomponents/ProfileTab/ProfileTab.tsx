@@ -1,11 +1,15 @@
 import { getInitials } from "@/modules/account/account.utils";
+import { LanguageSelect } from "@/modules/account/components/molecules";
 import { Icon, Input } from "@/shared/components/atoms";
 import { AvatarUpload } from "@/shared/components/molecules";
+import { useText } from "@/shared/i18n";
 
-import type { AccountTabProps } from "../../AccountModal.types";
+import { messages } from "./ProfileTab.messages";
+import type { ProfileTabProps } from "../../AccountModal.types";
 import { SectionLabel } from "../SectionLabel";
 
-export function ProfileTab({ draft, setField }: AccountTabProps) {
+export function ProfileTab({ draft, setField, setLanguage }: ProfileTabProps) {
+  const t = useText();
   const initials = getInitials(draft.displayName || draft.username);
 
   return (
@@ -18,22 +22,23 @@ export function ProfileTab({ draft, setField }: AccountTabProps) {
       />
 
       <div className="flex flex-col gap-4">
-        <SectionLabel>Identity</SectionLabel>
+        <SectionLabel>{t(messages.identity)}</SectionLabel>
         <Input
-          label="Display name"
+          label={t(messages.displayName)}
           prefix={<Icon name="note" size={14} />}
           value={draft.displayName}
           onChange={(event) => setField("displayName", event.target.value)}
-          placeholder="Operator"
+          placeholder={t(messages.displayPlaceholder)}
         />
         <Input
-          label="Username"
+          label={t(messages.username)}
           mono
           prefix={<Icon name="terminal" size={14} />}
           value={draft.username}
           onChange={(event) => setField("username", event.target.value)}
-          placeholder="operator"
+          placeholder={t(messages.usernamePlaceholder)}
         />
+        <LanguageSelect value={draft.language} onChange={setLanguage} />
       </div>
     </div>
   );

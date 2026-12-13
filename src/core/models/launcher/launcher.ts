@@ -10,8 +10,7 @@ const pickFile: ILauncherModels["pickFile"] = (kind) =>
   open({
     multiple: false,
     directory: false,
-    filters:
-      kind === "program" ? [{ name: "Programs", extensions: ["exe"] }] : [],
+    filters: kind === "program" ? [{ name: ".exe", extensions: ["exe"] }] : [],
   });
 
 export { launchGame, pickFile };

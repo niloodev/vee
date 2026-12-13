@@ -3,7 +3,9 @@
 import { typeOf } from "@/modules/library/library.utils";
 import { Badge, Icon } from "@/shared/components/atoms";
 import { ConfirmDialog, GridBackground } from "@/shared/components/molecules";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./ItemDetailPage.messages";
 import { useItemDetailPage } from "./ItemDetailPage.hook";
 import type { ItemDetailPageProps } from "./ItemDetailPage.types";
 import {
@@ -16,6 +18,7 @@ import {
 } from "./subcomponents";
 
 export function ItemDetailPage(props: ItemDetailPageProps) {
+  const t = useText();
   const { config, item, onLaunch } = props;
   const {
     titleRef,
@@ -44,7 +47,7 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
       <GridBackground />
       <main className="relative flex flex-1 flex-col overflow-y-auto">
         <DetailToolbar
-          section={config.label}
+          section={t(config.label)}
           title={item.title}
           error={error}
           isArchived={item.status === "archived"}
@@ -66,7 +69,7 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
                 className="font-pixel text-[14px] uppercase tracking-[0.14em]"
                 style={{ color: type.color }}
               >
-                {type.value}
+                {t(type.label)}
               </span>
               {item.year !== undefined && (
                 <span className="text-[12px] text-text-dim">· {item.year}</span>
@@ -110,12 +113,14 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
       <ConfirmDialog
         open={isDeleting}
         title="delete-item.sh"
-        confirmLabel="Delete"
+        label={t(messages.deleteDialog)}
+        confirmLabel={t(messages.delete)}
         onConfirm={confirmDelete}
         onCancel={cancelDelete}
       >
-        Delete <strong className="text-text-strong">{item.title}</strong>? This
-        cannot be undone. Archive it instead to keep it on record.
+        {t(messages.delete)}{" "}
+        <strong className="text-text-strong">{item.title}</strong>?{" "}
+        {t(messages.deleteWarning)}
       </ConfirmDialog>
     </div>
   );

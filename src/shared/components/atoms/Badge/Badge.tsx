@@ -1,9 +1,12 @@
 import type { CSSProperties } from "react";
 
-import { BADGE_STATUSES } from "./Badge.constants";
+import { useText } from "@/shared/i18n";
+
+import { BADGE_STATUSES, STATUS_LABELS } from "./Badge.constants";
 import type { BadgeProps } from "./Badge.types";
 
 export function Badge({ status, solid = false }: BadgeProps) {
+  const t = useText();
   const config = BADGE_STATUSES[status];
   const style: CSSProperties = solid
     ? {
@@ -24,7 +27,7 @@ export function Badge({ status, solid = false }: BadgeProps) {
           style={{ background: config.color }}
         />
       )}
-      {config.label}
+      {t(STATUS_LABELS[status])}
     </span>
   );
 }

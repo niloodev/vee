@@ -1,27 +1,29 @@
+import { message, untranslated } from "@/shared/i18n";
+import type { Message } from "@/shared/i18n";
 import type { DomainId } from "@/shared/types";
 
-export const GENRE_SUGGESTIONS: Record<DomainId, string[]> = {
+export const GENRE_SUGGESTIONS: Record<DomainId, Message[]> = {
   media: [
-    "Sci-Fi",
-    "Drama",
-    "Comedy",
-    "Thriller",
-    "Documentary",
-    "Fantasy",
-    "Horror",
-    "Crime",
-    "Animation",
+    message("Sci-Fi", "Ficção científica"),
+    untranslated("Drama"),
+    message("Comedy", "Comédia"),
+    message("Thriller", "Suspense"),
+    message("Documentary", "Documentário"),
+    message("Fantasy", "Fantasia"),
+    message("Horror", "Terror"),
+    untranslated("Crime"),
+    message("Animation", "Animação"),
   ],
   games: [
-    "Action",
-    "RPG",
-    "Metroidvania",
-    "Roguelike",
-    "Strategy",
-    "Shooter",
-    "Platformer",
-    "Puzzle",
-    "Adventure",
-    "Indie",
+    message("Action", "Ação"),
+    untranslated("RPG"),
+    untranslated("Metroidvania"),
+    untranslated("Roguelike"),
+    message("Strategy", "Estratégia"),
+    message("Shooter", "Tiro"),
+    message("Platformer", "Plataforma"),
+    message("Puzzle", "Quebra-cabeça"),
+    message("Adventure", "Aventura"),
+    untranslated("Indie"),
   ],
 };

@@ -1,8 +1,12 @@
 import { Button, Icon } from "@/shared/components/atoms";
+import { useText } from "@/shared/i18n";
 
+import { messages } from "./CopyField.messages";
 import type { CopyFieldProps } from "./CopyField.types";
 
 export function CopyField({ label, value, onCopy, action }: CopyFieldProps) {
+  const t = useText();
+
   return (
     <div className="flex flex-col gap-1.5">
       <span className="text-[10px] uppercase tracking-[0.14em] text-text-faint">
@@ -16,10 +20,10 @@ export function CopyField({ label, value, onCopy, action }: CopyFieldProps) {
           variant="secondary"
           size="sm"
           icon={<Icon name="note" size={14} />}
-          aria-label={`Copy ${label}`}
+          aria-label={t(messages.copyLabel(label))}
           onClick={() => onCopy(value)}
         >
-          Copy
+          {t(messages.copy)}
         </Button>
         {action}
       </div>

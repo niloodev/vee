@@ -24,6 +24,7 @@ const account: IAccount = {
   emulatorArgs: "",
   tmdbToken: "",
   steamGridDbKey: "",
+  language: "",
 };
 const failure = new Error("database is locked");
 

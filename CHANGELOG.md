@@ -4,6 +4,15 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+
+- Interface in Brazilian Portuguese. It follows the language of Windows, and can be changed in the first-run setup and in Settings, Profile.
+- The installer also speaks Brazilian Portuguese.
+
+### Fixed
+
+- Progress uses the singular when one episode, video or minute is left.
+
 ## [1.0.0] - 2026-12-12
 
 ### Added

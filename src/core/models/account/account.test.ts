@@ -17,6 +17,7 @@ const account = Object.fromEntries(
   Object.keys(accountSchema.shape).map((key) => [key, `a ${key}`]),
 ) as unknown as IAccount;
 account.mcpEnabled = true;
+account.language = "pt-BR";
 
 beforeEach(() => {
   state.database = createMemoryDatabase();
@@ -34,5 +35,15 @@ describe("account model on the real schema", () => {
     const changed = { ...account, displayName: "Other", mcpEnabled: false };
     await saveAccount(changed);
     expect(await getAccount()).toEqual(changed);
+  });
+
+  it("follows the system when the stored language is unknown", async () => {
+    const unknown = { ...account, language: "es" } as unknown as IAccount;
+    await saveAccount(unknown);
+
+    const loaded = await getAccount();
+
+    expect(loaded?.language).toBe("");
+    expect(accountSchema.safeParse(loaded).success).toBe(true);
   });
 });

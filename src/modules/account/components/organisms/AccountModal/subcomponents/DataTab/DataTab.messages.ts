@@ -1,0 +1,45 @@
+import { message } from "@/shared/i18n";
+import type { Message } from "@/shared/i18n";
+
+export const messages = {
+  file: message("Library file", "Arquivo da biblioteca"),
+  exportTitle: message("Export library", "Exportar biblioteca"),
+  exportHint: (items: Message) =>
+    message(
+      `${items.en} and the watch history, as JSON`,
+      `${items["pt-BR"]} e o histórico, em JSON`,
+    ),
+  export: message("Export", "Exportar"),
+  importTitle: message("Import library", "Importar biblioteca"),
+  importHint: message(
+    "Merge a .json export into your library",
+    "Junta um arquivo .json à biblioteca",
+  ),
+  import: message("Import", "Importar"),
+  clearTitle: message("Clear library", "Limpar biblioteca"),
+  clearHint: message(
+    "Delete every title and game, keep the profile",
+    "Exclui títulos e jogos. O perfil fica",
+  ),
+  clear: message("Clear", "Limpar"),
+  storage: message("Storage location", "Local dos dados"),
+  backups: message(
+    "The last 3 automatic backups are in the “backups” folder next to it",
+    "Os 3 últimos backups ficam na pasta “backups”, ao lado",
+  ),
+  noStorage: message(
+    "The library folder is not available right now",
+    "A pasta da biblioteca não está disponível agora",
+  ),
+  setup: message("First-run setup", "Configuração inicial"),
+  replayTitle: message("Replay welcome setup", "Repetir as boas-vindas"),
+  replayHint: message(
+    "Run the first-time configuration wizard again",
+    "Abre a configuração inicial de novo",
+  ),
+  replay: message("Replay", "Repetir"),
+  privacy: message(
+    "Your library stays on this device. Cover search sends only the title you search for.",
+    "Sua biblioteca fica neste computador. A busca de capas envia só o título.",
+  ),
+};

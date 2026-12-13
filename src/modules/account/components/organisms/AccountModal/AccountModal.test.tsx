@@ -29,6 +29,7 @@ function OpenModal() {
       emulatorArgs: "",
       tmdbToken: "",
       steamGridDbKey: "",
+      language: "",
     });
     openAccountModal();
   }, [setAccount, openAccountModal]);
@@ -76,7 +77,7 @@ describe("AccountModal notices", () => {
     await save();
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      accountErrors.accountNotSaved,
+      accountErrors.accountNotSaved.en,
     );
   });
 });

@@ -1,9 +1,10 @@
 import type { IItem } from "@/core/models/items";
+import type { Message } from "@/shared/i18n";
 
 export type SaveItemResult =
-  { ok: true; item: IItem } | { ok: false; error: string };
+  { ok: true; item: IItem } | { ok: false; error: Message };
 
-export type ItemsResult = { ok: true } | { ok: false; error: string };
+export type ItemsResult = { ok: true } | { ok: false; error: Message };
 
 export interface SaveItemProps {
   item: IItem;
@@ -30,4 +31,4 @@ export interface ChangeItemProps {
 }
 
 export type ChangeItemResult =
-  { ok: true; item: IItem; previous: IItem } | { ok: false; error: string };
+  { ok: true; item: IItem; previous: IItem } | { ok: false; error: Message };

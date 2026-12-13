@@ -1,3 +1,4 @@
+import { accountSchema } from "./account.schemas";
 import { AccountRow, IAccount } from "./account.types";
 
 export const toAccount = (row: AccountRow): IAccount => ({
@@ -12,4 +13,5 @@ export const toAccount = (row: AccountRow): IAccount => ({
   emulatorArgs: row.emulatorArgs,
   tmdbToken: row.tmdbToken,
   steamGridDbKey: row.steamGridDbKey,
+  language: accountSchema.shape.language.catch("").parse(row.language),
 });

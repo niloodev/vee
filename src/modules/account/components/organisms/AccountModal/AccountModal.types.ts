@@ -1,8 +1,9 @@
 import type { IAccount } from "@/core/models/account";
 import type { AlertTone, IconName } from "@/shared/components/atoms";
+import type { LanguagePreference, Message } from "@/shared/i18n";
 
 export interface AccountNotice {
-  message: string;
+  message: Message;
   tone: Extract<AlertTone, "success" | "danger">;
 }
 
@@ -11,8 +12,12 @@ export type AccountTab =
 
 export interface AccountTabDef {
   id: AccountTab;
-  label: string;
+  label: Message;
   icon: IconName;
+}
+
+export interface ProfileTabProps extends AccountTabProps {
+  setLanguage: (language: LanguagePreference) => void;
 }
 
 export interface AccountTabProps {

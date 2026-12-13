@@ -30,11 +30,11 @@ Caminhos relativos a `src/modules/<módulo>/components` (ou `src/shared/componen
 | Protótipo (`ui_kits/vee-app`) | Código | Estado |
 |---|---|---|
 | `BootScreen` | `shell/organisms/BootScreen` | pronto |
-| `WelcomeModal` | `account/organisms/WelcomeModal` | pronto, sem o passo de pastas de jogos |
+| `WelcomeModal` | `account/organisms/WelcomeModal` | pronto, sem o passo de pastas de jogos e com o idioma a mais |
 | `TitleBar` | `shell/molecules/Titlebar` | pronto |
 | `Sidebar` | `shell/organisms/DashboardSide` | pronto |
 | `LibraryScreen` | `library/pages/LibraryPage` | pronto |
-| `SettingsModal` | `account/organisms/AccountModal` | pronto, com a aba Covers a mais e sem as pastas padrão de jogos e ROMs |
+| `SettingsModal` | `account/organisms/AccountModal` | pronto, com a aba Covers e o idioma a mais e sem as pastas padrão de jogos e ROMs |
 | `DetailScreen` | `library/pages/ItemDetailPage` | pronto |
 | `ContentModal` | `library/organisms/ItemEditor` | pronto, sem "Fill with AI" |
 | `TagInput` | `shared/molecules/TagInput` | pronto |

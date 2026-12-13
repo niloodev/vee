@@ -18,6 +18,15 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 | 8 | Acabamento | Ícone próprio, 1.000 itens sem travar, acessibilidade e textos revisados | ✅ |
 | 9 | Release 1.0.0 | Instalador baixado do GitHub instala, abre e mantém os dados | ✅ |
 
+Meta seguinte: **1.1.0**, com o feedback do primeiro usuário. Cada etapa volta a ser uma branch e uma PR (decisão #6).
+
+| # | Entrega | Critério de aceite | Estado |
+|---|---|---|---|
+| 10 | Interface em inglês e pt-BR | Trocar o idioma muda tudo na hora e continua ao reabrir | ◐ (falta o CI na PR) |
+| 11 | Recortar imagens e cor por jogo | Recortar capa, ícone e avatar; a cor aparece como borda sutil | |
+| 12 | Atalhos, ícone do programa e jogos instalados | Escolher um jogo da Steam ou do Menu Iniciar preenche o launcher e o ícone, e ele abre; escolher o ícone à mão continua possível | |
+| 13 | Capas e ícones sem chave, e release 1.1.0 | Achar capa sem chave e colar uma imagem do navegador | |
+
 ## Definido para cada etapa
 
 | Etapa | Ponto |
@@ -30,6 +39,7 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 |---|---|
 | depois da 1.0 | Título longo sobre capa clara nos destaques pode perder contraste à direita |
 | depois da 1.0 | Views com `var(--vee-*)` direto e sombras em `rgba` |
+| depois da 1.1 | A tela de abertura usa o idioma do Windows até a conta carregar e pode trocar no meio, se a conta usa outro |
 
 ## Histórico
 
@@ -47,3 +57,4 @@ Meta: **1.0.0** no GitHub Releases, com instalador para Windows. Cada etapa é u
 | 2026-12-12 | 8 | quality, security, ui e docs: corrigir > corrigido (etapas 1 a 8 revisadas juntas) · pr-review: sem avisos | Validação no app. Ficaram abertos os achados abaixo |
 | 2026-12-12 | 9 | pr-review: sem avisos; instalador testado com nome e banco próprios (instalar, usar, instalar por cima, desinstalar) e migração conferida em cópia do banco real | `v1.0.0-rc.1` em rascunho no GitHub. Falta o dono validar e, com o ok, sair a `1.0.0`. Testar com chaves reais de capa, um jogo e um emulador |
 | 2026-12-12 | 0.5 a 9 | Validadas pelo dono, que autorizou publicar a `1.0.0` | Sem confirmação registrada de capa com chave real, de jogo e de emulador; o que aparecer vira `1.0.1` |
+| 2026-12-12 | 10 | security: aprovado · quality, ui e docs: corrigir > corrigido | Validada pelo dono no app, com textos em pt-BR encurtados a pedido dele. Instalador em pt-BR ainda não testado: fica para a 13 |

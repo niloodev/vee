@@ -10,6 +10,7 @@ import {
 } from "@/modules/library/services";
 import type { CoverOption } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
+import type { Message } from "@/shared/i18n";
 
 import type { CoverSearchProps } from "./CoverSearch.types";
 
@@ -23,7 +24,7 @@ export function useCoverSearch({
   const [query, setQuery] = useState(title);
   const [options, setOptions] = useState<CoverOption[] | null>(null);
   const [isBusy, setIsBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<Message | null>(null);
   const shown = useRef<CoverOption[]>([]);
   const isMounted = useRef(true);
 

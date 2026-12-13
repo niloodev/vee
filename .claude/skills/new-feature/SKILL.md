@@ -18,9 +18,9 @@ Uma camada por vez, com os testes dela passando antes da próxima. Pule as que n
 
 1. **Banco:** arquivo novo em `src-tauri/migrations/` e registro em `src-tauri/src/lib.rs` (nunca edite os existentes).
 2. **Model:** schema Zod, tipos derivados, conversão e SQL parametrizado.
-3. **Controller:** validação, envelope e erro no catálogo. Teste o sucesso, a entrada inválida e a falha do model.
+3. **Controller:** validação, envelope e erro no catálogo, em todos os idiomas. Teste o sucesso, a entrada inválida e a falha do model.
 4. **Service e slice** do módulo: tratar `"error" in result`.
-5. **Interface:** anatomia de `docs/ARCH.md`, reaproveitando `src/shared/components`. Estados vazio, carregando e erro.
+5. **Interface:** anatomia de `docs/ARCH.md`, reaproveitando `src/shared/components`. Textos em `X.messages.ts`. Estados vazio, carregando e erro.
 6. **Permissão nativa:** a menor possível, seguindo o checklist de `docs/SECURITY.md`.
 7. **Docs:** a doc dona do assunto, `CHANGELOG.md`, e `docs/DECISIONS.md` se houve decisão.
 
