@@ -1,18 +1,13 @@
 "use client";
 
-import {
-  Alert,
-  Button,
-  Input,
-  NumberInput,
-  Rating,
-  Text,
-  Textarea,
-} from "@niloodev/frog-ui";
+import { Alert, Button, Input, NumberInput, Textarea } from "@niloodev/frog-ui";
 
 import { InstalledButton } from "@/modules/library/components/organisms/InstalledButton";
 import { CoverButton } from "@/modules/library/components/organisms/CoverButton";
-import { GenreInput } from "@/modules/library/components/molecules";
+import {
+  GenreInput,
+  RatingField,
+} from "@/modules/library/components/molecules";
 import { Icon } from "@/shared/components/atoms";
 import {
   ColorField,
@@ -20,7 +15,7 @@ import {
   Dialog,
 } from "@/shared/components/molecules";
 import { frogMessages, useText } from "@/shared/i18n";
-import { COVER_LIMITS, ICON_LIMITS, focusFirstInput } from "@/shared/utils";
+import { COVER_LIMITS, ICON_LIMITS } from "@/shared/utils";
 
 import { GAME_COLORS } from "./ItemEditor.constants";
 import { messages } from "./ItemEditor.messages";
@@ -162,38 +157,21 @@ export function ItemEditor(props: ItemEditorProps) {
               label={t(messages.year)}
               min={0}
               max={9999}
+              step={1}
               value={draft.year ?? null}
               increaseLabel={t(frogMessages.increase)}
               decreaseLabel={t(frogMessages.decrease)}
-              onValueChange={(year) => change({ year: year ?? undefined })}
+              onValueChange={(year) =>
+                change({ year: year === null ? undefined : Math.trunc(year) })
+              }
             />
-            <div className="flex flex-col gap-2">
-              <Text as="span" size="sm" color="dim" aria-hidden>
-                {t(messages.rating)}
-              </Text>
-              <div className="flex items-center gap-2">
-                <Rating
-                  label={t(messages.rating)}
-                  size="md"
-                  scoreLabel={(score, max) => t(frogMessages.score(score, max))}
-                  value={draft.rating}
-                  onValueChange={(rating) => change({ rating })}
-                />
-
-                <Button
-                  disabled={draft.rating === 0}
-                  variant="ghost"
-                  size="sm"
-                  icon={<Icon name="x" size={14} />}
-                  onClick={(event) => {
-                    focusFirstInput(event);
-                    change({ rating: 0 });
-                  }}
-                >
-                  {t(messages.clearRating)}
-                </Button>
-              </div>
-            </div>
+            <RatingField
+              showLabel
+              label={t(messages.rating)}
+              value={draft.rating}
+              onValueChange={(rating) => change({ rating })}
+              clearLabel={t(messages.clearRating)}
+            />
           </div>
 
           <GenreInput

@@ -1,10 +1,10 @@
 "use client";
 
-import { Button, Input, Rating } from "@niloodev/frog-ui";
+import { Button, Input } from "@niloodev/frog-ui";
 
+import { RatingField } from "@/modules/library/components/molecules";
 import { Chip, Icon } from "@/shared/components/atoms";
-import { frogMessages, useText } from "@/shared/i18n";
-import { focusFirstInput } from "@/shared/utils";
+import { useText } from "@/shared/i18n";
 
 import { messages } from "./FilterPanel.messages";
 import { useFilterPanel } from "./FilterPanel.hook";
@@ -68,28 +68,12 @@ export function FilterPanel({ types, genres }: FilterPanelProps) {
 
         <div className="flex flex-wrap items-start gap-7">
           <FilterGroup label={t(messages.rating)}>
-            <div className="flex items-center gap-2">
-              <Rating
-                label={t(messages.rating)}
-                size="md"
-                scoreLabel={(score, max) => t(frogMessages.score(score, max))}
-                value={filters.minRating}
-                onValueChange={pickRating}
-              />
-
-              <Button
-                disabled={filters.minRating === 0}
-                variant="ghost"
-                size="sm"
-                icon={<Icon name="x" size={14} />}
-                onClick={(event) => {
-                  focusFirstInput(event);
-                  pickRating(0);
-                }}
-              >
-                {t(messages.anyRating)}
-              </Button>
-            </div>
+            <RatingField
+              label={t(messages.rating)}
+              value={filters.minRating}
+              onValueChange={pickRating}
+              clearLabel={t(messages.anyRating)}
+            />
           </FilterGroup>
           <FilterGroup label={t(messages.year)}>
             <div className="flex items-center gap-2">

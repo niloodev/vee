@@ -1,5 +1,6 @@
 import type { IMediaItem } from "@/core/models/items";
-import { unitLabel } from "@/modules/library/library.messages";
+import { UNIT_LABELS, unitLabel } from "@/modules/library/library.messages";
+import { perLocale } from "@/shared/i18n";
 
 import { EPISODE, messages, VIDEO } from "./ProgressPanel.messages";
 
@@ -16,6 +17,11 @@ export const describeProgress = (item: IMediaItem) => {
     return null;
   };
 
+  const openEnded = (isFilm ? messages.noRuntime : messages.ongoing)(
+    item.value,
+    unitLabel(item.unit, item.value),
+  );
+
   return {
     isFilm,
     isDone,
@@ -24,10 +30,18 @@ export const describeProgress = (item: IMediaItem) => {
     noun,
     isArchived: item.status === "archived",
     heading: isFilm ? messages.runtime : noun.heading,
-    openEnded: (isFilm ? messages.noRuntime : messages.ongoing)(
-      item.value,
-      unitLabel(item.unit, item.value),
-    ),
+    openEnded,
+    bar:
+      item.total > 0
+        ? {
+            value: item.value,
+            max: item.total,
+            text: perLocale(
+              (locale) =>
+                `${item.value}/${item.total} ${UNIT_LABELS[item.unit][locale]}`,
+            ),
+          }
+        : { value: undefined, max: undefined, text: openEnded },
     position:
       item.epDuration > 0
         ? messages.position(item.epMinute, item.epDuration)

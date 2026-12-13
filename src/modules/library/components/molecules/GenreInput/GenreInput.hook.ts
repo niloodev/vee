@@ -1,4 +1,4 @@
-import { MAX_GENRE_LENGTH } from "@/core/models/items";
+import { MAX_GENRE_LENGTH, MAX_GENRES } from "@/core/models/items";
 import { genreKey } from "@/modules/library/browse";
 
 import { VISIBLE_SUGGESTIONS } from "./GenreInput.constants";
@@ -12,11 +12,17 @@ export function useGenreInput({
   const isTagged = (genre: string) =>
     value.some((current) => genreKey(current) === genreKey(genre));
 
+  const isFull = value.length >= MAX_GENRES;
+
   return {
-    available: suggestions
-      .filter((genre) => !isTagged(genre))
-      .slice(0, VISIBLE_SUGGESTIONS),
-    add: (genre: string) => onValueChange([...value, genre]),
+    available: isFull
+      ? []
+      : suggestions
+          .filter((genre) => !isTagged(genre))
+          .slice(0, VISIBLE_SUGGESTIONS),
+    add: (genre: string) => {
+      if (!isFull && !isTagged(genre)) onValueChange([...value, genre]);
+    },
     accept: (genre: string) => genre.length <= MAX_GENRE_LENGTH,
   };
 }

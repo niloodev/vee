@@ -1,6 +1,5 @@
 import { Button, ProgressBar } from "@niloodev/frog-ui";
 
-import { UNIT_LABELS } from "@/modules/library/library.messages";
 import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
@@ -26,13 +25,9 @@ export function ProgressPanel({
     >
       <ProgressBar
         label={t(view.heading)}
-        value={item.total > 0 ? item.value : undefined}
-        max={item.total > 0 ? item.total : undefined}
-        valueText={
-          item.total > 0
-            ? `${item.value}/${item.total} ${t(UNIT_LABELS[item.unit])}`
-            : t(view.openEnded)
-        }
+        value={view.bar.value}
+        max={view.bar.max}
+        valueText={t(view.bar.text)}
       />
 
       {!view.isFilm && !view.isDone && (

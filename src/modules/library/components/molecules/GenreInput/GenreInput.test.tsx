@@ -62,4 +62,19 @@ describe("GenreInput", () => {
     await userEvent.click(screen.getByRole("button", { name: "Add Comedy" }));
     expect(onValueChange).toHaveBeenLastCalledWith(["Drama", "Comedy"]);
   });
+
+  it("offers no suggestion once the list is full", () => {
+    render(
+      <GenreInput
+        label="Full"
+        value={Array.from({ length: 30 }, (_, index) => `Genre ${index}`)}
+        suggestions={["Comedy"]}
+        onValueChange={onValueChange}
+      />,
+    );
+
+    expect(screen.getAllByRole("button", { name: "Add Comedy" })).toHaveLength(
+      1,
+    );
+  });
 });

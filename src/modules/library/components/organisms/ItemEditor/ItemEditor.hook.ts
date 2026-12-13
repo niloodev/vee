@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 
 import type { IItem } from "@/core/models/items";
+import { genreKey } from "@/modules/library/browse";
 import {
   applyChanges,
   argsForProgram,
@@ -36,7 +37,7 @@ const dialogLabelOf = (domain: DomainId, isEditing: boolean) => {
 /** A genre is stored as it was typed, so a suggestion counts as used in any language. */
 const isTagged = (genre: Message, tags: string[]) =>
   Object.values(genre).some((name) =>
-    tags.some((tag) => tag.toLowerCase() === name.toLowerCase()),
+    tags.some((tag) => genreKey(tag) === genreKey(name)),
   );
 
 export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {

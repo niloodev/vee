@@ -8,6 +8,7 @@ import { STATUS_LABELS } from "@/shared/components/atoms";
 import { frogMessages, useText } from "@/shared/i18n";
 
 import { COUNT_LIMITS } from "./MediaFields.constants";
+import { toCount } from "./MediaFields.utils";
 import { messages } from "./MediaFields.messages";
 import type { MediaFieldsProps } from "../../ItemEditor.types";
 
@@ -44,7 +45,7 @@ export function MediaFields({ draft, change }: MediaFieldsProps) {
         {...COUNT_LIMITS}
         increaseLabel={t(frogMessages.increase)}
         decreaseLabel={t(frogMessages.decrease)}
-        onValueChange={(value) => change({ value: value ?? 0 })}
+        onValueChange={(value) => change({ value: toCount(value) })}
       />
       <NumberInput
         label={t(isFilm ? messages.runtime : total)}
@@ -53,7 +54,7 @@ export function MediaFields({ draft, change }: MediaFieldsProps) {
         {...COUNT_LIMITS}
         increaseLabel={t(frogMessages.increase)}
         decreaseLabel={t(frogMessages.decrease)}
-        onValueChange={(total) => change({ total: total ?? 0 })}
+        onValueChange={(total) => change({ total: toCount(total) })}
       />
       {!isFilm && (
         <>
@@ -63,7 +64,9 @@ export function MediaFields({ draft, change }: MediaFieldsProps) {
             {...COUNT_LIMITS}
             increaseLabel={t(frogMessages.increase)}
             decreaseLabel={t(frogMessages.decrease)}
-            onValueChange={(epMinute) => change({ epMinute: epMinute ?? 0 })}
+            onValueChange={(epMinute) =>
+              change({ epMinute: toCount(epMinute) })
+            }
           />
           <NumberInput
             label={t(messages.length)}
@@ -72,7 +75,7 @@ export function MediaFields({ draft, change }: MediaFieldsProps) {
             increaseLabel={t(frogMessages.increase)}
             decreaseLabel={t(frogMessages.decrease)}
             onValueChange={(epDuration) =>
-              change({ epDuration: epDuration ?? 0 })
+              change({ epDuration: toCount(epDuration) })
             }
           />
         </>
