@@ -1,6 +1,6 @@
 "use client";
 
-import { GridBackground, Logo, Scanlines } from "@niloodev/frog-ui";
+import { Card, GridBackground, Logo, Scanlines } from "@niloodev/frog-ui";
 
 import { PlayMark } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
@@ -54,10 +54,10 @@ export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
           cursor
         />
 
-        <div className="w-full rounded-md border border-border-default bg-surface-card/80 px-[18px] py-[16px] shadow-[0_6px_20px_rgba(0,0,0,0.5)]">
+        <Card className="w-full">
           <BootLog lines={visibleLines} complete={complete} />
           <BootProgress pct={pct} />
-        </div>
+        </Card>
 
         <p className="font-pixel text-[10px] uppercase tracking-[0.14em] text-accent-text">
           {t(caption)}

@@ -74,6 +74,7 @@ describe("browsing the library", () => {
 
     await click("Clear search");
     expect(search).toHaveValue("");
+    expect(search).toHaveFocus();
     expect(screen.getByText("Alpha")).toBeInTheDocument();
   });
 

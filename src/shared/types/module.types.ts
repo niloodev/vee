@@ -1,7 +1,7 @@
 import type { Tone } from "@niloodev/frog-ui";
 import type { ComponentType } from "react";
 
-import type { IconName } from "@/shared/components/atoms/Icon/Icon.types";
+import type { IconName } from "@/shared/components/atoms/Icon";
 import type { Message } from "@/shared/i18n";
 
 export type DomainId = "media" | "games";

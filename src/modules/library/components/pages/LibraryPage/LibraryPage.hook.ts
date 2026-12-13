@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 
 import { browseItems, countFilters, genresOf } from "@/modules/library/browse";
 import { countOf } from "@/modules/library/library.utils";
@@ -18,6 +18,7 @@ export function useLibraryPage({
   activeTabId,
   onLaunch,
 }: LibraryPageProps) {
+  const searchRef = useRef<HTMLInputElement>(null);
   const t = useText();
   const {
     items,
@@ -78,7 +79,11 @@ export function useLibraryPage({
       else openItem(id);
     },
     add: () => openEditor(null),
-    clearSearch: resetLibrarySearch,
+    searchRef,
+    clearSearch: () => {
+      resetLibrarySearch();
+      searchRef.current?.focus();
+    },
     pagination: {
       first: result.first,
       last: result.last,

@@ -4,10 +4,17 @@ import { useActiveModule } from "@/modules/shell/hooks/useActiveModule";
 import { shellModules } from "@/modules/shell/shell.config";
 import { useApp } from "@/modules/shell/store/appSlice";
 import { Icon } from "@/shared/components/atoms";
-import type { IconName } from "@/shared/components/atoms/Icon/Icon.types";
+import type { IconName } from "@/shared/components/atoms/Icon";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./DashboardSide.messages";
+
+const initialsOf = (name: string) => {
+  const words = name.trim().split(/\s+/);
+  const letters =
+    words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2);
+  return letters.toUpperCase();
+};
 
 const icon = (name: IconName, size = 16) => createElement(Icon, { name, size });
 
@@ -74,7 +81,7 @@ export function useDashboardSide() {
       name,
       detail: username ? `@${username}` : t(messages.localProfile),
       avatar: account.data?.avatar || undefined,
-      initials: name.slice(0, 2).toUpperCase(),
+      initials: initialsOf(name),
     },
     menuLabel: t(messages.menu),
     menuItems: [

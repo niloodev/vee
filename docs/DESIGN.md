@@ -39,7 +39,7 @@ Camadas do Vee, em `styles/`:
 - O `DomainScope` (`shell/organisms`) envolve todo o shell, diálogos inclusive, com `data-domain` do domínio ativo e `data-accent="custom"`: `domains.css` aponta `--frog-accent` para a cor do domínio, e o pacote calcula o resto (texto legível, brilho, base). Só a abertura e as boas-vindas têm domínio próprio.
 - O usuário pode trocar as duas cores. `applyAccent` grava `--vee-media` e `--vee-games` na raiz e só aceita `#rrggbb`; qualquer outra coisa volta ao padrão.
 - A cor de um jogo entra só como borda, por `itemBorder` (`shared/utils`): 45% em repouso, cheia no hover (decisão #52).
-- Cores de tipo: Series verde, Film ciano, Podcast magenta, Video series âmbar, Native azul, Emulated âmbar. Na lateral, viram o `tone` do item (`accent`, `info`, `highlight`, `warning`).
+- Cores de tipo: Series verde, Film ciano, Podcast magenta, Video series âmbar, Native azul, Emulated âmbar. Na lateral, viram o `tone` do item (`accent`, `info`, `highlight`, `warning`). Series e Native seguem a cor do domínio: com uma cor própria parecida com outro tipo (magenta e Podcast, âmbar e Emulated), os dois se confundem, e o rótulo continua dizendo qual é.
 
 ## Ícones
 

@@ -22,7 +22,7 @@ export function DashboardSide() {
   } = useDashboardSide();
 
   return (
-    <aside className="flex h-full min-h-0 flex-none border-r border-border-default">
+    <div className="flex h-full min-h-0 flex-none border-r border-border-default">
       <Sidebar
         label={placesLabel}
         sections={nav}
@@ -30,10 +30,10 @@ export function DashboardSide() {
         onSelect={selectTab}
         header={
           <div className="flex flex-col gap-4">
-            <Logo name="VEE" mark={<PlayMark size={16} />} size="sm" cursor />
+            <Logo name="VEE" mark={<PlayMark size={20} />} size="md" />
             <SegmentedControl
               label={domainsLabel}
-              fill="solid"
+              fill="soft"
               block
               items={moduleItems}
               value={activeModuleId}
@@ -54,6 +54,6 @@ export function DashboardSide() {
           />
         }
       />
-    </aside>
+    </div>
   );
 }

@@ -38,13 +38,21 @@ export function LibraryPage(props: LibraryPageProps) {
     add,
     clearSearch,
     pagination,
+    searchRef,
   } = useLibraryPage(props);
 
   return (
     <div className="relative flex flex-1 flex-col overflow-hidden">
       <GridBackground interactive fade />
       <DashboardView
-        toolbar={<LibraryToolbar config={config} genres={genres} onAdd={add} />}
+        toolbar={
+          <LibraryToolbar
+            config={config}
+            genres={genres}
+            onAdd={add}
+            searchRef={searchRef}
+          />
+        }
         eyebrow={eyebrow}
         heading={heading}
         subtitle={subtitle}
@@ -60,6 +68,7 @@ export function LibraryPage(props: LibraryPageProps) {
 
         {total === 0 && searching && (
           <EmptyState
+            titleLevel={2}
             title={t(messages.noMatches)}
             outlined
             action={
@@ -73,6 +82,7 @@ export function LibraryPage(props: LibraryPageProps) {
         )}
         {total === 0 && !searching && (
           <EmptyState
+            titleLevel={2}
             title={t(config.emptyLabel)}
             outlined
             action={

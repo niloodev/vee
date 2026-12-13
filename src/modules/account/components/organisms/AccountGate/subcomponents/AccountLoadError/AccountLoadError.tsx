@@ -1,4 +1,5 @@
 import { GridBackground } from "@niloodev/frog-ui";
+
 import { accountErrors } from "@/core/controllers/account";
 import { LoadError } from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
