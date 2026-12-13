@@ -2,6 +2,16 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-13 · F4, biblioteca, item e painel
+
+- [ ] Grade: cartões do pacote com estado, ícone do tipo, progresso, nota e borda na cor do jogo; abrir pelo título e voltar com o foco no cartão
+- [ ] Lista: tabela com título, estado, progresso e nota, na mesma ordem da barra
+- [ ] Filtros: gêneros num campo de escolha múltipla, tipo numa lista, nota mínima e anos com setas
+- [ ] Paginação: números de página e o tamanho da página
+- [ ] Painel: números com ícone na cor do tipo, destaques com a ação e o botão Abrir
+- [ ] Tela do item: tipo num selo, fatos do jogo, detalhes num cartão
+- [ ] 1.000 itens sem travar (critério da etapa)
+
 ## 2026-12-13 · F3, moldura e navegação
 
 - [ ] Lateral: logo do Vee, Mídia e Jogos, lugares com contagem e ícones de tipo coloridos; teclado (setas ou Tab) e o lugar ativo marcado

@@ -25,7 +25,7 @@ export function InlineNotes(props: InlineNotesProps) {
         onBlur={save}
         onKeyDown={handleKeyDown}
       />
-      <span className="min-h-[16px] text-[11px] text-text-dim">
+      <span className="min-h-[16px] text-[12px] text-text-dim">
         {hasChanges && t(messages.hint)}
       </span>
     </section>
