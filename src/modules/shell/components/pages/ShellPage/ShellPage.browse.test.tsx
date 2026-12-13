@@ -80,7 +80,8 @@ describe("browsing the library", () => {
 
   it("filters by genre and clears the filters", async () => {
     await click("Filters");
-    await click("Drama");
+    await userEvent.click(screen.getByRole("combobox", { name: "Genre" }));
+    await userEvent.click(await screen.findByRole("option", { name: "Drama" }));
 
     expect(screen.getByRole("button", { name: "Filters · 1" })).toBeVisible();
     expect(screen.queryByText("Beta")).not.toBeInTheDocument();

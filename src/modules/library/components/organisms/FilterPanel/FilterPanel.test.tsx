@@ -30,16 +30,17 @@ describe("FilterPanel genres", () => {
   it("keeps a genre selected when it is shown in another case", () => {
     renderPanel("Sci-Fi", "Sci-fi");
 
-    expect(screen.getByRole("button", { name: "Sci-fi" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
+    expect(
+      screen.getByRole("button", { name: "Remove Sci-fi" }),
+    ).toBeInTheDocument();
   });
 
   it("turns the genre off in whatever case it was picked", async () => {
     renderPanel("Sci-Fi", "Sci-fi");
 
-    await userEvent.click(screen.getByRole("button", { name: "Sci-fi" }));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Remove Sci-fi" }),
+    );
 
     expect(screen.getByRole("status")).toHaveTextContent("");
   });
