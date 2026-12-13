@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { MouseEvent } from "react";
 
 import type { IInstalledGame } from "@/core/models/installed";
 import { findInstalledGames } from "@/modules/library/services";
@@ -12,6 +13,11 @@ import type {
 } from "./InstalledGames.types";
 
 const SOURCES = ["steam", "shortcut"] as const;
+
+const statusOf = (list: InstalledList, count: number) => {
+  if (list.status === "error") return null;
+  return list.status === "loading" ? messages.loading : messages.count(count);
+};
 
 export function useInstalledGames({ onPick, onClose }: InstalledGamesProps) {
   const [list, setList] = useState<InstalledList>({ status: "loading" });
@@ -42,12 +48,17 @@ export function useInstalledGames({ onPick, onClose }: InstalledGamesProps) {
     query,
     setQuery,
     isEmpty: list.status === "ready" && found.length === 0,
+    status: statusOf(list, found.length),
     groups: SOURCES.map((source) => ({
       source,
       label: messages[source],
       games: found.filter((game) => game.source === source),
     })).filter((group) => group.games.length > 0),
-    retry: () => {
+    retry: (event: MouseEvent<HTMLElement>) => {
+      event.currentTarget
+        .closest("[role=dialog]")
+        ?.querySelector<HTMLElement>("[data-autofocus]")
+        ?.focus();
       setList({ status: "loading" });
       setAttempt((current) => current + 1);
     },

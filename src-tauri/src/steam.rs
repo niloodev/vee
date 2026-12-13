@@ -9,9 +9,13 @@ use windows::Win32::System::Registry::{RegGetValueW, HKEY_CURRENT_USER, RRF_RT_R
 
 use crate::files::read_limited;
 use crate::launcher::is_local_path;
+use crate::shell::is_network_drive;
 
 const MAX_MANIFEST: u64 = 1024 * 1024;
 const MAX_IMAGE: u64 = 2 * 1024 * 1024;
+const MAX_LIBRARIES: usize = 50;
+const MAX_MANIFESTS: usize = 5000;
+const MAX_CACHED: usize = 200;
 const INSTALLED_FLAG: u32 = 4;
 /// Steamworks Common Redistributables: shared files, not a game.
 const NOT_A_GAME: [&str; 1] = ["228980"];
@@ -110,6 +114,7 @@ fn games_in(library: &Path) -> Vec<SteamGame> {
             let name = entry.file_name().to_string_lossy().to_lowercase();
             name.starts_with("appmanifest_") && name.ends_with(".acf")
         })
+        .take(MAX_MANIFESTS)
         .filter_map(|entry| parse_manifest(&read_text(&entry.path())?))
         .collect()
 }
@@ -126,7 +131,8 @@ pub fn installed_games() -> Vec<SteamGame> {
         .into_iter()
         .filter(|(key, _)| key == "path")
         .map(|(_, path)| PathBuf::from(path))
-        .filter(|path| is_local_path(path))
+        .filter(|path| is_local_path(path) && !is_network_drive(path))
+        .take(MAX_LIBRARIES)
         .collect();
     if libraries.is_empty() {
         libraries.push(folder);
@@ -145,7 +151,13 @@ fn is_icon(name: &str) -> bool {
 fn images_in(folder: &Path) -> SteamImages {
     let entries = |path: &Path| {
         fs::read_dir(path)
-            .map(|entries| entries.flatten().map(|entry| entry.path()).collect())
+            .map(|entries| {
+                entries
+                    .flatten()
+                    .take(MAX_CACHED)
+                    .map(|entry| entry.path())
+                    .collect()
+            })
             .unwrap_or_else(|_| Vec::<PathBuf>::new())
     };
     let name_of = |path: &Path| {
@@ -244,6 +256,9 @@ mod tests {
 
     #[test]
     fn refuses_ids_that_are_not_numbers() {
-        assert!(images_of("../../config").cover.is_none());
+        for id in ["", "../../config", "12a", "-1", "1/2"] {
+            assert!(!is_app_id(id), "{id}");
+        }
+        assert!(is_app_id("504230"));
     }
 }

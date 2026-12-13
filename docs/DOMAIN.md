@@ -63,7 +63,7 @@ Tipos: Native (executável) e Emulated (ROM por emulador). Estados: `installed`,
 - Jogo com `launcher` e instalado aparece como "Ready" e pode ser aberto.
 - Emulated usa o `emulator` e os argumentos do jogo; vazios, usa os de Settings. Se os argumentos não citam `{rom}`, ela entra no fim.
 - `color` é a cor escolhida para o jogo, em `#rrggbb`; vazia, vale a borda comum.
-- Escolher um programa preenche título, ícone, capa e argumentos, só onde está vazio ou onde o próprio Vee preencheu.
+- Escolher um programa preenche ícone e capa (e o título, se veio da lista), só onde está vazio ou onde o Vee preencheu nesta mesma edição. Os argumentos acompanham o programa (decisão #61).
 - Abrir grava `lastPlayed`. O tempo de jogo não é medido.
 
 ## Regras comuns

@@ -35,6 +35,7 @@ export function ItemEditor(props: ItemEditorProps) {
     change,
     pickProgram,
     takeProgramIcon,
+    isReading,
     hasProgram,
     canChooseInstalled,
     save,
@@ -107,6 +108,7 @@ export function ItemEditor(props: ItemEditorProps) {
                     size="sm"
                     icon={<Icon name="monitor" size={14} />}
                     aria-label={t(messages.programIcon)}
+                    disabled={isReading}
                     onClick={takeProgramIcon}
                   >
                     {t(messages.programIconShort)}

@@ -9,7 +9,7 @@ import {
   searchCovers,
 } from "@/core/controllers/covers";
 import { AppStoreProvider } from "@/modules/shell/store/appSlice";
-import { readImage } from "@/shared/utils";
+import { encodeImage, readImage } from "@/shared/utils";
 
 import { CoverSearch } from "./CoverSearch";
 import type { CoverSearchProps } from "./CoverSearch.types";
@@ -22,6 +22,7 @@ vi.mock("@/core/controllers/covers", async (importOriginal) => ({
 }));
 vi.mock("@/shared/utils", async (importOriginal) => ({
   ...(await importOriginal<object>()),
+  encodeImage: vi.fn(() => "data:image/webp;base64,P"),
   readImage: vi.fn(),
 }));
 
@@ -75,6 +76,9 @@ beforeEach(() => {
   vi.mocked(fetchImage)
     .mockReset()
     .mockResolvedValue({ message: "", payload: new Blob() });
+  vi.mocked(encodeImage)
+    .mockReset()
+    .mockReturnValue("data:image/webp;base64,P");
   vi.mocked(readImage)
     .mockReset()
     .mockResolvedValue("data:image/webp;base64,A");
@@ -184,12 +188,40 @@ describe("CoverSearch", () => {
     expect(openImageSearch).toHaveBeenCalledWith("Alien cover");
   });
 
-  it("crops a pasted image", () => {
+  it("crops a pasted image and returns it", async () => {
     open({ shape: "icon", kind: "game" });
 
     paste([new File(["x"], "a.png", { type: "image/png" })]);
+    const image = screen
+      .getByRole("dialog", { name: "Crop image" })
+      .querySelector("img") as HTMLImageElement;
+    Object.defineProperty(image, "naturalWidth", { value: 200 });
+    Object.defineProperty(image, "naturalHeight", { value: 100 });
+    fireEvent.load(image);
+    await userEvent.click(screen.getByRole("button", { name: "Use image" }));
 
-    expect(screen.getByRole("dialog", { name: "Crop image" })).toBeVisible();
+    expect(vi.mocked(encodeImage).mock.calls[0][2]).toEqual({
+      maxWidth: 128,
+      maxHeight: 128,
+    });
+    expect(onPick).toHaveBeenCalledWith("data:image/webp;base64,P");
+    expect(onClose).toHaveBeenCalled();
+    expect(revoke).toHaveBeenCalledWith("blob:preview");
+  });
+
+  it("forgets a paste with no image when a search starts", async () => {
+    open();
+    paste([]);
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    vi.mocked(searchCovers).mockResolvedValue({
+      message: "",
+      payload: { candidates: [] },
+    });
+
+    await userEvent.click(screen.getByRole("button", { name: "Search" }));
+
+    expect(await screen.findByText("Nothing found")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("says when what was pasted is not an image", () => {

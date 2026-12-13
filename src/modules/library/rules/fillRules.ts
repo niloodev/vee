@@ -1,6 +1,6 @@
 import type { IGameItem } from "@/core/models/items";
 
-const FILLED_FIELDS = ["title", "icon", "cover", "launcherArgs"] as const;
+const FILLED_FIELDS = ["title", "icon", "cover"] as const;
 
 export type FilledFields = Partial<
   Pick<IGameItem, (typeof FILLED_FIELDS)[number]>
@@ -19,3 +19,16 @@ export const fillGame = (
       return value !== undefined && isFree ? [[field, value]] : [];
     }),
   );
+
+const fileOf = (program: string) =>
+  program.split(/[\\/]/).at(-1)?.toLowerCase();
+
+/** Arguments belong to a program. They stay only when the new one brings none and is the same file, like after moving a game. */
+export const argsForProgram = (
+  game: IGameItem,
+  picked: { program: string; args: string },
+) => {
+  const isSameFile =
+    game.launcher === "" || fileOf(game.launcher) === fileOf(picked.program);
+  return picked.args || (isSameFile ? game.launcherArgs : "");
+};

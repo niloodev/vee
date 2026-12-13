@@ -9,10 +9,12 @@ use windows::Win32::Graphics::Gdi::{
     DeleteObject, GetDC, GetDIBits, GetObjectW, ReleaseDC, BITMAP, BITMAPINFO, BITMAPINFOHEADER,
     BI_RGB, DIB_RGB_COLORS, HBITMAP,
 };
+use windows::Win32::Storage::FileSystem::GetDriveTypeW;
 use windows::Win32::System::Com::{
     CoCreateInstance, CoInitializeEx, CoTaskMemFree, CoUninitialize, IPersistFile,
     CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, COINIT_DISABLE_OLE1DDE, STGM_READ,
 };
+use windows::Win32::System::Environment::ExpandEnvironmentStringsW;
 use windows::Win32::UI::Shell::Common::COMDLG_FILTERSPEC;
 use windows::Win32::UI::Shell::{
     FileOpenDialog, IFileOpenDialog, IShellItem, IShellLinkW, SHGetKnownFolderPath, ShellLink,
@@ -25,6 +27,8 @@ use windows::Win32::UI::WindowsAndMessaging::{
 
 const ICON_SIZE: i32 = 128;
 const MAX_TEXT: usize = 4096;
+/// DRIVE_REMOTE of the Windows API.
+const NETWORK_DRIVE: u32 = 4;
 
 /// Keeps COM running on this thread while it is alive.
 pub struct Com(bool);
@@ -70,6 +74,24 @@ fn take(pointer: PWSTR) -> Option<String> {
     value
 }
 
+/// Replaces variables like %ProgramFiles%, which some shortcuts keep in the path.
+fn expand(path: &str) -> String {
+    let mut expanded = [0u16; MAX_TEXT];
+    let size = unsafe { ExpandEnvironmentStringsW(&HSTRING::from(path), Some(&mut expanded)) };
+    if size == 0 || size as usize > expanded.len() {
+        return path.into();
+    }
+    text(&expanded)
+}
+
+/// A drive letter that points to another computer. Asking does not touch the network.
+pub fn is_network_drive(path: &Path) -> bool {
+    path.components().next().is_some_and(|drive| {
+        let root = format!("{}\\", drive.as_os_str().to_string_lossy());
+        unsafe { GetDriveTypeW(&HSTRING::from(root)) == NETWORK_DRIVE }
+    })
+}
+
 /// Reads where a `.lnk` points to. It never resolves it, which could reach the network.
 pub fn read_link(path: &Path) -> Result<Link> {
     unsafe {
@@ -81,7 +103,7 @@ pub fn read_link(path: &Path) -> Result<Link> {
         let mut args = [0u16; MAX_TEXT];
         link.GetArguments(&mut args)?;
         Ok(Link {
-            target: text(&target),
+            target: expand(&text(&target)),
             args: text(&args),
         })
     }
@@ -212,6 +234,18 @@ pub fn pick_program(owner: HWND) -> Result<Option<PathBuf>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn expands_the_variables_of_a_path() {
+        let windows = std::env::var("windir").unwrap();
+        assert_eq!(expand(r"%windir%\a.exe"), format!(r"{windows}\a.exe"));
+        assert_eq!(expand(r"D:\100%\a.exe"), r"D:\100%\a.exe");
+    }
+
+    #[test]
+    fn knows_the_drive_of_windows_is_local() {
+        assert!(!is_network_drive(Path::new(r"C:\Windows")));
+    }
 
     #[test]
     fn keeps_the_alpha_of_an_icon() {

@@ -3,7 +3,7 @@ import { Icon } from "@/shared/components/atoms/Icon";
 import { CropButton } from "@/shared/components/molecules/CropButton";
 import { ImageUpload } from "@/shared/components/molecules/ImageUpload";
 import { useText } from "@/shared/i18n";
-import { AVATAR_LIMITS } from "@/shared/utils";
+import { AVATAR_LIMITS, focusSibling } from "@/shared/utils";
 
 import { messages } from "./AvatarUpload.messages";
 import type { AvatarUploadProps } from "./AvatarUpload.types";
@@ -44,7 +44,11 @@ export function AvatarUpload({
               variant="ghost"
               size="sm"
               icon={<Icon name="x" size={14} />}
-              onClick={onRemove}
+              aria-label={t(messages.removeIcon)}
+              onClick={(event) => {
+                focusSibling(event);
+                onRemove();
+              }}
             >
               {t(messages.remove)}
             </Button>

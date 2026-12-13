@@ -1,7 +1,7 @@
 import { Input } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
-import { messages } from "./CoversTab.messages";
+import { messages, TMDB_NOTICE } from "./CoversTab.messages";
 import type { AccountTabProps } from "../../AccountModal.types";
 import { SectionLabel } from "../SectionLabel";
 
@@ -39,7 +39,7 @@ export function CoversTab({ draft, setField }: AccountTabProps) {
       <div className="flex items-center gap-4">
         <img src="/tmdb.svg" alt="TMDB" className="h-[14px] flex-none" />
         <p className="text-[11px] leading-relaxed text-text-dim">
-          {t(messages.notice)}
+          <span lang="en">{TMDB_NOTICE}</span> {t(messages.sources)}
         </p>
       </div>
     </div>

@@ -1,13 +1,5 @@
 "use client";
 
-import { useState } from "react";
+import { useOpenState } from "@/shared/hooks";
 
-export function useCropButton() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return {
-    isOpen,
-    open: () => setIsOpen(true),
-    close: () => setIsOpen(false),
-  };
-}
+export const useCropButton = () => useOpenState();

@@ -6,10 +6,7 @@ export const messages = {
     "Crop area. Arrow keys move, plus and minus zoom",
     "Área do recorte. Setas movem, mais e menos dão zoom",
   ),
-  hint: message(
-    "Drag to position the image",
-    "Arraste para posicionar a imagem",
-  ),
+  hint: message("Drag or use the arrow keys", "Arraste ou use as setas"),
   zoom: message("Zoom", "Zoom"),
   cancel: message("Cancel", "Cancelar"),
   use: message("Use image", "Usar imagem"),

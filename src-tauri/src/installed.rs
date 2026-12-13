@@ -21,17 +21,9 @@ use crate::steam;
 const MAX_DEPTH: usize = 4;
 const MAX_SHORTCUTS: usize = 1000;
 const MAX_URL_FILE: u64 = 64 * 1024;
-/// Words of shortcuts that come with a program but do not open it.
-const NOT_A_PROGRAM: [&str; 8] = [
-    "uninstall",
-    "unins0",
-    "desinstalar",
-    "remover",
-    "readme",
-    "manual",
-    "website",
-    "help",
-];
+/// Shortcuts that come with a program but do not open it, like "Uninstall Celeste" and "Celeste Manual".
+const REMOVERS: [&str; 4] = ["uninstall", "uninstaller", "desinstalar", "remover"];
+const DOCUMENTS: [&str; 5] = ["manual", "readme", "website", "help", "documentation"];
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct Target {
@@ -80,12 +72,12 @@ fn parse_url_file(text: &str) -> Option<String> {
         .map(String::from)
 }
 
-/// What a program or shortcut opens, when it is something Vee can launch.
-fn target_of(path: &Path) -> Option<Target> {
+/// What a program or shortcut points to, before any check of the destination.
+fn read_target(path: &Path) -> Option<Target> {
     if !is_local_path(path) {
         return None;
     }
-    let target = if has_extension(path, "lnk") {
+    Some(if has_extension(path, "lnk") {
         let link = shell::read_link(path).ok()?;
         Target {
             program: link.target,
@@ -102,8 +94,12 @@ fn target_of(path: &Path) -> Option<Target> {
             program: path.to_string_lossy().into(),
             args: String::new(),
         }
-    };
-    parse_program(&target.program).is_ok().then_some(target)
+    })
+}
+
+/// The target of a program or shortcut, when it is something Vee can launch.
+fn target_of(path: &Path) -> Option<Target> {
+    read_target(path).filter(|target| parse_program(&target.program).is_ok())
 }
 
 fn shortcuts_in(folder: &Path, depth: usize, found: &mut Vec<PathBuf>) {
@@ -132,10 +128,14 @@ fn is_worth_listing(name: &str, target: &Target, windows: Option<&Path>) -> bool
         program.starts_with(&format!("{}\\", folder.to_string_lossy().to_lowercase()))
     });
     let file = program.rsplit('\\').next().unwrap_or_default();
-    !is_system
-        && !NOT_A_PROGRAM
-            .iter()
-            .any(|word| name.contains(word) || file.starts_with(word))
+    let mut words = name
+        .split(|char: char| !char.is_alphanumeric())
+        .filter(|word| !word.is_empty());
+    let first = words.next().unwrap_or_default();
+    let last = words.next_back().unwrap_or(first);
+    let is_remover =
+        [first, last].iter().any(|word| REMOVERS.contains(word)) || file.starts_with("unins");
+    !is_system && !is_remover && !DOCUMENTS.contains(&last)
 }
 
 /// Puts the Steam games first and drops what would open the same thing twice.
@@ -167,7 +167,9 @@ fn list_shortcuts() -> Vec<InstalledGame> {
         &FOLDERID_Desktop,
         &FOLDERID_PublicDesktop,
     ] {
-        if let Some(folder) = shell::known_folder(id).filter(|folder| is_local_path(folder)) {
+        if let Some(folder) = shell::known_folder(id)
+            .filter(|folder| is_local_path(folder) && !shell::is_network_drive(folder))
+        {
             shortcuts_in(&folder, 0, &mut paths);
         }
     }
@@ -175,7 +177,11 @@ fn list_shortcuts() -> Vec<InstalledGame> {
         .iter()
         .filter_map(|path| {
             let name = path.file_stem()?.to_string_lossy().into_owned();
-            let target = target_of(path)?;
+            let target = read_target(path)?;
+            if shell::is_network_drive(Path::new(&target.program)) {
+                return None;
+            }
+            parse_program(&target.program).ok()?;
             is_worth_listing(&name, &target, windows.as_deref()).then_some(InstalledGame {
                 name,
                 source: Source::Shortcut,
@@ -342,6 +348,10 @@ mod tests {
         };
         assert!(listed("Celeste", r"D:\Games\Celeste.exe"));
         assert!(listed("Windowed", r"C:\WindowsGames\a.exe"));
+        assert!(listed("Manual Samuel", r"D:\Games\samuel.exe"));
+        assert!(listed("Help Will Come Tomorrow", r"D:\Games\hwct.exe"));
+        assert!(!listed("Celeste Manual", r"D:\Games\pdf.exe"));
+        assert!(!listed("Celeste (Uninstall)", r"D:\Games\remove.exe"));
         assert!(!listed("Uninstall Celeste", r"D:\Games\remove.exe"));
         assert!(!listed("Celeste", r"D:\Games\unins000.exe"));
         assert!(!listed("Notepad", r"C:\windows\System32\notepad.exe"));

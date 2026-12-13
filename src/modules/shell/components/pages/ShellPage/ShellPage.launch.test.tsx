@@ -167,10 +167,13 @@ describe("launching a game", () => {
     expect(launchGame).not.toHaveBeenCalled();
   });
 
-  it("trusts a launcher chosen by the person in the form", async () => {
+  it.each([
+    ["trusts a program chosen in the form", "", true],
+    ["asks before running the arguments of a shortcut", "/c calc", false],
+  ])("%s", async (_name, args, launcherTrusted) => {
     vi.mocked(pickProgram).mockResolvedValue({
       message: "",
-      payload: { program: "E:\\new.exe", args: "-w" },
+      payload: { program: "E:\\new.exe", args },
     });
     await openLibrary({ ...game, launcher: "" });
     await userEvent.click(
@@ -184,8 +187,8 @@ describe("launching a game", () => {
     expect(updateItem).toHaveBeenCalledWith(
       expect.objectContaining({
         launcher: "E:\\new.exe",
-        launcherArgs: "-w",
-        launcherTrusted: true,
+        launcherArgs: args,
+        launcherTrusted,
       }),
     );
   });
@@ -291,6 +294,63 @@ describe("choosing an installed game", () => {
         launcher: "steam://rungameid/400",
         icon: OTHER_ICON,
       }),
+    );
+  });
+
+  it("waits for the images before saving, and says when they cannot be read", async () => {
+    const reading = Promise.withResolvers<{
+      error: typeof installedErrors.imagesNotRead;
+    }>();
+    vi.mocked(readProgramImages)
+      .mockResolvedValueOnce(images(ICON))
+      .mockReturnValueOnce(reading.promise);
+    await edit({ icon: "" });
+    await choose(/^Celeste/);
+    await screen.findByRole("button", { name: "Crop icon" });
+
+    await choose(/^Portal/);
+    expect(button("Save")).toBeDisabled();
+    await act(async () =>
+      reading.resolve({ error: installedErrors.imagesNotRead }),
+    );
+
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      installedErrors.imagesNotRead.en,
+    );
+    await click("Save");
+    expect(updateItem).toHaveBeenCalledWith(
+      expect.objectContaining({ launcher: "steam://rungameid/400", icon: "" }),
+    );
+  });
+
+  it("forgets the icon being read when another program is chosen", async () => {
+    const late = Promise.withResolvers<ReturnType<typeof images>>();
+    vi.mocked(readProgramImages)
+      .mockReturnValueOnce(late.promise)
+      .mockResolvedValueOnce(images(null));
+    await edit({ launcher: "D:\\Games\\alpha.exe", icon: "" });
+
+    await click("Icon from program");
+    await choose(/^Portal/);
+    await act(async () => late.resolve(images(ICON)));
+    await click("Save");
+
+    expect(updateItem).toHaveBeenCalledWith(
+      expect.objectContaining({ icon: "" }),
+    );
+  });
+
+  it("does not carry the arguments of a saved game to another program", async () => {
+    await edit({
+      launcher: "D:\\Games\\alpha.exe",
+      launcherArgs: "-old",
+    });
+
+    await choose(/^Portal/);
+    await click("Save");
+
+    expect(updateItem).toHaveBeenCalledWith(
+      expect.objectContaining({ launcherArgs: "" }),
     );
   });
 

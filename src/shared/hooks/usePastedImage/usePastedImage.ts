@@ -1,20 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { ClipboardEvent } from "react";
+
+import { useObjectUrl } from "@/shared/hooks/useObjectUrl";
 
 const isTextField = (target: EventTarget) =>
   target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
 
 /** Takes an image pasted with Ctrl+V and keeps it as an object URL until it is closed. */
 export function usePastedImage() {
-  const [source, setSource] = useState<string | null>(null);
+  const { source, open, close } = useObjectUrl();
   const [isMissing, setIsMissing] = useState(false);
-
-  useEffect(() => {
-    if (!source) return;
-    return () => URL.revokeObjectURL(source);
-  }, [source]);
 
   const handlePaste = (event: ClipboardEvent) => {
     event.stopPropagation();
@@ -24,7 +21,7 @@ export function usePastedImage() {
     if (image) {
       event.preventDefault();
       setIsMissing(false);
-      setSource(URL.createObjectURL(image));
+      open(image);
       return;
     }
     const hasText = event.clipboardData.getData("text") !== "";
@@ -36,6 +33,8 @@ export function usePastedImage() {
     /** The last paste had no image. */
     isMissing,
     handlePaste,
-    close: () => setSource(null),
+    close,
+    /** Forgets that the last paste had no image. */
+    reset: () => setIsMissing(false),
   };
 }

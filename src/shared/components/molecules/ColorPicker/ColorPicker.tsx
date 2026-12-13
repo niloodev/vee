@@ -1,8 +1,8 @@
 import { Alert, Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
-import { contrast } from "@/shared/utils";
+import { contrast, focusSibling } from "@/shared/utils";
 
-import { messages } from "./ColorPicker.messages";
+import { COLOR_NAMES, messages } from "./ColorPicker.messages";
 import type { ColorPickerProps } from "./ColorPicker.types";
 
 const CARD_COLOR = "#14171d";
@@ -49,12 +49,13 @@ export function ColorPicker({
       <div className="flex flex-wrap items-center gap-2.5">
         {presets.map((color) => {
           const on = current.toLowerCase() === color.toLowerCase();
+          const name = COLOR_NAMES[color];
           return (
             <button
               key={color}
               type="button"
               title={color}
-              aria-label={`${label}: ${color}`}
+              aria-label={`${label}: ${name ? t(name) : color}`}
               aria-pressed={on}
               onClick={() => onPick(color)}
               className="h-[26px] w-[26px] flex-none cursor-pointer rounded-full p-0"
@@ -70,7 +71,7 @@ export function ColorPicker({
         })}
 
         <label className="relative grid h-[26px] w-[26px] flex-none cursor-pointer place-items-center overflow-hidden rounded-full border border-dashed has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent border-border-strong text-text-dim">
-          <Icon name="upload" size={13} />
+          <Icon name="plus" size={13} />
           <input
             type="color"
             aria-label={t(messages.custom(label))}
@@ -83,11 +84,19 @@ export function ColorPicker({
         {value && (
           <button
             type="button"
-            aria-label={t(messages.resetLabel(label))}
-            onClick={onReset}
+            aria-label={t(
+              fallback
+                ? messages.defaultLabel(label)
+                : messages.clearLabel(label),
+            )}
+            onClick={(event) => {
+              focusSibling(event);
+              onReset();
+            }}
             className="ml-auto inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] text-link"
           >
-            <Icon name="refresh" size={12} /> {t(messages.reset)}
+            <Icon name="refresh" size={12} />{" "}
+            {t(fallback ? messages.default : messages.clear)}
           </button>
         )}
       </div>

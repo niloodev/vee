@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import type { IItem } from "@/core/models/items";
 import {
   applyChanges,
+  argsForProgram,
   createBlankItem,
   fillGame,
 } from "@/modules/library/rules";
@@ -45,7 +46,8 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
     changes: {},
     filled: {},
   });
-  const lastPick = useRef(0);
+  const lastRead = useRef(0);
+  const [isReading, setIsReading] = useState(false);
   const draft = applyChanges(initial, changes);
   const canChooseInstalled =
     draft.domain === "games" &&
@@ -55,11 +57,33 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
   const [isLeaving, setIsLeaving] = useState(false);
   const [error, setError] = useState<Message | null>(null);
 
-  const change = (update: Partial<IItem>) =>
+  const merge = (update: Partial<IItem>) =>
     setEdited(({ changes, filled }) => ({
       changes: { ...changes, ...update } as Partial<IItem>,
-      filled,
+      filled: Object.fromEntries(
+        Object.entries(filled).filter(([field]) => !(field in update)),
+      ),
     }));
+
+  /** Reads the images of a program. Only the last reading counts, and a new launcher or icon cancels it. */
+  const readImages = async (program: string) => {
+    const reading = ++lastRead.current;
+    setIsReading(true);
+    setError(null);
+    const images = await findProgramImages(program);
+    if (reading !== lastRead.current) return null;
+    setIsReading(false);
+    if (!images.ok) setError(images.error);
+    return images.ok ? images : { icon: "", cover: "" };
+  };
+
+  const change = (update: Partial<IItem>) => {
+    if ("launcher" in update || "icon" in update) {
+      lastRead.current += 1;
+      setIsReading(false);
+    }
+    merge(update);
+  };
 
   const fill = (found: FilledFields) =>
     setEdited((current) => {
@@ -73,21 +97,22 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
     });
 
   const pickProgram = async ({ program, args, name }: PickedProgram) => {
-    const pick = ++lastPick.current;
-    change({ launcher: program });
-    fill({ title: name, launcherArgs: args });
-    const images = await findProgramImages(program);
-    if (pick === lastPick.current && images.ok)
-      fill({ icon: images.icon, cover: images.cover });
+    if (draft.domain !== "games") return;
+    merge({
+      launcher: program,
+      launcherArgs: argsForProgram(draft, { program, args }),
+      launcherTrusted: args === "" ? undefined : false,
+    });
+    fill({ title: name ?? "" });
+    const images = await readImages(program);
+    if (images) fill({ icon: images.icon, cover: images.cover });
   };
 
   const takeProgramIcon = async () => {
     if (draft.domain !== "games") return;
-    setError(null);
-    const images = await findProgramImages(draft.launcher);
-    if (!images.ok) setError(images.error);
-    else if (images.icon) change({ icon: images.icon });
-    else setError(messages.noProgramIcon);
+    const images = await readImages(draft.launcher);
+    if (images?.icon) merge({ icon: images.icon });
+    else if (images) setError((current) => current ?? messages.noProgramIcon);
   };
 
   const save = async () => {
@@ -119,12 +144,13 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
     change,
     pickProgram,
     takeProgramIcon,
+    isReading,
     canChooseInstalled,
     hasProgram: canChooseInstalled && draft.launcher !== "",
     save,
     error,
     isLeaving,
-    canSave: draft.title.trim() !== "" && !isSaving,
+    canSave: draft.title.trim() !== "" && !isSaving && !isReading,
     requestClose: () => {
       if (Object.keys(changes).length === 0) onClose();
       else setIsLeaving(true);

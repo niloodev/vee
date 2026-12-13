@@ -11,7 +11,7 @@ import type { InstalledGamesProps } from "./InstalledGames.types";
 export function InstalledGames(props: InstalledGamesProps) {
   const { onClose } = props;
   const t = useText();
-  const { list, query, setQuery, isEmpty, groups, retry, pick } =
+  const { list, query, setQuery, isEmpty, status, groups, retry, pick } =
     useInstalledGames(props);
 
   return (
@@ -33,11 +33,9 @@ export function InstalledGames(props: InstalledGamesProps) {
           onChange={(event) => setQuery(event.target.value)}
         />
 
-        {list.status === "loading" && (
-          <p role="status" className="text-[12px] text-text-dim">
-            {t(messages.loading)}
-          </p>
-        )}
+        <p role="status" className="text-[12px] text-text-dim">
+          {status && t(status)}
+        </p>
         {list.status === "error" && (
           <div className="flex flex-col items-start gap-3">
             <Alert tone="danger">{t(list.error)}</Alert>
@@ -68,11 +66,13 @@ export function InstalledGames(props: InstalledGamesProps) {
                 >
                   <button
                     type="button"
-                    title={`${game.program} ${game.args}`.trim()}
+                    title={[game.name, game.program, game.args]
+                      .join("\n")
+                      .trim()}
                     onClick={() => pick(game)}
                     className="flex w-full cursor-pointer items-baseline gap-3 bg-surface-card px-3 py-2.5 text-left transition-colors hover:bg-surface-raised focus-visible:-outline-offset-2"
                   >
-                    <span className="flex-none text-[13px] text-text-strong">
+                    <span className="min-w-0 max-w-[65%] flex-none truncate text-[13px] text-text-strong">
                       {game.name}
                     </span>
                     <span

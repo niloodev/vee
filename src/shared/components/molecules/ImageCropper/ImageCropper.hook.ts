@@ -88,9 +88,11 @@ export function useImageCropper({
     handlePointerEnd: () => {
       lastPoint.current = null;
     },
-    handleWheel: (deltaY: number) =>
-      zoomBy(deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP),
+    handleWheel: (deltaY: number) => {
+      if (deltaY !== 0) zoomBy(deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP);
+    },
     handleKeyDown: (event: KeyboardEvent<HTMLDivElement>) => {
+      if (event.ctrlKey || event.altKey || event.metaKey) return;
       const step = MOVES[event.key];
       const zoomStep = ZOOMS[event.key];
       if (!step && !zoomStep) return;

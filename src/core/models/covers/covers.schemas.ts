@@ -51,7 +51,10 @@ export const tvmazeSearchSchema = z.array(
       id: z.number(),
       name: z.string(),
       premiered: optionalText,
-      image: z.object({ medium: tvmazeUrl, original: tvmazeUrl }).nullish(),
+      image: z
+        .object({ medium: tvmazeUrl, original: tvmazeUrl })
+        .nullish()
+        .catch(null),
     }),
   }),
 );

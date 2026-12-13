@@ -13,6 +13,7 @@ export function Dialog({
   title,
   label,
   width = 560,
+  onPaste,
   children,
   footer,
 }: DialogProps) {
@@ -22,7 +23,13 @@ export function Dialog({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 top-[38px] z-50 flex items-center justify-center p-6 font-mono">
+    <div
+      onPaste={(event) => {
+        event.stopPropagation();
+        onPaste?.(event);
+      }}
+      className="fixed inset-x-0 bottom-0 top-[38px] z-50 flex items-center justify-center p-6 font-mono"
+    >
       <div
         aria-hidden
         onClick={onClose}

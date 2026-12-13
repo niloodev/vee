@@ -1,3 +1,4 @@
+import { focusSibling } from "@/shared/utils";
 import { Button, Icon } from "@/shared/components/atoms";
 import {
   CropButton,
@@ -21,7 +22,9 @@ export function ImageField({
   children,
 }: ImageFieldProps) {
   const t = useText();
-  const { pasted, isMissing, handlePaste, closePasted } = useImageField();
+  const { pasted, isMissing, handlePaste, closePasted, apply } = useImageField({
+    onChange,
+  });
 
   return (
     <div
@@ -47,7 +50,7 @@ export function ImageField({
           label={t(messages.upload(label.toLowerCase()))}
           text={t(messages.uploadShort)}
           limits={limits}
-          onUpload={onChange}
+          onUpload={apply}
         />
         {children}
         {image && (
@@ -56,14 +59,17 @@ export function ImageField({
               label={t(messages.crop(label.toLowerCase()))}
               image={image}
               limits={limits}
-              onCrop={onChange}
+              onCrop={apply}
             />
             <Button
               variant="ghost"
               size="sm"
               icon={<Icon name="x" size={14} />}
               aria-label={t(messages.removeLabel(label.toLowerCase()))}
-              onClick={() => onChange("")}
+              onClick={(event) => {
+                focusSibling(event);
+                apply("");
+              }}
             >
               {t(messages.remove)}
             </Button>
@@ -77,9 +83,10 @@ export function ImageField({
       </div>
       {pasted && (
         <ImageCropper
+          key={pasted}
           source={pasted}
           limits={limits}
-          onCrop={onChange}
+          onCrop={apply}
           onClose={closePasted}
         />
       )}

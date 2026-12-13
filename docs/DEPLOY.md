@@ -18,7 +18,7 @@ O mesmo número em `package.json`, `src-tauri/tauri.conf.json` e `src-tauri/Carg
 
 ## Publicar
 
-1. Suba a versão (acima) na `main` e espere o CI.
+1. Suba a versão (acima) na `main`, ou na branch da última etapa, e espere o CI da `main`.
 2. `git tag v<versão>` e `git push origin v<versão>`. O workflow `release.yml` confere se a tag bate com todas as versões, roda as checagens, gera o instalador e cria uma release em **rascunho** com o SHA-256. Versão com `-` (ex.: `1.0.0-rc.1`) sai como pre-release.
 3. Baixe o instalador do rascunho, instale por cima da versão anterior e confira os dados.
 4. Publicar o rascunho é decisão do dono.

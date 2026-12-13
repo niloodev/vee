@@ -9,7 +9,7 @@ export const messages = {
   privacy: (source: string) =>
     message(
       `Only this title is sent to ${source}, and only when you search. The image you pick is saved on this machine.`,
-      `Só este título vai para ${source}, e só ao buscar. A imagem escolhida fica neste computador.`,
+      `Só o título vai para ${source}, ao buscar. A imagem fica neste computador.`,
     ),
   none: message("Nothing found", "Nada encontrado"),
   noneHint: message(
@@ -19,7 +19,7 @@ export const messages = {
   waiting: (sources: string) =>
     message(
       `For more results, add your ${sources} key in Settings, Covers.`,
-      `Para mais resultados, coloque sua chave do ${sources} em Configurações, Capas.`,
+      `Mais resultados com a chave do ${sources} (Configurações, Capas).`,
     ),
   google: message("Search on Google", "Buscar no Google"),
   googleHint: message(
@@ -28,11 +28,16 @@ export const messages = {
   ),
   noImage: message(
     "There is no image to paste. In the browser, use Copy image",
-    "Não há imagem para colar. No navegador, use Copiar imagem",
+    "Nenhuma imagem copiada. Use Copiar imagem no navegador",
   ),
   credits: message(
     "Series images from TVmaze, under CC BY-SA.",
     "Imagens de séries do TVmaze, sob CC BY-SA.",
   ),
+  count: (count: number) =>
+    message(
+      `${count} ${count === 1 ? "image" : "images"} found`,
+      `${count} ${count === 1 ? "imagem encontrada" : "imagens encontradas"}`,
+    ),
   found: message("Images found", "Imagens encontradas"),
 };

@@ -3,17 +3,17 @@ import { CoverButton } from "@/modules/library/components/organisms";
 import { IconButton } from "@/shared/components/atoms";
 import { ImageUpload } from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
-import { COVER_LIMITS, itemBorder } from "@/shared/utils";
+import { COVER_LIMITS, focusSibling, itemBorder } from "@/shared/utils";
 
 import { messages } from "./DetailPoster.messages";
 import type { DetailPosterProps } from "./DetailPoster.types";
 
 export function DetailPoster({ item, color, onPatch }: DetailPosterProps) {
   const t = useText();
-  const border = itemBorder(
-    item.domain === "games" ? item.color : undefined,
-    "border-border-default",
-  );
+  const border = itemBorder(item.domain === "games" ? item.color : undefined, {
+    plain: "border-border-default",
+    isStill: true,
+  });
 
   return (
     <div>
@@ -48,7 +48,10 @@ export function DetailPoster({ item, color, onPatch }: DetailPosterProps) {
           <IconButton
             icon="x"
             label={t(messages.remove)}
-            onClick={() => onPatch({ cover: "" })}
+            onClick={(event) => {
+              focusSibling(event);
+              onPatch({ cover: "" });
+            }}
           />
         )}
       </div>

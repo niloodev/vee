@@ -110,10 +110,16 @@ const trustAfterEdit = (before: IItem, after: IItem): IItem => {
   return { ...after, launcherTrusted };
 };
 
-/** Applies changed fields over an item. A status goes through the same rules everywhere. */
+/** Applies changed fields over an item. A status goes through the same rules everywhere, and a change can take the trust of a launcher away, but never give it. */
 export const applyChanges = (item: IItem, changes: Partial<IItem>): IItem => {
   const { status, ...fields } = changes;
-  const changed = trustAfterEdit(item, { ...item, ...fields } as IItem);
+  const edited = trustAfterEdit(item, { ...item, ...fields } as IItem);
+  const losesTrust =
+    "launcherTrusted" in changes && changes.launcherTrusted === false;
+  const changed =
+    losesTrust && edited.domain === "games"
+      ? { ...edited, launcherTrusted: false }
+      : edited;
   return status && status !== item.status
     ? changeStatus(changed, status)
     : changed;

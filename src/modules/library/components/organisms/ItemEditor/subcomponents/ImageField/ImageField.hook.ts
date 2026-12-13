@@ -2,8 +2,19 @@
 
 import { usePastedImage } from "@/shared/hooks";
 
-export function useImageField() {
-  const { source, isMissing, handlePaste, close } = usePastedImage();
+import type { ImageFieldProps } from "./ImageField.types";
 
-  return { pasted: source, isMissing, handlePaste, closePasted: close };
+export function useImageField({ onChange }: Pick<ImageFieldProps, "onChange">) {
+  const { source, isMissing, handlePaste, close, reset } = usePastedImage();
+
+  return {
+    pasted: source,
+    isMissing,
+    handlePaste,
+    closePasted: close,
+    apply: (image: string) => {
+      reset();
+      onChange(image);
+    },
+  };
 }

@@ -91,6 +91,7 @@ export function ImageCropper(props: ImageCropperProps) {
                 max={MAX_ZOOM}
                 step={0.05}
                 value={zoom}
+                aria-valuetext={`${Math.round(zoom * 100)}%`}
                 onChange={(event) => zoomTo(Number(event.target.value))}
                 className="flex-1 cursor-pointer accent-accent"
               />

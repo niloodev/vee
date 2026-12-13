@@ -61,6 +61,22 @@ describe("uploading an image", () => {
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:one");
   });
 
+  it("moves the image when it is dragged", async () => {
+    load(1000, 600);
+    const area = frame();
+    area.setPointerCapture = vi.fn();
+    area.getBoundingClientRect = () => ({ width: 220, height: 330 }) as DOMRect;
+
+    fireEvent.pointerMove(area, { clientX: 0, clientY: 0 });
+    fireEvent.pointerDown(area, { clientX: 110, clientY: 100 });
+    fireEvent.pointerMove(area, { clientX: 55, clientY: 100 });
+    fireEvent.pointerUp(area);
+    fireEvent.pointerMove(area, { clientX: 0, clientY: 100 });
+    await userEvent.click(use());
+
+    expect(vi.mocked(encodeImage).mock.calls[0][1].x).toBeCloseTo(400);
+  });
+
   it("works with the keyboard", async () => {
     load(1000, 600);
     frame().focus();

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ClipboardEvent, ReactNode } from "react";
 
 export interface DialogProps {
   open: boolean;
@@ -8,6 +8,8 @@ export interface DialogProps {
   /** Name read by assistive technology. */
   label: string;
   width?: number;
+  /** Paste anywhere in the dialog. It never reaches what is behind it. */
+  onPaste?: (event: ClipboardEvent) => void;
   children: ReactNode;
   footer?: ReactNode;
 }

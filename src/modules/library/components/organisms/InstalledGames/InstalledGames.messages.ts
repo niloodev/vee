@@ -10,6 +10,11 @@ export const messages = {
     "Start menu and desktop",
     "Menu Iniciar e Área de Trabalho",
   ),
+  count: (count: number) =>
+    message(
+      `${count} ${count === 1 ? "result" : "results"}`,
+      `${count} ${count === 1 ? "resultado" : "resultados"}`,
+    ),
   none: message("Nothing found", "Nada encontrado"),
   noneHint: message(
     "Use Browse to choose the program or a shortcut.",

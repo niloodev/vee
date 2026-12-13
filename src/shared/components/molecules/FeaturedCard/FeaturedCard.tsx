@@ -9,10 +9,9 @@ import type { FeaturedCardProps } from "./FeaturedCard.types";
 
 export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
   const t = useText();
-  const border = itemBorder(
-    model.color,
-    "border-border-default hover:border-[var(--feat-accent)]",
-  );
+  const border = itemBorder(model.color, {
+    plain: "border-border-default hover:border-[var(--feat-accent)]",
+  });
 
   return (
     <article

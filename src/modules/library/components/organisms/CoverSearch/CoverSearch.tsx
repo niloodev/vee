@@ -22,6 +22,7 @@ export function CoverSearch(props: CoverSearchProps) {
     isBusy,
     error,
     warning,
+    status,
     canSearch,
     hasSources,
     hasTvmaze,
@@ -43,11 +44,9 @@ export function CoverSearch(props: CoverSearchProps) {
       title={isIcon ? "search-icons.sh" : "search-covers.sh"}
       label={t(isIcon ? messages.iconDialog : messages.coverDialog)}
       width={720}
+      onPaste={pasted.handlePaste}
     >
-      <div
-        onPaste={pasted.handlePaste}
-        className="flex min-h-[340px] flex-col gap-4 p-5"
-      >
+      <div className="flex min-h-[340px] flex-col gap-4 p-5">
         <form onSubmit={search} className="flex items-end gap-2">
           <div className="flex-1">
             <Input
@@ -87,6 +86,10 @@ export function CoverSearch(props: CoverSearchProps) {
           {waitingNames && <p>{t(messages.waiting(waitingNames))}</p>}
           {hasTvmaze && <p>{t(messages.credits)}</p>}
         </div>
+
+        <p role="status" className="sr-only">
+          {status && t(status)}
+        </p>
 
         {error && <Alert tone="danger">{t(error)}</Alert>}
         {warning && <Alert tone="warning">{t(warning)}</Alert>}
@@ -130,6 +133,7 @@ export function CoverSearch(props: CoverSearchProps) {
       </div>
       {pasted.source && (
         <ImageCropper
+          key={pasted.source}
           source={pasted.source}
           limits={limits}
           onCrop={applyPasted}

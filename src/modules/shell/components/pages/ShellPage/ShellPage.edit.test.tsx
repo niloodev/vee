@@ -263,7 +263,7 @@ describe("color of a game", () => {
 
     await click("Open Delta");
     await click("Edit");
-    await click("Game color: #a06bff");
+    await click("Game color: Purple");
     await click("Save");
     expect(controllers.updateItem).toHaveBeenLastCalledWith(
       expect.objectContaining({ id: 2, color: "#a06bff" }),
@@ -273,7 +273,7 @@ describe("color of a game", () => {
 
     await click("Open Delta");
     await click("Edit");
-    await click("Reset Game color");
+    await click("Clear Game color");
     await click("Save");
     expect(controllers.updateItem).toHaveBeenLastCalledWith(
       expect.objectContaining({ id: 2, color: "" }),

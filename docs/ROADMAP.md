@@ -25,7 +25,7 @@ Meta seguinte: **1.1.0**, com o feedback do primeiro usuário. As etapas se acum
 | 10 | Interface em inglês e pt-BR | Trocar o idioma muda tudo na hora e continua ao reabrir | ◐ (falta subir) |
 | 11 | Recortar imagens e cor por jogo | Recortar capa, ícone e avatar; a cor aparece como borda sutil | ✅ (validar) |
 | 12 | Atalhos, ícone do programa e jogos instalados | Escolher um jogo da Steam ou do Menu Iniciar preenche o launcher e o ícone, e ele abre; escolher o ícone à mão continua possível | ✅ (validar) |
-| 13 | Capas e ícones sem chave, e release 1.1.0 | Achar capa sem chave e colar uma imagem do navegador | ✅ (validar) |
+| 13 | Capas e ícones sem chave, e release 1.1.0 | Achar capa sem chave e colar uma imagem do navegador; o instalador em pt-BR atualiza a 1.0.0 | ✅ (validar; falta publicar) |
 
 ## Definido para cada etapa
 
@@ -58,3 +58,4 @@ Meta seguinte: **1.1.0**, com o feedback do primeiro usuário. As etapas se acum
 | 2026-12-12 | 9 | pr-review: sem avisos; instalador testado com nome e banco próprios (instalar, usar, instalar por cima, desinstalar) e migração conferida em cópia do banco real | `v1.0.0-rc.1` em rascunho no GitHub. Falta o dono validar e, com o ok, sair a `1.0.0`. Testar com chaves reais de capa, um jogo e um emulador |
 | 2026-12-12 | 0.5 a 9 | Validadas pelo dono, que autorizou publicar a `1.0.0` | Sem confirmação registrada de capa com chave real, de jogo e de emulador; o que aparecer vira `1.0.1` |
 | 2026-12-12 | 10 | security: aprovado · quality, ui e docs: corrigir > corrigido | Validada pelo dono no app, com textos em pt-BR encurtados a pedido dele. Instalador em pt-BR ainda não testado: fica para a 13 |
+| 2026-12-12 | 11 a 13 | security, quality, ui e docs: corrigir > corrigido · pr-review na branch inteira: 1 aviso e 1 sugestão, corrigidos | Validação do dono no app. Steam, TVmaze, recorte, cor e jogos instalados conferidos no app real |

@@ -67,6 +67,7 @@ export function useCoverSearch({
     const term = query.trim();
     if (!term || isBusy || ready.length === 0) return;
 
+    pasted.reset();
     setIsBusy(true);
     setError(null);
     setWarning(null);
@@ -91,12 +92,14 @@ export function useCoverSearch({
   };
 
   const browse = async () => {
+    pasted.reset();
     setError(null);
     const result = await browseImages(query.trim(), kind, shape);
     if ("error" in result) setError(result.error);
   };
 
   const pick = async (option: CoverOption) => {
+    pasted.reset();
     setIsBusy(true);
     setError(null);
     const result = await downloadCover(option, shape);
@@ -117,6 +120,9 @@ export function useCoverSearch({
     isBusy,
     error: pasted.isMissing ? messages.noImage : error,
     warning,
+    status: isBusy
+      ? messages.loading
+      : options && messages.count(options.length),
     canSearch: query.trim() !== "" && !isBusy,
     hasSources: ready.length > 0,
     hasTvmaze: ready.includes("tvmaze"),

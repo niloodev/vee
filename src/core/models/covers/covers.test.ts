@@ -201,9 +201,7 @@ describe("sources without a key", () => {
         show({ medium: "https://evil.com/m", original: "https://evil.com/o" }),
       ]),
     );
-    await expect(
-      searchCovers(query("series", ["tvmaze"])),
-    ).rejects.toMatchObject({ reason: "failed" });
+    expect(await candidates(query("series", ["tvmaze"]))).toEqual([]);
   });
 });
 
@@ -230,6 +228,27 @@ describe("several sources", () => {
     answerBySite(answer({ data: [] }));
 
     expect((await searchCovers(both)).failure).toBeUndefined();
+  });
+
+  it("leaves room for every source when one has many results", async () => {
+    const host = "https://static.tvmaze.com/uploads/images";
+    const image = { medium: `${host}/m.jpg`, original: `${host}/o.jpg` };
+    const many = Array.from({ length: 20 }, (_, id) => ({
+      id,
+      name: "One",
+      poster_path: "/p.jpg",
+    }));
+    vi.mocked(fetch).mockImplementation(async (url) =>
+      String(url).includes("tvmaze")
+        ? answer([{ show: { id: 1, name: "One", image } }])
+        : answer({ results: many }),
+    );
+
+    const ids = (await candidates(query("series", ["tmdb", "tvmaze"]))).map(
+      ({ id }) => id,
+    );
+    expect(ids).toHaveLength(18);
+    expect(ids).toContain("tvmaze-1");
   });
 
   it("asks SteamGridDB for icons", async () => {

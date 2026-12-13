@@ -1,6 +1,6 @@
 # Vee
 
-Biblioteca e diário pessoal de mídia e jogos: app desktop local, offline e com visual retrô CRT. Estado: 1.1.0 (ver `docs/ROADMAP.md`).
+Biblioteca e diário pessoal de mídia e jogos: app desktop local, offline e com visual retrô CRT. Estado: 1.1.0 em validação (ver `docs/ROADMAP.md`).
 
 Stack: Tauri 2 + Next 16 (export estático) + React 19, TypeScript strict, Tailwind 4, Zustand, Zod, SQLite.
 
