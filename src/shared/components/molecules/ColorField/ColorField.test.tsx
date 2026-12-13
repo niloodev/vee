@@ -1,8 +1,12 @@
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { ColorField } from "./ColorField";
+import { CARD_COLOR } from "./ColorField.constants";
 
 const renderField = (value: string, onValueChange = vi.fn()) =>
   render(
@@ -52,11 +56,9 @@ describe("ColorField", () => {
 });
 
 describe("ColorField card color", () => {
-  it("matches the card surface of the design system", async () => {
-    const { readFileSync } = await import("node:fs");
-    const { CARD_COLOR } = await import("./ColorField.constants");
+  it("matches the card surface of the design system", () => {
     const styles = readFileSync(
-      "node_modules/@niloodev/frog-ui/dist/styles.css",
+      createRequire(import.meta.url).resolve("@niloodev/frog-ui/styles.css"),
       "utf8",
     );
     const gray = styles.match(/--frog-surface-card:var\((--frog-[a-z0-9-]+)\)/);
