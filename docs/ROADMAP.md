@@ -37,7 +37,7 @@ Meta seguinte: **1.2.0**, com a interface no design system frog-ui (decisão #62
 | F3 | Moldura e navegação | Lateral, perfil, menu do usuário e telas de erro com peças do pacote; barra de título e abertura ficam para a F6 | ✅ |
 | F4 | Biblioteca, item e painel | Grade, lista, filtros, painel e detalhe do pacote; 1.000 itens sem travar | ✅ |
 | F5 | Limpeza | Sem `tokens/legacy.css`, sem peça de `shared` duplicada, docs finais | |
-| F6 | Assinatura retrô, quando o frog-ui entregar | Barra de título, tela de abertura e prompt de terminal das boas-vindas com as peças novas do pacote (`Titlebar`, `BootScreen`, `TerminalPrompt`...). Só começa depois que elas saírem no frog-ui (decisão #73) | espera o frog-ui |
+| F6 | Assinatura retrô, quando o frog-ui entregar | Barra de título, tela de abertura e prompt de terminal das boas-vindas com as peças novas do pacote (`Titlebar`, `BootScreen`, `TerminalPrompt`...), levando junto os brilhos com medida solta da barra de título e da abertura. Só começa depois que elas saírem no frog-ui (decisão #73) | espera o frog-ui |
 
 Achados do crítico da F0 que moram em componentes que serão trocados. Cada um entra no aceite da etapa que troca o componente:
 

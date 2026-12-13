@@ -60,11 +60,13 @@ describe("ColorField card color", () => {
     const styles = readFileSync(
       createRequire(import.meta.url).resolve("@niloodev/frog-ui/styles.css"),
       "utf8",
+    ).toLowerCase();
+    const gray = styles.match(
+      /--frog-surface-card:\s*var\((--frog-[a-z0-9-]+)\)/,
     );
-    const gray = styles.match(/--frog-surface-card:var\((--frog-[a-z0-9-]+)\)/);
     const value = gray
-      ? styles.match(new RegExp(`${gray[1]}:(#[0-9a-f]{6})`))?.[1]
-      : styles.match(/--frog-surface-card:(#[0-9a-f]{6})/)?.[1];
+      ? styles.match(new RegExp(`${gray[1]}:\\s*(#[0-9a-f]{6})`))?.[1]
+      : styles.match(/--frog-surface-card:\s*(#[0-9a-f]{6})/)?.[1];
 
     expect(value).toBe(CARD_COLOR);
   });
