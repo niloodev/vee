@@ -95,6 +95,7 @@ export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
               <div className="max-w-[200px] flex-1">
                 <ProgressBar
                   variant="bar"
+                  size="sm"
                   aria-label={t(messages.progress)}
                   value={
                     model.progress.total > 0 ? model.progress.value : undefined

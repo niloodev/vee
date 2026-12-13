@@ -1,1 +1,1 @@
-export const VISIBLE_SUGGESTIONS = 8;
+export const VISIBLE_SUGGESTIONS = 4;

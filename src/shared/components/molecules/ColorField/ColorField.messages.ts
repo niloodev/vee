@@ -7,9 +7,10 @@ export const messages = {
     message(`Default for ${label}`, `Padrão de ${label}`),
   clearLabel: (label: string) => message(`Clear ${label}`, `Limpar ${label}`),
   tooDark: message(
-    "This color is too dark for text in this color to be easy to read",
-    "Cor escura demais: o texto fica difícil de ler",
+    "This color is too dark: buttons and highlights fade. Pick a lighter shade.",
+    "Cor escura demais: botões e destaques ficam apagados. Escolha um tom mais claro.",
   ),
+  noColor: message("No color", "Sem cor"),
   open: (label: string) => message(`Choose ${label}`, `Escolher ${label}`),
   colors: message("Colors", "Cores"),
   invalid: message("Use a code such as #4ee98a", "Use um código como #4ee98a"),

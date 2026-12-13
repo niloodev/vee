@@ -177,7 +177,7 @@ describe("opening a title", () => {
     expect(controllers.updateItem).toHaveBeenLastCalledWith(
       expect.objectContaining({ id: 1, rating: 0 }),
     );
-    expect(screen.queryByRole("button", { name: "Clear rating" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Clear rating" })).toBeDisabled();
     expect(screen.getByRole("radio", { name: "1 of 5" })).toHaveFocus();
   });
 

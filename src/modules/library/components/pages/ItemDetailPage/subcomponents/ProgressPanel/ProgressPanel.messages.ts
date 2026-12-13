@@ -1,8 +1,10 @@
 import { message } from "@/shared/i18n";
 import type { Message } from "@/shared/i18n";
 
+const capitalized = (word: string) => word[0].toUpperCase() + word.slice(1);
+
 const nounMessages = (en: string, ptBR: string) => ({
-  heading: message(`${en}s`, `${ptBR}s`),
+  heading: message(`${capitalized(en)}s`, `${capitalized(ptBR)}s`),
   nowOn: (position: number) =>
     message(`Now on ${en} ${position}`, `Agora no ${ptBR} ${position}`),
   finish: (position: number) =>

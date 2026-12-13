@@ -24,21 +24,16 @@ export function ProgressPanel({
       aria-label={t(messages.progress)}
       className="mb-5 flex flex-col gap-5 rounded-md border border-border-default bg-surface-card p-[22px]"
     >
-      {item.total > 0 ? (
-        <ProgressBar
-          label={t(view.heading)}
-          value={item.value}
-          max={item.total}
-          valueText={`${item.value}/${item.total} ${t(UNIT_LABELS[item.unit])}`}
-        />
-      ) : (
-        <div className="flex items-baseline justify-between text-[11px]">
-          <span className="uppercase tracking-wide text-text-dim">
-            {t(view.heading)}
-          </span>
-          <span className="text-text-strong">{t(view.openEnded)}</span>
-        </div>
-      )}
+      <ProgressBar
+        label={t(view.heading)}
+        value={item.total > 0 ? item.value : undefined}
+        max={item.total > 0 ? item.total : undefined}
+        valueText={
+          item.total > 0
+            ? `${item.value}/${item.total} ${t(UNIT_LABELS[item.unit])}`
+            : t(view.openEnded)
+        }
+      />
 
       {!view.isFilm && !view.isDone && (
         <div className="flex items-center justify-between text-[12px] text-text-body">

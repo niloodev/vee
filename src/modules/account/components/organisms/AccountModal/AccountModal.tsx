@@ -35,7 +35,6 @@ function AccountModalContent() {
     setLanguage,
     toggleMcp,
     regenKey,
-    copy,
     saveExport,
     importFile,
     setImportFile,
@@ -123,12 +122,7 @@ function AccountModalContent() {
               <ThemeTab draft={draft} setAccent={setAccent} />
             )}
             {tab === "mcp" && (
-              <McpTab
-                draft={draft}
-                onToggle={toggleMcp}
-                onRegen={regenKey}
-                onCopy={copy}
-              />
+              <McpTab draft={draft} onToggle={toggleMcp} onRegen={regenKey} />
             )}
             {tab === "data" && (
               <DataTab

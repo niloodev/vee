@@ -52,15 +52,17 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | Vee | frog-ui | Etapa | Estado |
 |---|---|---|---|
 | Tokens, fontes, troca por domínio | `styles.css`, `tailwind.css`, `fonts.css`, `data-accent` | 0 | feito |
-| atoms `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `NumberInput`, `Switch`, `Badge`, `Alert`, `ProgressBar`, `Rating` | mesmos nomes | 1 | |
-| atoms `Chip`, `Icon` | `Tag`/`Badge`, glifos | 1 | |
-| molecules `SegmentedControl`, `TagInput`, `ColorPicker`, `ImageCropper`, `AvatarUpload` | mesmos nomes | 1 | |
-| molecules `ImageUpload`, `CropButton`; `account` `LanguageSelect`, `CopyField` | `FileUpload`, `ImageCropper`; `Select`, `CopyField` | 1 | |
+| atoms `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `NumberInput`, `Switch`, `Alert`, `ProgressBar`, `Rating`; buscas | os de mesmo nome; `SearchField` | 1 | feito |
+| atoms `Badge`, `Icon` | `StatusBadge` sobre o `Badge`; registro de ícones com glifos do pacote (decisões #65 e #71) | 1 | feito |
+| atom `Chip` | chips do `FilterPanel` (decisão #70) | 4 | |
+| molecules `SegmentedControl`, `TagInput`, `ColorPicker` | `SegmentedControl`; `GenreInput` e `ColorField` sobre `TagInput` e `ColorPicker` (decisão #71) | 1 | feito |
+| molecules `ImageCropper`, `AvatarUpload`, `ImageUpload`, `CropButton` | `ImageCropper`, `AvatarUpload`, `FileUpload` (decisão #70) | 2 | |
+| `account` `LanguageSelect`, `CopyField` | `Select`, `CopyField` | 2 | |
 | molecules `Dialog`, `ConfirmDialog`; avisos soltos | `Dialog`, `AlertDialog`, `Toaster` | 2 | |
 | `AccountModal`, `WelcomeModal` (com o `Stepper` do `account`), `ItemEditor`, `ImportDialog`, `LaunchDialog`, `CoverSearch`, `InstalledGames` | `Dialog` com `Tabs`, `Stepper`, `Field` | 2 | |
 | `shell/DashboardSide`, `ProfileCard`, `NavList`, `Logo` | `Sidebar`, `UserMenu`, `NavList`, `Logo` | 3 | |
-| `shell/Titlebar` | `Topbar` e `WindowDots`, ou `Titlebar` quando o pacote tiver | 3 | |
-| `BootScreen`, `GridBackground`, scanlines, `LoadError`, `EmptyState`; `account` `TerminalPrompt`, `FeatureList` | `BootLog`, `GridBackground`, `Scanlines`, `EmptyState`, `Banner`; `Terminal`, `List` | 3 | |
+| `shell/Titlebar`, `BootScreen`; `account` `TerminalPrompt`, `FeatureList` | `Titlebar`, `BootScreen`, `TerminalPrompt` quando o frog-ui entregar (decisão #73) | 6 | espera o frog-ui |
+| `GridBackground`, scanlines, `LoadError`, `EmptyState` | `GridBackground`, `Scanlines`, `EmptyState`, `Banner` | 3 | |
 | `LibraryToolbar`, `FilterPanel`, `ItemGrid`, `ItemCard`, `ItemList`, `Pagination` | `SearchField`, `Checkbox`, `Accordion`, `PosterCard`, `DataTable`, `Pagination` | 4 | |
 | `DashboardView`, `StatTile`, `StatsRow`, `FeaturedCard`, `FeaturedRow`, `SectionHead`, `ItemDetailPage` | `StatTile` em `Grid`, `FeaturedCard`, `SectionHead`, `DescriptionList`, `Card` | 4 | |
 

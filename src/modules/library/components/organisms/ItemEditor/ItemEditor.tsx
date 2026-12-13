@@ -1,6 +1,14 @@
 "use client";
 
-import { Alert, Button, Input, Rating, Textarea } from "@niloodev/frog-ui";
+import {
+  Alert,
+  Button,
+  Input,
+  NumberInput,
+  Rating,
+  Text,
+  Textarea,
+} from "@niloodev/frog-ui";
 
 import { InstalledButton } from "@/modules/library/components/organisms/InstalledButton";
 import { CoverButton } from "@/modules/library/components/organisms/CoverButton";
@@ -150,26 +158,20 @@ export function ItemEditor(props: ItemEditorProps) {
           )}
 
           <div className="grid grid-cols-[140px_1fr] gap-4">
-            <Input
+            <NumberInput
               label={t(messages.year)}
-              type="number"
               min={0}
               max={9999}
-              value={draft.year ?? ""}
-              onChange={(event) =>
-                change({
-                  year:
-                    event.target.value === ""
-                      ? undefined
-                      : Math.trunc(Number(event.target.value)),
-                })
-              }
+              value={draft.year ?? null}
+              increaseLabel={t(frogMessages.increase)}
+              decreaseLabel={t(frogMessages.decrease)}
+              onValueChange={(year) => change({ year: year ?? undefined })}
             />
-            <div role="group" aria-label={t(messages.rating)}>
-              <span className="text-[11px] uppercase tracking-[0.14em] text-text-dim">
+            <div className="flex flex-col gap-2">
+              <Text as="span" size="sm" color="dim" aria-hidden>
                 {t(messages.rating)}
-              </span>
-              <div className="flex items-center gap-2 pt-2.5">
+              </Text>
+              <div className="flex items-center gap-2">
                 <Rating
                   label={t(messages.rating)}
                   size="md"
@@ -177,19 +179,19 @@ export function ItemEditor(props: ItemEditorProps) {
                   value={draft.rating}
                   onValueChange={(rating) => change({ rating })}
                 />
-                {draft.rating > 0 && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    icon={<Icon name="x" size={14} />}
-                    onClick={(event) => {
-                      focusFirstInput(event);
-                      change({ rating: 0 });
-                    }}
-                  >
-                    {t(messages.clearRating)}
-                  </Button>
-                )}
+
+                <Button
+                  disabled={draft.rating === 0}
+                  variant="ghost"
+                  size="sm"
+                  icon={<Icon name="x" size={14} />}
+                  onClick={(event) => {
+                    focusFirstInput(event);
+                    change({ rating: 0 });
+                  }}
+                >
+                  {t(messages.clearRating)}
+                </Button>
               </div>
             </div>
           </div>

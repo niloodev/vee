@@ -48,6 +48,7 @@ export function ItemList({ cards, onOpen }: ItemListProps) {
           {card.progress ? (
             <ProgressBar
               variant="bar"
+              size="sm"
               aria-label={t(messages.progress)}
               value={card.progress.total > 0 ? card.progress.value : undefined}
               max={card.progress.total}

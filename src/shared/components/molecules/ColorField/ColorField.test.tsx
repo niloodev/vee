@@ -34,8 +34,8 @@ describe("ColorField", () => {
     renderField("");
 
     expect(
-      screen.queryByRole("button", { name: "Default for Media" }),
-    ).not.toBeInTheDocument();
+      screen.getByRole("button", { name: "Default for Media" }),
+    ).toBeDisabled();
   });
 
   it("warns when text in this color would be hard to read", () => {

@@ -14,4 +14,10 @@ export const frogMessages = {
   addedTags: (tags: string[]) =>
     message(`Added ${tags.join(", ")}`, `Adicionado: ${tags.join(", ")}`),
   removedTag: (tag: string) => message(`Removed ${tag}`, `Removido: ${tag}`),
+  copy: message("Copy", "Copiar"),
+  copied: message("Copied", "Copiado"),
+  copyFailed: message(
+    "Could not copy. The text is selected: press Ctrl+C",
+    "Não deu para copiar. O texto está selecionado: aperte Ctrl+C",
+  ),
 };

@@ -1,4 +1,4 @@
-import { Button, Rating, Select } from "@niloodev/frog-ui";
+import { Button, Rating, Select, Text } from "@niloodev/frog-ui";
 
 import { GAME_STATUSES, MEDIA_STATUSES } from "@/core/models/items";
 import { toOptions } from "@/modules/library/library.utils";
@@ -29,11 +29,11 @@ export function DetailPanel({ item, onPatch, onStatus }: DetailPanelProps) {
           value={item.status}
           onChange={(event) => onStatus(event.target.value)}
         />
-        <div role="group" aria-label={t(messages.rating)}>
-          <span className="text-[11px] uppercase tracking-[0.14em] text-text-dim">
+        <div className="flex flex-col gap-2">
+          <Text as="span" size="sm" color="dim" aria-hidden>
             {t(messages.rating)}
-          </span>
-          <div className="flex items-center gap-2 pt-2.5">
+          </Text>
+          <div className="flex items-center gap-2">
             <Rating
               label={t(messages.rating)}
               size="md"
@@ -41,19 +41,19 @@ export function DetailPanel({ item, onPatch, onStatus }: DetailPanelProps) {
               value={item.rating}
               onValueChange={(rating) => onPatch({ rating })}
             />
-            {item.rating > 0 && (
-              <Button
-                variant="ghost"
-                size="sm"
-                icon={<Icon name="x" size={14} />}
-                onClick={(event) => {
-                  focusFirstInput(event);
-                  onPatch({ rating: 0 });
-                }}
-              >
-                {t(messages.clearRating)}
-              </Button>
-            )}
+
+            <Button
+              disabled={item.rating === 0}
+              variant="ghost"
+              size="sm"
+              icon={<Icon name="x" size={14} />}
+              onClick={(event) => {
+                focusFirstInput(event);
+                onPatch({ rating: 0 });
+              }}
+            >
+              {t(messages.clearRating)}
+            </Button>
           </div>
         </div>
       </div>

@@ -1,18 +1,17 @@
 "use client";
 
-import { Alert, Button, Switch } from "@niloodev/frog-ui";
+import { Alert, Button, CodeBlock, CopyField, Switch } from "@niloodev/frog-ui";
 
 import { MCP_URL } from "@/modules/mcp/mcp.constants";
 import { Icon } from "@/shared/components/atoms";
-import { useText } from "@/shared/i18n";
+import { frogMessages, useText } from "@/shared/i18n";
 
 import { messages } from "./McpTab.messages";
 import { SectionLabel } from "../SectionLabel";
 import { useMcpTab } from "./McpTab.hook";
 import type { McpTabProps } from "./McpTab.types";
-import { CopyField } from "./subcomponents";
 
-export function McpTab({ draft, onToggle, onRegen, onCopy }: McpTabProps) {
+export function McpTab({ draft, onToggle, onRegen }: McpTabProps) {
   const t = useText();
   const { mcp, isSaved, clientConfig } = useMcpTab({ draft });
 
@@ -45,40 +44,44 @@ export function McpTab({ draft, onToggle, onRegen, onCopy }: McpTabProps) {
       {draft.mcpEnabled && (
         <>
           <SectionLabel>{t(messages.connection)}</SectionLabel>
-          <CopyField label={t(messages.url)} value={MCP_URL} onCopy={onCopy} />
           <CopyField
-            label={t(messages.key)}
-            value={draft.mcpKey}
-            onCopy={onCopy}
-            action={
-              <Button
-                variant="ghost"
-                size="sm"
-                icon={<Icon name="refresh" size={14} />}
-                onClick={onRegen}
-              >
-                {t(messages.newKey)}
-              </Button>
-            }
+            label={t(messages.url)}
+            value={MCP_URL}
+            copyLabel={t(frogMessages.copy)}
+            copiedLabel={t(frogMessages.copied)}
+            failedLabel={t(frogMessages.copyFailed)}
           />
+          <div className="flex items-end gap-2">
+            <div className="min-w-0 flex-1">
+              <CopyField
+                label={t(messages.key)}
+                value={draft.mcpKey}
+                copyLabel={t(frogMessages.copy)}
+                copiedLabel={t(frogMessages.copied)}
+                failedLabel={t(frogMessages.copyFailed)}
+              />
+            </div>
+            <Button
+              variant="ghost"
+              size="md"
+              icon={<Icon name="refresh" size={14} />}
+              onClick={onRegen}
+            >
+              {t(messages.newKey)}
+            </Button>
+          </div>
 
           <SectionLabel>{t(messages.quickStart)}</SectionLabel>
           <p className="text-[12px] leading-relaxed text-text-dim">
             {t(messages.share)}
           </p>
-          <pre className="overflow-x-auto rounded-sm border border-border-strong bg-surface-well p-3 font-mono text-[11.5px] leading-relaxed text-text-body">
-            {clientConfig}
-          </pre>
-          <div>
-            <Button
-              variant="secondary"
-              size="sm"
-              icon={<Icon name="note" size={14} />}
-              onClick={() => onCopy(clientConfig)}
-            >
-              {t(messages.copy)}
-            </Button>
-          </div>
+          <CodeBlock
+            language="json"
+            code={clientConfig}
+            copyLabel={t(messages.copy)}
+            copiedLabel={t(frogMessages.copied)}
+            failedLabel={t(frogMessages.copyFailed)}
+          />
         </>
       )}
     </div>

@@ -4,6 +4,10 @@ O que a migração do Vee achou que falta ou não serve no design system. O repo
 
 | # | Peça | O que falta | Como o Vee contorna hoje | Onde no Vee |
 |---|---|---|---|---|
+| 9 | `Tag` | O × da tag realçada (repetida, em vermelho) quase some sobre o vermelho | Nada | `GenreInput` |
+| 8 | `Rating` | Estrelas vazias do modo editável (#3a414d) com cerca de 1,8:1 sobre o card, abaixo dos 3:1 de gráficos (WCAG 1.4.11) | Nada | Notas do editor, do detalhe e do filtro |
+| 7 | `Rating` | Rótulo visível no padrão dos campos (como `label` dos outros campos); hoje o nome é só para leitor de tela | `Text` do pacote acima das estrelas, escondido do leitor de tela | `ItemEditor`, `DetailPanel` |
+| 6 | `Tag` ou `SegmentedControl` | Etiquetas que ligam e desligam, várias ao mesmo tempo (filtro de gêneros); `SegmentedControl variant="chips"` escolhe uma só | `Chip` próprio do Vee, até a F4 decidir | `FilterPanel` |
 | 5 | `ColorPicker` | Nome para cada amostra (`swatches` com `{ value, label }`): hoje o leitor de tela lê o código, como "#a06bff", e não "Roxo" | Nada; o Vee tinha os nomes e os perdeu | `ColorField` (Tema, cor do jogo) |
 | 4 | `TagInput` | Sugestões para adicionar com um toque (prop `suggestions`), como os gêneros sugeridos | `GenreInput` (`library/molecules`): o `TagInput` do pacote com botões de sugestão | `ItemEditor` |
 | 3 | `Rating` | Voltar a "sem nota" (zero) escolhendo a nota atual de novo, como uma prop `clearable` | Botão "Limpar nota" ao lado das estrelas, só com nota | `ItemEditor`, `DetailPanel`, `FilterPanel` ("Qualquer nota") |

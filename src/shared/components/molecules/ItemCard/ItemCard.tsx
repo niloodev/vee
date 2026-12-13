@@ -117,6 +117,7 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
           <div className="flex flex-col gap-1.5">
             <ProgressBar
               variant="bar"
+              size="sm"
               aria-label={t(messages.progress)}
               value={
                 model.progress.total > 0 ? model.progress.value : undefined

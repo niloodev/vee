@@ -42,7 +42,7 @@ export function LibraryToolbar({ config, genres, onAdd }: LibraryToolbarProps) {
         <div className="ml-auto flex items-center gap-2">
           <Button
             variant={filtersOpen || filterCount > 0 ? "primary" : "secondary"}
-            size="sm"
+            size="md"
             icon={<Icon name="sliders" size={14} />}
             aria-expanded={filtersOpen}
             onClick={toggleFilters}
@@ -77,7 +77,7 @@ export function LibraryToolbar({ config, genres, onAdd }: LibraryToolbarProps) {
           </div>
           <Button
             variant="primary"
-            size="sm"
+            size="md"
             icon={<Icon name="plus" size={15} />}
             onClick={onAdd}
           >

@@ -76,19 +76,19 @@ export function FilterPanel({ types, genres }: FilterPanelProps) {
                 value={filters.minRating}
                 onValueChange={pickRating}
               />
-              {filters.minRating > 0 && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  icon={<Icon name="x" size={14} />}
-                  onClick={(event) => {
-                    focusFirstInput(event);
-                    pickRating(0);
-                  }}
-                >
-                  {t(messages.anyRating)}
-                </Button>
-              )}
+
+              <Button
+                disabled={filters.minRating === 0}
+                variant="ghost"
+                size="sm"
+                icon={<Icon name="x" size={14} />}
+                onClick={(event) => {
+                  focusFirstInput(event);
+                  pickRating(0);
+                }}
+              >
+                {t(messages.anyRating)}
+              </Button>
             </div>
           </FilterGroup>
           <FilterGroup label={t(messages.year)}>

@@ -109,16 +109,6 @@ export function useAccountModal() {
     notify(messages.newKey);
   }, [setField, notify]);
 
-  const copy = useCallback(
-    (value: string) => {
-      navigator.clipboard.writeText(value).then(
-        () => notify(messages.copied),
-        () => notifyError(messages.notCopied),
-      );
-    },
-    [notify, notifyError],
-  );
-
   const saveExport = useCallback(async () => {
     const result = await exportLibrary(items.data);
     if (!result.ok) {
@@ -167,7 +157,6 @@ export function useAccountModal() {
     setLanguage,
     toggleMcp,
     regenKey,
-    copy,
     saveExport,
     importFile,
     setImportFile,

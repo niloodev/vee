@@ -30,11 +30,6 @@ export const messages = {
     "New key ready. Save to apply it",
     "Chave nova pronta. Salve para aplicar",
   ),
-  copied: message("Copied", "Copiado"),
-  notCopied: message(
-    "Could not copy. Select the text instead",
-    "Não foi possível copiar. Selecione o texto",
-  ),
   exported: message(
     "Exported to your Downloads folder",
     "Exportada para a sua pasta Downloads",

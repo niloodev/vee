@@ -49,6 +49,7 @@ export function DetailPoster({ item, color, onPatch }: DetailPosterProps) {
         {item.cover && (
           <IconButton
             variant="outline"
+            size="sm"
             icon={<Icon name="x" size={15} />}
             label={t(messages.remove)}
             onClick={(event) => {
