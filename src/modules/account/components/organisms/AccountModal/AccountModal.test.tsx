@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { accountErrors, saveAccount } from "@/core/controllers/account";
+import { Notices } from "@/modules/shell/components/organisms";
 import { AppStoreProvider, useApp } from "@/modules/shell/store/appSlice";
 
 import { AccountModal } from "./AccountModal";
@@ -42,6 +43,7 @@ const renderModal = () =>
     <AppStoreProvider>
       <OpenModal />
       <AccountModal />
+      <Notices />
     </AppStoreProvider>,
   );
 

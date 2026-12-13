@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, AlertDialog, Button, Dialog } from "@niloodev/frog-ui";
+import { AlertDialog, Button, Dialog, Tabs } from "@niloodev/frog-ui";
+import type { ReactNode } from "react";
 
 import { countOf, ITEM_NOUN } from "@/modules/library/library.utils";
 import { ImportDialog } from "@/modules/library/components/organisms";
@@ -12,6 +13,7 @@ import { whenClosed } from "@/shared/utils";
 import { ACCOUNT_TABS } from "./AccountModal.constants";
 import { messages } from "./AccountModal.messages";
 import { useAccountModal } from "./AccountModal.hook";
+import type { AccountTab } from "./AccountModal.types";
 import {
   CoversTab,
   DataTab,
@@ -27,9 +29,8 @@ function AccountModalContent() {
     draft,
     hasChanges,
     tab,
-    setTab,
+    selectTab,
     isSaving,
-    flash,
     setField,
     setAccent,
     setLanguage,
@@ -52,6 +53,25 @@ function AccountModalContent() {
     itemCount,
   } = useAccountModal();
 
+  const panels: Record<AccountTab, ReactNode> = {
+    profile: (
+      <ProfileTab draft={draft} setField={setField} setLanguage={setLanguage} />
+    ),
+    games: <GamesTab draft={draft} setField={setField} />,
+    covers: <CoversTab draft={draft} setField={setField} />,
+    theme: <ThemeTab draft={draft} setAccent={setAccent} />,
+    mcp: <McpTab draft={draft} onToggle={toggleMcp} onRegen={regenKey} />,
+    data: (
+      <DataTab
+        itemCount={itemCount}
+        onExport={saveExport}
+        onImport={setImportFile}
+        onClear={askToClear}
+        onReplay={replayWelcome}
+      />
+    ),
+  };
+
   return (
     <>
       <Dialog
@@ -62,11 +82,6 @@ function AccountModalContent() {
         size="lg"
         footer={
           <div className="flex items-center gap-3">
-            {flash && (
-              <Alert key={flash.message.en} tone={flash.tone}>
-                {t(flash.message)}
-              </Alert>
-            )}
             <div className="ml-auto flex gap-2">
               <Button variant="ghost" onClick={close}>
                 {t(hasChanges ? messages.cancel : messages.close)}
@@ -83,58 +98,17 @@ function AccountModalContent() {
           </div>
         }
       >
-        <div className="flex min-h-[360px]">
-          <nav className="flex w-[150px] flex-none flex-col gap-1 border-r border-border-default p-3">
-            {ACCOUNT_TABS.map((item) => {
-              const active = item.id === tab;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-current={active ? "page" : undefined}
-                  onClick={() => setTab(item.id)}
-                  className={`flex cursor-pointer items-center gap-2.5 rounded-sm px-3 py-2 text-left text-[13px] transition-colors ${
-                    active
-                      ? "bg-accent font-bold text-accent-on"
-                      : "text-text-body hover:bg-surface-raised"
-                  }`}
-                >
-                  <Icon name={item.icon} size={15} />
-                  {t(item.label)}
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="min-w-0 flex-1 p-5">
-            {tab === "profile" && (
-              <ProfileTab
-                draft={draft}
-                setField={setField}
-                setLanguage={setLanguage}
-              />
-            )}
-            {tab === "games" && <GamesTab draft={draft} setField={setField} />}
-            {tab === "covers" && (
-              <CoversTab draft={draft} setField={setField} />
-            )}
-            {tab === "theme" && (
-              <ThemeTab draft={draft} setAccent={setAccent} />
-            )}
-            {tab === "mcp" && (
-              <McpTab draft={draft} onToggle={toggleMcp} onRegen={regenKey} />
-            )}
-            {tab === "data" && (
-              <DataTab
-                itemCount={itemCount}
-                onExport={saveExport}
-                onImport={setImportFile}
-                onClear={askToClear}
-                onReplay={replayWelcome}
-              />
-            )}
-          </div>
-        </div>
+        <Tabs
+          label={t(messages.sections)}
+          value={tab}
+          onValueChange={selectTab}
+          items={ACCOUNT_TABS.map((item) => ({
+            value: item.id,
+            label: t(item.label),
+            icon: <Icon name={item.icon} size={15} />,
+            content: <div className="pt-4">{panels[item.id]}</div>,
+          }))}
+        />
       </Dialog>
       {importFile && <ImportDialog file={importFile} onClose={closeImport} />}
       <AlertDialog
