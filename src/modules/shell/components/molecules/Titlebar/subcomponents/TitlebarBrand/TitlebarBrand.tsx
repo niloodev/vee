@@ -9,7 +9,7 @@ export function TitlebarBrand({ script }: TitlebarBrandProps) {
       <span className="text-text-dim">vee</span>
       <span className="text-text-faint">·</span>
       <span className="tracking-wide text-text-body">{script}</span>
-      <span className="text-accent motion-safe:animate-blink">_</span>
+      <span className="text-accent-text motion-safe:animate-blink">_</span>
     </span>
   );
 }

@@ -1,5 +1,5 @@
 export * from "./AvatarUpload";
-export * from "./ColorPicker";
+export * from "./ColorField";
 export * from "./ConfirmDialog";
 export * from "./CropButton";
 export * from "./Dialog";
@@ -16,6 +16,4 @@ export * from "./NavList";
 export * from "./Pagination";
 export * from "./ProfileCard";
 export * from "./SectionHead";
-export * from "./SegmentedControl";
 export * from "./StatTile";
-export * from "./TagInput";

@@ -135,16 +135,13 @@ describe("language of the interface", () => {
     await closeSettings();
     await click("Novo título");
     expect(
-      screen.getByRole("button", { name: "+ Ficção científica" }),
+      screen.getByRole("button", { name: "Adicionar Ficção científica" }),
     ).toBeInTheDocument();
 
-    await userEvent.type(
-      screen.getByLabelText("Adicionar a Gêneros"),
-      "sci-fi{Enter}",
-    );
+    await userEvent.type(screen.getByLabelText("Gêneros"), "sci-fi{Enter}");
 
     expect(
-      screen.queryByRole("button", { name: "+ Ficção científica" }),
+      screen.queryByRole("button", { name: "Adicionar Ficção científica" }),
     ).not.toBeInTheDocument();
   });
 

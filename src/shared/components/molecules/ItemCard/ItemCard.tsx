@@ -74,7 +74,7 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
                 style={{ backgroundImage: `url("${model.iconChip.src}")` }}
               />
             ) : (
-              <span className="font-pixel text-[11px] text-accent">
+              <span className="font-pixel text-[11px] text-accent-text">
                 {model.iconChip.initials}
               </span>
             )}

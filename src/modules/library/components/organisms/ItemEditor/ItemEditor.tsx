@@ -4,12 +4,12 @@ import { Alert, Button, Input, Rating, Textarea } from "@niloodev/frog-ui";
 
 import { InstalledButton } from "@/modules/library/components/organisms/InstalledButton";
 import { CoverButton } from "@/modules/library/components/organisms/CoverButton";
+import { GenreInput } from "@/modules/library/components/molecules";
 import { Icon } from "@/shared/components/atoms";
 import {
-  ColorPicker,
+  ColorField,
   ConfirmDialog,
   Dialog,
-  TagInput,
 } from "@/shared/components/molecules";
 import { frogMessages, useText } from "@/shared/i18n";
 import { COVER_LIMITS, ICON_LIMITS, focusFirstInput } from "@/shared/utils";
@@ -140,13 +140,12 @@ export function ItemEditor(props: ItemEditorProps) {
           )}
 
           {draft.domain === "games" && (
-            <ColorPicker
+            <ColorField
               label={t(messages.color)}
               hint={t(messages.colorHint)}
               value={draft.color}
               presets={GAME_COLORS}
-              onPick={(color) => change({ color })}
-              onReset={() => change({ color: "" })}
+              onValueChange={(color) => change({ color })}
             />
           )}
 
@@ -195,10 +194,10 @@ export function ItemEditor(props: ItemEditorProps) {
             </div>
           </div>
 
-          <TagInput
+          <GenreInput
             label={t(messages.genres)}
-            tags={draft.genres}
-            onChange={(genres) => change({ genres })}
+            value={draft.genres}
+            onValueChange={(genres) => change({ genres })}
             placeholder={t(messages.genresHint)}
             suggestions={suggestions.map(t)}
           />

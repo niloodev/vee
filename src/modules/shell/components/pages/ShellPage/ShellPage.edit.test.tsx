@@ -153,7 +153,7 @@ describe("opening a title", () => {
   });
 
   it("does not leave the page with Esc while a genre is being typed", async () => {
-    await userEvent.type(field("Add to Genres"), "Cri{Escape}");
+    await userEvent.type(field("Genres"), "Cri{Escape}");
 
     expect(button("Edit")).toBeInTheDocument();
   });
@@ -271,14 +271,15 @@ describe("opening a title", () => {
 
 describe("color of a game", () => {
   it("is saved, shows on the card and can be removed", async () => {
-    await click("Games");
+    await userEvent.click(screen.getByRole("radio", { name: "Games" }));
     await click(/^Archived/);
     const card = () => button("Open Delta").closest("article");
     expect(card()?.style.getPropertyValue("--item-color")).toBe("");
 
     await click("Open Delta");
     await click("Edit");
-    await click("Game color: Purple");
+    await click("Choose Game color");
+    await click("#a06bff");
     await click("Save");
     expect(controllers.updateItem).toHaveBeenLastCalledWith(
       expect.objectContaining({ id: 2, color: "#a06bff" }),
@@ -309,7 +310,7 @@ describe("icon of a game", () => {
   it("can be picked by hand and removed in the form", async () => {
     const icon = "data:image/png;base64,AAAA";
     library.set(2, { ...game, icon });
-    await userEvent.click(screen.getByRole("button", { name: "Games" }));
+    await userEvent.click(screen.getByRole("radio", { name: "Games" }));
     await click(/^Archived/);
     await click("Open Delta");
     await userEvent.type(field("Notes"), "!");

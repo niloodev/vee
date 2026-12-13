@@ -15,11 +15,11 @@ export function BootLog({ lines, complete }: BootLogProps) {
           <div
             key={index}
             className={`flex items-baseline motion-safe:animate-boot-line ${
-              highlight ? "text-accent" : "text-text-dim"
+              highlight ? "text-accent-text" : "text-text-dim"
             }`}
           >
             <span
-              className={`mr-2 ${highlight ? "text-accent" : "text-text-dim"}`}
+              className={`mr-2 ${highlight ? "text-accent-text" : "text-text-dim"}`}
             >
               {">"}
             </span>
@@ -28,10 +28,10 @@ export function BootLog({ lines, complete }: BootLogProps) {
               {line.dots}
             </span>
             {line.ok && (
-              <span className="ml-auto font-bold text-accent">ok</span>
+              <span className="ml-auto font-bold text-accent-text">ok</span>
             )}
             {isLast && (complete || line.ready) && (
-              <span className="ml-1 text-accent motion-safe:animate-blink">
+              <span className="ml-1 text-accent-text motion-safe:animate-blink">
                 _
               </span>
             )}

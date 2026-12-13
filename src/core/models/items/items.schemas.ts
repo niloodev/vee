@@ -18,6 +18,8 @@ export const GAME_TYPES = ["Native", "Emulated"] as const;
 export const MEDIA_UNITS = ["eps", "videos", "min"] as const;
 
 export const MAX_IMAGE_LENGTH = 3_000_000;
+export const MAX_GENRES = 30;
+export const MAX_GENRE_LENGTH = 60;
 
 const count = z.number().int().min(0).max(1_000_000).default(0);
 const label = z.string().trim().max(300).default("");
@@ -40,7 +42,10 @@ const baseFields = {
   title: z.string().trim().min(1).max(300),
   rating: z.number().int().min(0).max(5).default(0),
   year: z.number().int().min(0).max(9999).optional(),
-  genres: z.array(z.string().trim().min(1).max(60)).max(30).default([]),
+  genres: z
+    .array(z.string().trim().min(1).max(MAX_GENRE_LENGTH))
+    .max(MAX_GENRES)
+    .default([]),
   notes: longText,
   cover: imageSchema,
   createdAt: z.string().optional(),

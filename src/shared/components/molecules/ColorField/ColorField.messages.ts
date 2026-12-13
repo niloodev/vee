@@ -1,0 +1,25 @@
+import { message } from "@/shared/i18n";
+
+export const messages = {
+  default: message("Default", "Padrão"),
+  clear: message("Clear", "Limpar"),
+  defaultLabel: (label: string) =>
+    message(`Default for ${label}`, `Padrão de ${label}`),
+  clearLabel: (label: string) => message(`Clear ${label}`, `Limpar ${label}`),
+  tooDark: message(
+    "This color is too dark for text in this color to be easy to read",
+    "Cor escura demais: o texto fica difícil de ler",
+  ),
+  open: (label: string) => message(`Choose ${label}`, `Escolher ${label}`),
+  colors: message("Colors", "Cores"),
+  invalid: message("Use a code such as #4ee98a", "Use um código como #4ee98a"),
+  shade: message("Shade", "Tom"),
+  shadeValue: (saturation: number, brightness: number) =>
+    message(
+      `Saturation ${saturation}%, brightness ${brightness}%`,
+      `Saturação ${saturation}%, brilho ${brightness}%`,
+    ),
+  hue: message("Hue", "Matiz"),
+  swatches: message("Ready colors", "Cores prontas"),
+  eyeDropper: message("Pick from the screen", "Pegar da tela"),
+};

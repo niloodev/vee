@@ -16,7 +16,7 @@ export function Logo({ size = 40, animated = false }: LogoProps) {
         className="font-pixel leading-none tracking-[0.14em] text-text-strong"
         style={{ fontSize: size }}
       >
-        VEE<span className="text-accent">_</span>
+        VEE<span className="text-accent-text">_</span>
       </span>
     </div>
   );

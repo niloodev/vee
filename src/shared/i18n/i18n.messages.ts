@@ -8,4 +8,10 @@ export const frogMessages = {
   decrease: message("Decrease", "Diminuir"),
   score: (score: number, max: number) =>
     message(`${score} of ${max}`, `${score} de ${max}`),
+  removeTag: (tag: string) => message(`Remove ${tag}`, `Remover ${tag}`),
+  repeatedTag: (tag: string) =>
+    message(`${tag} is already there`, `${tag} já está na lista`),
+  addedTags: (tags: string[]) =>
+    message(`Added ${tags.join(", ")}`, `Adicionado: ${tags.join(", ")}`),
+  removedTag: (tag: string) => message(`Removed ${tag}`, `Removido: ${tag}`),
 };

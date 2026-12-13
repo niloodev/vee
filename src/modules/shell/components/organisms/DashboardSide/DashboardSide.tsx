@@ -1,17 +1,15 @@
 "use client";
 
-import {
-  Logo,
-  NavList,
-  ProfileCard,
-  SegmentedControl,
-} from "@/shared/components/molecules";
+import { SegmentedControl } from "@niloodev/frog-ui";
+
+import { Logo, NavList, ProfileCard } from "@/shared/components/molecules";
 
 import { useDashboardSide } from "./DashboardSide.hook";
 
 export function DashboardSide() {
   const {
     moduleItems,
+    domainsLabel,
     nav,
     activeModuleId,
     activeTabId,
@@ -30,9 +28,12 @@ export function DashboardSide() {
       </div>
       <div className="px-3 pt-3">
         <SegmentedControl
+          label={domainsLabel}
+          fill="solid"
+          block
           items={moduleItems}
-          activeId={activeModuleId}
-          onSelect={selectModule}
+          value={activeModuleId}
+          onValueChange={selectModule}
         />
       </div>
       <NavList sections={nav} activeId={activeTabId} onSelect={selectTab} />

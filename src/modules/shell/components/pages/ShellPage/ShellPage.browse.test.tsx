@@ -108,7 +108,7 @@ describe("browsing the library", () => {
   it("drops the search when the domain changes", async () => {
     await userEvent.type(screen.getByRole("searchbox"), "crime");
 
-    await click("Games");
+    await userEvent.click(screen.getByRole("radio", { name: "Games" }));
 
     expect(screen.getByRole("searchbox")).toHaveValue("");
     expect(screen.getAllByText("Delta").length).toBeGreaterThan(0);

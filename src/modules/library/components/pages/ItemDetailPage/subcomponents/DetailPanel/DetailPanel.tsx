@@ -3,7 +3,7 @@ import { Button, Rating, Select } from "@niloodev/frog-ui";
 import { GAME_STATUSES, MEDIA_STATUSES } from "@/core/models/items";
 import { toOptions } from "@/modules/library/library.utils";
 import { Icon, STATUS_LABELS } from "@/shared/components/atoms";
-import { TagInput } from "@/shared/components/molecules";
+import { GenreInput } from "@/modules/library/components/molecules";
 import { frogMessages, useText } from "@/shared/i18n";
 import { focusFirstInput } from "@/shared/utils";
 
@@ -58,10 +58,10 @@ export function DetailPanel({ item, onPatch, onStatus }: DetailPanelProps) {
         </div>
       </div>
 
-      <TagInput
+      <GenreInput
         label={t(messages.genres)}
-        tags={item.genres}
-        onChange={(genres) => onPatch({ genres })}
+        value={item.genres}
+        onValueChange={(genres) => onPatch({ genres })}
         placeholder={t(messages.genresHint)}
       />
     </section>

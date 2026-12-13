@@ -1,9 +1,9 @@
-import { useMemo } from "react";
+import { createElement, useMemo } from "react";
 
 import { useActiveModule } from "@/modules/shell/hooks/useActiveModule";
 import { shellModules } from "@/modules/shell/shell.config";
 import { useApp } from "@/modules/shell/store/appSlice";
-import type { SegmentedItem } from "@/shared/components/molecules";
+import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./DashboardSide.messages";
@@ -22,11 +22,10 @@ export function useDashboardSide() {
   } = useApp();
   const { activeModule, activeTabId } = useActiveModule();
 
-  const moduleItems: SegmentedItem[] = shellModules.map((module) => ({
-    id: module.id,
+  const moduleItems = shellModules.map((module) => ({
+    value: module.id,
     label: t(module.label),
-    icon: module.icon,
-    accentColor: `var(--vee-${module.domain})`,
+    icon: createElement(Icon, { name: module.icon, size: 14 }),
   }));
 
   const selectModule = (moduleId: string) => {
@@ -57,6 +56,7 @@ export function useDashboardSide() {
 
   return {
     moduleItems,
+    domainsLabel: t(messages.domains),
     nav,
     activeModuleId: activeModule.id,
     activeTabId,

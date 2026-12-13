@@ -4,6 +4,8 @@ O que a migração do Vee achou que falta ou não serve no design system. O repo
 
 | # | Peça | O que falta | Como o Vee contorna hoje | Onde no Vee |
 |---|---|---|---|---|
+| 5 | `ColorPicker` | Nome para cada amostra (`swatches` com `{ value, label }`): hoje o leitor de tela lê o código, como "#a06bff", e não "Roxo" | Nada; o Vee tinha os nomes e os perdeu | `ColorField` (Tema, cor do jogo) |
+| 4 | `TagInput` | Sugestões para adicionar com um toque (prop `suggestions`), como os gêneros sugeridos | `GenreInput` (`library/molecules`): o `TagInput` do pacote com botões de sugestão | `ItemEditor` |
 | 3 | `Rating` | Voltar a "sem nota" (zero) escolhendo a nota atual de novo, como uma prop `clearable` | Botão "Limpar nota" ao lado das estrelas, só com nota | `ItemEditor`, `DetailPanel`, `FilterPanel` ("Qualquer nota") |
 | 2 | `Switch` | Com `description`, o nome acessível vira título e descrição colados ("Add sample titlesAdd the..."), porque a descrição fica dentro do `<label>`. O nome devia ser só o título (`aria-labelledby` num `span` do título), e a descrição continuar no `aria-describedby` | Usa `description` normalmente; os testes aceitam o nome com ou sem a descrição | `McpTab`, `WelcomeProfile` |
 | 1 | `data-accent="custom"` | O `--frog-accent-on` troca de claro para escuro em Y = 0.18; cores com Y entre 0.18 e 0.193 ficam entre 4.26 e 4.5:1. Limiar perto de 0.19, ou preto em 0 | Nada; aparece só com cor própria nessa faixa | Botões primários, seletor de domínio, realce da lateral |

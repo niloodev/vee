@@ -20,7 +20,7 @@ export function McpTab({ draft, onToggle, onRegen, onCopy }: McpTabProps) {
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-3 rounded-md border border-border-default bg-surface-raised p-4">
         <span
-          className={`flex ${draft.mcpEnabled ? "text-accent" : "text-text-dim"}`}
+          className={`flex ${draft.mcpEnabled ? "text-accent-text" : "text-text-dim"}`}
         >
           <Icon name="terminal" size={21} />
         </span>
