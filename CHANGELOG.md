@@ -14,7 +14,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Genre suggestions add with one press, and genres longer than the library keeps are refused with a message.
 - Color fields take a typed code and, where Windows allows, a color picked from the screen.
 - API keys in Settings, Covers can be shown to check what was pasted.
-- The progress of a series with no total yet shows as unknown, instead of 0%.
+- The progress of a series with no total yet shows as ongoing, instead of 0%.
 - Type tabs (Series, Film, Native...) no longer show or count archived titles, so their numbers add up to the Library. Archived titles stay in Archived, where the type filter still works.
 - Add and Save in the title editor are always on: without a title, the field says what is missing.
 - While searching or filtering, the library counts results.

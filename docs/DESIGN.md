@@ -52,12 +52,11 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | Vee | frog-ui | Etapa | Estado |
 |---|---|---|---|
 | Tokens, fontes, troca por domínio | `styles.css`, `tailwind.css`, `fonts.css`, `data-accent` | 0 | feito |
-| atoms `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `NumberInput`, `Switch`, `Alert`, `ProgressBar`, `Rating`; buscas | os de mesmo nome; `SearchField` | 1 | feito |
+| atoms `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `NumberInput`, `Switch`, `Alert`, `ProgressBar`, `Rating`; buscas; `account` `LanguageSelect`, `CopyField` e chaves de API | os de mesmo nome; `SearchField`; `Select`, `CopyField`, `CodeBlock`, `PasswordInput` | 1 | feito |
 | atoms `Badge`, `Icon` | `StatusBadge` sobre o `Badge`; registro de ícones com glifos do pacote (decisões #65 e #71) | 1 | feito |
-| atom `Chip` | chips do `FilterPanel` (decisão #70) | 4 | |
+| atom `Chip` | `Tag` ou `SegmentedControl` (pendência #6 de `docs/FROG-UI.md`; decisão #70) | 4 | |
 | molecules `SegmentedControl`, `TagInput`, `ColorPicker`; notas | `SegmentedControl`; `GenreInput`, `ColorField` e `RatingField` sobre `TagInput`, `ColorPicker` e `Rating` (decisão #71) | 1 | feito |
 | molecules `ImageCropper`, `AvatarUpload`, `ImageUpload`, `CropButton` | `ImageCropper`, `AvatarUpload`, `FileUpload` (decisão #70) | 2 | |
-| `account` `LanguageSelect`, `CopyField` | `Select`, `CopyField` | 2 | |
 | molecules `Dialog`, `ConfirmDialog`; avisos soltos | `Dialog`, `AlertDialog`, `Toaster` | 2 | |
 | `AccountModal`, `WelcomeModal` (com o `Stepper` do `account`), `ItemEditor`, `ImportDialog`, `LaunchDialog`, `CoverSearch`, `InstalledGames` | `Dialog` com `Tabs`, `Stepper`, `Field` | 2 | |
 | `shell/DashboardSide`, `ProfileCard`, `NavList`, `Logo` | `Sidebar`, `UserMenu`, `NavList`, `Logo` | 3 | |

@@ -7,7 +7,7 @@ O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #6
 Crítico na janela: 6,8 de média, todos os achados corrigidos ou levados para `docs/FROG-UI.md`.
 
 - [ ] Editor de item: rótulos com cara de uma família só, nota com "Limpar nota" (desativado sem nota), Ano com setas, gêneros com até 4 sugestões, cor do jogo vazia mostrando "Sem cor"
-- [ ] Detalhe de um item: nota, estado e gêneros; barra de progresso (série sem total mostra "em andamento", sem 0%)
+- [ ] Detalhe de um item: nota, estado e gêneros
 - [ ] Barra da biblioteca: busca com botão de limpar, botões da mesma altura; filtros com "Qualquer nota"
 - [ ] Configurações > Tema: escolher uma cor escura mostra o aviso e "Padrão" volta à cor original sem o campo pular
 - [ ] Configurações > MCP: copiar o endereço, a chave e a configuração (o aviso "Copiado" aparece)

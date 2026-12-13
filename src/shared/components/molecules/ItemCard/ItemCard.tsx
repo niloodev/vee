@@ -83,12 +83,11 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
 
         {model.ready && (
           <span
-            className="absolute bottom-2.5 right-2.5 z-[2] inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[9px] uppercase tracking-[0.14em] backdrop-blur"
+            className="absolute bottom-2.5 right-2.5 z-[2] inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[9px] uppercase tracking-[0.14em] text-accent-text backdrop-blur"
             style={{
               background:
                 "color-mix(in srgb, var(--vee-black) 72%, transparent)",
               borderColor: "var(--vee-accent-dim)",
-              color: "var(--vee-accent)",
             }}
           >
             <span
