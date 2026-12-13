@@ -85,7 +85,7 @@ node scripts/critic/capture.mjs --help   # fotos, cliques (--eval) e upload (--u
 - Tudo funciona por teclado, com foco visível. Botão só com ícone tem nome acessível.
 - Estado nunca só por cor: vem com texto ou ícone.
 - Movimento reduzido vem do pacote e de `base.css`; `motion-safe:` só se o estado final precisar ser outro.
-- Diálogo fecha com Esc, prende o foco e o devolve; para começar num campo, use `data-autofocus`.
+- Diálogo fecha com Esc, prende o foco e o devolve; para começar num campo, use `data-autofocus`. Diálogo montado por condição chama `useReturnFocus` no hook (`docs/FROG-UI.md`, #11).
 - Texto fixo dos componentes do pacote é traduzido pelos `*Label`/`labels`, com `Message` (`docs/ARCH.md`, Idiomas).
 - Janela mínima de 1280 x 720; o texto precisa aguentar títulos longos.
 
