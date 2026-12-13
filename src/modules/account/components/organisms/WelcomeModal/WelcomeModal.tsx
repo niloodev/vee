@@ -1,14 +1,13 @@
 "use client";
 
-import { Alert, Button } from "@niloodev/frog-ui";
+import { Alert, Button, Stepper } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
 import { GridBackground } from "@/shared/components/molecules";
 
-import { Stepper } from "@/modules/account/components/molecules";
-import { useText } from "@/shared/i18n";
+import { frogMessages, useText } from "@/shared/i18n";
 
-import { STEP_COUNT } from "./WelcomeModal.constants";
+import { STEPS } from "./WelcomeModal.constants";
 import { useWelcomeModal } from "./WelcomeModal.hook";
 import { messages } from "./WelcomeModal.messages";
 import type { WelcomeModalProps } from "./WelcomeModal.types";
@@ -69,7 +68,12 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
         {error && <Alert tone="danger">{t(error)}</Alert>}
 
         <div className="flex items-center gap-3">
-          <Stepper steps={STEP_COUNT} current={step} />
+          <Stepper
+            steps={STEPS.map((label) => ({ label: t(label) }))}
+            current={step}
+            doneLabel={t(frogMessages.stepDone)}
+            invalidLabel={t(frogMessages.stepInvalid)}
+          />
 
           <div className="ml-auto flex gap-2">
             {canCancel && (

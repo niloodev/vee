@@ -3,7 +3,8 @@ import type { FeatureItem } from "@/modules/account/components/molecules";
 
 import { messages } from "./WelcomeModal.messages";
 
-export const STEP_COUNT = 2;
+export const STEPS = [messages.stepLanguage, messages.stepProfile];
+export const STEP_COUNT = STEPS.length;
 
 export const DEFAULT_DRAFT: AccountDraft = {
   username: "",

@@ -1,4 +1,4 @@
-import { IconButton } from "@niloodev/frog-ui";
+import { IconButton, Tooltip } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
@@ -61,24 +61,28 @@ export function Pagination({
         </div>
 
         <div className="flex items-center gap-2.5">
-          <IconButton
-            variant="outline"
-            icon={<Icon name="chevronLeft" size={15} />}
-            label={t(messages.previous)}
-            disabled={page <= 1}
-            onClick={() => onPage(page - 1)}
-          />
+          <Tooltip content={t(messages.previous)}>
+            <IconButton
+              variant="outline"
+              icon={<Icon name="chevronLeft" size={15} />}
+              label={t(messages.previous)}
+              disabled={page <= 1}
+              onClick={() => onPage(page - 1)}
+            />
+          </Tooltip>
           <span className="whitespace-nowrap text-[12px] text-text-body">
             {t(messages.page)} <span className="text-text-strong">{page}</span>{" "}
             / {pageCount}
           </span>
-          <IconButton
-            variant="outline"
-            icon={<Icon name="chevronRight" size={15} />}
-            label={t(messages.next)}
-            disabled={page >= pageCount}
-            onClick={() => onPage(page + 1)}
-          />
+          <Tooltip content={t(messages.next)}>
+            <IconButton
+              variant="outline"
+              icon={<Icon name="chevronRight" size={15} />}
+              label={t(messages.next)}
+              disabled={page >= pageCount}
+              onClick={() => onPage(page + 1)}
+            />
+          </Tooltip>
         </div>
       </div>
     </nav>

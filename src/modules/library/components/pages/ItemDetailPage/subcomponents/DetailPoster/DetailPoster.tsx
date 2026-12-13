@@ -1,4 +1,4 @@
-import { Button, Dialog, IconButton } from "@niloodev/frog-ui";
+import { Button, Dialog, IconButton, Tooltip } from "@niloodev/frog-ui";
 
 import { initialsOf } from "@/modules/library/library.utils";
 import { CoverButton } from "@/modules/library/components/organisms";
@@ -59,16 +59,18 @@ export function DetailPoster({ item, color, onPatch }: DetailPosterProps) {
         </Button>
         <CoverButton item={item} onPick={(cover) => onPatch({ cover })} />
         {item.cover && (
-          <IconButton
-            variant="outline"
-            size="sm"
-            icon={<Icon name="x" size={15} />}
-            label={t(messages.remove)}
-            onClick={(event) => {
-              focusSibling(event);
-              onPatch({ cover: "" });
-            }}
-          />
+          <Tooltip content={t(messages.remove)}>
+            <IconButton
+              variant="outline"
+              size="sm"
+              icon={<Icon name="x" size={15} />}
+              label={t(messages.remove)}
+              onClick={(event) => {
+                focusSibling(event);
+                onPatch({ cover: "" });
+              }}
+            />
+          </Tooltip>
         )}
       </div>
       <Dialog
