@@ -2,6 +2,14 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-13 · F3, moldura e navegação
+
+- [ ] Lateral: logo do Vee, Mídia e Jogos, lugares com contagem e ícones de tipo coloridos; teclado (setas ou Tab) e o lugar ativo marcado
+- [ ] Perfil no pé da lateral abre um menu com Configurações; Esc fecha o menu
+- [ ] Fundo de grade com brilho que segue o ponteiro e scanlines nas boas-vindas e na abertura
+- [ ] Lista vazia, busca sem resultado e as listas vazias da busca de capa e dos jogos instalados
+- [ ] Erro de carga da conta e da biblioteca (difícil de provocar: confira se der)
+
 ## 2026-12-13 · F2, camadas e retorno
 
 - [ ] Diálogos (editor, busca de capa, jogos instalados, importar, abrir jogo, Configurações): título traduzido, Esc fecha, o foco volta para quem abriu, "Fechar diálogo" no X

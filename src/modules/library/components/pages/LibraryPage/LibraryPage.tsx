@@ -1,15 +1,10 @@
 "use client";
 
-import { Button } from "@niloodev/frog-ui";
+import { Button, EmptyState, GridBackground } from "@niloodev/frog-ui";
 
 import { LibraryToolbar } from "@/modules/library/components/organisms";
 import { Icon } from "@/shared/components/atoms";
-import {
-  EmptyState,
-  GridBackground,
-  Pagination,
-  SectionHead,
-} from "@/shared/components/molecules";
+import { Pagination, SectionHead } from "@/shared/components/molecules";
 import {
   DashboardView,
   ItemGrid,
@@ -47,7 +42,7 @@ export function LibraryPage(props: LibraryPageProps) {
 
   return (
     <div className="relative flex flex-1 flex-col overflow-hidden">
-      <GridBackground />
+      <GridBackground interactive fade />
       <DashboardView
         toolbar={<LibraryToolbar config={config} genres={genres} onAdd={add} />}
         eyebrow={eyebrow}
@@ -65,25 +60,34 @@ export function LibraryPage(props: LibraryPageProps) {
 
         {total === 0 && searching && (
           <EmptyState
-            label={t(messages.noMatches)}
-            hint={t(messages.noMatchesHint)}
+            title={t(messages.noMatches)}
+            outlined
+            action={
+              <Button variant="secondary" size="sm" onClick={clearSearch}>
+                {t(messages.clearSearch)}
+              </Button>
+            }
           >
-            <Button variant="secondary" size="sm" onClick={clearSearch}>
-              {t(messages.clearSearch)}
-            </Button>
+            {t(messages.noMatchesHint)}
           </EmptyState>
         )}
         {total === 0 && !searching && (
-          <EmptyState label={t(config.emptyLabel)} hint={t(config.emptyHint)}>
-            {isEmpty && (
-              <Button
-                variant="primary"
-                icon={<Icon name="plus" size={15} />}
-                onClick={add}
-              >
-                {t(config.addLabel)}
-              </Button>
-            )}
+          <EmptyState
+            title={t(config.emptyLabel)}
+            outlined
+            action={
+              isEmpty && (
+                <Button
+                  variant="primary"
+                  icon={<Icon name="plus" size={15} />}
+                  onClick={add}
+                >
+                  {t(config.addLabel)}
+                </Button>
+              )
+            }
+          >
+            {t(config.emptyHint)}
           </EmptyState>
         )}
         {total > 0 && view === "grid" && (

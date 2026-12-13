@@ -1,9 +1,8 @@
 "use client";
 
-import { Logo } from "@niloodev/frog-ui";
+import { GridBackground, Logo, Scanlines } from "@niloodev/frog-ui";
 
 import { PlayMark } from "@/shared/components/atoms";
-import { GridBackground } from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
 
 import { useBootScreen } from "./BootScreen.hook";
@@ -23,13 +22,14 @@ export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
     <div
       data-domain={phase}
       data-accent="custom"
-      className={`vee-scanlines fixed inset-0 z-[200] grid place-items-center overflow-hidden bg-background font-mono transition-opacity duration-300 ease-in-out ${
+      className={`fixed inset-0 z-[200] grid place-items-center overflow-hidden bg-background font-mono transition-opacity duration-300 ease-in-out ${
         exiting
           ? "motion-safe:animate-boot-exit motion-reduce:opacity-0"
           : "motion-safe:animate-boot-power"
       }`}
     >
-      <GridBackground />
+      <GridBackground interactive fade />
+      <Scanlines />
 
       <div
         data-tauri-drag-region

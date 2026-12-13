@@ -43,7 +43,7 @@ Achados do crítico da F0 que moram em componentes que serão trocados. Cada um 
 
 | Etapa | Achado |
 |---|---|
-| F3 e F4 | Rótulos de 10px em VT323 ou maiúsculas espaçadas (`NavList`, `Pagination`, `StatTile`...): somem com as peças do pacote em cada etapa |
+| F4 | Rótulos de 10px em VT323 ou maiúsculas espaçadas (`Pagination`, `StatTile`...): somem com as peças do pacote |
 | F6 | Decoração lida pelo leitor de tela ("vee · library.sh _" na barra de título); sem atalho para pular a barra de título; abertura sem os botões da janela (suspeita) |
 | F4 | "Filtros" ativo parece um segundo botão primário; busca desalinhada do conteúdo a 1600px e anda 15px quando a barra de rolagem some (`Container`, `scrollbar-gutter`) |
 | F4 | Capa passa por baixo do texto no card em destaque; dois "Abrir X" por card em destaque; card colado à borda do carrossel; linhas da lista com 49 ou 57px |

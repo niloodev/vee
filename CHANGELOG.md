@@ -6,6 +6,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ### Changed
 
+- The side panel, the profile menu, the logo, the grid background, the scanlines, empty lists and loading errors come from frog-ui; Settings open from the profile menu.
 - Dialogs and confirmations come from frog-ui: native dialogs named by what they do, the focus goes back where it was, and the close button reads "Close dialog".
 - Settings switch sections with tabs, and saved or failed changes show as notices at the top.
 - Pick, paste, crop, change and remove images in one field, in the editor and in your profile. On a title page, Change cover opens the same field in a dialog.

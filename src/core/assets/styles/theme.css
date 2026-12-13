@@ -1,6 +1,4 @@
 @theme inline {
-  --animate-grid-glow-pulse: vee-glow-pulse 2.4s var(--frog-ease-in-out)
-    infinite;
   --animate-boot-power: vee-boot-power 1s var(--frog-ease-out) both;
   --animate-boot-exit: vee-boot-exit 0.65s var(--frog-ease-in-out) forwards;
   --animate-boot-orb: vee-boot-orb 8s var(--frog-ease-in-out) infinite;
