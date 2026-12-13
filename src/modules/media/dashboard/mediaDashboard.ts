@@ -22,10 +22,10 @@ import type {
 } from "@/shared/types";
 
 const chipOf = (item: IMediaItem, t: Translate): TypeChip => {
-  const { label, icon, color, tone } =
+  const { label, icon, tone } =
     MEDIA_TYPE_OPTIONS.find((option) => option.value === item.type) ??
     MEDIA_TYPE_OPTIONS[0];
-  return { label: t(label), icon, color, tone };
+  return { label: t(label), icon, tone };
 };
 
 const progressOf = (

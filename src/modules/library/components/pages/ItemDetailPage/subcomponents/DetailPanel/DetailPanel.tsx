@@ -1,4 +1,4 @@
-import { Select } from "@niloodev/frog-ui";
+import { Card, Select } from "@niloodev/frog-ui";
 
 import { GAME_STATUSES, MEDIA_STATUSES } from "@/core/models/items";
 import { toOptions } from "@/modules/library/library.utils";
@@ -18,34 +18,33 @@ export function DetailPanel({ item, onPatch, onStatus }: DetailPanelProps) {
   const statuses = item.domain === "media" ? MEDIA_STATUSES : GAME_STATUSES;
 
   return (
-    <section
-      aria-label={t(messages.details)}
-      className="flex flex-col gap-5 rounded-md border border-border-default bg-surface-card p-[22px]"
-    >
-      {item.domain === "games" && <DetailFacts game={item} />}
+    <Card role="region" aria-label={t(messages.details)}>
+      <div className="flex flex-col gap-5">
+        {item.domain === "games" && <DetailFacts game={item} />}
 
-      <div className="grid grid-cols-2 items-start gap-5">
-        <Select
-          label={t(messages.status)}
-          options={toOptions(statuses, STATUS_LABELS, t)}
-          value={item.status}
-          onChange={(event) => onStatus(event.target.value)}
-        />
-        <RatingField
-          showLabel
-          label={t(messages.rating)}
-          value={item.rating}
-          onValueChange={(rating) => onPatch({ rating })}
-          clearLabel={t(messages.clearRating)}
+        <div className="grid grid-cols-2 items-start gap-5">
+          <Select
+            label={t(messages.status)}
+            options={toOptions(statuses, STATUS_LABELS, t)}
+            value={item.status}
+            onChange={(event) => onStatus(event.target.value)}
+          />
+          <RatingField
+            showLabel
+            label={t(messages.rating)}
+            value={item.rating}
+            onValueChange={(rating) => onPatch({ rating })}
+            clearLabel={t(messages.clearRating)}
+          />
+        </div>
+
+        <GenreInput
+          label={t(messages.genres)}
+          value={item.genres}
+          onValueChange={(genres) => onPatch({ genres })}
+          placeholder={t(messages.genresHint)}
         />
       </div>
-
-      <GenreInput
-        label={t(messages.genres)}
-        value={item.genres}
-        onValueChange={(genres) => onPatch({ genres })}
-        placeholder={t(messages.genresHint)}
-      />
-    </section>
+    </Card>
   );
 }

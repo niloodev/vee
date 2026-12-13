@@ -25,7 +25,6 @@ export interface LibraryTypeOption {
   value: string;
   label: Message;
   icon: IconName;
-  color: string;
   tone: Tone;
 }
 

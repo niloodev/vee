@@ -9,14 +9,12 @@ export const GAME_TYPE_OPTIONS: LibraryTypeOption[] = [
     value: "Native",
     label: TYPE_LABELS.Native,
     icon: "monitor",
-    color: "var(--vee-games)",
     tone: "accent",
   },
   {
     value: "Emulated",
     label: TYPE_LABELS.Emulated,
     icon: "cpu",
-    color: "var(--vee-amber)",
     tone: "warning",
   },
 ];

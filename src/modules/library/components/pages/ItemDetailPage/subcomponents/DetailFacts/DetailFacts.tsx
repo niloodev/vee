@@ -1,3 +1,5 @@
+import { DescriptionList } from "@niloodev/frog-ui";
+
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./DetailFacts.messages";
@@ -12,17 +14,12 @@ export function DetailFacts({ game }: DetailFactsProps) {
   ];
 
   return (
-    <dl className="grid grid-cols-3 gap-4">
-      {facts.map(({ label, value }) => (
-        <div key={label} className="min-w-0">
-          <dt className="mb-1.5 text-[10px] uppercase tracking-[0.14em] text-text-dim">
-            {label}
-          </dt>
-          <dd className="truncate text-[13px] text-text-strong" title={value}>
-            {value || t(messages.notSet)}
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <DescriptionList
+      columns={3}
+      items={facts.map(({ label, value }) => ({
+        label,
+        value: value || t(messages.notSet),
+      }))}
+    />
   );
 }
