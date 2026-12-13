@@ -4,12 +4,12 @@ import { ImageCropper } from "@niloodev/frog-ui";
 
 import { frogMessages, useText } from "@/shared/i18n";
 import {
+  IMAGE_TYPES,
   imageMessages,
   MAX_IMAGE_BYTES,
   MAX_IMAGE_SIZE_LABEL,
 } from "@/shared/utils";
 
-import { IMAGE_TYPES } from "./ImagePicker.constants";
 import { useImagePicker } from "./ImagePicker.hook";
 import { messages } from "./ImagePicker.messages";
 import type { ImagePickerProps } from "./ImagePicker.types";
@@ -48,7 +48,7 @@ export function ImagePicker({
         shape={shape}
         outputWidth={limits.maxWidth}
         outputType="image/png"
-        accept={IMAGE_TYPES}
+        accept={IMAGE_TYPES.join(",")}
         maxSize={MAX_IMAGE_BYTES}
         prompt={t(messages.prompt)}
         details={t(messages.details)}

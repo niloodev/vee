@@ -1,5 +1,11 @@
 import { z } from "zod";
 
+import { IMAGE_TYPES } from "@/shared/utils";
+
+const IMAGE_DATA_URL = new RegExp(
+  `^(data:(${IMAGE_TYPES.join("|")});base64,[A-Za-z0-9+/]+={0,2})?$`,
+);
+
 export const MEDIA_STATUSES = [
   "watching",
   "backlog",
@@ -30,7 +36,7 @@ const longText = z.string().max(10_000).default("");
 export const imageSchema = z
   .string()
   .max(MAX_IMAGE_LENGTH)
-  .regex(/^(data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+={0,2})?$/)
+  .regex(IMAGE_DATA_URL)
   .default("");
 
 export const colorSchema = z

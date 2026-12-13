@@ -128,4 +128,16 @@ describe("AccountModal changes", () => {
     );
     expect(footerButton()).toHaveTextContent("Close");
   });
+
+  it("switches sections with the tabs", async () => {
+    renderModal();
+
+    await userEvent.click(await screen.findByRole("tab", { name: /Data/ }));
+
+    expect(screen.getByRole("tab", { name: /Data/ })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    expect(screen.getByRole("button", { name: /Clear/ })).toBeInTheDocument();
+  });
 });

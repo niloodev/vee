@@ -1,6 +1,7 @@
 export { readDataUrl, readImage } from "./readImage";
 export {
   AVATAR_LIMITS,
+  IMAGE_TYPES,
   MAX_IMAGE_BYTES,
   MAX_IMAGE_SIZE_LABEL,
   COVER_LIMITS,
