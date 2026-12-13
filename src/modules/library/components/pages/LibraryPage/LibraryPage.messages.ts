@@ -8,7 +8,7 @@ export const messages = {
     "Nothing here matches your search and filters.",
     "Mude a busca ou os filtros.",
   ),
-  clearSearch: message("Clear search", "Limpar busca"),
+  clearSearch: message("Clear search and filters", "Limpar busca e filtros"),
   result: message("result", "resultado"),
   results: message("results", "resultados"),
 };

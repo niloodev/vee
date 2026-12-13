@@ -72,7 +72,7 @@ describe("browsing the library", () => {
     await userEvent.type(search, "zzz");
     expect(screen.getByText("No matches")).toBeInTheDocument();
 
-    await click("Clear search");
+    await click("Clear search and filters");
     expect(search).toHaveValue("");
     expect(search).toHaveFocus();
     expect(screen.getByText("Alpha")).toBeInTheDocument();

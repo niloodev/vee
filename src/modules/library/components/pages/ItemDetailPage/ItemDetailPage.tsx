@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertDialog, Badge, GridBackground } from "@niloodev/frog-ui";
+import { AlertDialog, GridBackground, Tag } from "@niloodev/frog-ui";
 
 import { typeOf } from "@/modules/library/library.utils";
 import { StatusBadge, Icon } from "@/shared/components/atoms";
@@ -65,10 +65,9 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
 
           <div className="min-w-0">
             <div className="mb-3 flex flex-wrap items-center gap-2.5">
-              <Badge tone={type.tone} variant="outline">
-                <Icon name={type.icon} size={13} />
+              <Tag tone={type.tone} icon={<Icon name={type.icon} size={13} />}>
                 {t(type.label)}
-              </Badge>
+              </Tag>
               {item.year !== undefined && (
                 <span className="text-[12px] text-text-dim">· {item.year}</span>
               )}

@@ -16,6 +16,7 @@ export function DetailFacts({ game }: DetailFactsProps) {
   return (
     <DescriptionList
       columns={3}
+      direction="column"
       items={facts.map(({ label, value }) => ({
         label,
         value: value || t(messages.notSet),

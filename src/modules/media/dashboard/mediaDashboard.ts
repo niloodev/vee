@@ -107,6 +107,7 @@ const toFeatured = (item: IMediaItem, t: Translate): FeaturedModel => ({
   progress: progressOf(item, t),
   actionLabel: t(messages.open),
   actionIcon: "chevronRight",
+  isOpenAction: true,
 });
 
 export const buildMediaDashboard = (

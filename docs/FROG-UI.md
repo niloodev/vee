@@ -4,6 +4,10 @@ O que a migração do Vee achou que falta ou não serve no design system. O repo
 
 | # | Peça | O que falta | Como o Vee contorna hoje | Onde no Vee |
 |---|---|---|---|---|
+| 23 | `PosterCard` ou peça de capa | Uma capa com iniciais e brilho fora do cartão, para o pôster da tela do item sem imagem | Fundo liso `bg-surface-well` com as iniciais | `DetailPoster` |
+| 22 | `Rating` | Rótulo de campo do pacote (`Field`) no `Rating` editável | O `RatingField` mostra o rótulo como `Text` | Filtros, tela do item |
+| 21 | `FeaturedCard` | Véu sob o texto quando há imagem: hoje o texto sobre a capa fica entre 2,5:1 e 2,9:1 | Nada além de tirar o botão Abrir quando a ação já abre | Painel |
+| 20 | `DataTable` | Coluna que encolhe ou quebra a linha: hoje as células não passam de `max-content` e um título longo empurra as outras para fora | O título tem largura máxima e `title` com o nome inteiro | `ItemList` |
 | 19 | `DataTable` | Abrir uma linha pelo clique nela (hoje só um botão dentro da célula) e uma marca de cor por linha | O título é um botão na primeira coluna; a cor do jogo é uma faixa desenhada na célula | `ItemList` |
 | 18 | `FeaturedCard` | Abrir pelo cartão inteiro (`onSelect` ou `href`), como o `PosterCard` | Botão "Abrir" visível dentro do cartão | `FeaturedCard` |
 | 17 | `PosterCard`, `FeaturedCard` | Uma cor própria para a borda, além dos tons (a cor do jogo, decisão #52) | `itemBorder` passa a cor por `style` e `className` | Cartões |

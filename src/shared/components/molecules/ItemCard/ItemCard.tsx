@@ -14,7 +14,7 @@ import { itemBorder } from "@/shared/utils";
 import { messages } from "./ItemCard.messages";
 import type { ItemCardProps } from "./ItemCard.types";
 
-export function ItemCard({ model, onOpen }: ItemCardProps) {
+export function ItemCard({ model, onOpen, titleLevel }: ItemCardProps) {
   const t = useText();
   const isGame = model.kind === "games";
   const border = itemBorder(model.color);
@@ -23,6 +23,7 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
     <PosterCard
       data-open-item={model.id}
       title={model.title}
+      titleLevel={titleLevel}
       subtitle={model.subtitle}
       src={model.cover}
       tone={model.typeChip.tone}

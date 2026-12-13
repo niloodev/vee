@@ -86,16 +86,18 @@ export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
           </div>
         )}
 
-        <div>
-          <Button
-            variant="ghost"
-            size="sm"
-            aria-label={t(messages.open(model.title))}
-            onClick={onOpen}
-          >
-            {t(messages.openShort)}
-          </Button>
-        </div>
+        {!model.isOpenAction && (
+          <div>
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label={t(messages.open(model.title))}
+              onClick={onOpen}
+            >
+              {t(messages.openShort)}
+            </Button>
+          </div>
+        )}
       </div>
     </Featured>
   );

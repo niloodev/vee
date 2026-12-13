@@ -111,7 +111,11 @@ export function LibraryPage(props: LibraryPageProps) {
           </EmptyState>
         )}
         {total > 0 && view === "grid" && (
-          <ItemGrid cards={cards} onOpen={openItem} />
+          <ItemGrid
+            cards={cards}
+            onOpen={openItem}
+            titleLevel={isHome ? 3 : 2}
+          />
         )}
         {total > 0 && view === "list" && (
           <ItemList cards={cards} onOpen={openItem} />

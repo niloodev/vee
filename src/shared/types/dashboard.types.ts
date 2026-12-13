@@ -62,6 +62,8 @@ export interface FeaturedModel {
   meta?: { genres?: string; lastPlayed?: string };
   actionLabel: string;
   actionIcon?: IconName;
+  /** The main action already opens the item: no second Open button. */
+  isOpenAction: boolean;
 }
 
 export interface DashboardFeatured {

@@ -8,8 +8,8 @@ O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #6
 - [ ] Lista: tabela com título, estado, progresso e nota, na mesma ordem da barra
 - [ ] Filtros: gêneros num campo de escolha múltipla, tipo numa lista, nota mínima e anos com setas
 - [ ] Paginação: números de página e o tamanho da página
-- [ ] Painel: números com ícone na cor do tipo, destaques com a ação e o botão Abrir
-- [ ] Tela do item: tipo num selo, fatos do jogo, detalhes num cartão
+- [ ] Painel: números com ícone na cor do tipo, destaques com a ação; "Abrir" à parte só quando a ação é jogar
+- [ ] Tela do item: tipo numa etiqueta (diferente do selo de estado), fatos do jogo, detalhes num cartão
 - [ ] 1.000 itens sem travar (critério da etapa)
 
 ## 2026-12-13 · F3, moldura e navegação

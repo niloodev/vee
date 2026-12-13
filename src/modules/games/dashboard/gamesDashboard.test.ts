@@ -29,6 +29,17 @@ describe("buildGamesDashboard", () => {
     },
   );
 
+  it("offers a second Open only when the main action runs the game", () => {
+    const opens = (launcher: string) =>
+      buildGamesDashboard(
+        [game(1, { status: "installed", launcher })],
+        (message) => message.en,
+      ).featured?.items[0].isOpenAction;
+
+    expect(opens("steam://run/1")).toBe(false);
+    expect(opens("")).toBe(true);
+  });
+
   it("ignores the other domain", () => {
     const { stats } = buildGamesDashboard(
       [...media, game(1, { rating: 4 })],

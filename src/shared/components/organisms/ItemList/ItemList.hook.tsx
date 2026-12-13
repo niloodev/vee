@@ -19,20 +19,19 @@ export function useItemList({ onOpen }: Pick<ItemListProps, "onOpen">) {
         label: t(messages.title),
         render: (card) => (
           <div className="flex min-w-0 items-center gap-2.5">
-            {card.color && (
-              <span
-                aria-hidden
-                className="h-5 w-[3px] flex-none rounded-full"
-                style={{ background: card.color }}
-              />
-            )}
+            <span
+              aria-hidden
+              className="h-5 w-[3px] flex-none rounded-full"
+              style={{ background: card.color ?? "transparent" }}
+            />
             <Icon name={card.typeChip.icon} size={16} />
             <VisuallyHidden>{card.typeChip.label}</VisuallyHidden>
             <button
               type="button"
               data-open-item={card.id}
+              title={card.title}
               onClick={() => onOpen(card.id)}
-              className="min-w-0 cursor-pointer truncate text-left text-[14px] text-text-strong hover:underline"
+              className="block max-w-[28rem] cursor-pointer truncate text-left text-[14px] text-text-strong hover:underline"
             >
               {card.title}
             </button>
