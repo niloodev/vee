@@ -70,3 +70,7 @@ $RECYCLE.BIN/
 
 # claude code (per-machine settings)
 .claude/settings.local.json
+
+# frog-ui packed from WSL by npm run sync:frog, until it is on npm
+/vendor/
+/scripts/critic/library.json

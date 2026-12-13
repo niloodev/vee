@@ -37,7 +37,7 @@ export function ItemList({ cards, onOpen }: ItemListProps) {
               {card.title}
             </span>
             {card.year && (
-              <span className="text-[11px] text-text-faint">{card.year}</span>
+              <span className="text-[11px] text-text-dim">{card.year}</span>
             )}
           </div>
           <span>
@@ -57,7 +57,7 @@ export function ItemList({ cards, onOpen }: ItemListProps) {
           {card.rating > 0 ? (
             <Rating value={card.rating} size={13} showValue={false} />
           ) : (
-            <span className="text-[11px] text-text-faint">
+            <span className="text-[11px] text-text-dim">
               {t(messages.unrated)}
             </span>
           )}

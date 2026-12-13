@@ -3,6 +3,11 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
 
+const frogInternals = {
+  group: ["@niloodev/frog-ui/dist/**"],
+  message: "Import frog-ui from the package entries only. See docs/DESIGN.md.",
+};
+
 const forbidLayers = (layers, message) => ({
   "no-restricted-imports": [
     "error",
@@ -17,10 +22,15 @@ const forbidLayers = (layers, message) => ({
           ]),
           message,
         },
+        frogInternals,
       ],
     },
   ],
 });
+
+const frogClassMessage =
+  "frog-* classes are internal to frog-ui: use its components and props. See docs/DESIGN.md.";
+const frogClass = "/(^|\\s)frog-(?!root(\\s|$))/";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -57,6 +67,20 @@ const eslintConfig = defineConfig([
             "vee",
             "VEE",
           ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": ["error", { patterns: [frogInternals] }],
+      "no-restricted-syntax": [
+        "error",
+        { selector: `Literal[value=${frogClass}]`, message: frogClassMessage },
+        {
+          selector: `TemplateElement[value.raw=${frogClass}]`,
+          message: frogClassMessage,
         },
       ],
     },

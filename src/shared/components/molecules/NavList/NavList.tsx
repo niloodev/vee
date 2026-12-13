@@ -11,7 +11,7 @@ export function NavList({ sections, activeId, onSelect }: NavListProps) {
       {sections.map((section, index) => (
         <div key={index} className="flex flex-col gap-0.5">
           {section.label && (
-            <div className="px-3 pb-2 pt-4 text-[10px] uppercase tracking-[0.14em] text-text-faint">
+            <div className="px-3 pb-2 pt-4 text-[10px] uppercase tracking-[0.14em] text-text-dim">
               {t(section.label)}
             </div>
           )}

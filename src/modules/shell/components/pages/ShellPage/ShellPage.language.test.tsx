@@ -52,6 +52,10 @@ function Load() {
 
 const click = (name: string) =>
   userEvent.click(screen.getByRole("button", { name }));
+const closeSettings = () =>
+  userEvent.click(
+    screen.getAllByRole("button", { name: "Fechar" }).at(-1) as HTMLElement,
+  );
 const pick = (label: string, language: string) =>
   userEvent.selectOptions(screen.getByLabelText(label), language);
 const heading = (name: string) =>
@@ -87,7 +91,7 @@ describe("language of the interface", () => {
     expect(saveAccount).toHaveBeenCalledWith(
       expect.objectContaining({ language: "pt-BR" }),
     );
-    await click("Cancelar");
+    await closeSettings();
     expect(heading("A biblioteca")).toBeInTheDocument();
   });
 
@@ -128,7 +132,7 @@ describe("language of the interface", () => {
     await pick("Language", "pt-BR");
     await click("Salvar");
     await screen.findByText("Configurações salvas");
-    await click("Cancelar");
+    await closeSettings();
     await click("Novo título");
     expect(
       screen.getByRole("button", { name: "+ Ficção científica" }),

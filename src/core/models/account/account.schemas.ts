@@ -1,13 +1,14 @@
 import { z } from "zod";
 
+import { colorSchema } from "@/core/models/items";
 import { LOCALES } from "@/shared/i18n";
 
 export const accountSchema = z.object({
   username: z.string().min(1, "Username is required"),
   displayName: z.string().min(1, "Display name is required"),
   avatar: z.string().default(""),
-  mediaColor: z.string().default(""),
-  gamesColor: z.string().default(""),
+  mediaColor: colorSchema,
+  gamesColor: colorSchema,
   mcpEnabled: z.boolean().default(false),
   mcpKey: z.string().default(""),
   emulator: z.string().trim().max(2000).default(""),

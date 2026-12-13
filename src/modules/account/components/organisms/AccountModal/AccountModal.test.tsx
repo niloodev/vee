@@ -84,11 +84,14 @@ describe("AccountModal notices", () => {
 
 describe("AccountModal changes", () => {
   const name = () => screen.getByLabelText("Display name");
+  const footerButton = () =>
+    screen.getAllByRole("button", { name: /^(Cancel|Close)$/ }).at(-1);
 
   it("closes at once when nothing changed", async () => {
     renderModal();
 
-    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(footerButton()).toHaveTextContent("Close");
+    await userEvent.click(footerButton() as HTMLElement);
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
@@ -105,5 +108,22 @@ describe("AccountModal changes", () => {
     await userEvent.click(screen.getByRole("button", { name: "Discard" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(saveAccount).not.toHaveBeenCalled();
+  });
+
+  it("offers Cancel only while there is something to discard", async () => {
+    vi.mocked(saveAccount).mockImplementation(async (data) => ({
+      message: "",
+      payload: data,
+    }));
+    renderModal();
+
+    await userEvent.type(name(), "!");
+    expect(footerButton()).toHaveTextContent("Cancel");
+
+    await save();
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      "Settings saved",
+    );
+    expect(footerButton()).toHaveTextContent("Close");
   });
 });

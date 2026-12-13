@@ -51,5 +51,8 @@ export const messages = {
   today: message("today", "hoje"),
   yesterday: message("yesterday", "ontem"),
   daysAgo: (days: number) => message(`${days} days ago`, `há ${days} dias`),
-  everyStatus: message("Every status included", "Inclui todos os estados"),
+  archivedElsewhere: message(
+    "Archived titles live in Archived",
+    "Os arquivados ficam na aba Arquivados",
+  ),
 };

@@ -34,7 +34,7 @@ export function ImageField({
       className="flex items-start gap-4"
     >
       <span
-        className={`grid flex-none place-items-center overflow-hidden rounded-md border border-border-strong bg-surface-well text-text-faint ${SHAPES[shape]}`}
+        className={`grid flex-none place-items-center overflow-hidden rounded-md border border-border-strong bg-surface-well text-text-dim ${SHAPES[shape]}`}
       >
         {image ? (
           <img src={image} alt="" className="h-full w-full object-cover" />

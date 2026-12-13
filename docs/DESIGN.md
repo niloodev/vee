@@ -1,55 +1,91 @@
 # Design
 
-Fonte: skill `vee-design` (tokens, componentes e protótipo clicável em `ui_kits/vee-app`). Aqui fica o que já está no código. Se divergirem, o código vale e a diferença vira pergunta.
+Fonte: o design system **frog-ui** (`@niloodev/frog-ui`), que nasceu do visual do Vee. O que o pacote oferece está em `node_modules/@niloodev/frog-ui/HANDBOOK.md` e nos `.d.ts` de `dist`; cada peça viva está no showcase e no Storybook dele. A skill `vee-design` é só referência histórica (decisão #62).
 
-## Tokens (`src/core/assets/styles`)
+## Regra de ouro: não brigar com o design system
 
-Camadas: paleta (`--vee-*`) > apelidos semânticos (`--surface-*`, `--text-*`, `--border-*`) > troca por domínio (`[data-domain]`) > utilitários do Tailwind (`theme.css`). Código novo usa só os utilitários. Ainda há `var(--vee-*)` direto em vários componentes e `rgba` em sombras.
+- Se o Vee monta à mão algo que o frog-ui já tem, use a peça do pacote, mesmo que o layout mude. O que precisa continuar é o que a tela faz.
+- Procure de cima para baixo: organismo, molécula, átomo. Só componha com peças menores quando nada servir.
+- Proibido: CSS de remendo, sobrescrever token do pacote, classe interna `.frog-*` (só `frog-root` é pública) e import de dentro de `dist`. O ESLint barra os dois últimos.
+- Peça que quase serve se conserta no frog-ui, depois `npm run sync:frog`. Como o pacote chega ao Vee: `docs/DEPLOY.md`, Design system local. Enquanto isso, vira achado aberto no `docs/ROADMAP.md`.
 
-| Uso | Utilitários |
+## Tokens (`src/core/assets`)
+
+`global.css` importa, nesta ordem: Tailwind, `styles.css` e `tailwind.css` do pacote, e as camadas do Vee. A primeira linha (`@layer theme, base, frog, components, utilities;`) põe o pacote acima do reset do Tailwind e abaixo dos utilitários. As fontes vêm de `fonts.css` do pacote, importado no `layout.tsx`.
+
+| Uso | Utilitários (do `tailwind.css` do frog-ui) |
 |---|---|
-| Superfícies, da base ao poço | `bg-background`, `bg-surface-card`, `bg-surface-raised`, `bg-surface-well` |
-| Texto | `text-text-strong`, `-body`, `-dim`, `-faint` |
+| Superfícies | `bg-background`, `bg-surface-sunken`, `-card`, `-raised`, `-well` |
+| Texto | `text-text-strong`, `-body`, `-dim`. `text-text-faint` **só decora** (separadores): texto legível usa `-dim` ou mais forte |
 | Bordas | `border-border-default`, `border-border-strong` |
-| Destaque do domínio atual | `accent`, `accent-bright`, `-dim`, `-deep`, `-glow`, `-on` (texto sobre o destaque) |
-| Estados | componente `Badge` (a fonte é `Badge.constants.ts`). Não use os utilitários `status-*`: ninguém usa e divergem do `Badge` |
-| Fontes | `font-mono` (Geist Mono: tudo), `font-pixel` (VT323: títulos, números grandes e rótulos) |
-| Raios | `rounded-sm` 3px, `rounded-md` 5px, `rounded-lg` 8px |
-| Movimento | `--vee-dur-fast` 110ms, `-med` 200ms, `-slow` 320ms, `--vee-ease-out`. Sem utilitário próprio: use `duration-(--vee-dur-med)`. O código atual usa `duration-200 ease-out` |
+| Destaque do domínio | `accent`, `accent-text` (texto na cor do destaque), `-bright`, `-dim`, `-deep`, `-glow`, `-on` (texto sobre o destaque) |
+| Fontes | `font-mono` (JetBrains Mono: tudo), `font-pixel` (VT323: títulos e números grandes), `font-label` (Silkscreen: rótulos curtos, nunca frase) |
+| Raios, sombras, curvas | `rounded-sm`/`-md`/`-lg`, `shadow-sm`/`-md`/`-lg`, `ease-out`, `ease-in-out` |
+| Durações | `duration-(--frog-dur-fast)`, `-med`, `-slow` |
+| Significado | prop `tone` dos componentes: `accent`, `neutral`, `success`, `warning`, `danger`, `info`, `highlight` |
 
-- Media é verde `#4ee98a`, Games é azul `#4d8bff`. Use `accent` para a troca por `data-domain` funcionar. `media` e `games` direto, só em cor de tipo e no seletor de domínio.
-- O usuário pode trocar as duas cores: as variações saem de `--vee-media` e `--vee-games` por `color-mix`, e o texto sobre a cor (`-on`) é escolhido por contraste em `applyAccent`.
-- A cor de um jogo entra só como borda, por `itemBorder` (`shared/utils`): 45% em repouso, cheia no hover. Na lista é uma faixa de 3px à esquerda.
+Camadas do Vee, em `styles/`:
+
+| Arquivo | Papel |
+|---|---|
+| `tokens/domains.css` | `--vee-media` (verde) e `--vee-games` (azul) e a troca por domínio |
+| `theme.css` | As animações próprias do Vee (abertura, brilho da grade, cursor) como utilitários `animate-*` |
+| `tokens/legacy.css` | Nomes antigos (`--vee-*`, `--surface-*`, `--text-*`) apontando para o pacote. **Só diminui**: some na etapa frog 5 |
+| `base.css` | Anel de foco de todo controle (`--frog-focus-ring`, na cor do domínio) e movimento reduzido |
+| `utilities.css`, `animations.css` | Efeitos que o pacote ainda não substituiu no Vee |
+
+## Domínios e cores
+
+- O `DomainScope` (`shell/organisms`) envolve todo o shell, diálogos inclusive, com `data-domain` do domínio ativo e `data-accent="custom"`: `domains.css` aponta `--frog-accent` para a cor do domínio, e o pacote calcula o resto (texto legível, brilho, base). Só a abertura e as boas-vindas têm domínio próprio.
+- O usuário pode trocar as duas cores. `applyAccent` grava `--vee-media` e `--vee-games` na raiz e só aceita `#rrggbb`; qualquer outra coisa volta ao padrão.
+- A cor de um jogo entra só como borda, por `itemBorder` (`shared/utils`): 45% em repouso, cheia no hover (decisão #52).
 - Cores de tipo: Series verde, Film ciano, Podcast magenta, Video series âmbar, Native azul, Emulated âmbar.
 
-**Fontes mudam de nome no protótipo:** lá, `--font-display` é VT323 (aqui, `font-pixel`), `--font-pixel` é Silkscreen e `--font-mono` é JetBrains Mono. Silkscreen e JetBrains Mono não existem no app.
+## Ícones
 
-## Protótipo > código
+Glifo do frog-ui quando houver equivalente; lucide só para o que faltar. Falta que se repete vira pedido para o frog-ui.
 
-Caminhos relativos a `src/modules/<módulo>/components` (ou `src/shared/components`).
+## Vee > frog-ui
 
-| Protótipo (`ui_kits/vee-app`) | Código | Estado |
-|---|---|---|
-| `BootScreen` | `shell/organisms/BootScreen` | pronto |
-| `WelcomeModal` | `account/organisms/WelcomeModal` | pronto, sem o passo de pastas de jogos e com o idioma a mais |
-| `TitleBar` | `shell/molecules/Titlebar` | pronto |
-| `Sidebar` | `shell/organisms/DashboardSide` | pronto |
-| `LibraryScreen` | `library/pages/LibraryPage` | pronto |
-| `SettingsModal` | `account/organisms/AccountModal` | pronto, com a aba Covers e o idioma a mais e sem as pastas padrão de jogos e ROMs |
-| `DetailScreen` | `library/pages/ItemDetailPage` | pronto |
-| `ContentModal` | `library/organisms/ItemEditor` | pronto, sem "Fill with AI" |
-| `TagInput` | `shared/molecules/TagInput` | pronto |
-| `CoverSearch` | `library/organisms/CoverSearch` | pronto, com fontes reais |
+Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/components`. Etapas no `docs/ROADMAP.md`.
+
+| Vee | frog-ui | Etapa | Estado |
+|---|---|---|---|
+| Tokens, fontes, troca por domínio | `styles.css`, `tailwind.css`, `fonts.css`, `data-accent` | 0 | feito |
+| atoms `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `NumberInput`, `Switch`, `Badge`, `Alert`, `ProgressBar`, `Rating` | mesmos nomes | 1 | |
+| atoms `Chip`, `Icon` | `Tag`/`Badge`, glifos | 1 | |
+| molecules `SegmentedControl`, `TagInput`, `ColorPicker`, `ImageCropper`, `AvatarUpload` | mesmos nomes | 1 | |
+| molecules `ImageUpload`, `CropButton`; `account` `LanguageSelect`, `CopyField` | `FileUpload`, `ImageCropper`; `Select`, `CopyField` | 1 | |
+| molecules `Dialog`, `ConfirmDialog`; avisos soltos | `Dialog`, `AlertDialog`, `Toaster` | 2 | |
+| `AccountModal`, `WelcomeModal` (com o `Stepper` do `account`), `ItemEditor`, `ImportDialog`, `LaunchDialog`, `CoverSearch`, `InstalledGames` | `Dialog` com `Tabs`, `Stepper`, `Field` | 2 | |
+| `shell/DashboardSide`, `ProfileCard`, `NavList`, `Logo` | `Sidebar`, `UserMenu`, `NavList`, `Logo` | 3 | |
+| `shell/Titlebar` | `Topbar` e `WindowDots`, ou `Titlebar` quando o pacote tiver | 3 | |
+| `BootScreen`, `GridBackground`, scanlines, `LoadError`, `EmptyState`; `account` `TerminalPrompt`, `FeatureList` | `BootLog`, `GridBackground`, `Scanlines`, `EmptyState`, `Banner`; `Terminal`, `List` | 3 | |
+| `LibraryToolbar`, `FilterPanel`, `ItemGrid`, `ItemCard`, `ItemList`, `Pagination` | `SearchField`, `Checkbox`, `Accordion`, `PosterCard`, `DataTable`, `Pagination` | 4 | |
+| `DashboardView`, `StatTile`, `StatsRow`, `FeaturedCard`, `FeaturedRow`, `SectionHead`, `ItemDetailPage` | `StatTile` em `Grid`, `FeaturedCard`, `SectionHead`, `DescriptionList`, `Card` | 4 | |
+
+## Crítico visual
+
+No fim de toda etapa que muda a tela, o `ui-reviewer` roda o roteiro `critique` do Impeccable na janela real, pela porta de depuração do WebView2. O Impeccable é uma skill global do autor (`%USERPROFILE%\.claude\skills\impeccable`): sem ela, o crítico revisa só o código e diz isso.
+
+```bash
+npm run dev:critic        # o app de dev com a porta 9222 (só 127.0.0.1)
+npm run critic:library    # gera scripts/critic/library.json: 200 itens e progresso
+node scripts/critic/capture.mjs --help   # fotos, cliques (--eval) e upload (--upload/--file)
+```
+
+- Uma vez por banco de dev: Settings > Dados > Importar, com `library.json`. Pela CDP: `capture.mjs --upload 'input[type=file][accept*=json]' --file scripts/critic/library.json` com a aba Dados aberta.
+- `.impeccable/config.json` desliga as regras do detector que aqui são identidade: brilho de fósforo, paleta, cursor piscando, scanlines e grade.
+- O botão do Next no canto (indicador de dev) não é do app: ignore.
+- Cuidado ao clicar por `--eval`: o primeiro botão "Fechar" (ou "Close") é o de fechar a **janela**, na barra de título. Feche diálogos com Esc ou procure o botão dentro de `[aria-modal]`.
 
 ## Acessibilidade (WCAG 2.2 AA)
 
-Regras para código novo:
-
-- Tudo funciona por teclado, com foco visível. Botão só com ícone tem `aria-label`.
+- Tudo funciona por teclado, com foco visível. Botão só com ícone tem nome acessível.
 - Estado nunca só por cor: vem com texto ou ícone.
-- Movimento reduzido vem de `base.css`; `motion-safe:` só se o estado final precisar ser outro.
-- Dialog fecha com Esc, prende o foco e o devolve; para começar num campo, use `data-autofocus`, não `autoFocus`.
+- Movimento reduzido vem do pacote e de `base.css`; `motion-safe:` só se o estado final precisar ser outro.
+- Diálogo fecha com Esc, prende o foco e o devolve; para começar num campo, use `data-autofocus`.
+- Texto fixo dos componentes do pacote é traduzido pelos `*Label`/`labels`, com `Message` (`docs/ARCH.md`, Idiomas).
 - Janela mínima de 1280 x 720; o texto precisa aguentar títulos longos.
-- Os quatro tons de texto têm pelo menos 4.5:1 sobre todas as superfícies. São mais claros que os do protótipo: não copie os valores de lá.
 
 A validação visual final é sempre do usuário.

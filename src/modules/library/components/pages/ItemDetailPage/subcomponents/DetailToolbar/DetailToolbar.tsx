@@ -27,7 +27,7 @@ export function DetailToolbar({
         >
           {section}
         </Button>
-        <span className="min-w-0 truncate text-[12px] text-text-faint">
+        <span className="min-w-0 truncate text-[12px] text-text-dim">
           / {title}
         </span>
         <div className="ml-auto flex flex-none gap-2">

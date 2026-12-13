@@ -9,7 +9,7 @@ export function CopyField({ label, value, onCopy, action }: CopyFieldProps) {
 
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-[10px] uppercase tracking-[0.14em] text-text-faint">
+      <span className="text-[10px] uppercase tracking-[0.14em] text-text-dim">
         {label}
       </span>
       <div className="flex items-center gap-2">

@@ -10,10 +10,7 @@ export function ShellPage() {
   const ModulePage = activeModule.Page;
 
   return (
-    <div
-      data-domain={activeModule.domain}
-      className="flex min-h-0 flex-1 overflow-hidden"
-    >
+    <div className="flex min-h-0 flex-1 overflow-hidden">
       <DashboardSide />
       {libraryFailed ? (
         <LibraryLoadError onRetry={retry} />

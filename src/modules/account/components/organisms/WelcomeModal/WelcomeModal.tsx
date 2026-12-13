@@ -35,6 +35,7 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
   return (
     <div
       data-domain="media"
+      data-accent="custom"
       className="vee-scanlines relative flex flex-1 flex-col items-center justify-center overflow-hidden bg-background p-8 font-mono"
     >
       <GridBackground />

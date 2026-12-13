@@ -60,12 +60,12 @@ export function TagInput({
           onKeyDown={handleKeyDown}
           onBlur={confirmDraft}
           placeholder={tags.length === 0 ? placeholder : undefined}
-          className="min-w-[120px] flex-1 bg-transparent py-1 text-[13px] text-text-strong outline-none placeholder:text-text-faint"
+          className="min-w-[120px] flex-1 bg-transparent py-1 text-[13px] text-text-strong outline-none placeholder:text-text-dim"
         />
       </div>
       {available.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[10px] text-text-faint">
+          <span className="text-[10px] text-text-dim">
             {t(messages.suggested)}
           </span>
           {available.map((tag) => (

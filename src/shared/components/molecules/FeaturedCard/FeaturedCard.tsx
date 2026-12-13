@@ -80,9 +80,7 @@ export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
             {model.eyebrowLabel}
           </span>
           {model.caption && (
-            <span className="text-[11px] text-text-faint">
-              · {model.caption}
-            </span>
+            <span className="text-[11px] text-text-dim">· {model.caption}</span>
           )}
         </div>
 

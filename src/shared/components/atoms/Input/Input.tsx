@@ -35,7 +35,7 @@ export function Input({
           <input
             aria-describedby={note ? noteId : undefined}
             aria-invalid={error ? true : undefined}
-            className={`w-full bg-transparent py-[9px] text-[13px] text-text-strong outline-none placeholder:text-text-faint ${
+            className={`w-full bg-transparent py-[9px] text-[13px] text-text-strong outline-none placeholder:text-text-dim ${
               mono ? "font-mono" : ""
             } ${className ?? ""}`}
             {...props}

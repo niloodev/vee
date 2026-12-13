@@ -42,6 +42,8 @@ export function ItemEditor(props: ItemEditorProps) {
     error,
     isLeaving,
     canSave,
+    titleError,
+    titleRef,
     requestClose,
     keepEditing,
   } = useItemEditor(props);
@@ -119,8 +121,10 @@ export function ItemEditor(props: ItemEditorProps) {
           </div>
 
           <Input
+            ref={titleRef}
             label={t(messages.title)}
             required
+            error={titleError ? t(titleError) : undefined}
             data-autofocus
             maxLength={300}
             value={draft.title}

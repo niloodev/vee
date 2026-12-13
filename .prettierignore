@@ -6,3 +6,4 @@ src-tauri/gen
 package-lock.json
 .claude/skills/vee-design
 *.md
+vendor

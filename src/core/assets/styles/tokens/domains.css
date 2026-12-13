@@ -1,0 +1,12 @@
+:root {
+  --vee-media: var(--frog-green);
+  --vee-games: var(--frog-azure);
+}
+
+[data-domain="media"] {
+  --frog-accent: var(--vee-media);
+}
+
+[data-domain="games"] {
+  --frog-accent: var(--vee-games);
+}

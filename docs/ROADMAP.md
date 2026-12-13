@@ -27,6 +27,32 @@ Meta seguinte: **1.1.0**, com o feedback do primeiro usuário. As etapas se acum
 | 12 | Atalhos, ícone do programa e jogos instalados | Escolher um jogo da Steam ou do Menu Iniciar preenche o launcher e o ícone, e ele abre; escolher o ícone à mão continua possível | ✅ |
 | 13 | Capas e ícones sem chave, e release 1.1.0 | Achar capa sem chave e colar uma imagem do navegador; o instalador em pt-BR atualiza a 1.0.0 | ✅ |
 
+Meta seguinte: **1.2.0**, com a interface no design system frog-ui (decisão #62). Uma branch e um PR por etapa (`frog-N-nome`), com merge na `main` sem esperar o dono; o que ele precisa ver na tela vai para `docs/VALIDATE.md` (decisão #68). No fim de cada uma, o `ui-reviewer` roda o crítico do Impeccable na janela real e todos os achados são corrigidos antes da validação do dono. O layout pode mudar; o que cada tela faz, não. Mapa das peças em `docs/DESIGN.md`.
+
+| # | Entrega | Critério de aceite | Estado |
+|---|---|---|---|
+| F0 | Fundação: pacote local, tokens, fontes, troca por domínio, lint da regra de ouro e o crítico | O app abre igual em função, com as fontes e os tokens do pacote, nos dois domínios e com cor trocada | ✅ |
+| F1 | Peças básicas e campos | Nenhum átomo ou campo do Vee que o pacote já tem; textos dos componentes em pt-BR | |
+| F2 | Camadas e retorno | Diálogos, confirmações e avisos do pacote; Esc e foco como antes | |
+| F3 | Moldura e navegação | Lateral, perfil, barra, abertura e erros com peças do pacote | |
+| F4 | Biblioteca, item e painel | Grade, lista, filtros, painel e detalhe do pacote; 1.000 itens sem travar | |
+| F5 | Limpeza | Sem `tokens/legacy.css`, sem peça de `shared` duplicada, docs finais | |
+
+Achados do crítico da F0 que moram em componentes que serão trocados. Cada um entra no aceite da etapa que troca o componente:
+
+| Etapa | Achado |
+|---|---|
+| F1 | Estrelas da nota caem para outra fonte (★ e ☆ fora do subconjunto da JetBrains Mono): `Rating` do pacote |
+| F1 | Texto escrito na cor crua do destaque (`text-accent`, `color: model.accent`): usar `text-accent-text`. Também no hover do botão primário, que perde contraste com cor escura |
+| F1 | Rótulos de 10px em VT323 ou maiúsculas espaçadas (`StatTile`, `NavList`, `Pagination`, `SectionLabel`, `CopyField`...): rótulo do pacote (`font-label`, 11px ou mais) |
+| F1 | Botão "Procurar" com 37px ao lado de campo com 42px; botões de capa com dois estilos (`ButtonGroup`); "Padrão" do seletor de cor em ciano; prop `solid` morta no `Badge`; sombras e durações soltas |
+| F2 | O foco não volta para quem abriu o diálogo (Esc em "Novo jogo" deixa o foco no `body`); "Fechar" duas vezes em Configurações (o X e o rodapé) |
+| F2 | Configurações muda de altura a cada aba (de 477 a 569px); "Identidade" com o estilo de rótulo de campo; dica do Tema fala em "phosphor-green" com a cor trocada |
+| F3 | Decoração lida pelo leitor de tela ("vee · settings.sh _" na barra e nos diálogos); sem atalho para pular a barra de título; abertura sem os botões da janela (suspeita) |
+| F4 | "Filtros" ativo parece um segundo botão primário; busca desalinhada do conteúdo a 1600px e anda 15px quando a barra de rolagem some (`Container`, `scrollbar-gutter`) |
+| F4 | Capa passa por baixo do texto no card em destaque; dois "Abrir X" por card em destaque; card colado à borda do carrossel; linhas da lista com 49 ou 57px |
+| F4 | Filtros com mais de quatro opções à vista; "Não definida" com o peso de um valor real; o "-" entre os anos lido pelo leitor de tela; ícone de Séries muda com a cor de Mídia (conferir com as cores de tipo) |
+
 ## Definido para cada etapa
 
 | Etapa | Ponto |
@@ -38,7 +64,9 @@ Meta seguinte: **1.1.0**, com o feedback do primeiro usuário. As etapas se acum
 | Etapa | Achado |
 |---|---|
 | depois da 1.0 | Título longo sobre capa clara nos destaques pode perder contraste à direita |
-| depois da 1.0 | Views com `var(--vee-*)` direto e sombras em `rgba` |
+| F5 | Views com `var(--vee-*)` direto e sombras em `rgba` (hoje apontam para o frog-ui por `tokens/legacy.css`) |
+| frog-ui | Texto sobre uma cor própria (`data-accent="custom"`): o `--frog-accent-on` troca de claro para escuro em Y = 0.18, e cores com Y entre 0.18 e 0.193 ficam entre 4.26 e 4.5:1. Conserto no pacote (limiar perto de 0.19 ou preto em 0), depois `sync:frog` |
+| até o frog-ui sair no npm | O job web do CI e o `release.yml` falham no `npm ci`: o pacote vem de `vendor/`, fora do git (decisão #64). Nenhuma tag antes da publicação |
 | depois da 1.1 | A tela de abertura usa o idioma do Windows até a conta carregar e pode trocar no meio, se a conta usa outro |
 | depois da 1.1 | O dono quer revisitar as telas novas (recorte, jogos instalados, busca de imagens) |
 
@@ -61,3 +89,4 @@ Meta seguinte: **1.1.0**, com o feedback do primeiro usuário. As etapas se acum
 | 2026-12-12 | 10 | security: aprovado · quality, ui e docs: corrigir > corrigido | Validada pelo dono no app, com textos em pt-BR encurtados a pedido dele. Instalador em pt-BR ainda não testado: fica para a 13 |
 | 2026-12-12 | 11 a 13 | security, quality, ui e docs: corrigir > corrigido · pr-review na branch inteira: 1 aviso e 1 sugestão, corrigidos | Validação do dono no app. Steam, TVmaze, recorte, cor e jogos instalados conferidos no app real |
 | 2026-12-12 | 10 a 13 | Validadas pelo dono no app | Sobe na `main` com a tag `v1.1.0`; a release fica em rascunho até o dono publicar |
+| 2026-12-13 | F0 | crítico Impeccable na janela: 6,9 de média, Nielsen 26/40, corrigir > corrigido (anel de foco, Configurações fora do domínio, seletor de domínio) e mais seis pedidos do dono (a até f, decisão #67) · security: aprovado · quality, ui e docs: corrigir > corrigido | Validada pelo dono no app duas vezes. Achados dos componentes que serão trocados foram para o aceite da F1 a F4. CI web e release vermelhos até o frog-ui sair no npm (decisão #64). Contraste do texto sobre cor própria: conserto no frog-ui |
