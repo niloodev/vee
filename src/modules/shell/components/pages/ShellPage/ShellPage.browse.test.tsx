@@ -105,8 +105,8 @@ describe("browsing the library", () => {
   it("keeps the items when switching to the list view", async () => {
     await click("List view");
 
-    const lists = within(screen.getByRole("main")).getAllByRole("list");
-    expect(lists.some((list) => within(list).queryByText("Alpha"))).toBe(true);
+    const table = screen.getByRole("table", { name: "Titles" });
+    expect(within(table).getByRole("button", { name: "Alpha" })).toBeVisible();
   });
 
   it("drops the search when the domain changes", async () => {
