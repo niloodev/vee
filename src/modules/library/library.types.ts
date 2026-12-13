@@ -1,3 +1,4 @@
+import type { Tone } from "@niloodev/frog-ui";
 import type { IItem } from "@/core/models/items";
 import type { IconName } from "@/shared/components/atoms";
 import type { Message, Translate } from "@/shared/i18n";
@@ -24,7 +25,7 @@ export interface LibraryTypeOption {
   value: string;
   label: Message;
   icon: IconName;
-  color: string;
+  tone: Tone;
 }
 
 export interface LibraryDashboard {

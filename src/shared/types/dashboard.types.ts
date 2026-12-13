@@ -1,3 +1,5 @@
+import type { Tone } from "@niloodev/frog-ui";
+
 import type { BadgeStatus, IconName } from "@/shared/components/atoms";
 
 export interface StatDef {
@@ -5,13 +7,13 @@ export interface StatDef {
   label: string;
   value: string | number;
   unit?: string;
-  accent: string;
+  tone: Tone;
 }
 
 export interface TypeChip {
   label: string;
   icon: IconName;
-  color: string;
+  tone: Tone;
 }
 
 export interface CardProgress {
@@ -33,7 +35,6 @@ export interface CardModel {
   kind: "media" | "games";
   title: string;
   cover?: string;
-  initials: string;
   status: BadgeStatus;
   typeChip: TypeChip;
   rating: number;
@@ -50,8 +51,7 @@ export interface FeaturedModel {
   id: number;
   title: string;
   cover?: string;
-  initials: string;
-  accent: string;
+  tone: Tone;
   color?: string;
   eyebrowIcon?: IconName;
   eyebrowLabel: string;
@@ -61,6 +61,8 @@ export interface FeaturedModel {
   meta?: { genres?: string; lastPlayed?: string };
   actionLabel: string;
   actionIcon?: IconName;
+  /** The main action already opens the item: no second Open button. */
+  isOpenAction: boolean;
 }
 
 export interface DashboardFeatured {

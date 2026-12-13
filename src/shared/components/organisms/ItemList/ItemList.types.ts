@@ -4,3 +4,7 @@ export interface ItemListProps {
   cards: CardModel[];
   onOpen: (id: number) => void;
 }
+
+export interface CellProps {
+  card: CardModel;
+}

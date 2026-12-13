@@ -1,13 +1,20 @@
+import { Grid } from "@niloodev/frog-ui";
+
 import { ItemCard } from "@/shared/components/molecules";
 
 import type { ItemGridProps } from "./ItemGrid.types";
 
-export function ItemGrid({ cards, onOpen }: ItemGridProps) {
+export function ItemGrid({ cards, onOpen, titleLevel }: ItemGridProps) {
   return (
-    <div className="grid gap-[18px] [grid-template-columns:repeat(auto-fill,minmax(178px,1fr))]">
+    <Grid min="11rem" columns={6} gap={4}>
       {cards.map((card) => (
-        <ItemCard key={card.id} model={card} onOpen={() => onOpen(card.id)} />
+        <ItemCard
+          key={card.id}
+          model={card}
+          titleLevel={titleLevel}
+          onOpen={() => onOpen(card.id)}
+        />
       ))}
-    </div>
+    </Grid>
   );
 }

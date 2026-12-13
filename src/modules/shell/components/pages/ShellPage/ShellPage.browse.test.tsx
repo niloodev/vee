@@ -13,7 +13,14 @@ const mediaBase = itemsSeed.find((i) => i.domain === "media") as IMediaItem;
 const gameBase = itemsSeed.find((i) => i.domain === "games") as IGameItem;
 
 const library: IItem[] = [
-  { ...mediaBase, id: 1, title: "Alpha", status: "backlog", genres: ["Drama"] },
+  {
+    ...mediaBase,
+    id: 1,
+    title: "Alpha",
+    status: "backlog",
+    genres: ["Drama"],
+    year: 2031,
+  },
   { ...mediaBase, id: 2, title: "Beta", status: "dropped", genres: ["Crime"] },
   { ...mediaBase, id: 3, title: "Gamma", status: "archived", type: "Film" },
   ...Array.from({ length: 12 }, (_, index) => ({
@@ -72,7 +79,7 @@ describe("browsing the library", () => {
     await userEvent.type(search, "zzz");
     expect(screen.getByText("No matches")).toBeInTheDocument();
 
-    await click("Clear search");
+    await click("Clear search and filters");
     expect(search).toHaveValue("");
     expect(search).toHaveFocus();
     expect(screen.getByText("Alpha")).toBeInTheDocument();
@@ -80,7 +87,8 @@ describe("browsing the library", () => {
 
   it("filters by genre and clears the filters", async () => {
     await click("Filters");
-    await click("Drama");
+    await userEvent.click(screen.getByRole("combobox", { name: "Genre" }));
+    await userEvent.click(await screen.findByRole("option", { name: "Drama" }));
 
     expect(screen.getByRole("button", { name: "Filters · 1" })).toBeVisible();
     expect(screen.queryByText("Beta")).not.toBeInTheDocument();
@@ -96,14 +104,46 @@ describe("browsing the library", () => {
     await click("Backlog1");
 
     expect(screen.getByText("Alpha")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Next page" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
   });
 
   it("keeps the items when switching to the list view", async () => {
-    await click("List view");
+    await userEvent.click(screen.getByRole("radio", { name: "List view" }));
 
-    const list = within(screen.getByRole("main")).getByRole("list");
-    expect(within(list).getByText("Alpha")).toBeInTheDocument();
+    const table = screen.getByRole("table", { name: "Titles" });
+    expect(within(table).getByRole("button", { name: "Alpha" })).toBeVisible();
+  });
+
+  it("filters by type and goes back to every type", async () => {
+    await click("Filters");
+    await userEvent.selectOptions(screen.getByLabelText("Type"), "Film");
+    expect(screen.queryByText("Alpha")).not.toBeInTheDocument();
+
+    await userEvent.selectOptions(screen.getByLabelText("Type"), "All");
+    expect(screen.getByText("Alpha")).toBeInTheDocument();
+  });
+
+  it("filters from a year typed in the field", async () => {
+    await click("Filters");
+    await userEvent.type(screen.getByLabelText("Year from"), "2030");
+
+    expect(screen.getByText("Alpha")).toBeInTheDocument();
+    expect(screen.queryByText("Beta")).not.toBeInTheDocument();
+  });
+
+  it("shows more titles per page when the page size grows", async () => {
+    expect(screen.getByText("1-12")).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("radio", { name: "24" }));
+
+    expect(screen.queryByText("1-12")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Next page" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
   });
 
   it("drops the search when the domain changes", async () => {

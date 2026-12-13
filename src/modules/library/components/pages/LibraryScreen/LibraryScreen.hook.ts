@@ -6,6 +6,16 @@ import { useApp } from "@/modules/shell/store/appSlice";
 
 import type { LibraryScreenProps } from "./LibraryScreen.types";
 
+const focusOpener = (id: number | undefined) => {
+  const opener = document.querySelector<HTMLElement>(
+    `[data-open-item="${id}"]`,
+  );
+  const target = opener?.matches("button")
+    ? opener
+    : opener?.querySelector<HTMLElement>("button");
+  target?.focus();
+};
+
 export function useLibraryScreen({ config }: LibraryScreenProps) {
   const { items, library, closeEditor } = useApp();
 
@@ -19,9 +29,7 @@ export function useLibraryScreen({ config }: LibraryScreenProps) {
 
   useEffect(() => {
     if (openId === undefined && document.activeElement === document.body)
-      document
-        .querySelector<HTMLElement>(`[data-open-item="${lastOpenId.current}"]`)
-        ?.focus();
+      focusOpener(lastOpenId.current);
     lastOpenId.current = openId;
   }, [openId]);
 

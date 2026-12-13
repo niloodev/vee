@@ -4,7 +4,6 @@ import type { LibraryDashboard } from "@/modules/library/library.types";
 import {
   averageRating,
   formatNumber,
-  initialsOf,
   isMedia,
 } from "@/modules/library/library.utils";
 import { UNIT_LABELS } from "@/modules/library/library.messages";
@@ -22,10 +21,10 @@ import type {
 } from "@/shared/types";
 
 const chipOf = (item: IMediaItem, t: Translate): TypeChip => {
-  const { label, icon, color } =
+  const { label, icon, tone } =
     MEDIA_TYPE_OPTIONS.find((option) => option.value === item.type) ??
     MEDIA_TYPE_OPTIONS[0];
-  return { label: t(label), icon, color };
+  return { label: t(label), icon, tone };
 };
 
 const progressOf = (
@@ -56,27 +55,27 @@ const computeStats = (
     icon: "play",
     label: t(messages.nowWatching),
     value: media.filter((item) => item.status === "watching").length,
-    accent: "var(--vee-media)",
+    tone: "accent",
   },
   {
     icon: "clock",
     label: t(messages.hours),
     value: t(hoursOf(monthMinutes)),
     unit: "h",
-    accent: "var(--vee-cyan)",
+    tone: "info",
   },
   {
     icon: "check",
     label: t(messages.completed),
     value: media.filter((item) => item.status === "completed").length,
-    accent: "var(--vee-magenta)",
+    tone: "highlight",
   },
   {
     icon: "star",
     label: t(messages.avgRating),
     value: t(averageRating(media)),
     unit: "/5",
-    accent: "var(--vee-amber)",
+    tone: "warning",
   },
 ];
 
@@ -86,7 +85,6 @@ export const toMediaCard = (item: IMediaItem, t: Translate): CardModel => {
     kind: "media",
     title: item.title,
     cover: item.cover || undefined,
-    initials: initialsOf(item.title),
     status: item.status,
     typeChip: chipOf(item, t),
     year: item.year,
@@ -100,14 +98,14 @@ const toFeatured = (item: IMediaItem, t: Translate): FeaturedModel => ({
   id: item.id ?? 0,
   title: item.title,
   cover: item.cover || undefined,
-  initials: initialsOf(item.title),
-  accent: chipOf(item, t).color,
+  tone: chipOf(item, t).tone,
   eyebrowIcon: chipOf(item, t).icon,
   eyebrowLabel: chipOf(item, t).label,
   caption: t(progressLabel(item)),
   progress: progressOf(item, t),
   actionLabel: t(messages.open),
   actionIcon: "chevronRight",
+  isOpenAction: true,
 });
 
 export const buildMediaDashboard = (

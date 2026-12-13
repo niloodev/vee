@@ -38,8 +38,8 @@ Camadas do Vee, em `styles/`:
 
 - O `DomainScope` (`shell/organisms`) envolve todo o shell, diálogos inclusive, com `data-domain` do domínio ativo e `data-accent="custom"`: `domains.css` aponta `--frog-accent` para a cor do domínio, e o pacote calcula o resto (texto legível, brilho, base). Só a abertura e as boas-vindas têm domínio próprio.
 - O usuário pode trocar as duas cores. `applyAccent` grava `--vee-media` e `--vee-games` na raiz e só aceita `#rrggbb`; qualquer outra coisa volta ao padrão.
-- A cor de um jogo entra só como borda, por `itemBorder` (`shared/utils`): 45% em repouso, cheia no hover (decisão #52).
-- Cores de tipo: Series verde, Film ciano, Podcast magenta, Video series âmbar, Native azul, Emulated âmbar. Na lateral, viram o `tone` do item (`accent`, `info`, `highlight`, `warning`). Series e Native seguem a cor do domínio (decisão #77).
+- A cor de um jogo entra só como borda, por `itemBorder` (`shared/utils`): 45% em repouso, cheia no hover (decisão #52); na lista, como faixa ao lado do nome (decisão #80).
+- Cores de tipo: Series verde, Film ciano, Podcast magenta, Video series âmbar, Native azul, Emulated âmbar. Na lateral, nos números, nos cartões e no tipo da tela do item, viram o `tone` (`accent`, `info`, `highlight`, `warning`). Series e Native seguem a cor do domínio (decisão #77).
 
 ## Ícones
 
@@ -54,7 +54,7 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | Tokens, fontes, troca por domínio | `styles.css`, `tailwind.css`, `fonts.css`, `data-accent` | 0 | feito |
 | atoms `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `NumberInput`, `Switch`, `Alert`, `ProgressBar`, `Rating`; buscas; `account` `LanguageSelect`, `CopyField` e chaves de API | os de mesmo nome; `SearchField`; `Select`, `CopyField`, `CodeBlock`, `PasswordInput` | 1 | feito |
 | atoms `Badge`, `Icon` | `StatusBadge` sobre o `Badge`; registro de ícones com glifos do pacote (decisões #65 e #71) | 1 | feito |
-| atom `Chip` | `Tag` ou `SegmentedControl` (pendência #6 de `docs/FROG-UI.md`; decisão #70) | 4 | |
+| atom `Chip` | `MultiSelect` (gêneros) e `Select` (tipo) nos filtros (decisão #79) | 4 | feito |
 | molecules `SegmentedControl`, `TagInput`, `ColorPicker`; notas | `SegmentedControl`; `GenreInput`, `ColorField` e `RatingField` sobre `TagInput`, `ColorPicker` e `Rating` (decisão #71) | 1 | feito |
 | molecules `ImageCropper`, `AvatarUpload`, `ImageUpload`, `CropButton` | `ImagePicker` sobre o `ImageCropper` (decisões #70 e #75) | 2 | feito |
 | molecules `Dialog`, `ConfirmDialog`; avisos soltos; dicas | `Dialog`, `AlertDialog`, `Toaster` (via `Notices`), `Tooltip` (decisões #74 e #76) | 2 | feito |
@@ -62,8 +62,8 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | `shell/DashboardSide`, `ProfileCard`, `NavList`, `Logo` | `Sidebar`, `UserMenu`, `NavList`, `Logo` com a marca do Vee (decisão #77); `AppShell` só na F6 | 3 | feito |
 | `shell/Titlebar`, `BootScreen`; `account` `TerminalPrompt`, `FeatureList` | `Titlebar`, `BootScreen`, `TerminalPrompt` quando o frog-ui entregar (decisão #73) | 6 | espera o frog-ui |
 | `GridBackground`, scanlines, `LoadError`, `EmptyState`; cartão das boas-vindas | `GridBackground`, `Scanlines`, `EmptyState` (o erro de carga num `Card`), `Card` | 3 | feito |
-| `LibraryToolbar`, `FilterPanel`, `ItemGrid`, `ItemCard`, `ItemList`, `Pagination` | `SearchField`, `Checkbox`, `Accordion`, `PosterCard`, `DataTable`, `Pagination` | 4 | |
-| `DashboardView`, `StatTile`, `StatsRow`, `FeaturedCard`, `FeaturedRow`, `SectionHead`, `ItemDetailPage` | `StatTile` em `Grid`, `FeaturedCard`, `SectionHead`, `DescriptionList`, `Card` | 4 | |
+| `LibraryToolbar`, `FilterPanel`, `ItemGrid`, `ItemCard`, `ItemList`, `Pagination` | `SegmentedControl` (grade ou lista), `MultiSelect`, `Select`, `NumberInput`, `PosterCard` em `Grid`, `DataTable`, `Pagination` com `SegmentedControl` (decisão #79) | 4 | feito |
+| `DashboardView`, `StatTile`, `StatsRow`, `FeaturedCard`, `FeaturedRow`, `SectionHead`, `ItemDetailPage` | `StatTile` em `Grid`, `FeaturedCard`, `SectionHead`, `DescriptionList`, `Card`, `Tag` do tipo (decisão #80) | 4 | feito |
 
 ## Crítico visual
 

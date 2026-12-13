@@ -110,7 +110,7 @@ export function ProgressPanel({
       )}
 
       {view.footer && (
-        <p className="text-[11px] text-text-dim">{t(view.footer)}</p>
+        <p className="text-[12px] text-text-dim">{t(view.footer)}</p>
       )}
     </section>
   );

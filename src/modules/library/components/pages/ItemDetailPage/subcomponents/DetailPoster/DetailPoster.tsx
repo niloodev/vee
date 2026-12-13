@@ -16,7 +16,7 @@ import { useDetailPoster } from "./DetailPoster.hook";
 import { messages } from "./DetailPoster.messages";
 import type { DetailPosterProps } from "./DetailPoster.types";
 
-export function DetailPoster({ item, color, onPatch }: DetailPosterProps) {
+export function DetailPoster({ item, onPatch }: DetailPosterProps) {
   const t = useText();
   const { isPicking, openPicker, closePicker, setCover } = useDetailPoster({
     onPatch,
@@ -29,11 +29,8 @@ export function DetailPoster({ item, color, onPatch }: DetailPosterProps) {
   return (
     <div>
       <div
-        className={`grid aspect-[2/3] place-items-center overflow-hidden rounded-md border ${border.className}`}
-        style={{
-          ...border.style,
-          background: `radial-gradient(120% 120% at 30% 20%, color-mix(in srgb, ${color} 34%, var(--surface-raised)), var(--surface-well))`,
-        }}
+        className={`grid aspect-[2/3] place-items-center overflow-hidden rounded-md border bg-surface-well ${border.className}`}
+        style={border.style}
       >
         {item.cover ? (
           <img

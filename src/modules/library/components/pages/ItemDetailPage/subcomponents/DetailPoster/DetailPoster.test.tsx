@@ -14,7 +14,6 @@ const renderPoster = (onPatch = vi.fn()) =>
     <AppStoreProvider>
       <DetailPoster
         item={{ ...itemsSeed[0], cover: COVER }}
-        color="#4ee98a"
         onPatch={onPatch}
       />
     </AppStoreProvider>,

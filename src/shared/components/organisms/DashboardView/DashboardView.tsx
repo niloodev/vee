@@ -1,7 +1,9 @@
 "use client";
 
+import { Grid, StatTile } from "@niloodev/frog-ui";
+
+import { Icon } from "@/shared/components/atoms";
 import { FeaturedRow } from "@/shared/components/organisms/FeaturedRow";
-import { StatsRow } from "@/shared/components/organisms/StatsRow";
 
 import { useDashboardView } from "./DashboardView.hook";
 import type { DashboardViewProps } from "./DashboardView.types";
@@ -28,14 +30,8 @@ export function DashboardView({
       {toolbar}
       <div className="mx-auto flex w-full max-w-[1200px] flex-col p-12">
         <div className="mb-8 flex flex-col gap-2">
-          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-accent-text">
-            <span
-              className="h-1.5 w-1.5"
-              style={{
-                background: "var(--vee-accent)",
-                boxShadow: "0 0 8px var(--vee-accent-glow)",
-              }}
-            />
+          <div className="flex items-center gap-2 text-[12px] uppercase tracking-[0.14em] text-accent-text">
+            <span aria-hidden className="h-1.5 w-1.5 bg-accent" />
             {eyebrow}
           </div>
           <h1 className="font-pixel truncate text-[52px] leading-none text-text-strong">
@@ -48,7 +44,18 @@ export function DashboardView({
 
         {stats && (
           <div className="mb-[30px]">
-            <StatsRow stats={stats} />
+            <Grid min="13rem" columns={4} gap={4}>
+              {stats.map((stat) => (
+                <StatTile
+                  key={stat.label}
+                  label={stat.label}
+                  value={stat.value}
+                  unit={stat.value === "-" ? undefined : stat.unit}
+                  icon={<Icon name={stat.icon} size={13} />}
+                  tone={stat.tone}
+                />
+              ))}
+            </Grid>
           </div>
         )}
 

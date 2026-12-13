@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertDialog, GridBackground } from "@niloodev/frog-ui";
+import { AlertDialog, GridBackground, Tag } from "@niloodev/frog-ui";
 
 import { typeOf } from "@/modules/library/library.utils";
 import { StatusBadge, Icon } from "@/shared/components/atoms";
@@ -61,19 +61,13 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
         />
 
         <div className="mx-auto grid w-full max-w-[1100px] grid-cols-[260px_minmax(0,1fr)] gap-9 p-12">
-          <DetailPoster item={item} color={type.color} onPatch={patch} />
+          <DetailPoster item={item} onPatch={patch} />
 
           <div className="min-w-0">
             <div className="mb-3 flex flex-wrap items-center gap-2.5">
-              <span className="flex" style={{ color: type.color }}>
-                <Icon name={type.icon} size={16} />
-              </span>
-              <span
-                className="font-pixel text-[14px] uppercase tracking-[0.14em]"
-                style={{ color: type.color }}
-              >
+              <Tag tone={type.tone} icon={<Icon name={type.icon} size={13} />}>
                 {t(type.label)}
-              </span>
+              </Tag>
               {item.year !== undefined && (
                 <span className="text-[12px] text-text-dim">· {item.year}</span>
               )}
