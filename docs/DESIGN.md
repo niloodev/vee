@@ -63,7 +63,7 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | `shell/Titlebar`, `BootScreen`; `account` `TerminalPrompt`, `FeatureList` | `Titlebar`, `BootScreen`, `TerminalPrompt` quando o frog-ui entregar (decisão #73) | 6 | espera o frog-ui |
 | `GridBackground`, scanlines, `LoadError`, `EmptyState`; cartão das boas-vindas | `GridBackground`, `Scanlines`, `EmptyState` (o erro de carga num `Card`), `Card` | 3 | feito |
 | `LibraryToolbar`, `FilterPanel`, `ItemGrid`, `ItemCard`, `ItemList`, `Pagination` | `SegmentedControl` (grade ou lista), `MultiSelect`, `Select`, `NumberInput`, `PosterCard` em `Grid`, `DataTable`, `Pagination` com `SegmentedControl` (decisão #79) | 4 | feito |
-| `DashboardView`, `StatTile`, `StatsRow`, `FeaturedCard`, `FeaturedRow`, `SectionHead`, `ItemDetailPage` | `StatTile` em `Grid`, `FeaturedCard`, `SectionHead`, `DescriptionList`, `Card`, `Badge` do tipo (decisão #80) | 4 | feito |
+| `DashboardView`, `StatTile`, `StatsRow`, `FeaturedCard`, `FeaturedRow`, `SectionHead`, `ItemDetailPage` | `StatTile` em `Grid`, `FeaturedCard`, `SectionHead`, `DescriptionList`, `Card`, `Tag` do tipo (decisão #80) | 4 | feito |
 
 ## Crítico visual
 

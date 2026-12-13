@@ -35,7 +35,6 @@ export interface CardModel {
   kind: "media" | "games";
   title: string;
   cover?: string;
-  initials: string;
   status: BadgeStatus;
   typeChip: TypeChip;
   rating: number;

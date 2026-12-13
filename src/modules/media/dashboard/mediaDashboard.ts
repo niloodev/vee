@@ -4,7 +4,6 @@ import type { LibraryDashboard } from "@/modules/library/library.types";
 import {
   averageRating,
   formatNumber,
-  initialsOf,
   isMedia,
 } from "@/modules/library/library.utils";
 import { UNIT_LABELS } from "@/modules/library/library.messages";
@@ -86,7 +85,6 @@ export const toMediaCard = (item: IMediaItem, t: Translate): CardModel => {
     kind: "media",
     title: item.title,
     cover: item.cover || undefined,
-    initials: initialsOf(item.title),
     status: item.status,
     typeChip: chipOf(item, t),
     year: item.year,

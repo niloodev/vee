@@ -144,7 +144,7 @@ describe("launching a game", () => {
   it("opens the item when there is nothing to launch", async () => {
     await openLibrary({ ...game, launcher: "" });
 
-    await userEvent.click(screen.getByRole("button", { name: "Alpha" }));
+    await userEvent.click(screen.getByRole("button", { name: "Open Alpha" }));
 
     expect(button("Launch game")).toBeDisabled();
   });

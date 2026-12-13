@@ -13,7 +13,14 @@ const mediaBase = itemsSeed.find((i) => i.domain === "media") as IMediaItem;
 const gameBase = itemsSeed.find((i) => i.domain === "games") as IGameItem;
 
 const library: IItem[] = [
-  { ...mediaBase, id: 1, title: "Alpha", status: "backlog", genres: ["Drama"] },
+  {
+    ...mediaBase,
+    id: 1,
+    title: "Alpha",
+    status: "backlog",
+    genres: ["Drama"],
+    year: 2031,
+  },
   { ...mediaBase, id: 2, title: "Beta", status: "dropped", genres: ["Crime"] },
   { ...mediaBase, id: 3, title: "Gamma", status: "archived", type: "Film" },
   ...Array.from({ length: 12 }, (_, index) => ({
@@ -108,6 +115,35 @@ describe("browsing the library", () => {
 
     const table = screen.getByRole("table", { name: "Titles" });
     expect(within(table).getByRole("button", { name: "Alpha" })).toBeVisible();
+  });
+
+  it("filters by type and goes back to every type", async () => {
+    await click("Filters");
+    await userEvent.selectOptions(screen.getByLabelText("Type"), "Film");
+    expect(screen.queryByText("Alpha")).not.toBeInTheDocument();
+
+    await userEvent.selectOptions(screen.getByLabelText("Type"), "All");
+    expect(screen.getByText("Alpha")).toBeInTheDocument();
+  });
+
+  it("filters from a year typed in the field", async () => {
+    await click("Filters");
+    await userEvent.type(screen.getByLabelText("Year from"), "2030");
+
+    expect(screen.getByText("Alpha")).toBeInTheDocument();
+    expect(screen.queryByText("Beta")).not.toBeInTheDocument();
+  });
+
+  it("shows more titles per page when the page size grows", async () => {
+    expect(screen.getByText("1-12")).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("radio", { name: "24" }));
+
+    expect(screen.queryByText("1-12")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Next page" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
   });
 
   it("drops the search when the domain changes", async () => {

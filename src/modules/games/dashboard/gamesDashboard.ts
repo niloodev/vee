@@ -69,7 +69,6 @@ export const toGameCard = (item: IGameItem, t: Translate): CardModel => ({
   kind: "games",
   title: item.title,
   cover: item.cover || undefined,
-  initials: initialsOf(item.title),
   status: item.status,
   typeChip: chipOf(item, t),
   year: item.year,

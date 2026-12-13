@@ -7,5 +7,4 @@ export const messages = {
   title: message("Title", "Título"),
   status: message("Status", "Estado"),
   detail: message("Progress or details", "Progresso ou detalhes"),
-  count: (total: number) => message(`${total} titles`, `${total} títulos`),
 };

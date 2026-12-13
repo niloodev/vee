@@ -4,10 +4,6 @@
   --vee-surface-2: var(--frog-surface-raised);
   --vee-surface-3: var(--frog-surface-well);
 
-  --vee-amber: var(--frog-amber);
-  --vee-cyan: var(--frog-cyan);
-  --vee-magenta: var(--frog-magenta);
-
   --surface-raised: var(--frog-surface-raised);
   --surface-well: var(--frog-surface-well);
   --border-default: var(--frog-border);
