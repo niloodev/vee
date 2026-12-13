@@ -30,7 +30,7 @@ Camadas do Vee, em `styles/`:
 |---|---|
 | `tokens/domains.css` | `--vee-media` (verde) e `--vee-games` (azul) e a troca por domínio |
 | `theme.css` | As animações próprias do Vee (abertura, cursor) como utilitários `animate-*` |
-| `tokens/legacy.css` | Nomes antigos (`--vee-*`, `--surface-*`, `--text-*`) apontando para o pacote. **Só diminui**: some na etapa frog 5 |
+| `tokens/legacy.css` | Nomes antigos (`--vee-*`, `--surface-*`, `--border-default`) apontando para o pacote. **Só diminui**: some na etapa frog 5 |
 | `base.css` | Anel de foco de todo controle (`--frog-focus-ring`, na cor do domínio) e movimento reduzido |
 | `animations.css` | Os quadros das animações de `theme.css` |
 
@@ -39,7 +39,7 @@ Camadas do Vee, em `styles/`:
 - O `DomainScope` (`shell/organisms`) envolve todo o shell, diálogos inclusive, com `data-domain` do domínio ativo e `data-accent="custom"`: `domains.css` aponta `--frog-accent` para a cor do domínio, e o pacote calcula o resto (texto legível, brilho, base). Só a abertura e as boas-vindas têm domínio próprio.
 - O usuário pode trocar as duas cores. `applyAccent` grava `--vee-media` e `--vee-games` na raiz e só aceita `#rrggbb`; qualquer outra coisa volta ao padrão.
 - A cor de um jogo entra só como borda, por `itemBorder` (`shared/utils`): 45% em repouso, cheia no hover (decisão #52).
-- Cores de tipo: Series verde, Film ciano, Podcast magenta, Video series âmbar, Native azul, Emulated âmbar. Na lateral, viram o `tone` do item (`accent`, `info`, `highlight`, `warning`). Series e Native seguem a cor do domínio: com uma cor própria parecida com outro tipo (magenta e Podcast, âmbar e Emulated), os dois se confundem, e o rótulo continua dizendo qual é.
+- Cores de tipo: Series verde, Film ciano, Podcast magenta, Video series âmbar, Native azul, Emulated âmbar. Na lateral, viram o `tone` do item (`accent`, `info`, `highlight`, `warning`). Series e Native seguem a cor do domínio (decisão #77).
 
 ## Ícones
 
@@ -59,7 +59,7 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | molecules `ImageCropper`, `AvatarUpload`, `ImageUpload`, `CropButton` | `ImagePicker` sobre o `ImageCropper` (decisões #70 e #75) | 2 | feito |
 | molecules `Dialog`, `ConfirmDialog`; avisos soltos; dicas | `Dialog`, `AlertDialog`, `Toaster` (via `Notices`), `Tooltip` (decisões #74 e #76) | 2 | feito |
 | `AccountModal`, `ItemEditor`, `ImportDialog`, `LaunchDialog`, `CoverSearch`, `InstalledGames`; passos das boas-vindas | `Dialog` com `Tabs`; `Stepper` | 2 | feito |
-| `shell/DashboardSide`, `ProfileCard`, `NavList`, `Logo` | `Sidebar`, `UserMenu`, `NavList`, `Logo` com a marca do Vee (decisão #77). O `AppShell` fica para a F6: a barra de título ainda é do Vee | 3 | feito |
+| `shell/DashboardSide`, `ProfileCard`, `NavList`, `Logo` | `Sidebar`, `UserMenu`, `NavList`, `Logo` com a marca do Vee (decisão #77); `AppShell` só na F6 | 3 | feito |
 | `shell/Titlebar`, `BootScreen`; `account` `TerminalPrompt`, `FeatureList` | `Titlebar`, `BootScreen`, `TerminalPrompt` quando o frog-ui entregar (decisão #73) | 6 | espera o frog-ui |
 | `GridBackground`, scanlines, `LoadError`, `EmptyState`; cartão das boas-vindas | `GridBackground`, `Scanlines`, `EmptyState` (o erro de carga num `Card`), `Card` | 3 | feito |
 | `LibraryToolbar`, `FilterPanel`, `ItemGrid`, `ItemCard`, `ItemList`, `Pagination` | `SearchField`, `Checkbox`, `Accordion`, `PosterCard`, `DataTable`, `Pagination` | 4 | |
