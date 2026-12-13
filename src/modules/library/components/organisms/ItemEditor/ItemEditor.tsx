@@ -1,6 +1,14 @@
 "use client";
 
-import { Alert, Button, Input, NumberInput, Textarea } from "@niloodev/frog-ui";
+import {
+  Alert,
+  AlertDialog,
+  Button,
+  Dialog,
+  Input,
+  NumberInput,
+  Textarea,
+} from "@niloodev/frog-ui";
 
 import { MAX_YEAR } from "@/core/models/items";
 import { InstalledButton } from "@/modules/library/components/organisms/InstalledButton";
@@ -10,13 +18,9 @@ import {
   RatingField,
 } from "@/modules/library/components/molecules";
 import { Icon } from "@/shared/components/atoms";
-import {
-  ColorField,
-  ConfirmDialog,
-  Dialog,
-} from "@/shared/components/molecules";
+import { ColorField } from "@/shared/components/molecules";
 import { frogMessages, useText } from "@/shared/i18n";
-import { COVER_LIMITS, ICON_LIMITS } from "@/shared/utils";
+import { COVER_LIMITS, ICON_LIMITS, whenClosed } from "@/shared/utils";
 
 import { GAME_COLORS } from "./ItemEditor.constants";
 import { messages } from "./ItemEditor.messages";
@@ -50,11 +54,11 @@ export function ItemEditor(props: ItemEditorProps) {
   return (
     <>
       <Dialog
+        closeLabel={t(frogMessages.closeDialog)}
         open
-        onClose={requestClose}
-        label={t(dialogLabel)}
-        width={600}
-        title={`${item ? "edit" : "add"}-${domain === "games" ? "game" : "title"}.sh`}
+        onOpenChange={whenClosed(requestClose)}
+        title={t(dialogLabel)}
+        size="lg"
         footer={
           <div className="flex items-center gap-3">
             {error && <Alert tone="danger">{t(error)}</Alert>}
@@ -214,17 +218,17 @@ export function ItemEditor(props: ItemEditorProps) {
         </div>
       </Dialog>
 
-      <ConfirmDialog
+      <AlertDialog
+        tone="danger"
         open={isLeaving}
-        title="discard-changes.sh"
-        label={t(messages.discardDialog)}
+        title={t(messages.discardDialog)}
         confirmLabel={t(messages.discard)}
         cancelLabel={t(messages.keepEditing)}
         onConfirm={onClose}
-        onCancel={keepEditing}
+        onOpenChange={whenClosed(keepEditing)}
       >
         {t(messages.question)}
-      </ConfirmDialog>
+      </AlertDialog>
     </>
   );
 }

@@ -1,10 +1,10 @@
 "use client";
 
-import { Alert, Button } from "@niloodev/frog-ui";
+import { Alert, Button, Dialog } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
-import { Dialog } from "@/shared/components/molecules";
-import { useText } from "@/shared/i18n";
+import { frogMessages, useText } from "@/shared/i18n";
+import { whenClosed } from "@/shared/utils";
 
 import { messages } from "./ImportDialog.messages";
 import { useImportDialog } from "./ImportDialog.hook";
@@ -19,11 +19,11 @@ export function ImportDialog(props: ImportDialogProps) {
 
   return (
     <Dialog
+      closeLabel={t(frogMessages.closeDialog)}
       open
-      onClose={close}
-      title="import-library.sh"
-      label={t(messages.dialog)}
-      width={480}
+      onOpenChange={whenClosed(close)}
+      title={t(messages.dialog)}
+      size="md"
       footer={
         <div className="flex justify-end gap-2">
           <Button

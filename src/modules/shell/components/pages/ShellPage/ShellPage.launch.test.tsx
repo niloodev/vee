@@ -120,7 +120,7 @@ describe("launching a game", () => {
     await click("Launch Alpha");
 
     expect(launchGame).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(document.querySelector("dialog[open]")).toBeNull();
   });
 
   it("explains a failure and does not count it as played", async () => {

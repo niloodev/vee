@@ -1,14 +1,11 @@
 "use client";
 
-import { Alert, Button, SearchField } from "@niloodev/frog-ui";
+import { Alert, Button, Dialog, SearchField } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
-import {
-  Dialog,
-  EmptyState,
-  ImageCropper,
-} from "@/shared/components/molecules";
+import { EmptyState, ImageCropper } from "@/shared/components/molecules";
 import { frogMessages, useText } from "@/shared/i18n";
+import { whenClosed } from "@/shared/utils";
 
 import { useCoverSearch } from "./CoverSearch.hook";
 import { messages } from "./CoverSearch.messages";
@@ -41,11 +38,11 @@ export function CoverSearch(props: CoverSearchProps) {
 
   return (
     <Dialog
+      closeLabel={t(frogMessages.closeDialog)}
       open
-      onClose={onClose}
-      title={isIcon ? "search-icons.sh" : "search-covers.sh"}
-      label={t(isIcon ? messages.iconDialog : messages.coverDialog)}
-      width={720}
+      onOpenChange={whenClosed(onClose)}
+      title={t(isIcon ? messages.iconDialog : messages.coverDialog)}
+      size="lg"
       onPaste={pasted.handlePaste}
     >
       <div className="flex min-h-[340px] flex-col gap-4 p-5">

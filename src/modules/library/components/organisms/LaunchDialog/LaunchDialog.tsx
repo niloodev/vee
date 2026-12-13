@@ -1,8 +1,8 @@
-import { Alert, Button } from "@niloodev/frog-ui";
+import { Alert, Button, Dialog } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
-import { Dialog } from "@/shared/components/molecules";
-import { useText } from "@/shared/i18n";
+import { frogMessages, useText } from "@/shared/i18n";
+import { whenClosed } from "@/shared/utils";
 
 import { messages } from "./LaunchDialog.messages";
 import type { LaunchDialogProps } from "./LaunchDialog.types";
@@ -17,11 +17,11 @@ export function LaunchDialog({
 
   return (
     <Dialog
+      closeLabel={t(frogMessages.closeDialog)}
       open
-      onClose={onClose}
-      title="launch-game.sh"
-      label={t(messages.dialog)}
-      width={520}
+      onOpenChange={whenClosed(onClose)}
+      title={t(messages.dialog)}
+      size="md"
       footer={
         <div className="flex justify-end gap-2">
           <Button variant={error ? "primary" : "ghost"} onClick={onClose}>

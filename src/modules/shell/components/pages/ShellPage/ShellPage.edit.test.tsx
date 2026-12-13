@@ -129,13 +129,13 @@ describe("adding a title", () => {
 
     await userEvent.keyboard("{Escape}");
     await click("Discard");
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(document.querySelector("dialog[open]")).toBeNull();
   });
 
   it("closes at once when nothing was typed", async () => {
     await userEvent.keyboard("{Escape}");
 
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(document.querySelector("dialog[open]")).toBeNull();
   });
 });
 

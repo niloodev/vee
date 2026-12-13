@@ -1,11 +1,10 @@
 "use client";
 
-import { Alert, Button } from "@niloodev/frog-ui";
+import { Alert, Button, Dialog } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
-import { Dialog } from "@/shared/components/molecules/Dialog";
-import { useText } from "@/shared/i18n";
-import { MAX_ZOOM } from "@/shared/utils";
+import { frogMessages, useText } from "@/shared/i18n";
+import { MAX_ZOOM, keepPasteInside, whenClosed } from "@/shared/utils";
 
 import { useImageCropper } from "./ImageCropper.hook";
 import { messages } from "./ImageCropper.messages";
@@ -34,11 +33,12 @@ export function ImageCropper(props: ImageCropperProps) {
 
   return (
     <Dialog
+      onPaste={keepPasteInside}
+      closeLabel={t(frogMessages.closeDialog)}
       open
-      onClose={onClose}
-      title="crop-image.sh"
-      label={t(messages.dialog)}
-      width={460}
+      onOpenChange={whenClosed(onClose)}
+      title={t(messages.dialog)}
+      size="md"
       footer={
         <div className="flex justify-end gap-2">
           <Button variant="ghost" onClick={onClose}>

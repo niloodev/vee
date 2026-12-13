@@ -21,4 +21,5 @@ export const frogMessages = {
   ),
   reveal: message("Show what was typed", "Mostrar o que foi digitado"),
   capsLock: message("Caps Lock is on", "Caps Lock ligado"),
+  closeDialog: message("Close dialog", "Fechar diálogo"),
 };

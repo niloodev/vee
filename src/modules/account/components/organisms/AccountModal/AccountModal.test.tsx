@@ -93,7 +93,7 @@ describe("AccountModal changes", () => {
     expect(footerButton()).toHaveTextContent("Close");
     await userEvent.click(footerButton() as HTMLElement);
 
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(document.querySelector("dialog[open]")).toBeNull();
   });
 
   it("asks before discarding what was changed", async () => {
@@ -106,7 +106,7 @@ describe("AccountModal changes", () => {
 
     await userEvent.keyboard("{Escape}");
     await userEvent.click(screen.getByRole("button", { name: "Discard" }));
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(document.querySelector("dialog[open]")).toBeNull();
     expect(saveAccount).not.toHaveBeenCalled();
   });
 

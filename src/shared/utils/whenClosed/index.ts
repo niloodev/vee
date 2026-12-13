@@ -1,0 +1,1 @@
+export { whenClosed } from "./whenClosed";

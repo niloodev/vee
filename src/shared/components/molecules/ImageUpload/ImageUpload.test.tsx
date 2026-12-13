@@ -57,7 +57,7 @@ describe("uploading an image", () => {
 
     expect(area()).toEqual({ x: 300, y: 0, width: 400, height: 600 });
     expect(onUpload).toHaveBeenCalledWith("data:image/webp;base64,");
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(document.querySelector("dialog[open]")).toBeNull();
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:one");
   });
 

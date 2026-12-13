@@ -1,13 +1,13 @@
 "use client";
 
-import { Alert, Button } from "@niloodev/frog-ui";
+import { Alert, AlertDialog, Button, Dialog } from "@niloodev/frog-ui";
 
 import { countOf, ITEM_NOUN } from "@/modules/library/library.utils";
 import { ImportDialog } from "@/modules/library/components/organisms";
 import { Icon } from "@/shared/components/atoms";
-import { ConfirmDialog, Dialog } from "@/shared/components/molecules";
 import { useApp } from "@/modules/shell/store/appSlice";
-import { useText } from "@/shared/i18n";
+import { frogMessages, useText } from "@/shared/i18n";
+import { whenClosed } from "@/shared/utils";
 
 import { ACCOUNT_TABS } from "./AccountModal.constants";
 import { messages } from "./AccountModal.messages";
@@ -55,11 +55,11 @@ function AccountModalContent() {
   return (
     <>
       <Dialog
+        closeLabel={t(frogMessages.closeDialog)}
         open
-        onClose={close}
-        title="settings.sh"
-        label={t(messages.settingsDialog)}
-        width={680}
+        onOpenChange={whenClosed(close)}
+        title={t(messages.settingsDialog)}
+        size="lg"
         footer={
           <div className="flex items-center gap-3">
             {flash && (
@@ -137,27 +137,27 @@ function AccountModalContent() {
         </div>
       </Dialog>
       {importFile && <ImportDialog file={importFile} onClose={closeImport} />}
-      <ConfirmDialog
+      <AlertDialog
+        tone="danger"
         open={isLeaving}
-        title="discard-changes.sh"
-        label={t(messages.discardDialog)}
+        title={t(messages.discardDialog)}
         confirmLabel={t(messages.discard)}
         cancelLabel={t(messages.keepEditing)}
         onConfirm={discard}
-        onCancel={stay}
+        onOpenChange={whenClosed(stay)}
       >
         {t(messages.discardQuestion)}
-      </ConfirmDialog>
-      <ConfirmDialog
+      </AlertDialog>
+      <AlertDialog
+        tone="danger"
         open={isClearing}
-        title="clear-library.sh"
-        label={t(messages.clearLibrary)}
+        title={t(messages.clearLibrary)}
         confirmLabel={t(messages.clearLibrary)}
         onConfirm={clearItems}
-        onCancel={cancelClear}
+        onOpenChange={whenClosed(cancelClear)}
       >
         {t(messages.clearQuestion(countOf(itemCount, ITEM_NOUN)))}
-      </ConfirmDialog>
+      </AlertDialog>
     </>
   );
 }
