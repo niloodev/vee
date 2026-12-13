@@ -44,6 +44,7 @@ Turn it on in Settings > MCP and copy the configuration into your MCP client. It
 
 - Follow the usual flow of a Tauri + Next.js project.
 - Node 26 (see [`.nvmrc`](./.nvmrc)), plus the [Rust toolchain](https://www.rust-lang.org/tools/install) (Tauri's prerequisites). On Windows you also need WebView2 (preinstalled on Windows 11).
+- The frog-ui design system is not on npm yet, so for now Vee only builds on a Windows machine that also has the frog-ui source in WSL: run (`npm run sync:frog`) first. It builds frog-ui there and installs it from `vendor/` (see [`docs/DEPLOY.md`](./docs/DEPLOY.md)).
 - Run (`npm install`) to install the packages.
 - Use (`npm run dev`) to launch the desktop app in development (Tauri and Next.js together). It keeps its own database, so it never touches the library of an installed Vee.
 - Prefer the browser? (`npm run dev:next`) runs just the Next.js frontend on port 3000 (no database, so it stops at the account error screen).
@@ -65,7 +66,7 @@ Full guide in [`docs/ARCH.md`](./docs/ARCH.md) (docs for contributors and agents
 
 - **Entry** (`src/app`): a thin route layer (App Router, static export). A `(shell)` route group provides the window chrome to every screen.
 - **Features** (`src/modules/*`): vertical slices, `shell` (title bar, boot screen, navigation), `library` (library and item screens), `media`, `games`, `account` and `mcp` (local server tools).
-- **Core** (`src/core`): domain layer (Zod schemas, SQLite models, controllers) and the design system tokens (`core/assets/styles`, split into colors / effects / theme / utilities / animations).
+- **Core** (`src/core`): domain layer (Zod schemas, SQLite models, controllers) and the styles that connect the app to the frog-ui design system (`core/assets`: domain colors, theme, utilities, animations).
 - **Shared** (`src/shared`): cross-feature primitives such as the `PlayMark` brand mark and the `GridBackground`.
 - Components follow **Atomic Design** (atoms → molecules → organisms → pages) with co-located `.hook` / `.types` files, nested `subcomponents/`, and barrel exports, so dependencies flow one way (entry → features → core). ESLint enforces the layers.
 
@@ -82,7 +83,8 @@ This application uses the following open-source packages:
 
 ##### Stylization.
 
-- [Tailwind CSS](https://tailwindcss.com/) (Utility-first CSS framework, with a token-driven design system)
+- frog-ui (Retro terminal design system: components, tokens and fonts)
+- [Tailwind CSS](https://tailwindcss.com/) (Utility-first CSS framework, mapped to the frog-ui tokens)
 
 ##### Data and state.
 

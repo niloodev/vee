@@ -1,6 +1,6 @@
 ---
 name: review-change
-description: Roda em paralelo os revisores somente leitura do Vee, só os da área tocada, e faz a triagem dos achados. Usar depois do ok do usuário no app, normalmente pelo /close-stage ("revisa a mudança").
+description: Roda em paralelo os revisores do Vee (nenhum edita o repositório; o ui-reviewer pode rodar o crítico na janela), só os da área tocada, e faz a triagem dos achados. Usar depois do ok do usuário no app, normalmente pelo /close-stage ("revisa a mudança").
 ---
 # Revisar a mudança
 

@@ -1,23 +1,8 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, VT323 } from "next/font/google";
+import "@niloodev/frog-ui/fonts.css";
+
 import "@/core/assets/global.css";
 import { GlobalProviders } from "@/core/providers";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const vt323 = VT323({
-  variable: "--font-vt323",
-  weight: "400",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Vee",
@@ -31,10 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${vt323.variable} h-full antialiased`}
-    >
+    <html lang="en" className="frog-root h-full">
       <body className="flex h-full flex-col overflow-hidden">
         <GlobalProviders>{children}</GlobalProviders>
       </body>

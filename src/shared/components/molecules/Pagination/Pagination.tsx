@@ -36,7 +36,7 @@ export function Pagination({
           aria-label={t(messages.itemsPerPage)}
           className="flex items-center gap-2"
         >
-          <span className="text-[10px] uppercase tracking-[0.14em] text-text-faint">
+          <span className="text-[10px] uppercase tracking-[0.14em] text-text-dim">
             {t(messages.perPage)}
           </span>
           <div className="flex overflow-hidden rounded-sm border border-border-strong">

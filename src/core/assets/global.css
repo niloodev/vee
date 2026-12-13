@@ -1,7 +1,10 @@
+@layer theme, base, frog, components, utilities;
 @import "tailwindcss";
+@import "@niloodev/frog-ui/styles.css";
+@import "@niloodev/frog-ui/tailwind.css";
 
-@import "./styles/tokens/colors.css";
-@import "./styles/tokens/effects.css";
+@import "./styles/tokens/domains.css";
+@import "./styles/tokens/legacy.css";
 @import "./styles/theme.css";
 @import "./styles/base.css";
 @import "./styles/utilities.css";

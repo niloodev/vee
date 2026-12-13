@@ -1,0 +1,54 @@
+:root {
+  --vee-black: var(--frog-black);
+  --vee-bg: var(--frog-surface-app);
+  --vee-surface-1: var(--frog-surface-card);
+  --vee-surface-2: var(--frog-surface-raised);
+  --vee-surface-3: var(--frog-surface-well);
+  --vee-line: var(--frog-border);
+  --vee-line-strong: var(--frog-border-strong);
+
+  --vee-fg: var(--frog-text-strong);
+  --vee-fg-muted: var(--frog-text-body);
+  --vee-fg-dim: var(--frog-text-dim);
+  --vee-fg-faint: var(--frog-text-dim);
+
+  --vee-amber: var(--frog-amber);
+  --vee-cyan: var(--frog-cyan);
+  --vee-magenta: var(--frog-magenta);
+  --vee-red: var(--frog-red);
+
+  --surface-app: var(--frog-surface-app);
+  --surface-card: var(--frog-surface-card);
+  --surface-raised: var(--frog-surface-raised);
+  --surface-well: var(--frog-surface-well);
+  --text-strong: var(--frog-text-strong);
+  --text-body: var(--frog-text-body);
+  --text-dim: var(--frog-text-dim);
+  --border-default: var(--frog-border);
+  --border-strong: var(--frog-border-strong);
+
+  --vee-ease-out: var(--frog-ease-out);
+  --vee-ease-in-out: var(--frog-ease-in-out);
+  --vee-dur-fast: var(--frog-dur-fast);
+  --vee-dur-med: var(--frog-dur-med);
+  --vee-dur-slow: var(--frog-dur-slow);
+
+  --vee-grid-line: rgb(255 255 255 / 0.022);
+  --vee-scanline: rgb(0 0 0 / 0.16);
+}
+
+:root,
+[data-accent] {
+  --vee-accent: var(--frog-accent);
+  --vee-accent-bright: var(--frog-accent-bright);
+  --vee-accent-dim: var(--frog-accent-dim);
+  --vee-accent-deep: var(--frog-accent-deep);
+  --vee-accent-glow: var(--frog-accent-glow);
+  --vee-accent-on: var(--frog-accent-on);
+}
+
+@property --glow-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 260px;
+}

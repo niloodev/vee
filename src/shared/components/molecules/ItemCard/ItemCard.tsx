@@ -138,7 +138,7 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
           <Rating value={model.rating} size={14} showValue={!isGame} />
         ) : (
           isGame && (
-            <span className="text-[11px] text-text-faint">
+            <span className="text-[11px] text-text-dim">
               {t(messages.unrated)}
             </span>
           )

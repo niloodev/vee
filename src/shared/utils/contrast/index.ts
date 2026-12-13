@@ -1,1 +1,1 @@
-export { contrast, textOn } from "./contrast";
+export { contrast } from "./contrast";

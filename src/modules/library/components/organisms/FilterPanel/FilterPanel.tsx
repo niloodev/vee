@@ -34,7 +34,7 @@ export function FilterPanel({ types, genres }: FilterPanelProps) {
             />
           ))}
           {genres.length === 0 && (
-            <span className="text-[11px] text-text-faint">
+            <span className="text-[11px] text-text-dim">
               {t(messages.noGenres)}
             </span>
           )}

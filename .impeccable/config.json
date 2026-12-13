@@ -1,0 +1,13 @@
+{
+  "detector": {
+    "ignoreRules": [
+      "dark-glow",
+      "ai-color-palette",
+      "blinking-cursor",
+      "repeating-stripes-gradient",
+      "codex-grid-background"
+    ],
+    "ignoreFiles": [],
+    "ignoreValues": []
+  }
+}

@@ -18,6 +18,8 @@ const account = Object.fromEntries(
 ) as unknown as IAccount;
 account.mcpEnabled = true;
 account.language = "pt-BR";
+account.mediaColor = "#ff8a4c";
+account.gamesColor = "#9b5de5";
 
 beforeEach(() => {
   state.database = createMemoryDatabase();
@@ -45,5 +47,14 @@ describe("account model on the real schema", () => {
 
     expect(loaded?.language).toBe("");
     expect(accountSchema.safeParse(loaded).success).toBe(true);
+  });
+
+  it("goes back to the default color when the stored one is not #rrggbb", async () => {
+    await saveAccount({ ...account, mediaColor: "red;position:fixed" });
+
+    const loaded = await getAccount();
+
+    expect(loaded?.mediaColor).toBe("");
+    expect(loaded?.gamesColor).toBe("#9b5de5");
   });
 });

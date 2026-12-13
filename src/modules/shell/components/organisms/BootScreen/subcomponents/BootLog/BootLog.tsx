@@ -19,7 +19,7 @@ export function BootLog({ lines, complete }: BootLogProps) {
             }`}
           >
             <span
-              className={`mr-2 ${highlight ? "text-accent" : "text-text-faint"}`}
+              className={`mr-2 ${highlight ? "text-accent" : "text-text-dim"}`}
             >
               {">"}
             </span>

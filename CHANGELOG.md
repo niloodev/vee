@@ -4,6 +4,12 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Changed
+
+- Settings and the other dialogs take the color of the domain you are in, and the Media and Games switch is easier to read.
+- New look from the frog-ui design system: JetBrains Mono, VT323 and Silkscreen, bundled with the app instead of Geist. Some small text got brighter to be easier to read.
+- A custom media or games color that is not a full #rrggbb color is ignored, and the default color is used.
+
 ## [1.1.0] - 2026-12-12
 
 ### Added

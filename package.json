@@ -16,9 +16,13 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test && npm run build"
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test && npm run build",
+    "sync:frog": "node scripts/sync-frog.mjs",
+    "dev:critic": "node scripts/critic/dev.mjs",
+    "critic:library": "node scripts/critic/library.mjs"
   },
   "dependencies": {
+    "@niloodev/frog-ui": "file:vendor/niloodev-frog-ui-0.0.0.tgz",
     "@tauri-apps/api": "^2.11.0",
     "@tauri-apps/plugin-dialog": "^2.9.0",
     "@tauri-apps/plugin-http": "^2.10.0",

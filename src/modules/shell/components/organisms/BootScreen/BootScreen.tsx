@@ -19,6 +19,7 @@ export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
   return (
     <div
       data-domain={phase}
+      data-accent="custom"
       className={`vee-scanlines fixed inset-0 z-[200] grid place-items-center overflow-hidden bg-background font-mono transition-opacity duration-300 ease-in-out ${
         exiting
           ? "motion-safe:animate-boot-exit motion-reduce:opacity-0"

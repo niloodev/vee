@@ -61,6 +61,13 @@ describe("account controller", () => {
     expect(models.saveAccount).not.toHaveBeenCalled();
   });
 
+  it("rejects an accent color that is not #rrggbb", async () => {
+    expect(
+      await saveAccount({ ...account, gamesColor: "red;position:fixed" }),
+    ).toEqual({ error: accountErrors.accountNotValid });
+    expect(models.saveAccount).not.toHaveBeenCalled();
+  });
+
   it("translates model failures into catalog errors", async () => {
     vi.mocked(models.getAccount).mockRejectedValue(failure);
     vi.mocked(models.saveAccount).mockRejectedValue(failure);

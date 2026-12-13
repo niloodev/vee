@@ -9,7 +9,7 @@ export function Textarea({ label, className, ...props }: TextareaProps) {
         </span>
       )}
       <textarea
-        className={`w-full resize-y rounded-sm border border-border-default bg-surface-well px-3 py-[9px] font-mono text-[13px] leading-relaxed text-text-strong outline-none transition-colors placeholder:text-text-faint focus:border-accent focus:shadow-[0_0_0_3px_var(--vee-accent-glow)] ${className ?? ""}`}
+        className={`w-full resize-y rounded-sm border border-border-default bg-surface-well px-3 py-[9px] font-mono text-[13px] leading-relaxed text-text-strong outline-none transition-colors placeholder:text-text-dim focus:border-accent focus:shadow-[0_0_0_3px_var(--vee-accent-glow)] ${className ?? ""}`}
         {...props}
       />
     </label>

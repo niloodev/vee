@@ -1,6 +1,6 @@
 ---
 name: vee-design
-description: Full design system and clickable prototype of Vee. Use when building or restyling a Vee screen or component, when a roadmap stage maps to a prototype screen, or to mock a new idea. Not needed for logic-only changes. Vee is a dark, retro/terminal/gaming **local desktop** tracker for media (series, films, podcasts, video series) and games (Native executables + Emulated ROMs), either for production or throwaway prototypes/mocks/etc. Contains essential design guidelines, colors, type, fonts, iconography, and UI kit components for prototyping.
+description: Historical design prototype of Vee, kept only as reference (decision #62). Do not use it to build or restyle a screen or component, and do not copy its tokens or fonts. The source of the interface is the frog-ui design system (docs/DESIGN.md and the HANDBOOK.md of the package). Load it only when someone asks how a screen looked in the original prototype.
 user-invocable: true
 ---
 
