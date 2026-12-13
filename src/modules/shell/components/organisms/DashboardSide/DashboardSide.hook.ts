@@ -1,9 +1,8 @@
-import { createElement, useMemo } from "react";
+import { useMemo } from "react";
 
 import { useActiveModule } from "@/modules/shell/hooks/useActiveModule";
 import { shellModules } from "@/modules/shell/shell.config";
 import { useApp } from "@/modules/shell/store/appSlice";
-import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./DashboardSide.messages";
@@ -25,7 +24,7 @@ export function useDashboardSide() {
   const moduleItems = shellModules.map((module) => ({
     value: module.id,
     label: t(module.label),
-    icon: createElement(Icon, { name: module.icon, size: 14 }),
+    icon: module.icon,
   }));
 
   const selectModule = (moduleId: string) => {

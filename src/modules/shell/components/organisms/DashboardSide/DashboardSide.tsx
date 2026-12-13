@@ -2,6 +2,7 @@
 
 import { SegmentedControl } from "@niloodev/frog-ui";
 
+import { Icon } from "@/shared/components/atoms";
 import { Logo, NavList, ProfileCard } from "@/shared/components/molecules";
 
 import { useDashboardSide } from "./DashboardSide.hook";
@@ -31,7 +32,10 @@ export function DashboardSide() {
           label={domainsLabel}
           fill="solid"
           block
-          items={moduleItems}
+          items={moduleItems.map(({ icon, ...item }) => ({
+            ...item,
+            icon: <Icon name={icon} size={14} />,
+          }))}
           value={activeModuleId}
           onValueChange={selectModule}
         />

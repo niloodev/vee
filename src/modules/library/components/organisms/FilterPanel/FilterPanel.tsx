@@ -67,7 +67,7 @@ export function FilterPanel({ types, genres }: FilterPanelProps) {
         </FilterGroup>
 
         <div className="flex flex-wrap items-start gap-7">
-          <FilterGroup label={t(messages.rating)}>
+          <FilterGroup label={t(messages.rating)} isNamedInside>
             <RatingField
               label={t(messages.rating)}
               value={filters.minRating}

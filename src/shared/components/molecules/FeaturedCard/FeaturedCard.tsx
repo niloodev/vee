@@ -97,15 +97,12 @@ export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
                   variant="bar"
                   size="sm"
                   aria-label={t(messages.progress)}
-                  value={
-                    model.progress.total > 0 ? model.progress.value : undefined
-                  }
+                  value={model.progress.value}
                   max={model.progress.total}
                 />
               </div>
               <span className="text-[11px] text-text-body">
-                {model.progress.value}/{model.progress.total}{" "}
-                {model.progress.unit} · {model.progress.pct}%
+                {model.progress.text} · {model.progress.pct}%
               </span>
             </div>
           )}

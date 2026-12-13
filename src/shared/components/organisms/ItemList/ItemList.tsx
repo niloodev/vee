@@ -50,9 +50,9 @@ export function ItemList({ cards, onOpen }: ItemListProps) {
               variant="bar"
               size="sm"
               aria-label={t(messages.progress)}
-              value={card.progress.total > 0 ? card.progress.value : undefined}
+              value={card.progress.value}
               max={card.progress.total}
-              valueText={`${card.progress.value}/${card.progress.total} ${card.progress.unit}`}
+              valueText={card.progress.text}
             />
           ) : (
             <span className="truncate text-[11px] text-text-dim">

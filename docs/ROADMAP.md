@@ -50,7 +50,7 @@ Achados do crítico da F0 que moram em componentes que serão trocados. Cada um 
 | F2 e F6 | Decoração lida pelo leitor de tela ("vee · settings.sh _" nos diálogos na F2, na barra de título na F6); sem atalho para pular a barra de título; abertura sem os botões da janela (suspeita) |
 | F4 | "Filtros" ativo parece um segundo botão primário; busca desalinhada do conteúdo a 1600px e anda 15px quando a barra de rolagem some (`Container`, `scrollbar-gutter`) |
 | F4 | Capa passa por baixo do texto no card em destaque; dois "Abrir X" por card em destaque; card colado à borda do carrossel; linhas da lista com 49 ou 57px |
-| F4 | Filtros com mais de quatro opções à vista; "Não definida" com o peso de um valor real; o "-" entre os anos lido pelo leitor de tela; ícone de Séries muda com a cor de Mídia (conferir com as cores de tipo) |
+| F4 | Filtros com mais de quatro opções à vista; "Não definida" com o peso de um valor real; o "-" entre os anos lido pelo leitor de tela; ícone de Séries muda com a cor de Mídia (conferir com as cores de tipo) ; Ano do filtro com `NumberInput`, como o do editor |
 
 ## Definido para cada etapa
 
@@ -64,7 +64,7 @@ Achados do crítico da F0 que moram em componentes que serão trocados. Cada um 
 |---|---|
 | depois da 1.0 | Título longo sobre capa clara nos destaques pode perder contraste à direita |
 | F5 | Views com `var(--vee-*)` direto e sombras em `rgba` (hoje apontam para o frog-ui por `tokens/legacy.css`) |
-| F5 | Sombras e durações soltas (`shadow-[...]`, `duration-150`/`-200`/`-300`) e as cores de tipo em `style` no `FeaturedCard` e no `ItemCard` (`color: model.accent`) |
+| F5 | Sombras e durações soltas (`shadow-[...]`, `duration-150`/`-200`/`-300`) e as cores de tipo em `style` no `FeaturedCard` e no `ItemCard` (`color: model.accent`) ; `CARD_COLOR` do `ColorField` copia `--frog-surface-card` |
 | até o frog-ui sair no npm | O job web do CI e o `release.yml` falham no `npm ci`: o pacote vem de `vendor/`, fora do git (decisão #64). Nenhuma tag antes da publicação |
 | depois da 1.1 | A tela de abertura usa o idioma do Windows até a conta carregar e pode trocar no meio, se a conta usa outro |
 | depois da 1.1 | O dono quer revisitar as telas novas (recorte, jogos instalados, busca de imagens) |

@@ -1,6 +1,6 @@
-import { Input } from "@niloodev/frog-ui";
+import { PasswordInput } from "@niloodev/frog-ui";
 
-import { useText } from "@/shared/i18n";
+import { frogMessages, useText } from "@/shared/i18n";
 
 import { messages, TMDB_NOTICE } from "./CoversTab.messages";
 import type { AccountTabProps } from "../../AccountModal.types";
@@ -15,18 +15,20 @@ export function CoversTab({ draft, setField }: AccountTabProps) {
       <p className="text-[12px] leading-relaxed text-text-dim">
         {t(messages.about)}
       </p>
-      <Input
+      <PasswordInput
         label={t(messages.tmdb)}
-        type="password"
+        revealLabel={t(frogMessages.reveal)}
+        capsLockLabel={t(frogMessages.capsLock)}
         autoComplete="off"
         maxLength={2000}
         value={draft.tmdbToken}
         onChange={(event) => setField("tmdbToken", event.target.value)}
         hint={t(messages.tmdbHint)}
       />
-      <Input
+      <PasswordInput
         label={t(messages.grid)}
-        type="password"
+        revealLabel={t(frogMessages.reveal)}
+        capsLockLabel={t(frogMessages.capsLock)}
         autoComplete="off"
         maxLength={200}
         value={draft.steamGridDbKey}

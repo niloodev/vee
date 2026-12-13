@@ -39,14 +39,13 @@ describe("describeProgress", () => {
     const { bar } = describeProgress(videos);
 
     expect(bar).toMatchObject({ value: 3, max: 5 });
-    expect(bar.text["pt-BR"]).toBe("3/5 vídeos");
+    expect(bar?.text["pt-BR"]).toBe("3/5 vídeos");
   });
 
   it("shows a series with no total yet as ongoing, not as 0%", () => {
     const { bar, openEnded } = describeProgress({ ...videos, total: 0 });
 
-    expect(bar.value).toBeUndefined();
-    expect(bar.max).toBeUndefined();
-    expect(bar.text).toBe(openEnded);
+    expect(bar).toBeNull();
+    expect(openEnded["pt-BR"]).not.toContain("%");
   });
 });

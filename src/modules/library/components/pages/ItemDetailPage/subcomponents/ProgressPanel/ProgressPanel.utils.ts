@@ -41,7 +41,7 @@ export const describeProgress = (item: IMediaItem) => {
                 `${item.value}/${item.total} ${UNIT_LABELS[item.unit][locale]}`,
             ),
           }
-        : { value: undefined, max: undefined, text: openEnded },
+        : null,
     position:
       item.epDuration > 0
         ? messages.position(item.epMinute, item.epDuration)

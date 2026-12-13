@@ -20,4 +20,6 @@ export const frogMessages = {
     "Could not copy. The text is selected: press Ctrl+C",
     "Não deu para copiar. O texto está selecionado: aperte Ctrl+C",
   ),
+  reveal: message("Show what was typed", "Mostrar o que foi digitado"),
+  capsLock: message("Caps Lock is on", "Caps Lock ligado"),
 };

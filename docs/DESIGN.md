@@ -55,7 +55,7 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | atoms `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `NumberInput`, `Switch`, `Alert`, `ProgressBar`, `Rating`; buscas | os de mesmo nome; `SearchField` | 1 | feito |
 | atoms `Badge`, `Icon` | `StatusBadge` sobre o `Badge`; registro de ícones com glifos do pacote (decisões #65 e #71) | 1 | feito |
 | atom `Chip` | chips do `FilterPanel` (decisão #70) | 4 | |
-| molecules `SegmentedControl`, `TagInput`, `ColorPicker` | `SegmentedControl`; `GenreInput` e `ColorField` sobre `TagInput` e `ColorPicker` (decisão #71) | 1 | feito |
+| molecules `SegmentedControl`, `TagInput`, `ColorPicker`; notas | `SegmentedControl`; `GenreInput`, `ColorField` e `RatingField` sobre `TagInput`, `ColorPicker` e `Rating` (decisão #71) | 1 | feito |
 | molecules `ImageCropper`, `AvatarUpload`, `ImageUpload`, `CropButton` | `ImageCropper`, `AvatarUpload`, `FileUpload` (decisão #70) | 2 | |
 | `account` `LanguageSelect`, `CopyField` | `Select`, `CopyField` | 2 | |
 | molecules `Dialog`, `ConfirmDialog`; avisos soltos | `Dialog`, `AlertDialog`, `Toaster` | 2 | |

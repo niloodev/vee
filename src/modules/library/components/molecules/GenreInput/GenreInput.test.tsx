@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -64,6 +64,7 @@ describe("GenreInput", () => {
   });
 
   it("offers no suggestion once the list is full", () => {
+    cleanup();
     render(
       <GenreInput
         label="Full"
@@ -73,8 +74,8 @@ describe("GenreInput", () => {
       />,
     );
 
-    expect(screen.getAllByRole("button", { name: "Add Comedy" })).toHaveLength(
-      1,
-    );
+    expect(
+      screen.queryByRole("group", { name: "Suggested" }),
+    ).not.toBeInTheDocument();
   });
 });

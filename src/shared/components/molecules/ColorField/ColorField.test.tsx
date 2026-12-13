@@ -41,7 +41,7 @@ describe("ColorField", () => {
   it("warns when text in this color would be hard to read", () => {
     renderField("#101060");
 
-    expect(screen.getByRole("status")).toHaveTextContent("too dark");
+    expect(screen.getByText(/too dark/).closest("[aria-live]")).toBeTruthy();
   });
 
   it("stays quiet for a readable color", () => {

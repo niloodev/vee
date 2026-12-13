@@ -65,7 +65,13 @@ export function ColorField({
           {t(fallback ? messages.default : messages.clear)}
         </Button>
       </div>
-      {isHardToRead && <Alert tone="warning">{t(messages.tooDark)}</Alert>}
+      <div aria-live="polite">
+        {isHardToRead && (
+          <Alert tone="warning" role="none">
+            {t(messages.tooDark)}
+          </Alert>
+        )}
+      </div>
     </div>
   );
 }

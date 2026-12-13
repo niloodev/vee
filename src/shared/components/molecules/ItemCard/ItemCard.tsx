@@ -119,16 +119,11 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
               variant="bar"
               size="sm"
               aria-label={t(messages.progress)}
-              value={
-                model.progress.total > 0 ? model.progress.value : undefined
-              }
+              value={model.progress.value}
               max={model.progress.total}
             />
             <div className="flex items-baseline justify-between gap-2 text-[11px] text-text-dim">
-              <span className="truncate">
-                {model.progress.value} / {model.progress.total}{" "}
-                {model.progress.unit}
-              </span>
+              <span className="truncate">{model.progress.text}</span>
               <span className="flex-none text-text-body">
                 {model.progress.pct}%
               </span>
