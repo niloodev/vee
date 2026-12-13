@@ -1,6 +1,6 @@
 "use client";
 
-import { Grid, StatTile } from "@niloodev/frog-ui";
+import { Container, Grid, StatTile } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
 import { FeaturedRow } from "@/shared/components/organisms/FeaturedRow";
@@ -28,7 +28,7 @@ export function DashboardView({
       className="relative flex flex-1 flex-col overflow-y-auto [scrollbar-gutter:stable]"
     >
       {toolbar}
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col p-12">
+      <Container size="lg" className="flex flex-col py-12">
         <div className="mb-8 flex flex-col gap-2">
           <div className="flex items-center gap-2 text-[12px] uppercase tracking-[0.14em] text-accent-text">
             <span aria-hidden className="h-1.5 w-1.5 bg-accent" />
@@ -68,7 +68,7 @@ export function DashboardView({
         )}
 
         {children}
-      </div>
+      </Container>
     </main>
   );
 }

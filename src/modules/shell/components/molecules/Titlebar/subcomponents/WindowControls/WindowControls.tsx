@@ -55,7 +55,7 @@ export function WindowControls({
               y="3"
               width="7.5"
               height="7.5"
-              fill="var(--vee-surface-2)"
+              fill="var(--frog-surface-raised)"
               stroke="currentColor"
               strokeWidth="1.2"
             />

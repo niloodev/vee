@@ -2,6 +2,11 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-13 · F5, limpeza
+
+- [ ] Barra, filtros e conteúdo alinhados a 1280 e a 1600; os controles da barra da biblioteca com a mesma altura e o mesmo topo; tela do item mais estreita (64rem), com a barra dela alinhada
+- [ ] Nada mudou de cor depois da saída dos tokens antigos (abertura, barra de título, logo, bordas dos jogos)
+
 ## 2026-12-13 · F4, biblioteca, item e painel
 
 - [ ] Grade: cartões do pacote com estado, ícone do tipo, progresso, nota e borda na cor do jogo; abrir pelo título e voltar com o foco no cartão

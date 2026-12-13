@@ -5,7 +5,7 @@ export function BootProgress({ pct }: BootProgressProps) {
     <div className="mt-[14px] flex items-center gap-3">
       <div className="h-1 flex-1 overflow-hidden rounded-full bg-surface-well">
         <div
-          className="h-full rounded-full bg-accent shadow-[0_0_10px_var(--vee-accent-glow)] transition-[width] duration-300 ease-out"
+          className="h-full rounded-full bg-accent shadow-[0_0_10px_var(--frog-accent-glow)] transition-[width] duration-(--frog-dur-slow) ease-out"
           style={{ width: `${pct}%` }}
         />
       </div>

@@ -22,7 +22,7 @@ export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
     <div
       data-domain={phase}
       data-accent="custom"
-      className={`fixed inset-0 z-[200] grid place-items-center overflow-hidden bg-background font-mono transition-opacity duration-300 ease-in-out ${
+      className={`fixed inset-0 z-[200] grid place-items-center overflow-hidden bg-background font-mono transition-opacity duration-(--frog-dur-slow) ease-in-out ${
         exiting
           ? "motion-safe:animate-boot-exit motion-reduce:opacity-0"
           : "motion-safe:animate-boot-power"
@@ -42,7 +42,7 @@ export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
         className="pointer-events-none absolute h-[560px] w-[560px] rounded-full blur-[44px] motion-safe:animate-boot-orb"
         style={{
           background:
-            "radial-gradient(circle, var(--vee-accent-glow), transparent 65%)",
+            "radial-gradient(circle, var(--frog-accent-glow), transparent 65%)",
         }}
       />
 

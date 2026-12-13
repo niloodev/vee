@@ -4,6 +4,7 @@ O que a migração do Vee achou que falta ou não serve no design system. O repo
 
 | # | Peça | O que falta | Como o Vee contorna hoje | Onde no Vee |
 |---|---|---|---|---|
+| 25 | `Button`, `Select` e os campos | A borda de tecla dos controles elevados (3px embaixo) ocupa espaço no layout, e a dos poços (`Input`, `SearchField`, `SegmentedControl`) não: lado a lado com `items-center`, os poços descem 1,5px. Duas saídas: a borda ser só visual (sombra, fora do layout) ou entrar na altura do controle, igual para todos | Barras com `items-start`, que alinham a face de todos pelo topo | Barra da biblioteca |
 | 24 | `SegmentedControl` | Dica visível (tooltip) nos itens `iconOnly` | Nada: o nome acessível continua, a dica visual sumiu | Grade ou lista na barra |
 | 23 | `PosterCard` ou peça de capa | Uma capa com iniciais e brilho fora do cartão, para o pôster da tela do item sem imagem | Fundo liso `bg-surface-well` com as iniciais | `DetailPoster` |
 | 21 | `FeaturedCard` | Véu sob o texto quando há imagem: hoje o texto sobre a capa fica entre 2,5:1 e 2,9:1 | O destaque fica sem a capa de fundo (iniciais do pacote) até o véu chegar | Painel |

@@ -40,7 +40,7 @@ export function PlayMark({
             y={y}
             width="1.04"
             height="1.04"
-            fill="var(--vee-accent)"
+            fill="var(--frog-accent)"
           />
         ))}
       </g>
