@@ -53,8 +53,7 @@ export interface FeaturedModel {
   id: number;
   title: string;
   cover?: string;
-  initials: string;
-  accent: string;
+  tone: Tone;
   color?: string;
   eyebrowIcon?: IconName;
   eyebrowLabel: string;
