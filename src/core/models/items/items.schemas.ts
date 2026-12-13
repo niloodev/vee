@@ -19,9 +19,11 @@ export const MEDIA_UNITS = ["eps", "videos", "min"] as const;
 
 export const MAX_IMAGE_LENGTH = 3_000_000;
 export const MAX_GENRES = 30;
+export const MAX_COUNT = 1_000_000;
+export const MAX_YEAR = 9999;
 export const MAX_GENRE_LENGTH = 60;
 
-const count = z.number().int().min(0).max(1_000_000).default(0);
+const count = z.number().int().min(0).max(MAX_COUNT).default(0);
 const label = z.string().trim().max(300).default("");
 const longText = z.string().max(10_000).default("");
 
@@ -41,7 +43,7 @@ const baseFields = {
   uid: z.string().min(1).max(64).optional(),
   title: z.string().trim().min(1).max(300),
   rating: z.number().int().min(0).max(5).default(0),
-  year: z.number().int().min(0).max(9999).optional(),
+  year: z.number().int().min(0).max(MAX_YEAR).optional(),
   genres: z
     .array(z.string().trim().min(1).max(MAX_GENRE_LENGTH))
     .max(MAX_GENRES)

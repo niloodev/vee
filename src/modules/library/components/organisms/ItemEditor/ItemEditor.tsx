@@ -2,6 +2,7 @@
 
 import { Alert, Button, Input, NumberInput, Textarea } from "@niloodev/frog-ui";
 
+import { MAX_YEAR } from "@/core/models/items";
 import { InstalledButton } from "@/modules/library/components/organisms/InstalledButton";
 import { CoverButton } from "@/modules/library/components/organisms/CoverButton";
 import {
@@ -156,7 +157,7 @@ export function ItemEditor(props: ItemEditorProps) {
             <NumberInput
               label={t(messages.year)}
               min={0}
-              max={9999}
+              max={MAX_YEAR}
               step={1}
               value={draft.year ?? null}
               increaseLabel={t(frogMessages.increase)}
