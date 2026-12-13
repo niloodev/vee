@@ -4,7 +4,7 @@ App desktop, sem servidor e sem variáveis de ambiente. Só o Windows é suporta
 
 ## Design system local
 
-Até o frog-ui sair no npm, ele vem de `vendor/niloodev-frog-ui-0.0.0.tgz`, fora do git (decisão #64). Num clone novo, ou quando o frog-ui mudar:
+Até o frog-ui sair no npm, ele vem de `vendor/niloodev-frog-ui-0.0.0.tgz`, fora do git (decisão #64). Num clone novo, ou quando o frog-ui mudar, o dono roda (agentes não, decisão #69: o build escreve no repositório do frog-ui):
 
 ```bash
 npm run sync:frog

@@ -1,10 +1,13 @@
+import { NumberInput, Select } from "@niloodev/frog-ui";
+
 import type { IMediaItem } from "@/core/models/items";
 import { MEDIA_STATUSES, MEDIA_TYPES } from "@/core/models/items";
 import { TYPE_LABELS } from "@/modules/library/library.messages";
 import { toOptions } from "@/modules/library/library.utils";
-import { NumberInput, Select, STATUS_LABELS } from "@/shared/components/atoms";
-import { useText } from "@/shared/i18n";
+import { STATUS_LABELS } from "@/shared/components/atoms";
+import { frogMessages, useText } from "@/shared/i18n";
 
+import { COUNT_LIMITS } from "./MediaFields.constants";
 import { messages } from "./MediaFields.messages";
 import type { MediaFieldsProps } from "../../ItemEditor.types";
 
@@ -38,25 +41,39 @@ export function MediaFields({ draft, change }: MediaFieldsProps) {
       <NumberInput
         label={t(isFilm ? messages.minutesWatched : finished)}
         value={draft.value}
-        onChange={(value) => change({ value })}
+        {...COUNT_LIMITS}
+        increaseLabel={t(frogMessages.increase)}
+        decreaseLabel={t(frogMessages.decrease)}
+        onValueChange={(value) => change({ value: value ?? 0 })}
       />
       <NumberInput
         label={t(isFilm ? messages.runtime : total)}
         hint={isFilm ? undefined : t(messages.ongoing)}
         value={draft.total}
-        onChange={(total) => change({ total })}
+        {...COUNT_LIMITS}
+        increaseLabel={t(frogMessages.increase)}
+        decreaseLabel={t(frogMessages.decrease)}
+        onValueChange={(total) => change({ total: total ?? 0 })}
       />
       {!isFilm && (
         <>
           <NumberInput
             label={t(messages.minute)}
             value={draft.epMinute}
-            onChange={(epMinute) => change({ epMinute })}
+            {...COUNT_LIMITS}
+            increaseLabel={t(frogMessages.increase)}
+            decreaseLabel={t(frogMessages.decrease)}
+            onValueChange={(epMinute) => change({ epMinute: epMinute ?? 0 })}
           />
           <NumberInput
             label={t(messages.length)}
             value={draft.epDuration}
-            onChange={(epDuration) => change({ epDuration })}
+            {...COUNT_LIMITS}
+            increaseLabel={t(frogMessages.increase)}
+            decreaseLabel={t(frogMessages.decrease)}
+            onValueChange={(epDuration) =>
+              change({ epDuration: epDuration ?? 0 })
+            }
           />
         </>
       )}

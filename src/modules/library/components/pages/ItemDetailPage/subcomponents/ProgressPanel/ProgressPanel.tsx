@@ -1,5 +1,7 @@
+import { Button, ProgressBar } from "@niloodev/frog-ui";
+
 import { UNIT_LABELS } from "@/modules/library/library.messages";
-import { Button, Icon, ProgressBar } from "@/shared/components/atoms";
+import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./ProgressPanel.messages";
@@ -26,8 +28,8 @@ export function ProgressPanel({
         <ProgressBar
           label={t(view.heading)}
           value={item.value}
-          total={item.total}
-          unit={t(UNIT_LABELS[item.unit])}
+          max={item.total}
+          valueText={`${item.value}/${item.total} ${t(UNIT_LABELS[item.unit])}`}
         />
       ) : (
         <div className="flex items-baseline justify-between text-[11px]">

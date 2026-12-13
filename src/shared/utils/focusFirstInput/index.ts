@@ -1,0 +1,1 @@
+export { focusFirstInput } from "./focusFirstInput";

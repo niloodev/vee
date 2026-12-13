@@ -1,6 +1,8 @@
 "use client";
 
-import { Button, Icon } from "@/shared/components/atoms";
+import { Button } from "@niloodev/frog-ui";
+
+import { Icon } from "@/shared/components/atoms";
 import { ImageCropper } from "@/shared/components/molecules/ImageCropper";
 
 import { useImageUpload } from "./ImageUpload.hook";

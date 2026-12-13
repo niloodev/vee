@@ -1,4 +1,6 @@
-import { Alert, Button, Icon } from "@/shared/components/atoms";
+import { Alert, Button } from "@niloodev/frog-ui";
+
+import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./DetailToolbar.messages";

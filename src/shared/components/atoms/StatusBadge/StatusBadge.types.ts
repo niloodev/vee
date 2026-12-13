@@ -1,7 +1,6 @@
 export type BadgeStatus =
   "watching" | "backlog" | "completed" | "dropped" | "installed" | "archived";
 
-export interface BadgeProps {
+export interface StatusBadgeProps {
   status: BadgeStatus;
-  solid?: boolean;
 }

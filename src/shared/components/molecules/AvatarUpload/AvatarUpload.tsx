@@ -1,4 +1,5 @@
-import { Button } from "@/shared/components/atoms/Button";
+import { Button } from "@niloodev/frog-ui";
+
 import { Icon } from "@/shared/components/atoms/Icon";
 import { CropButton } from "@/shared/components/molecules/CropButton";
 import { ImageUpload } from "@/shared/components/molecules/ImageUpload";

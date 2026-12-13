@@ -1,5 +1,7 @@
 import type { IAccount } from "@/core/models/account";
-import type { AlertTone, IconName } from "@/shared/components/atoms";
+import type { AlertTone } from "@niloodev/frog-ui";
+
+import type { IconName } from "@/shared/components/atoms";
 import type { LanguagePreference, Message } from "@/shared/i18n";
 
 export interface AccountNotice {

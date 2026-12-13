@@ -1,6 +1,7 @@
 "use client";
 
-import { Textarea } from "@/shared/components/atoms";
+import { Textarea } from "@niloodev/frog-ui";
+
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./InlineNotes.messages";

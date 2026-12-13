@@ -1,6 +1,8 @@
+import { IconButton } from "@niloodev/frog-ui";
+
 import { initialsOf } from "@/modules/library/library.utils";
 import { CoverButton } from "@/modules/library/components/organisms";
-import { IconButton } from "@/shared/components/atoms";
+import { Icon } from "@/shared/components/atoms";
 import { ImageUpload } from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
 import { COVER_LIMITS, focusSibling, itemBorder } from "@/shared/utils";
@@ -46,7 +48,8 @@ export function DetailPoster({ item, color, onPatch }: DetailPosterProps) {
         <CoverButton item={item} onPick={(cover) => onPatch({ cover })} />
         {item.cover && (
           <IconButton
-            icon="x"
+            variant="outline"
+            icon={<Icon name="x" size={15} />}
             label={t(messages.remove)}
             onClick={(event) => {
               focusSibling(event);

@@ -7,7 +7,7 @@ Fonte: o design system **frog-ui** (`@niloodev/frog-ui`), que nasceu do visual d
 - Se o Vee monta à mão algo que o frog-ui já tem, use a peça do pacote, mesmo que o layout mude. O que precisa continuar é o que a tela faz.
 - Procure de cima para baixo: organismo, molécula, átomo. Só componha com peças menores quando nada servir.
 - Proibido: CSS de remendo, sobrescrever token do pacote, classe interna `.frog-*` (só `frog-root` é pública) e import de dentro de `dist`. O ESLint barra os dois últimos.
-- Peça que quase serve se conserta no frog-ui, depois `npm run sync:frog`. Como o pacote chega ao Vee: `docs/DEPLOY.md`, Design system local. Enquanto isso, vira achado aberto no `docs/ROADMAP.md`.
+- Peça que quase serve vira pendência em `docs/FROG-UI.md` (o Vee não mexe no repositório do frog-ui, decisão #69); enquanto isso, contorne com peças do próprio pacote. Como o pacote chega ao Vee: `docs/DEPLOY.md`, Design system local.
 
 ## Tokens (`src/core/assets`)
 

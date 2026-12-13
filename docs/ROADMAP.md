@@ -65,7 +65,6 @@ Achados do crítico da F0 que moram em componentes que serão trocados. Cada um 
 |---|---|
 | depois da 1.0 | Título longo sobre capa clara nos destaques pode perder contraste à direita |
 | F5 | Views com `var(--vee-*)` direto e sombras em `rgba` (hoje apontam para o frog-ui por `tokens/legacy.css`) |
-| frog-ui | Texto sobre uma cor própria (`data-accent="custom"`): o `--frog-accent-on` troca de claro para escuro em Y = 0.18, e cores com Y entre 0.18 e 0.193 ficam entre 4.26 e 4.5:1. Conserto no pacote (limiar perto de 0.19 ou preto em 0), depois `sync:frog` |
 | até o frog-ui sair no npm | O job web do CI e o `release.yml` falham no `npm ci`: o pacote vem de `vendor/`, fora do git (decisão #64). Nenhuma tag antes da publicação |
 | depois da 1.1 | A tela de abertura usa o idioma do Windows até a conta carregar e pode trocar no meio, se a conta usa outro |
 | depois da 1.1 | O dono quer revisitar as telas novas (recorte, jogos instalados, busca de imagens) |

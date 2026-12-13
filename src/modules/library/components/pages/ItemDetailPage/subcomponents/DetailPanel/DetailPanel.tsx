@@ -1,8 +1,11 @@
+import { Button, Rating, Select } from "@niloodev/frog-ui";
+
 import { GAME_STATUSES, MEDIA_STATUSES } from "@/core/models/items";
 import { toOptions } from "@/modules/library/library.utils";
-import { Rating, Select, STATUS_LABELS } from "@/shared/components/atoms";
+import { Icon, STATUS_LABELS } from "@/shared/components/atoms";
 import { TagInput } from "@/shared/components/molecules";
-import { useText } from "@/shared/i18n";
+import { frogMessages, useText } from "@/shared/i18n";
+import { focusFirstInput } from "@/shared/utils";
 
 import { messages } from "./DetailPanel.messages";
 import { DetailFacts } from "../DetailFacts";
@@ -30,14 +33,27 @@ export function DetailPanel({ item, onPatch, onStatus }: DetailPanelProps) {
           <span className="text-[11px] uppercase tracking-[0.14em] text-text-dim">
             {t(messages.rating)}
           </span>
-          <div className="pt-2.5">
+          <div className="flex items-center gap-2 pt-2.5">
             <Rating
+              label={t(messages.rating)}
+              size="md"
+              scoreLabel={(score, max) => t(frogMessages.score(score, max))}
               value={item.rating}
-              size={22}
-              onChange={(rating) =>
-                onPatch({ rating: rating === item.rating ? 0 : rating })
-              }
+              onValueChange={(rating) => onPatch({ rating })}
             />
+            {item.rating > 0 && (
+              <Button
+                variant="ghost"
+                size="sm"
+                icon={<Icon name="x" size={14} />}
+                onClick={(event) => {
+                  focusFirstInput(event);
+                  onPatch({ rating: 0 });
+                }}
+              >
+                {t(messages.clearRating)}
+              </Button>
+            )}
           </div>
         </div>
       </div>

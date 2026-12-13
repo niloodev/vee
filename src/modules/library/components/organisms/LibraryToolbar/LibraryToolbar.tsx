@@ -1,14 +1,10 @@
 "use client";
 
+import { Button, IconButton, SearchField, Select } from "@niloodev/frog-ui";
+
 import { FilterPanel } from "@/modules/library/components/organisms/FilterPanel";
-import {
-  Button,
-  Icon,
-  IconButton,
-  Input,
-  Select,
-} from "@/shared/components/atoms";
-import { useText } from "@/shared/i18n";
+import { Icon } from "@/shared/components/atoms";
+import { frogMessages, useText } from "@/shared/i18n";
 
 import { SORT_OPTIONS } from "./LibraryToolbar.constants";
 import { useLibraryToolbar } from "./LibraryToolbar.hook";
@@ -34,13 +30,12 @@ export function LibraryToolbar({ config, genres, onAdd }: LibraryToolbarProps) {
     <div className="sticky top-0 z-[5] border-b border-border-default bg-background/90 backdrop-blur-md">
       <div className="flex items-center gap-3.5 px-12 py-3">
         <div role="search" className="max-w-[400px] flex-1">
-          <Input
-            type="search"
+          <SearchField
             aria-label={t(config.searchLabel)}
             placeholder={`${t(config.searchLabel)}…`}
-            prefix={<Icon name="search" size={15} />}
             value={query}
-            onChange={(event) => search(event.target.value)}
+            clearLabel={t(frogMessages.clear)}
+            onValueChange={search}
           />
         </div>
 
@@ -56,15 +51,17 @@ export function LibraryToolbar({ config, genres, onAdd }: LibraryToolbarProps) {
             {filterCount > 0 && ` · ${filterCount}`}
           </Button>
           <IconButton
-            icon="grid"
+            variant="outline"
+            icon={<Icon name="grid" size={15} />}
             label={t(messages.grid)}
-            active={view === "grid"}
+            pressed={view === "grid"}
             onClick={showGrid}
           />
           <IconButton
-            icon="list"
+            variant="outline"
+            icon={<Icon name="list" size={15} />}
             label={t(messages.list)}
-            active={view === "list"}
+            pressed={view === "list"}
             onClick={showList}
           />
           <div className="w-[170px]">

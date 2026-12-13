@@ -159,7 +159,7 @@ describe("opening a title", () => {
   });
 
   it("changes rating and status, then goes back", async () => {
-    await click("4 of 5");
+    await userEvent.click(screen.getByRole("radio", { name: "4 of 5" }));
     await userEvent.selectOptions(field("Status"), "dropped");
 
     expect(controllers.updateItem).toHaveBeenLastCalledWith(
@@ -168,6 +168,17 @@ describe("opening a title", () => {
 
     await userEvent.keyboard("{Escape}");
     expect(screen.queryByRole("button", { name: "Edit" })).toBeNull();
+  });
+
+  it("takes the rating back to none, and keeps the focus on the stars", async () => {
+    await userEvent.click(screen.getByRole("radio", { name: "4 of 5" }));
+    await click("Clear rating");
+
+    expect(controllers.updateItem).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: 1, rating: 0 }),
+    );
+    expect(screen.queryByRole("button", { name: "Clear rating" })).toBeNull();
+    expect(screen.getByRole("radio", { name: "1 of 5" })).toHaveFocus();
   });
 
   it("tracks progress and shows it in the hours of the month", async () => {

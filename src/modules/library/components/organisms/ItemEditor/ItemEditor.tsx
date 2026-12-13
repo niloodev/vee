@@ -1,23 +1,18 @@
 "use client";
 
+import { Alert, Button, Input, Rating, Textarea } from "@niloodev/frog-ui";
+
 import { InstalledButton } from "@/modules/library/components/organisms/InstalledButton";
 import { CoverButton } from "@/modules/library/components/organisms/CoverButton";
-import {
-  Alert,
-  Button,
-  Icon,
-  Input,
-  Rating,
-  Textarea,
-} from "@/shared/components/atoms";
+import { Icon } from "@/shared/components/atoms";
 import {
   ColorPicker,
   ConfirmDialog,
   Dialog,
   TagInput,
 } from "@/shared/components/molecules";
-import { useText } from "@/shared/i18n";
-import { COVER_LIMITS, ICON_LIMITS } from "@/shared/utils";
+import { frogMessages, useText } from "@/shared/i18n";
+import { COVER_LIMITS, ICON_LIMITS, focusFirstInput } from "@/shared/utils";
 
 import { GAME_COLORS } from "./ItemEditor.constants";
 import { messages } from "./ItemEditor.messages";
@@ -175,14 +170,27 @@ export function ItemEditor(props: ItemEditorProps) {
               <span className="text-[11px] uppercase tracking-[0.14em] text-text-dim">
                 {t(messages.rating)}
               </span>
-              <div className="pt-2.5">
+              <div className="flex items-center gap-2 pt-2.5">
                 <Rating
+                  label={t(messages.rating)}
+                  size="md"
+                  scoreLabel={(score, max) => t(frogMessages.score(score, max))}
                   value={draft.rating}
-                  size={22}
-                  onChange={(rating) =>
-                    change({ rating: rating === draft.rating ? 0 : rating })
-                  }
+                  onValueChange={(rating) => change({ rating })}
                 />
+                {draft.rating > 0 && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    icon={<Icon name="x" size={14} />}
+                    onClick={(event) => {
+                      focusFirstInput(event);
+                      change({ rating: 0 });
+                    }}
+                  >
+                    {t(messages.clearRating)}
+                  </Button>
+                )}
               </div>
             </div>
           </div>

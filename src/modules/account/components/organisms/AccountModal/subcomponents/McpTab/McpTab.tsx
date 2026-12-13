@@ -1,7 +1,9 @@
 "use client";
 
+import { Alert, Button, Switch } from "@niloodev/frog-ui";
+
 import { MCP_URL } from "@/modules/mcp/mcp.constants";
-import { Alert, Button, Icon, Switch } from "@/shared/components/atoms";
+import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./McpTab.messages";
@@ -22,18 +24,13 @@ export function McpTab({ draft, onToggle, onRegen, onCopy }: McpTabProps) {
         >
           <Icon name="terminal" size={21} />
         </span>
-        <div className="flex-1">
-          <div className="text-[13px] text-text-strong">
-            {t(messages.enable)}
-          </div>
-          <div className="text-[11px] leading-relaxed text-text-dim">
-            {t(messages.about)}
-          </div>
-        </div>
         <Switch
-          checked={draft.mcpEnabled}
-          onChange={onToggle}
+          className="flex-1"
+          side="end"
           label={t(messages.enable)}
+          description={t(messages.about)}
+          checked={draft.mcpEnabled}
+          onCheckedChange={onToggle}
         />
       </div>
 

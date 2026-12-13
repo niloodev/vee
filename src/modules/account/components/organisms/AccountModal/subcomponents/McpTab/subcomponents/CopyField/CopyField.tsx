@@ -1,4 +1,6 @@
-import { Button, Icon } from "@/shared/components/atoms";
+import { Button } from "@niloodev/frog-ui";
+
+import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./CopyField.messages";

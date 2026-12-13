@@ -1,4 +1,6 @@
-import { Icon, Input, Switch } from "@/shared/components/atoms";
+import { Input, Switch } from "@niloodev/frog-ui";
+
+import { Icon } from "@/shared/components/atoms";
 import { AvatarUpload } from "@/shared/components/molecules";
 
 import { getInitials } from "@/modules/account/account.utils";
@@ -25,7 +27,7 @@ export function WelcomeProfile({ draft, setField, samples }: WelcomeStepProps) {
 
       <Input
         label={t(messages.displayName)}
-        prefix={<Icon name="note" size={14} />}
+        icon={<Icon name="note" size={14} />}
         value={draft.displayName}
         onChange={(event) => setField("displayName", event.target.value)}
         placeholder={t(messages.displayPlaceholder)}
@@ -33,20 +35,19 @@ export function WelcomeProfile({ draft, setField, samples }: WelcomeStepProps) {
 
       <Input
         label={t(messages.username)}
-        mono
-        prefix={<Icon name="terminal" size={14} />}
+        icon={<Icon name="terminal" size={14} />}
         value={draft.username}
         onChange={(event) => setField("username", event.target.value)}
         placeholder={t(messages.usernamePlaceholder)}
       />
 
       {samples && (
-        <div className="flex items-center gap-3">
-          <Switch label={t(messages.samples)} {...samples} />
-          <span className="text-[12px] text-text-body">
-            {t(messages.samplesHint)}
-          </span>
-        </div>
+        <Switch
+          label={t(messages.samples)}
+          description={t(messages.samplesHint)}
+          checked={samples.checked}
+          onCheckedChange={samples.onChange}
+        />
       )}
     </div>
   );

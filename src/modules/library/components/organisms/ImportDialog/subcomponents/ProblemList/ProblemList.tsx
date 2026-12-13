@@ -1,4 +1,5 @@
-import { Alert } from "@/shared/components/atoms";
+import { Alert } from "@niloodev/frog-ui";
+
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./ProblemList.messages";

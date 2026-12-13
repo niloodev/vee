@@ -1,4 +1,5 @@
-import { Input } from "@/shared/components/atoms";
+import { Input } from "@niloodev/frog-ui";
+
 import { useText } from "@/shared/i18n";
 
 import { messages, TMDB_NOTICE } from "./CoversTab.messages";
@@ -18,7 +19,6 @@ export function CoversTab({ draft, setField }: AccountTabProps) {
         label={t(messages.tmdb)}
         type="password"
         autoComplete="off"
-        mono
         maxLength={2000}
         value={draft.tmdbToken}
         onChange={(event) => setField("tmdbToken", event.target.value)}
@@ -28,7 +28,6 @@ export function CoversTab({ draft, setField }: AccountTabProps) {
         label={t(messages.grid)}
         type="password"
         autoComplete="off"
-        mono
         maxLength={200}
         value={draft.steamGridDbKey}
         onChange={(event) => setField("steamGridDbKey", event.target.value)}

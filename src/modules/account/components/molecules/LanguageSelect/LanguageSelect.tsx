@@ -1,4 +1,5 @@
-import { Select } from "@/shared/components/atoms";
+import { Select } from "@niloodev/frog-ui";
+
 import { useText } from "@/shared/i18n";
 import type { LanguagePreference } from "@/shared/i18n";
 

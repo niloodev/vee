@@ -1,7 +1,9 @@
 "use client";
 
+import { Button } from "@niloodev/frog-ui";
+
 import { LibraryToolbar } from "@/modules/library/components/organisms";
-import { Button, Icon } from "@/shared/components/atoms";
+import { Icon } from "@/shared/components/atoms";
 import {
   EmptyState,
   GridBackground,

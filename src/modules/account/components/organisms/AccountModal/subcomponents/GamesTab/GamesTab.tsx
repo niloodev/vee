@@ -1,5 +1,6 @@
+import { Input } from "@niloodev/frog-ui";
+
 import { PathField } from "@/modules/library/components/molecules";
-import { Input } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./GamesTab.messages";
@@ -24,7 +25,6 @@ export function GamesTab({ draft, setField }: AccountTabProps) {
       />
       <Input
         label={t(messages.args)}
-        mono
         maxLength={2000}
         spellCheck={false}
         value={draft.emulatorArgs}

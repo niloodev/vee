@@ -1,4 +1,6 @@
-import { Alert, Icon } from "@/shared/components/atoms";
+import { Alert } from "@niloodev/frog-ui";
+
+import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 import { contrast, focusSibling } from "@/shared/utils";
 

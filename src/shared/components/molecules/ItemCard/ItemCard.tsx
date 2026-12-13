@@ -1,6 +1,8 @@
+import { ProgressBar, Rating } from "@niloodev/frog-ui";
+
 import { itemBorder } from "@/shared/utils";
-import { Badge, Icon, ProgressBar, Rating } from "@/shared/components/atoms";
-import { useText } from "@/shared/i18n";
+import { StatusBadge, Icon } from "@/shared/components/atoms";
+import { frogMessages, useText } from "@/shared/i18n";
 
 import { messages } from "./ItemCard.messages";
 import type { ItemCardProps } from "./ItemCard.types";
@@ -50,7 +52,7 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
         />
 
         <div className="absolute left-2 top-2 z-[2]">
-          <Badge status={model.status} />
+          <StatusBadge status={model.status} />
         </div>
 
         <div
@@ -114,9 +116,12 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
         {model.progress && (
           <div className="flex flex-col gap-1.5">
             <ProgressBar
-              value={model.progress.value}
-              total={model.progress.total}
-              showCount={false}
+              variant="bar"
+              aria-label={t(messages.progress)}
+              value={
+                model.progress.total > 0 ? model.progress.value : undefined
+              }
+              max={model.progress.total}
             />
             <div className="flex items-baseline justify-between gap-2 text-[11px] text-text-dim">
               <span className="truncate">
@@ -135,7 +140,14 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
         )}
 
         {model.rating > 0 ? (
-          <Rating value={model.rating} size={14} showValue={!isGame} />
+          <Rating
+            readOnly
+            label={t(messages.rating)}
+            size="sm"
+            scoreLabel={(score, max) => t(frogMessages.score(score, max))}
+            value={model.rating}
+            showValue={!isGame}
+          />
         ) : (
           isGame && (
             <span className="text-[11px] text-text-dim">

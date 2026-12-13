@@ -1,5 +1,7 @@
+import { Button } from "@niloodev/frog-ui";
+
 import { focusSibling } from "@/shared/utils";
-import { Button, Icon } from "@/shared/components/atoms";
+import { Icon } from "@/shared/components/atoms";
 import {
   CropButton,
   ImageCropper,
