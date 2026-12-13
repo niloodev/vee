@@ -1,4 +1,4 @@
-import { DescriptionList } from "@niloodev/frog-ui";
+import { DescriptionList, Text } from "@niloodev/frog-ui";
 
 import { useText } from "@/shared/i18n";
 
@@ -19,7 +19,11 @@ export function DetailFacts({ game }: DetailFactsProps) {
       direction="column"
       items={facts.map(({ label, value }) => ({
         label,
-        value: value || t(messages.notSet),
+        value: value || (
+          <Text as="span" color="dim">
+            {t(messages.notSet)}
+          </Text>
+        ),
       }))}
     />
   );

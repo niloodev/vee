@@ -16,6 +16,7 @@ export function FilterPanel({ types, genres }: FilterPanelProps) {
   const {
     filters,
     filterCount,
+    genreOptions,
     selectedGenres,
     pickGenres,
     pickType,
@@ -31,7 +32,7 @@ export function FilterPanel({ types, genres }: FilterPanelProps) {
         label={t(messages.genre)}
         hint={genres.length === 0 ? t(messages.noGenres) : undefined}
         disabled={genres.length === 0}
-        options={genres}
+        options={genreOptions}
         value={selectedGenres}
         onValueChange={pickGenres}
         emptyLabel={t(messages.noMatch)}

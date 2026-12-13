@@ -22,9 +22,14 @@ export function useFilterPanel({ genres }: Pick<FilterPanelProps, "genres">) {
   return {
     filters,
     filterCount: countFilters(filters),
-    selectedGenres: genres.filter((genre) =>
-      filters.genres.some(sameGenre(genre)),
-    ),
+    genreOptions: [
+      ...genres,
+      ...filters.genres.filter((picked) => !genres.some(sameGenre(picked))),
+    ],
+    selectedGenres: [
+      ...genres.filter((genre) => filters.genres.some(sameGenre(genre))),
+      ...filters.genres.filter((picked) => !genres.some(sameGenre(picked))),
+    ],
     pickGenres: (picked: string[]) => change({ genres: picked }),
     pickType: (type: string | null) => change({ type }),
     pickRating: (rating: number) => change({ minRating: rating }),

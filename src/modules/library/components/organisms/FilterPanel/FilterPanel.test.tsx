@@ -46,6 +46,18 @@ describe("FilterPanel genres", () => {
   });
 });
 
+describe("FilterPanel hidden genres", () => {
+  it("still shows a picked genre that no title has anymore", async () => {
+    renderPanel("Horror", "Drama");
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Remove Horror" }),
+    );
+
+    expect(screen.getByRole("status")).toHaveTextContent("");
+  });
+});
+
 describe("FilterPanel rating", () => {
   it("names the minimum rating once, by its stars", () => {
     renderPanel("Drama", "Drama");

@@ -21,7 +21,6 @@ export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
       title={model.title}
       kind={model.eyebrowLabel}
       caption={model.caption}
-      src={model.cover}
       tone={model.tone}
       style={border.style}
       className={border.className}
@@ -41,7 +40,7 @@ export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
       }
       action={
         <Button
-          aria-label={`${model.actionLabel} ${model.title}`}
+          aria-label={t(messages.action(model.actionLabel, model.title))}
           onClick={onAction}
           variant="primary"
           size="sm"

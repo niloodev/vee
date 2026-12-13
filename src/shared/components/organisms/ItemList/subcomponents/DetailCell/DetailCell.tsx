@@ -18,7 +18,7 @@ export function DetailCell({ card }: CellProps) {
       valueText={card.progress.text}
     />
   ) : (
-    <span className="truncate text-[12px] text-text-dim">
+    <span className="block truncate text-[12px] text-text-dim">
       {card.meta ?? card.subtitle}
     </span>
   );
