@@ -19,7 +19,9 @@ export function useLibraryToolbar() {
     toggleFilters: () => setFiltersOpen((open) => !open),
     search: (query: string) => browseLibrary({ query }),
     sortBy: (sort: string) => browseLibrary({ sort: sort as LibrarySort }),
-    showGrid: () => browseLibrary({ view: "grid", page: library.page }),
-    showList: () => browseLibrary({ view: "list", page: library.page }),
+    pickView: (value: string) => {
+      if (value === "grid" || value === "list")
+        browseLibrary({ view: value, page: library.page });
+    },
   };
 }

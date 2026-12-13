@@ -104,7 +104,7 @@ describe("browsing the library", () => {
   });
 
   it("keeps the items when switching to the list view", async () => {
-    await click("List view");
+    await userEvent.click(screen.getByRole("radio", { name: "List view" }));
 
     const table = screen.getByRole("table", { name: "Titles" });
     expect(within(table).getByRole("button", { name: "Alpha" })).toBeVisible();

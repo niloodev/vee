@@ -2,10 +2,9 @@
 
 import {
   Button,
-  IconButton,
   SearchField,
+  SegmentedControl,
   Select,
-  Tooltip,
 } from "@niloodev/frog-ui";
 
 import { FilterPanel } from "@/modules/library/components/organisms/FilterPanel";
@@ -33,8 +32,7 @@ export function LibraryToolbar({
     toggleFilters,
     search,
     sortBy,
-    showGrid,
-    showList,
+    pickView,
   } = useLibraryToolbar();
 
   return (
@@ -53,7 +51,7 @@ export function LibraryToolbar({
 
         <div className="ml-auto flex items-center gap-2">
           <Button
-            variant={filtersOpen || filterCount > 0 ? "primary" : "secondary"}
+            variant="secondary"
             size="md"
             icon={<Icon name="sliders" size={14} />}
             aria-expanded={filtersOpen}
@@ -62,24 +60,26 @@ export function LibraryToolbar({
             {t(messages.filters)}
             {filterCount > 0 && ` · ${filterCount}`}
           </Button>
-          <Tooltip content={t(messages.grid)}>
-            <IconButton
-              variant="outline"
-              icon={<Icon name="grid" size={15} />}
-              label={t(messages.grid)}
-              pressed={view === "grid"}
-              onClick={showGrid}
-            />
-          </Tooltip>
-          <Tooltip content={t(messages.list)}>
-            <IconButton
-              variant="outline"
-              icon={<Icon name="list" size={15} />}
-              label={t(messages.list)}
-              pressed={view === "list"}
-              onClick={showList}
-            />
-          </Tooltip>
+          <SegmentedControl
+            label={t(messages.view)}
+            fill="soft"
+            items={[
+              {
+                value: "grid",
+                label: t(messages.grid),
+                icon: <Icon name="grid" size={15} />,
+                iconOnly: true,
+              },
+              {
+                value: "list",
+                label: t(messages.list),
+                icon: <Icon name="list" size={15} />,
+                iconOnly: true,
+              },
+            ]}
+            value={view}
+            onValueChange={pickView}
+          />
           <div className="w-[170px]">
             <Select
               aria-label={t(messages.sortBy)}
