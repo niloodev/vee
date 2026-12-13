@@ -20,6 +20,7 @@ account.mcpEnabled = true;
 account.language = "pt-BR";
 account.mediaColor = "#ff8a4c";
 account.gamesColor = "#9b5de5";
+account.avatar = "data:image/webp;base64,AAAA";
 
 beforeEach(() => {
   state.database = createMemoryDatabase();
@@ -56,5 +57,11 @@ describe("account model on the real schema", () => {
 
     expect(loaded?.mediaColor).toBe("");
     expect(loaded?.gamesColor).toBe("#9b5de5");
+  });
+
+  it("drops a stored avatar that is not an image data URL", async () => {
+    await saveAccount({ ...account, avatar: "https://example.com/me.png" });
+
+    expect((await getAccount())?.avatar).toBe("");
   });
 });

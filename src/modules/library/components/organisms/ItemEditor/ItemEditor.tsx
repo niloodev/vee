@@ -1,6 +1,14 @@
 "use client";
 
-import { Alert, Button, Input, NumberInput, Textarea } from "@niloodev/frog-ui";
+import {
+  Alert,
+  AlertDialog,
+  Button,
+  Dialog,
+  Input,
+  NumberInput,
+  Textarea,
+} from "@niloodev/frog-ui";
 
 import { MAX_YEAR } from "@/core/models/items";
 import { InstalledButton } from "@/modules/library/components/organisms/InstalledButton";
@@ -10,19 +18,15 @@ import {
   RatingField,
 } from "@/modules/library/components/molecules";
 import { Icon } from "@/shared/components/atoms";
-import {
-  ColorField,
-  ConfirmDialog,
-  Dialog,
-} from "@/shared/components/molecules";
+import { ColorField, ImagePicker } from "@/shared/components/molecules";
 import { frogMessages, useText } from "@/shared/i18n";
-import { COVER_LIMITS, ICON_LIMITS } from "@/shared/utils";
+import { COVER_LIMITS, ICON_LIMITS, whenClosed } from "@/shared/utils";
 
 import { GAME_COLORS } from "./ItemEditor.constants";
 import { messages } from "./ItemEditor.messages";
 import { useItemEditor } from "./ItemEditor.hook";
 import type { ItemEditorProps } from "./ItemEditor.types";
-import { GameFields, ImageField, MediaFields } from "./subcomponents";
+import { GameFields, MediaFields } from "./subcomponents";
 
 export function ItemEditor(props: ItemEditorProps) {
   const t = useText();
@@ -40,7 +44,7 @@ export function ItemEditor(props: ItemEditorProps) {
     save,
     error,
     isLeaving,
-    canSave,
+    isSaving,
     titleError,
     titleRef,
     requestClose,
@@ -50,11 +54,11 @@ export function ItemEditor(props: ItemEditorProps) {
   return (
     <>
       <Dialog
+        closeLabel={t(frogMessages.closeDialog)}
         open
-        onClose={requestClose}
-        label={t(dialogLabel)}
-        width={600}
-        title={`${item ? "edit" : "add"}-${domain === "games" ? "game" : "title"}.sh`}
+        onOpenChange={whenClosed(requestClose)}
+        title={t(dialogLabel)}
+        size="lg"
         footer={
           <div className="flex items-center gap-3">
             {error && <Alert tone="danger">{t(error)}</Alert>}
@@ -66,7 +70,8 @@ export function ItemEditor(props: ItemEditorProps) {
                 variant="primary"
                 icon={<Icon name={item ? "check" : "plus"} size={15} />}
                 onClick={save}
-                disabled={!canSave}
+                loading={isSaving}
+                disabled={isReading}
               >
                 {t(item ? messages.save : messages.add)}
               </Button>
@@ -74,26 +79,27 @@ export function ItemEditor(props: ItemEditorProps) {
           </div>
         }
       >
-        <div className="flex flex-col gap-4 p-5">
+        <div className="flex flex-col gap-4">
           {canChooseInstalled && (
             <div>
               <InstalledButton onPick={pickProgram} />
             </div>
           )}
-          <div className="flex items-start gap-6">
-            <ImageField
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] items-start gap-4">
+            <ImagePicker
               label={t(messages.cover)}
-              shape="cover"
+              aspect={2 / 3}
               image={draft.cover}
               limits={COVER_LIMITS}
               onChange={(cover) => change({ cover })}
             >
               <CoverButton item={draft} onPick={(cover) => change({ cover })} />
-            </ImageField>
+            </ImagePicker>
             {draft.domain === "games" && (
-              <ImageField
+              <ImagePicker
                 label={t(messages.icon)}
-                shape="icon"
+                aspect={1}
+                isCompact
                 image={draft.icon}
                 limits={ICON_LIMITS}
                 onChange={(icon) => change({ icon })}
@@ -115,7 +121,7 @@ export function ItemEditor(props: ItemEditorProps) {
                     {t(messages.programIconShort)}
                   </Button>
                 )}
-              </ImageField>
+              </ImagePicker>
             )}
           </div>
 
@@ -214,17 +220,17 @@ export function ItemEditor(props: ItemEditorProps) {
         </div>
       </Dialog>
 
-      <ConfirmDialog
+      <AlertDialog
+        tone="danger"
         open={isLeaving}
-        title="discard-changes.sh"
-        label={t(messages.discardDialog)}
+        title={t(messages.discardDialog)}
         confirmLabel={t(messages.discard)}
         cancelLabel={t(messages.keepEditing)}
         onConfirm={onClose}
-        onCancel={keepEditing}
+        onOpenChange={whenClosed(keepEditing)}
       >
         {t(messages.question)}
-      </ConfirmDialog>
+      </AlertDialog>
     </>
   );
 }

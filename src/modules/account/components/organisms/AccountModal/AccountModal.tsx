@@ -1,17 +1,19 @@
 "use client";
 
-import { Alert, Button } from "@niloodev/frog-ui";
+import { AlertDialog, Button, Dialog, Tabs } from "@niloodev/frog-ui";
+import type { ReactNode } from "react";
 
 import { countOf, ITEM_NOUN } from "@/modules/library/library.utils";
 import { ImportDialog } from "@/modules/library/components/organisms";
 import { Icon } from "@/shared/components/atoms";
-import { ConfirmDialog, Dialog } from "@/shared/components/molecules";
 import { useApp } from "@/modules/shell/store/appSlice";
-import { useText } from "@/shared/i18n";
+import { frogMessages, useText } from "@/shared/i18n";
+import { whenClosed } from "@/shared/utils";
 
 import { ACCOUNT_TABS } from "./AccountModal.constants";
 import { messages } from "./AccountModal.messages";
 import { useAccountModal } from "./AccountModal.hook";
+import type { AccountTab } from "./AccountModal.types";
 import {
   CoversTab,
   DataTab,
@@ -27,9 +29,8 @@ function AccountModalContent() {
     draft,
     hasChanges,
     tab,
-    setTab,
+    selectTab,
     isSaving,
-    flash,
     setField,
     setAccent,
     setLanguage,
@@ -52,21 +53,35 @@ function AccountModalContent() {
     itemCount,
   } = useAccountModal();
 
+  const panels: Record<AccountTab, ReactNode> = {
+    profile: (
+      <ProfileTab draft={draft} setField={setField} setLanguage={setLanguage} />
+    ),
+    games: <GamesTab draft={draft} setField={setField} />,
+    covers: <CoversTab draft={draft} setField={setField} />,
+    theme: <ThemeTab draft={draft} setAccent={setAccent} />,
+    mcp: <McpTab draft={draft} onToggle={toggleMcp} onRegen={regenKey} />,
+    data: (
+      <DataTab
+        itemCount={itemCount}
+        onExport={saveExport}
+        onImport={setImportFile}
+        onClear={askToClear}
+        onReplay={replayWelcome}
+      />
+    ),
+  };
+
   return (
     <>
       <Dialog
+        closeLabel={t(frogMessages.closeDialog)}
         open
-        onClose={close}
-        title="settings.sh"
-        label={t(messages.settingsDialog)}
-        width={680}
+        onOpenChange={whenClosed(close)}
+        title={t(messages.settingsDialog)}
+        size="lg"
         footer={
           <div className="flex items-center gap-3">
-            {flash && (
-              <Alert key={flash.message.en} tone={flash.tone}>
-                {t(flash.message)}
-              </Alert>
-            )}
             <div className="ml-auto flex gap-2">
               <Button variant="ghost" onClick={close}>
                 {t(hasChanges ? messages.cancel : messages.close)}
@@ -75,7 +90,7 @@ function AccountModalContent() {
                 variant="primary"
                 icon={<Icon name="check" size={15} />}
                 onClick={save}
-                disabled={isSaving}
+                loading={isSaving}
               >
                 {t(messages.save)}
               </Button>
@@ -83,81 +98,43 @@ function AccountModalContent() {
           </div>
         }
       >
-        <div className="flex min-h-[360px]">
-          <nav className="flex w-[150px] flex-none flex-col gap-1 border-r border-border-default p-3">
-            {ACCOUNT_TABS.map((item) => {
-              const active = item.id === tab;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-current={active ? "page" : undefined}
-                  onClick={() => setTab(item.id)}
-                  className={`flex cursor-pointer items-center gap-2.5 rounded-sm px-3 py-2 text-left text-[13px] transition-colors ${
-                    active
-                      ? "bg-accent font-bold text-accent-on"
-                      : "text-text-body hover:bg-surface-raised"
-                  }`}
-                >
-                  <Icon name={item.icon} size={15} />
-                  {t(item.label)}
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="min-w-0 flex-1 p-5">
-            {tab === "profile" && (
-              <ProfileTab
-                draft={draft}
-                setField={setField}
-                setLanguage={setLanguage}
-              />
-            )}
-            {tab === "games" && <GamesTab draft={draft} setField={setField} />}
-            {tab === "covers" && (
-              <CoversTab draft={draft} setField={setField} />
-            )}
-            {tab === "theme" && (
-              <ThemeTab draft={draft} setAccent={setAccent} />
-            )}
-            {tab === "mcp" && (
-              <McpTab draft={draft} onToggle={toggleMcp} onRegen={regenKey} />
-            )}
-            {tab === "data" && (
-              <DataTab
-                itemCount={itemCount}
-                onExport={saveExport}
-                onImport={setImportFile}
-                onClear={askToClear}
-                onReplay={replayWelcome}
-              />
-            )}
-          </div>
-        </div>
+        <Tabs
+          label={t(messages.sections)}
+          value={tab}
+          onValueChange={selectTab}
+          items={ACCOUNT_TABS.map((item) => ({
+            value: item.id,
+            label: t(item.label),
+            icon: <Icon name={item.icon} size={15} />,
+            content: (
+              <div className="min-h-[24rem] pt-4">{panels[item.id]}</div>
+            ),
+          }))}
+        />
       </Dialog>
       {importFile && <ImportDialog file={importFile} onClose={closeImport} />}
-      <ConfirmDialog
+      <AlertDialog
+        tone="danger"
         open={isLeaving}
-        title="discard-changes.sh"
-        label={t(messages.discardDialog)}
+        title={t(messages.discardDialog)}
         confirmLabel={t(messages.discard)}
         cancelLabel={t(messages.keepEditing)}
         onConfirm={discard}
-        onCancel={stay}
+        onOpenChange={whenClosed(stay)}
       >
         {t(messages.discardQuestion)}
-      </ConfirmDialog>
-      <ConfirmDialog
+      </AlertDialog>
+      <AlertDialog
+        tone="danger"
+        cancelLabel={t(frogMessages.cancel)}
         open={isClearing}
-        title="clear-library.sh"
-        label={t(messages.clearLibrary)}
+        title={t(messages.clearLibrary)}
         confirmLabel={t(messages.clearLibrary)}
         onConfirm={clearItems}
-        onCancel={cancelClear}
+        onOpenChange={whenClosed(cancelClear)}
       >
         {t(messages.clearQuestion(countOf(itemCount, ITEM_NOUN)))}
-      </ConfirmDialog>
+      </AlertDialog>
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -129,13 +129,13 @@ describe("adding a title", () => {
 
     await userEvent.keyboard("{Escape}");
     await click("Discard");
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(document.querySelector("dialog[open]")).toBeNull();
   });
 
   it("closes at once when nothing was typed", async () => {
     await userEvent.keyboard("{Escape}");
 
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(document.querySelector("dialog[open]")).toBeNull();
   });
 });
 
@@ -168,6 +168,16 @@ describe("opening a title", () => {
 
     await userEvent.keyboard("{Escape}");
     expect(screen.queryByRole("button", { name: "Edit" })).toBeNull();
+  });
+
+  it("closes only the cover dialog with Esc, and stays on the title", async () => {
+    await click(/^(Change|Upload) cover$/);
+    expect(document.querySelector("dialog[open]")).not.toBeNull();
+
+    await userEvent.keyboard("{Escape}");
+
+    expect(document.querySelector("dialog[open]")).toBeNull();
+    expect(button("Edit")).toBeInTheDocument();
   });
 
   it("takes the rating back to none, and keeps the focus on the stars", async () => {
@@ -322,8 +332,10 @@ describe("icon of a game", () => {
     );
 
     await click("Edit");
-    expect(button("Upload icon")).toBeEnabled();
-    await click("Remove icon");
+    const iconField = screen.getByRole("group", { name: "Icon" });
+    await userEvent.click(
+      within(iconField).getByRole("button", { name: /Remove/ }),
+    );
     await click("Save");
 
     expect(controllers.updateItem).toHaveBeenLastCalledWith(

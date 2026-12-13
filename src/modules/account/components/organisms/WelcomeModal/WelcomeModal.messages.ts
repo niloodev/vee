@@ -2,6 +2,8 @@ import { message } from "@/shared/i18n";
 import type { Message } from "@/shared/i18n";
 
 export const messages = {
+  stepLanguage: message("Language", "Idioma"),
+  stepProfile: message("Profile", "Perfil"),
   name: message("Name your operator profile", "Dê um nome ao seu perfil"),
   local: message(
     "Everything stays on this machine",

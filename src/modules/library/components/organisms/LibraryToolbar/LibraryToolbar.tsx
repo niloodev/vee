@@ -1,6 +1,12 @@
 "use client";
 
-import { Button, IconButton, SearchField, Select } from "@niloodev/frog-ui";
+import {
+  Button,
+  IconButton,
+  SearchField,
+  Select,
+  Tooltip,
+} from "@niloodev/frog-ui";
 
 import { FilterPanel } from "@/modules/library/components/organisms/FilterPanel";
 import { Icon } from "@/shared/components/atoms";
@@ -50,20 +56,24 @@ export function LibraryToolbar({ config, genres, onAdd }: LibraryToolbarProps) {
             {t(messages.filters)}
             {filterCount > 0 && ` · ${filterCount}`}
           </Button>
-          <IconButton
-            variant="outline"
-            icon={<Icon name="grid" size={15} />}
-            label={t(messages.grid)}
-            pressed={view === "grid"}
-            onClick={showGrid}
-          />
-          <IconButton
-            variant="outline"
-            icon={<Icon name="list" size={15} />}
-            label={t(messages.list)}
-            pressed={view === "list"}
-            onClick={showList}
-          />
+          <Tooltip content={t(messages.grid)}>
+            <IconButton
+              variant="outline"
+              icon={<Icon name="grid" size={15} />}
+              label={t(messages.grid)}
+              pressed={view === "grid"}
+              onClick={showGrid}
+            />
+          </Tooltip>
+          <Tooltip content={t(messages.list)}>
+            <IconButton
+              variant="outline"
+              icon={<Icon name="list" size={15} />}
+              label={t(messages.list)}
+              pressed={view === "list"}
+              onClick={showList}
+            />
+          </Tooltip>
           <div className="w-[170px]">
             <Select
               aria-label={t(messages.sortBy)}

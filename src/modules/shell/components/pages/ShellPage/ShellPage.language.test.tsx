@@ -9,6 +9,7 @@ import {
   AccountGate,
   AccountModal,
 } from "@/modules/account/components/organisms";
+import { Notices } from "@/modules/shell/components/organisms";
 import { LanguageProvider } from "@/modules/shell/providers";
 import { AppStoreProvider, useApp } from "@/modules/shell/store/appSlice";
 
@@ -72,6 +73,7 @@ beforeEach(async () => {
         <AccountGate>
           <ShellPage />
           <AccountModal />
+          <Notices />
         </AccountGate>
       </LanguageProvider>
     </AppStoreProvider>,
@@ -87,7 +89,9 @@ describe("language of the interface", () => {
     expect(screen.getByText("Horas neste mês")).toBeInTheDocument();
 
     await click("Salvar");
-    expect(await screen.findByText("Configurações salvas")).toBeInTheDocument();
+    expect(await screen.findAllByText("Configurações salvas")).not.toHaveLength(
+      0,
+    );
     expect(saveAccount).toHaveBeenCalledWith(
       expect.objectContaining({ language: "pt-BR" }),
     );
@@ -131,7 +135,7 @@ describe("language of the interface", () => {
   it("does not suggest a genre that is already there in the other language", async () => {
     await pick("Language", "pt-BR");
     await click("Salvar");
-    await screen.findByText("Configurações salvas");
+    await screen.findAllByText("Configurações salvas");
     await closeSettings();
     await click("Novo título");
     expect(

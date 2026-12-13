@@ -1,6 +1,5 @@
-import type { ImageArea } from "@/shared/utils/cropArea";
-
-import type { ImageLimits } from "./readImage.types";
+import { MAX_IMAGE_BYTES, MAX_IMAGE_PIXELS } from "./readImage.constants";
+import type { ImageArea, ImageLimits } from "./readImage.types";
 
 const QUALITY = 0.85;
 
@@ -43,11 +42,15 @@ export function encodeImage(
   return canvas.toDataURL("image/webp", QUALITY);
 }
 
-/** Decodes an image and returns it as a reduced WebP data URL. Throws when the file is not an image. */
+/** Decodes an image and returns it as a reduced WebP data URL. Throws when the file is not an image, or is too large to decode safely. */
 export async function readImage(file: Blob, limits: ImageLimits) {
+  if (file.size > MAX_IMAGE_BYTES)
+    throw new Error("The image file is too large");
   const bitmap = await createImageBitmap(file);
   try {
     const { width, height } = bitmap;
+    if (width * height > MAX_IMAGE_PIXELS)
+      throw new Error("The image has too many pixels");
     return encodeImage(bitmap, { x: 0, y: 0, width, height }, limits);
   } finally {
     bitmap.close();

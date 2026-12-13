@@ -36,7 +36,8 @@ export function useItemDetailPage({ item }: ItemDetailPageProps) {
       const typing =
         event.target instanceof HTMLElement &&
         event.target.matches("input, textarea");
-      const covered = document.querySelector("[role=dialog]") !== null;
+      const covered =
+        document.querySelector("[role=dialog], dialog[open]") !== null;
       if (event.key === "Escape" && !typing && !covered) openItem(null);
     };
     document.addEventListener("keydown", onKey);
@@ -63,7 +64,6 @@ export function useItemDetailPage({ item }: ItemDetailPageProps) {
   };
 
   const confirmDelete = async () => {
-    setIsDeleting(false);
     if (!item.id) return;
     const result = await deleteLibraryItem({ id: item.id, removeItem });
     if (result.ok) openItem(null);

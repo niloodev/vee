@@ -26,28 +26,26 @@ export function PathField({
   });
 
   return (
-    <div className="flex items-start gap-2">
-      <div className="min-w-0 flex-1">
-        <Input
-          label={label}
-          maxLength={2000}
-          spellCheck={false}
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          placeholder={placeholder}
-          hint={hint}
-          error={error && t(error)}
-        />
-      </div>
-      <Button
-        variant="secondary"
-        className="mt-[24px]"
-        icon={<Icon name="folder" size={14} />}
-        aria-label={t(messages.browseFor(label))}
-        onClick={browse}
-      >
-        {t(messages.browse)}
-      </Button>
-    </div>
+    <Input
+      label={label}
+      maxLength={2000}
+      spellCheck={false}
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+      placeholder={placeholder}
+      hint={hint}
+      error={error && t(error)}
+      suffix={
+        <Button
+          variant="secondary"
+          size="sm"
+          icon={<Icon name="folder" size={14} />}
+          aria-label={t(messages.browseFor(label))}
+          onClick={browse}
+        >
+          {t(messages.browse)}
+        </Button>
+      }
+    />
   );
 }

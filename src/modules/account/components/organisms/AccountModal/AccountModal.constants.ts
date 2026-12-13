@@ -4,7 +4,7 @@ import { messages } from "./AccountModal.messages";
 import type { AccountTabDef } from "./AccountModal.types";
 
 export const ACCOUNT_TABS: AccountTabDef[] = [
-  { id: "profile", label: messages.profile, icon: "settings" },
+  { id: "profile", label: messages.profile, icon: "user" },
   { id: "games", label: messages.games, icon: "gamepad" },
   { id: "covers", label: messages.covers, icon: "image" },
   { id: "theme", label: messages.theme, icon: "layers" },

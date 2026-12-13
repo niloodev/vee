@@ -17,6 +17,7 @@ import {
   findProgramImages,
 } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
+import { useReturnFocus } from "@/shared/hooks";
 import type { Message } from "@/shared/i18n";
 import type { DomainId } from "@/shared/types";
 
@@ -41,6 +42,7 @@ const isTagged = (genre: Message, tags: string[]) =>
   );
 
 export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
+  useReturnFocus();
   const { upsertItem, openItem } = useApp();
   const [initial] = useState<IItem>(() => item ?? createBlankItem(domain));
   const [{ changes }, setEdited] = useState<EditorChanges>({
@@ -162,7 +164,7 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
     isLeaving,
     titleError:
       titleMissing && draft.title.trim() === "" ? messages.titleRequired : null,
-    canSave: !isSaving && !isReading,
+    isSaving,
     requestClose: () => {
       if (Object.keys(changes).length === 0) onClose();
       else setIsLeaving(true);

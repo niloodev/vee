@@ -96,9 +96,9 @@ Interface em inglês e pt-BR, sem biblioteca: tudo em `@/shared/i18n`.
 
 - O valor no banco não muda com o idioma: `status`, `type` e `unit` têm rótulo em `STATUS_LABELS`, `TYPE_LABELS` e `UNIT_LABELS`.
 - No MCP, use `error.en`.
-- Texto repetido entre unidades mora em um catálogo comum: `fieldMessages` e `domainMessages` (`library`), `profileMessages` (`account`), `cardMessages` (`shared/components`), `frogMessages` (`shared/i18n`: textos fixos das peças do frog-ui, passados nos `*Label`).
+- Texto repetido entre unidades mora em um catálogo comum: `fieldMessages` e `domainMessages` (`library`), `profileMessages` (`account`), `cardMessages` (`shared/components`), `frogMessages` (`shared/i18n`: textos fixos das peças do frog-ui, passados nos `*Label`), `imageMessages` (`shared/utils`: erros de imagem).
 - O ESLint recusa texto solto no JSX, mas não vê atributos (`label`, `aria-label`) nem ternários: isso é da revisão.
-- O `title` de um `Dialog` é estilo terminal (`settings.sh`) e não é traduzido; o `label`, lido pelo leitor de tela, é.
+- O `title` de um `Dialog` ou `AlertDialog` é o nome traduzido, lido pelo leitor de tela (decisão #74). O `Dialog` recebe `closeLabel={t(frogMessages.closeDialog)}`; o `AlertDialog`, `cancelLabel` e `confirmLabel` traduzidos.
 - Em pt-BR, prefira a versão curta: o texto costuma crescer uns 20%, e a janela mínima é de 1280 x 720.
 - Idioma novo: `LOCALES`, `message` e `perLocale` (o TypeScript aponta os textos que faltam). Ele não vê `resolveLocale`, `LANGUAGE_OPTIONS` nem `nsis.languages` do `tauri.conf.json`.
 

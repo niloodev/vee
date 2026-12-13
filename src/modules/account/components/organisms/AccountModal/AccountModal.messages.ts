@@ -3,6 +3,7 @@ import type { Message } from "@/shared/i18n";
 
 export const messages = {
   settingsDialog: message("Settings", "Configurações"),
+  sections: message("Settings sections", "Seções das configurações"),
   discardDialog: message("Discard changes", "Descartar mudanças"),
   profile: message("Profile", "Perfil"),
   games: message("Games", "Jogos"),

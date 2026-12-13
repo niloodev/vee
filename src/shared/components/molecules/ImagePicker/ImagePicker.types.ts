@@ -1,0 +1,19 @@
+import type { ReactNode } from "react";
+
+import type { ImageLimits } from "@/shared/utils";
+
+export interface ImagePickerProps {
+  label: string;
+  hint?: string;
+  /** The image as Vee keeps it: a `data:` URL, or `""` for none. */
+  image: string;
+  onChange: (image: string) => void;
+  limits: ImageLimits;
+  /** Width divided by height of the cut. */
+  aspect: number;
+  shape?: "square" | "circle";
+  /** Keeps a small image, such as an avatar or an icon, at a small size. */
+  isCompact?: boolean;
+  /** More ways to get an image, such as a search, shown under the field. */
+  children?: ReactNode;
+}

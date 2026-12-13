@@ -1,17 +1,18 @@
-import { PasswordInput } from "@niloodev/frog-ui";
+import { Heading, PasswordInput } from "@niloodev/frog-ui";
 
 import { frogMessages, useText } from "@/shared/i18n";
 
 import { messages, TMDB_NOTICE } from "./CoversTab.messages";
 import type { AccountTabProps } from "../../AccountModal.types";
-import { SectionLabel } from "../SectionLabel";
 
 export function CoversTab({ draft, setField }: AccountTabProps) {
   const t = useText();
 
   return (
     <div className="flex flex-col gap-4">
-      <SectionLabel>{t(messages.search)}</SectionLabel>
+      <Heading level={3} size="sm">
+        {t(messages.search)}
+      </Heading>
       <p className="text-[12px] leading-relaxed text-text-dim">
         {t(messages.about)}
       </p>
@@ -36,7 +37,9 @@ export function CoversTab({ draft, setField }: AccountTabProps) {
         hint={t(messages.gridHint)}
       />
 
-      <SectionLabel>{t(messages.credits)}</SectionLabel>
+      <Heading level={3} size="sm">
+        {t(messages.credits)}
+      </Heading>
       <div className="flex items-center gap-4">
         <img src="/tmdb.svg" alt="TMDB" className="h-[14px] flex-none" />
         <p className="text-[11px] leading-relaxed text-text-dim">

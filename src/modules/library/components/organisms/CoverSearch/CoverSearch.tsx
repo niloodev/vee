@@ -1,14 +1,11 @@
 "use client";
 
-import { Alert, Button, SearchField } from "@niloodev/frog-ui";
+import { Alert, Button, Dialog, SearchField } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
-import {
-  Dialog,
-  EmptyState,
-  ImageCropper,
-} from "@/shared/components/molecules";
+import { EmptyState } from "@/shared/components/molecules";
 import { frogMessages, useText } from "@/shared/i18n";
+import { whenClosed } from "@/shared/utils";
 
 import { useCoverSearch } from "./CoverSearch.hook";
 import { messages } from "./CoverSearch.messages";
@@ -30,25 +27,23 @@ export function CoverSearch(props: CoverSearchProps) {
     hasTvmaze,
     readyNames,
     waitingNames,
-    limits,
-    pasted,
+    handlePaste,
     search,
     browse,
     pick,
-    usePasted: applyPasted,
   } = useCoverSearch(props);
   const isIcon = shape === "icon";
 
   return (
     <Dialog
+      closeLabel={t(frogMessages.closeDialog)}
       open
-      onClose={onClose}
-      title={isIcon ? "search-icons.sh" : "search-covers.sh"}
-      label={t(isIcon ? messages.iconDialog : messages.coverDialog)}
-      width={720}
-      onPaste={pasted.handlePaste}
+      onOpenChange={whenClosed(onClose)}
+      title={t(isIcon ? messages.iconDialog : messages.coverDialog)}
+      size="lg"
+      onPaste={handlePaste}
     >
-      <div className="flex min-h-[340px] flex-col gap-4 p-5">
+      <div className="flex min-h-[340px] flex-col gap-4">
         <form onSubmit={search} className="flex items-end gap-2">
           <div className="flex-1">
             <SearchField
@@ -133,15 +128,6 @@ export function CoverSearch(props: CoverSearchProps) {
           </ul>
         )}
       </div>
-      {pasted.source && (
-        <ImageCropper
-          key={pasted.source}
-          source={pasted.source}
-          limits={limits}
-          onCrop={applyPasted}
-          onClose={pasted.close}
-        />
-      )}
     </Dialog>
   );
 }

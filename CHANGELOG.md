@@ -6,6 +6,10 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ### Changed
 
+- Dialogs and confirmations come from frog-ui: native dialogs named by what they do, the focus goes back where it was, and the close button reads "Close dialog".
+- Settings switch sections with tabs, and saved or failed changes show as notices at the top.
+- Pick, paste, crop, change and remove images in one field, in the editor and in your profile. On a title page, Change cover opens the same field in a dialog.
+- The welcome shows its steps by name, icon-only buttons show a tip, and Browse sits inside the path field.
 - Buttons, fields, switches, ratings, progress bars and the Media and Games switch come from frog-ui: keys that sink when pressed, wells to type in, and the same look everywhere.
 - Searches have a button to clear them.
 - The MCP address, key and client configuration copy with their own buttons, and the configuration shows as code.

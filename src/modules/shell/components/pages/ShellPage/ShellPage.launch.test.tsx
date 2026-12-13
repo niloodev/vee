@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -54,6 +54,10 @@ const images = (icon: string | null, cover: string | null = null) => ({
 
 const button = (name: string | RegExp) => screen.getByRole("button", { name });
 const click = (name: string | RegExp) => userEvent.click(button(name));
+const iconFilled = () =>
+  within(screen.getByRole("group", { name: "Icon" })).findByRole("button", {
+    name: /Remove/,
+  });
 
 const openLibrary = async (item: IGameItem) => {
   vi.mocked(getItem).mockResolvedValue({ message: "", payload: item });
@@ -120,7 +124,7 @@ describe("launching a game", () => {
     await click("Launch Alpha");
 
     expect(launchGame).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(document.querySelector("dialog[open]")).toBeNull();
   });
 
   it("explains a failure and does not count it as played", async () => {
@@ -241,9 +245,7 @@ describe("choosing an installed game", () => {
     await edit({ icon: "", cover: "" });
 
     await choose(/^Celeste/);
-    expect(
-      await screen.findByRole("button", { name: "Crop icon" }),
-    ).toBeEnabled();
+    expect(await iconFilled()).toBeEnabled();
     await click("Save");
 
     expect(readProgramImages).toHaveBeenCalledWith("steam://rungameid/504230");
@@ -285,7 +287,7 @@ describe("choosing an installed game", () => {
 
     await choose(/^Celeste/);
     await choose(/^Portal/);
-    await screen.findByRole("button", { name: "Crop icon" });
+    await iconFilled();
     await act(async () => first.resolve(images(ICON)));
     await click("Save");
 
@@ -306,7 +308,7 @@ describe("choosing an installed game", () => {
       .mockReturnValueOnce(reading.promise);
     await edit({ icon: "" });
     await choose(/^Celeste/);
-    await screen.findByRole("button", { name: "Crop icon" });
+    await iconFilled();
 
     await choose(/^Portal/);
     expect(button("Save")).toBeDisabled();

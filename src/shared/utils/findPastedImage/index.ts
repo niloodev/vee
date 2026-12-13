@@ -1,0 +1,1 @@
+export { findPastedImage } from "./findPastedImage";

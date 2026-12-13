@@ -1,9 +1,12 @@
 "use client";
 
+import { AlertDialog } from "@niloodev/frog-ui";
+
 import { typeOf } from "@/modules/library/library.utils";
 import { StatusBadge, Icon } from "@/shared/components/atoms";
-import { ConfirmDialog, GridBackground } from "@/shared/components/molecules";
-import { useText } from "@/shared/i18n";
+import { GridBackground } from "@/shared/components/molecules";
+import { frogMessages, useText } from "@/shared/i18n";
+import { whenClosed } from "@/shared/utils";
 
 import { messages } from "./ItemDetailPage.messages";
 import { useItemDetailPage } from "./ItemDetailPage.hook";
@@ -111,18 +114,19 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
         </div>
       </main>
 
-      <ConfirmDialog
+      <AlertDialog
+        tone="danger"
+        cancelLabel={t(frogMessages.cancel)}
         open={isDeleting}
-        title="delete-item.sh"
-        label={t(messages.deleteDialog)}
+        title={t(messages.deleteDialog)}
         confirmLabel={t(messages.delete)}
         onConfirm={confirmDelete}
-        onCancel={cancelDelete}
+        onOpenChange={whenClosed(cancelDelete)}
       >
         {t(messages.delete)}{" "}
         <strong className="text-text-strong">{item.title}</strong>?{" "}
         {t(messages.deleteWarning)}
-      </ConfirmDialog>
+      </AlertDialog>
     </div>
   );
 }

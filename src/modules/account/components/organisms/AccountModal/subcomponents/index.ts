@@ -1,4 +1,3 @@
-export * from "./SectionLabel";
 export * from "./ProfileTab";
 export * from "./CoversTab";
 export * from "./GamesTab";

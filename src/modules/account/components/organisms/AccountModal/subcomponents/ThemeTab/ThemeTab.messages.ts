@@ -4,13 +4,13 @@ export const messages = {
   title: message("Accent colors", "Cores de destaque"),
   media: message("Media accent", "Destaque de Mídia"),
   mediaHint: message(
-    "The phosphor-green brand color: sidebar, badges, glows & focus rings in the Media domain.",
-    "Barra lateral, selos e foco na área de Mídia.",
+    "The color of Media: sidebar, badges, glows and focus rings while you are in Media.",
+    "A cor de Mídia: lateral, selos, brilhos e anel de foco enquanto você está em Mídia.",
   ),
   games: message("Games accent", "Destaque de Jogos"),
   gamesHint: message(
-    "The blue signature for the Games domain: sidebar, cards and glows.",
-    "Barra lateral e cartões na área de Jogos.",
+    "The color of Games: sidebar, cards and glows while you are in Games.",
+    "A cor de Jogos: lateral, cartões e brilhos enquanto você está em Jogos.",
   ),
   preview: message(
     "Colors preview right away. Save to keep them.",

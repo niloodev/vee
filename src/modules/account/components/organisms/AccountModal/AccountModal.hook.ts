@@ -1,20 +1,24 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { toast } from "@niloodev/frog-ui";
+import { useCallback, useState } from "react";
 
 import type { IAccount } from "@/core/models/account";
 import { generateMcpKey } from "@/modules/account/account.utils";
 import { updateAccount } from "@/modules/account/services";
 import { clearLibrary, exportLibrary } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
+import { useReturnFocus } from "@/shared/hooks";
+import { useText } from "@/shared/i18n";
 import type { LanguagePreference, Message } from "@/shared/i18n";
 import { applyAccent, downloadText } from "@/shared/utils";
 
-import { EMPTY_ACCOUNT } from "./AccountModal.constants";
+import { ACCOUNT_TABS, EMPTY_ACCOUNT } from "./AccountModal.constants";
 import { messages } from "./AccountModal.messages";
-import type { AccountNotice, AccountTab } from "./AccountModal.types";
+import type { AccountTab } from "./AccountModal.types";
 
 export function useAccountModal() {
+  useReturnFocus();
   const {
     account,
     items,
@@ -34,19 +38,17 @@ export function useAccountModal() {
   const [isSaving, setIsSaving] = useState(false);
   const [importFile, setImportFile] = useState<File | null>(null);
   const [isClearing, setIsClearing] = useState(false);
-  const [flash, setFlash] = useState<AccountNotice | null>(null);
-  const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const t = useText();
 
-  const notify = useCallback((message: Message) => {
-    setFlash({ message, tone: "success" });
-    if (flashTimer.current) clearTimeout(flashTimer.current);
-    flashTimer.current = setTimeout(() => setFlash(null), 2400);
-  }, []);
+  const notify = useCallback(
+    (message: Message) => toast({ title: t(message), tone: "success" }),
+    [t],
+  );
 
-  const notifyError = useCallback((message: Message) => {
-    if (flashTimer.current) clearTimeout(flashTimer.current);
-    setFlash({ message, tone: "danger" });
-  }, []);
+  const notifyError = useCallback(
+    (message: Message) => toast({ title: t(message), tone: "danger" }),
+    [t],
+  );
 
   const setField = useCallback(
     <K extends keyof IAccount>(key: K, value: IAccount[K]) =>
@@ -121,7 +123,6 @@ export function useAccountModal() {
   }, [items.data, notify, notifyError]);
 
   const clearItems = useCallback(async () => {
-    setIsClearing(false);
     const result = await clearLibrary({ setItems, setMonthMinutes });
     if (!result.ok) {
       notifyError(result.error);
@@ -149,9 +150,11 @@ export function useAccountModal() {
     draft,
     hasChanges,
     tab,
-    setTab,
+    selectTab: (value: string) => {
+      const picked = ACCOUNT_TABS.find((item) => item.id === value);
+      if (picked) setTab(picked.id);
+    },
     isSaving,
-    flash,
     setField,
     setAccent,
     setLanguage,

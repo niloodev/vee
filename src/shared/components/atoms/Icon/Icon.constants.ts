@@ -16,6 +16,7 @@ import {
   TrashIcon,
   TriangleAlertIcon,
   UploadIcon,
+  UserIcon,
   XIcon,
 } from "@niloodev/frog-ui";
 import {
@@ -79,4 +80,5 @@ export const ICONS = {
   trash: TrashIcon,
   search: SearchIcon,
   sliders: SlidersHorizontal,
+  user: UserIcon,
 } satisfies Record<string, IconGlyph>;

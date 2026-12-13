@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { FormEvent } from "react";
+import type { ClipboardEvent, FormEvent } from "react";
 
 import { COVER_SOURCES } from "@/core/models/covers";
 import type { CoverSourceId } from "@/core/models/covers";
@@ -15,8 +15,14 @@ import {
 } from "@/modules/library/services";
 import type { CoverOption } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
-import { usePastedImage } from "@/shared/hooks";
 import type { Message } from "@/shared/i18n";
+import { useReturnFocus } from "@/shared/hooks";
+import {
+  findPastedImage,
+  imageMessages,
+  MAX_IMAGE_BYTES,
+  readImage,
+} from "@/shared/utils";
 
 import { messages } from "./CoverSearch.messages";
 import type { CoverSearchProps } from "./CoverSearch.types";
@@ -31,13 +37,13 @@ export function useCoverSearch({
   onPick,
   onClose,
 }: CoverSearchProps) {
+  useReturnFocus();
   const { account } = useApp();
   const [query, setQuery] = useState(title);
   const [options, setOptions] = useState<CoverOption[] | null>(null);
   const [isBusy, setIsBusy] = useState(false);
   const [error, setError] = useState<Message | null>(null);
   const [warning, setWarning] = useState<Message | null>(null);
-  const pasted = usePastedImage();
   const keys = {
     tmdbToken: account.data?.tmdbToken ?? "",
     steamGridDbKey: account.data?.steamGridDbKey ?? "",
@@ -67,7 +73,6 @@ export function useCoverSearch({
     const term = query.trim();
     if (!term || isBusy || ready.length === 0) return;
 
-    pasted.reset();
     setIsBusy(true);
     setError(null);
     setWarning(null);
@@ -92,14 +97,12 @@ export function useCoverSearch({
   };
 
   const browse = async () => {
-    pasted.reset();
     setError(null);
     const result = await browseImages(query.trim(), kind, shape);
     if ("error" in result) setError(result.error);
   };
 
   const pick = async (option: CoverOption) => {
-    pasted.reset();
     setIsBusy(true);
     setError(null);
     const result = await downloadCover(option, shape);
@@ -118,7 +121,7 @@ export function useCoverSearch({
     setQuery,
     options,
     isBusy,
-    error: pasted.isMissing ? messages.noImage : error,
+    error,
     warning,
     status: isBusy
       ? messages.loading
@@ -128,14 +131,29 @@ export function useCoverSearch({
     hasTvmaze: ready.includes("tvmaze"),
     readyNames: namesOf(ready),
     waitingNames: namesOf(waiting),
-    limits: IMAGE_LIMITS[shape],
-    pasted,
+    handlePaste: async (event: ClipboardEvent) => {
+      event.stopPropagation();
+      const { image, isTypingText } = findPastedImage(event);
+      if (!image) {
+        if (!isTypingText) setError(messages.noImage);
+        return;
+      }
+      event.preventDefault();
+      if (isBusy) return;
+      if (image.size > MAX_IMAGE_BYTES) {
+        setError(imageMessages.tooLarge);
+        return;
+      }
+      setError(null);
+      try {
+        onPick(await readImage(image, IMAGE_LIMITS[shape]));
+        onClose();
+      } catch {
+        setError(imageMessages.broken);
+      }
+    },
     search,
     browse,
     pick,
-    usePasted: (image: string) => {
-      onPick(image);
-      onClose();
-    },
   };
 }

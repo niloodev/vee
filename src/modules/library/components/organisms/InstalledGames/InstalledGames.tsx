@@ -1,10 +1,11 @@
 "use client";
 
-import { Alert, Button, SearchField } from "@niloodev/frog-ui";
+import { Alert, Button, Dialog, SearchField } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
-import { Dialog, EmptyState } from "@/shared/components/molecules";
+import { EmptyState } from "@/shared/components/molecules";
 import { frogMessages, useText } from "@/shared/i18n";
+import { whenClosed } from "@/shared/utils";
 
 import { useInstalledGames } from "./InstalledGames.hook";
 import { messages } from "./InstalledGames.messages";
@@ -18,13 +19,13 @@ export function InstalledGames(props: InstalledGamesProps) {
 
   return (
     <Dialog
+      closeLabel={t(frogMessages.closeDialog)}
       open
-      onClose={onClose}
-      title="installed-games.sh"
-      label={t(messages.dialog)}
-      width={560}
+      onOpenChange={whenClosed(onClose)}
+      title={t(messages.dialog)}
+      size="md"
     >
-      <div className="flex min-h-[380px] flex-col gap-4 p-5">
+      <div className="flex min-h-[380px] flex-col gap-4">
         <SearchField
           data-autofocus
           aria-label={t(messages.search)}

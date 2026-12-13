@@ -1,14 +1,13 @@
 "use client";
 
-import { Alert, Button } from "@niloodev/frog-ui";
+import { Alert, Button, Stepper } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
 import { GridBackground } from "@/shared/components/molecules";
 
-import { Stepper } from "@/modules/account/components/molecules";
-import { useText } from "@/shared/i18n";
+import { frogMessages, useText } from "@/shared/i18n";
 
-import { STEP_COUNT } from "./WelcomeModal.constants";
+import { STEPS } from "./WelcomeModal.constants";
 import { useWelcomeModal } from "./WelcomeModal.hook";
 import { messages } from "./WelcomeModal.messages";
 import type { WelcomeModalProps } from "./WelcomeModal.types";
@@ -48,7 +47,7 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
         className="absolute inset-x-0 top-0 z-[10] h-[38px]"
       />
 
-      <div className="relative z-[1] flex w-[500px] max-w-[90vw] flex-col gap-6 rounded-lg border border-border-default bg-surface-card/90 p-7 shadow-[0_6px_20px_rgba(0,0,0,0.5)]">
+      <div className="relative z-[1] flex max-h-full w-[500px] max-w-[90vw] flex-col overflow-y-auto gap-6 rounded-lg border border-border-default bg-surface-card/90 p-7 shadow-[0_6px_20px_rgba(0,0,0,0.5)]">
         <div className="min-h-[260px]">
           {step === 0 && (
             <WelcomeIntro value={draft.language} onChange={setLanguage} />
@@ -68,9 +67,13 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
 
         {error && <Alert tone="danger">{t(error)}</Alert>}
 
+        <Stepper
+          steps={STEPS.map((label) => ({ label: t(label) }))}
+          current={step}
+          doneLabel={t(frogMessages.stepDone)}
+          invalidLabel={t(frogMessages.stepInvalid)}
+        />
         <div className="flex items-center gap-3">
-          <Stepper steps={STEP_COUNT} current={step} />
-
           <div className="ml-auto flex gap-2">
             {canCancel && (
               <Button variant="ghost" onClick={leave} disabled={isSaving}>

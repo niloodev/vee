@@ -3,7 +3,11 @@ import {
   AccountModal,
 } from "@/modules/account/components/organisms";
 import { Titlebar } from "@/modules/shell/components/molecules";
-import { BootGate, DomainScope } from "@/modules/shell/components/organisms";
+import {
+  BootGate,
+  DomainScope,
+  Notices,
+} from "@/modules/shell/components/organisms";
 
 export default function ShellLayout({
   children,
@@ -17,6 +21,7 @@ export default function ShellLayout({
           <Titlebar />
           <div className="flex flex-1 flex-col overflow-auto">{children}</div>
           <AccountModal />
+          <Notices />
         </AccountGate>
       </DomainScope>
     </BootGate>

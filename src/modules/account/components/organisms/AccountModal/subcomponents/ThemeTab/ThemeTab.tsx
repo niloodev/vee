@@ -1,9 +1,10 @@
+import { Heading } from "@niloodev/frog-ui";
+
 import { ColorField } from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./ThemeTab.messages";
 import { GAMES_PRESETS, MEDIA_PRESETS } from "../../AccountModal.constants";
-import { SectionLabel } from "../SectionLabel";
 import type { ThemeTabProps } from "./ThemeTab.types";
 
 export function ThemeTab({ draft, setAccent }: ThemeTabProps) {
@@ -11,7 +12,9 @@ export function ThemeTab({ draft, setAccent }: ThemeTabProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <SectionLabel>{t(messages.title)}</SectionLabel>
+      <Heading level={3} size="sm">
+        {t(messages.title)}
+      </Heading>
 
       <ColorField
         isForText

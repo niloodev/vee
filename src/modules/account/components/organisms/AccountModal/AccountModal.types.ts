@@ -1,13 +1,7 @@
 import type { IAccount } from "@/core/models/account";
-import type { AlertTone } from "@niloodev/frog-ui";
 
 import type { IconName } from "@/shared/components/atoms";
 import type { LanguagePreference, Message } from "@/shared/i18n";
-
-export interface AccountNotice {
-  message: Message;
-  tone: Extract<AlertTone, "success" | "danger">;
-}
 
 export type AccountTab =
   "profile" | "games" | "covers" | "theme" | "mcp" | "data";

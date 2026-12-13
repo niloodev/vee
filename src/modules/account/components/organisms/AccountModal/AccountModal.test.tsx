@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { accountErrors, saveAccount } from "@/core/controllers/account";
+import { Notices } from "@/modules/shell/components/organisms";
 import { AppStoreProvider, useApp } from "@/modules/shell/store/appSlice";
 
 import { AccountModal } from "./AccountModal";
@@ -42,6 +43,7 @@ const renderModal = () =>
     <AppStoreProvider>
       <OpenModal />
       <AccountModal />
+      <Notices />
     </AppStoreProvider>,
   );
 
@@ -93,7 +95,7 @@ describe("AccountModal changes", () => {
     expect(footerButton()).toHaveTextContent("Close");
     await userEvent.click(footerButton() as HTMLElement);
 
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(document.querySelector("dialog[open]")).toBeNull();
   });
 
   it("asks before discarding what was changed", async () => {
@@ -106,7 +108,7 @@ describe("AccountModal changes", () => {
 
     await userEvent.keyboard("{Escape}");
     await userEvent.click(screen.getByRole("button", { name: "Discard" }));
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(document.querySelector("dialog[open]")).toBeNull();
     expect(saveAccount).not.toHaveBeenCalled();
   });
 
@@ -125,5 +127,17 @@ describe("AccountModal changes", () => {
       "Settings saved",
     );
     expect(footerButton()).toHaveTextContent("Close");
+  });
+
+  it("switches sections with the tabs", async () => {
+    renderModal();
+
+    await userEvent.click(await screen.findByRole("tab", { name: /Data/ }));
+
+    expect(screen.getByRole("tab", { name: /Data/ })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    expect(screen.getByRole("button", { name: /Clear/ })).toBeInTheDocument();
   });
 });

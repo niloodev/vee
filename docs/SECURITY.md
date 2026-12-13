@@ -11,10 +11,10 @@ App local de um usuário. As entradas não confiáveis são o JSON importado (in
 | Entrada | Schema Zod no controller antes do banco | `src/core/controllers` |
 | CSP | Só conteúdo do próprio app; imagens também de `data:` e `blob:`. `style-src` aceita inline, e por isso o Tauri não injeta nonce nele | `src-tauri/tauri.conf.json` |
 | Servidor de desenvolvimento | Só em `localhost` | `package.json` |
-| Imagens de item | Só `data:` PNG, JPEG, WebP ou GIF, até 3 MB; URL externa e SVG são recusados | `imageSchema` em `items.schemas.ts` |
+| Imagens de item e avatar | Só `data:` PNG, JPEG, WebP ou GIF, até 3 MB; URL externa e SVG são recusados. Arquivo escolhido, colado ou buscado: até 20 MB e 50 milhões de pixels antes de decodificar | `imageSchema` em `items.schemas.ts`, `readImage` em `shared/utils` |
 | Importação | Até 200 MB, cada item validado pelo schema, prévia antes de gravar e backup antes de mudar | `src/modules/library/services/transfer` |
 | Abrir jogos | Sem shell, argumentos separados; só `.exe` em letra de unidade ou `steam://run`, `rungameid` e `launch` com número. Launcher de fora (importado ou com argumentos de atalho) pede confirmação, mesmo editado em parte | `src-tauri/src/launcher.rs`, `launchRules.ts` |
-| Navegador | A janela só escolhe as palavras; o endereço da busca é montado no Rust. Imagem colada passa pelo recorte e é recodificada | `src-tauri/src/browser.rs` |
+| Navegador | A janela só escolhe as palavras; o endereço da busca é montado no Rust. Imagem colada é recodificada por `readImage` (sem recorte; limites na linha de imagens) | `src-tauri/src/browser.rs` |
 | Programas instalados | Só leitura, só em letra de unidade, e a lista pula unidades de rede. Atalho com argumentos nasce sem confiança e pede confirmação. O `.lnk` é lido sem ser resolvido, para não tocar na rede, e o destino passa pelas regras de abrir jogos. Arquivos da Steam têm limite de tamanho e o id só aceita dígitos | `src-tauri/src/installed.rs`, `shell.rs`, `steam.rs` |
 | Rede | Só a busca de imagens, ao clicar, e só para TMDB, SteamGridDB, Steam e TVmaze, inclusive nos redirecionamentos. Imagens de outro endereço são recusadas, e a escolhida é recodificada | `capabilities/default.json`, `core/models/covers` |
 | Servidor MCP | Desligado por padrão, só em `127.0.0.1:2215`. Chave de 256 bits por cabeçalho, comparada em tempo constante; `Host` só de loopback, `Origin` recusado, corpo até 1 MB. Não exclui nem toca em launcher, emulador, argumentos ou imagens | `src-tauri/src/mcp.rs`, `modules/mcp/tools` |

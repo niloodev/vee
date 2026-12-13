@@ -4,7 +4,7 @@ import { AccountRow, IAccount } from "./account.types";
 export const toAccount = (row: AccountRow): IAccount => ({
   username: row.username,
   displayName: row.displayName,
-  avatar: row.avatar,
+  avatar: accountSchema.shape.avatar.catch("").parse(row.avatar),
   mediaColor: accountSchema.shape.mediaColor.catch("").parse(row.mediaColor),
   gamesColor: accountSchema.shape.gamesColor.catch("").parse(row.gamesColor),
   mcpEnabled: row.mcpEnabled === 1,
