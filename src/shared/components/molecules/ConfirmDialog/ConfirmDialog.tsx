@@ -1,4 +1,5 @@
-import { Button } from "@/shared/components/atoms";
+import { Button } from "@niloodev/frog-ui";
+
 import { Dialog } from "@/shared/components/molecules/Dialog";
 import { useText } from "@/shared/i18n";
 

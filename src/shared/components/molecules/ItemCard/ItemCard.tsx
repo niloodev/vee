@@ -1,6 +1,8 @@
+import { ProgressBar, Rating } from "@niloodev/frog-ui";
+
 import { itemBorder } from "@/shared/utils";
-import { Badge, Icon, ProgressBar, Rating } from "@/shared/components/atoms";
-import { useText } from "@/shared/i18n";
+import { StatusBadge, Icon } from "@/shared/components/atoms";
+import { frogMessages, useText } from "@/shared/i18n";
 
 import { messages } from "./ItemCard.messages";
 import type { ItemCardProps } from "./ItemCard.types";
@@ -50,7 +52,7 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
         />
 
         <div className="absolute left-2 top-2 z-[2]">
-          <Badge status={model.status} />
+          <StatusBadge status={model.status} />
         </div>
 
         <div
@@ -72,7 +74,7 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
                 style={{ backgroundImage: `url("${model.iconChip.src}")` }}
               />
             ) : (
-              <span className="font-pixel text-[11px] text-accent">
+              <span className="font-pixel text-[11px] text-accent-text">
                 {model.iconChip.initials}
               </span>
             )}
@@ -81,12 +83,11 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
 
         {model.ready && (
           <span
-            className="absolute bottom-2.5 right-2.5 z-[2] inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[9px] uppercase tracking-[0.14em] backdrop-blur"
+            className="absolute bottom-2.5 right-2.5 z-[2] inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[9px] uppercase tracking-[0.14em] text-accent-text backdrop-blur"
             style={{
               background:
                 "color-mix(in srgb, var(--vee-black) 72%, transparent)",
               borderColor: "var(--vee-accent-dim)",
-              color: "var(--vee-accent)",
             }}
           >
             <span
@@ -114,15 +115,14 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
         {model.progress && (
           <div className="flex flex-col gap-1.5">
             <ProgressBar
+              variant="bar"
+              size="sm"
+              aria-label={t(messages.progress)}
               value={model.progress.value}
-              total={model.progress.total}
-              showCount={false}
+              max={model.progress.total}
             />
             <div className="flex items-baseline justify-between gap-2 text-[11px] text-text-dim">
-              <span className="truncate">
-                {model.progress.value} / {model.progress.total}{" "}
-                {model.progress.unit}
-              </span>
+              <span className="truncate">{model.progress.text}</span>
               <span className="flex-none text-text-body">
                 {model.progress.pct}%
               </span>
@@ -135,7 +135,14 @@ export function ItemCard({ model, onOpen }: ItemCardProps) {
         )}
 
         {model.rating > 0 ? (
-          <Rating value={model.rating} size={14} showValue={!isGame} />
+          <Rating
+            readOnly
+            label={t(messages.rating)}
+            size="sm"
+            scoreLabel={(score, max) => t(frogMessages.score(score, max))}
+            value={model.rating}
+            showValue={!isGame}
+          />
         ) : (
           isGame && (
             <span className="text-[11px] text-text-dim">

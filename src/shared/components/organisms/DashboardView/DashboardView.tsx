@@ -28,7 +28,7 @@ export function DashboardView({
       {toolbar}
       <div className="mx-auto flex w-full max-w-[1200px] flex-col p-12">
         <div className="mb-8 flex flex-col gap-2">
-          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-accent">
+          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-accent-text">
             <span
               className="h-1.5 w-1.5"
               style={{

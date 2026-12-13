@@ -2,6 +2,20 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-13 · F1, peças básicas e campos
+
+Crítico na janela: 6,8 de média, todos os achados corrigidos ou levados para `docs/FROG-UI.md`.
+
+- [ ] Editor de item: rótulos com cara de uma família só, nota com "Limpar nota" (desativado sem nota), Ano com setas, gêneros com até 4 sugestões, cor do jogo vazia mostrando "Sem cor"
+- [ ] Detalhe de um item: nota, estado e gêneros
+- [ ] Barra da biblioteca: busca com botão de limpar, botões da mesma altura; filtros com "Qualquer nota"
+- [ ] Configurações > Tema: escolher uma cor escura mostra o aviso e "Padrão" volta à cor original sem o campo pular
+- [ ] Configurações > MCP: copiar o endereço, a chave e a configuração (o aviso "Copiado" aparece)
+- [ ] Seletor Mídia e Jogos na lateral: agora um par de opções (rádios), acende na cor do domínio
+- [ ] Regressões aceitas até o frog-ui resolver (`docs/FROG-UI.md` #5 e #8): estrelas vazias com pouco contraste nas notas editáveis, e as amostras de cor lidas pelo código ("#a06bff") e não pelo nome
+- [ ] Detalhe de uma série sem total: aparece "em andamento" em texto, sem barra animada
+- [ ] A conta do banco de dev ficou com Mídia em magenta e Jogos em verde (achado pelo crítico): volte ao padrão no Tema, se quiser
+
 ## 2026-12-13 · F0, fundação do frog-ui
 
 Validada no app pelo dono, menos:

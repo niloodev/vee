@@ -6,7 +6,7 @@ export function SectionHead({ icon, title, count, accent }: SectionHeadProps) {
   return (
     <div className="mb-4 flex items-center gap-3">
       <span
-        className="flex shrink-0 text-accent"
+        className="flex shrink-0 text-accent-text"
         style={accent ? { color: accent } : undefined}
       >
         <Icon name={icon} size={16} />

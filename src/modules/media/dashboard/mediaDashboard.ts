@@ -38,6 +38,7 @@ const progressOf = (
         total: item.total,
         unit: t(UNIT_LABELS[item.unit]),
         pct: Math.min(100, Math.round((item.value / item.total) * 100)),
+        text: `${item.value}/${item.total} ${t(UNIT_LABELS[item.unit])}`,
       }
     : undefined;
 

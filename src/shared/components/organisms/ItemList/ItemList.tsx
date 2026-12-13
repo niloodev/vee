@@ -1,5 +1,7 @@
-import { Badge, Icon, ProgressBar, Rating } from "@/shared/components/atoms";
-import { useText } from "@/shared/i18n";
+import { ProgressBar, Rating } from "@niloodev/frog-ui";
+
+import { StatusBadge, Icon } from "@/shared/components/atoms";
+import { frogMessages, useText } from "@/shared/i18n";
 
 import { messages } from "./ItemList.messages";
 import type { ItemListProps } from "./ItemList.types";
@@ -41,13 +43,16 @@ export function ItemList({ cards, onOpen }: ItemListProps) {
             )}
           </div>
           <span>
-            <Badge status={card.status} />
+            <StatusBadge status={card.status} />
           </span>
           {card.progress ? (
             <ProgressBar
+              variant="bar"
+              size="sm"
+              aria-label={t(messages.progress)}
               value={card.progress.value}
-              total={card.progress.total}
-              unit={card.progress.unit}
+              max={card.progress.total}
+              valueText={card.progress.text}
             />
           ) : (
             <span className="truncate text-[11px] text-text-dim">
@@ -55,7 +60,13 @@ export function ItemList({ cards, onOpen }: ItemListProps) {
             </span>
           )}
           {card.rating > 0 ? (
-            <Rating value={card.rating} size={13} showValue={false} />
+            <Rating
+              readOnly
+              label={t(messages.rating)}
+              size="sm"
+              scoreLabel={(score, max) => t(frogMessages.score(score, max))}
+              value={card.rating}
+            />
           ) : (
             <span className="text-[11px] text-text-dim">
               {t(messages.unrated)}

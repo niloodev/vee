@@ -1,4 +1,4 @@
-import { ColorPicker } from "@/shared/components/molecules";
+import { ColorField } from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./ThemeTab.messages";
@@ -13,26 +13,24 @@ export function ThemeTab({ draft, setAccent }: ThemeTabProps) {
     <div className="flex flex-col gap-4">
       <SectionLabel>{t(messages.title)}</SectionLabel>
 
-      <ColorPicker
+      <ColorField
         isForText
         label={t(messages.media)}
         hint={t(messages.mediaHint)}
         value={draft.mediaColor}
         fallback={MEDIA_PRESETS[0]}
         presets={MEDIA_PRESETS}
-        onPick={(color) => setAccent("media", color)}
-        onReset={() => setAccent("media", "")}
+        onValueChange={(color) => setAccent("media", color)}
       />
 
-      <ColorPicker
+      <ColorField
         isForText
         label={t(messages.games)}
         hint={t(messages.gamesHint)}
         value={draft.gamesColor}
         fallback={GAMES_PRESETS[0]}
         presets={GAMES_PRESETS}
-        onPick={(color) => setAccent("games", color)}
-        onReset={() => setAccent("games", "")}
+        onValueChange={(color) => setAccent("games", color)}
       />
 
       <p className="text-[11.5px] leading-relaxed text-text-dim">

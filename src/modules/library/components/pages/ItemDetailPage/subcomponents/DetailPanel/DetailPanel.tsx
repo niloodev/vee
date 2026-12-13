@@ -1,7 +1,12 @@
+import { Select } from "@niloodev/frog-ui";
+
 import { GAME_STATUSES, MEDIA_STATUSES } from "@/core/models/items";
 import { toOptions } from "@/modules/library/library.utils";
-import { Rating, Select, STATUS_LABELS } from "@/shared/components/atoms";
-import { TagInput } from "@/shared/components/molecules";
+import { STATUS_LABELS } from "@/shared/components/atoms";
+import {
+  GenreInput,
+  RatingField,
+} from "@/modules/library/components/molecules";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./DetailPanel.messages";
@@ -26,26 +31,19 @@ export function DetailPanel({ item, onPatch, onStatus }: DetailPanelProps) {
           value={item.status}
           onChange={(event) => onStatus(event.target.value)}
         />
-        <div role="group" aria-label={t(messages.rating)}>
-          <span className="text-[11px] uppercase tracking-[0.14em] text-text-dim">
-            {t(messages.rating)}
-          </span>
-          <div className="pt-2.5">
-            <Rating
-              value={item.rating}
-              size={22}
-              onChange={(rating) =>
-                onPatch({ rating: rating === item.rating ? 0 : rating })
-              }
-            />
-          </div>
-        </div>
+        <RatingField
+          showLabel
+          label={t(messages.rating)}
+          value={item.rating}
+          onValueChange={(rating) => onPatch({ rating })}
+          clearLabel={t(messages.clearRating)}
+        />
       </div>
 
-      <TagInput
+      <GenreInput
         label={t(messages.genres)}
-        tags={item.genres}
-        onChange={(genres) => onPatch({ genres })}
+        value={item.genres}
+        onValueChange={(genres) => onPatch({ genres })}
         placeholder={t(messages.genresHint)}
       />
     </section>

@@ -51,7 +51,9 @@ export function Dialog({
             <span lang="en" className="tracking-wide text-text-body">
               {title}
             </span>
-            <span className="text-accent motion-safe:animate-blink">_</span>
+            <span className="text-accent-text motion-safe:animate-blink">
+              _
+            </span>
           </span>
           <button
             type="button"

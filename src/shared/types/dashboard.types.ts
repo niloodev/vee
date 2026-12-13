@@ -19,6 +19,8 @@ export interface CardProgress {
   total: number;
   unit: string;
   pct: number;
+  /** Seen against the total, such as "3/10 eps". */
+  text: string;
 }
 
 export interface IconChip {

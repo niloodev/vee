@@ -1,6 +1,8 @@
+import { Input } from "@niloodev/frog-ui";
+
 import { getInitials } from "@/modules/account/account.utils";
 import { LanguageSelect } from "@/modules/account/components/molecules";
-import { Icon, Input } from "@/shared/components/atoms";
+import { Icon } from "@/shared/components/atoms";
 import { AvatarUpload } from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
 
@@ -25,15 +27,14 @@ export function ProfileTab({ draft, setField, setLanguage }: ProfileTabProps) {
         <SectionLabel>{t(messages.identity)}</SectionLabel>
         <Input
           label={t(messages.displayName)}
-          prefix={<Icon name="note" size={14} />}
+          icon={<Icon name="note" size={14} />}
           value={draft.displayName}
           onChange={(event) => setField("displayName", event.target.value)}
           placeholder={t(messages.displayPlaceholder)}
         />
         <Input
           label={t(messages.username)}
-          mono
-          prefix={<Icon name="terminal" size={14} />}
+          icon={<Icon name="terminal" size={14} />}
           value={draft.username}
           onChange={(event) => setField("username", event.target.value)}
           placeholder={t(messages.usernamePlaceholder)}

@@ -1,7 +1,9 @@
 "use client";
 
+import { Button } from "@niloodev/frog-ui";
+
 import { CoverSearch } from "@/modules/library/components/organisms/CoverSearch";
-import { Button, Icon } from "@/shared/components/atoms";
+import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./CoverButton.messages";

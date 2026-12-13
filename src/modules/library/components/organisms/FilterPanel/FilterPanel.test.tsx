@@ -44,3 +44,13 @@ describe("FilterPanel genres", () => {
     expect(screen.getByRole("status")).toHaveTextContent("");
   });
 });
+
+describe("FilterPanel rating", () => {
+  it("names the minimum rating once, by its stars", () => {
+    renderPanel("Drama", "Drama");
+
+    expect(
+      screen.getAllByRole("group", { name: "Minimum rating" }),
+    ).toHaveLength(1);
+  });
+});

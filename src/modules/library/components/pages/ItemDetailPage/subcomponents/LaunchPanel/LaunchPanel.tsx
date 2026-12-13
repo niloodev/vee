@@ -1,6 +1,8 @@
+import { Button } from "@niloodev/frog-ui";
+
 import { formatLastPlayed } from "@/modules/library/library.utils";
 import { canLaunch } from "@/modules/library/rules";
-import { Button, Icon } from "@/shared/components/atoms";
+import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./LaunchPanel.messages";

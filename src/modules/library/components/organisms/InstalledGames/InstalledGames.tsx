@@ -1,8 +1,10 @@
 "use client";
 
-import { Alert, Button, Icon, Input } from "@/shared/components/atoms";
+import { Alert, Button, SearchField } from "@niloodev/frog-ui";
+
+import { Icon } from "@/shared/components/atoms";
 import { Dialog, EmptyState } from "@/shared/components/molecules";
-import { useText } from "@/shared/i18n";
+import { frogMessages, useText } from "@/shared/i18n";
 
 import { useInstalledGames } from "./InstalledGames.hook";
 import { messages } from "./InstalledGames.messages";
@@ -23,14 +25,13 @@ export function InstalledGames(props: InstalledGamesProps) {
       width={560}
     >
       <div className="flex min-h-[380px] flex-col gap-4 p-5">
-        <Input
-          type="search"
+        <SearchField
           data-autofocus
           aria-label={t(messages.search)}
           placeholder={t(messages.search)}
-          prefix={<Icon name="search" size={14} />}
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          clearLabel={t(frogMessages.clear)}
+          onValueChange={setQuery}
         />
 
         <p role="status" className="text-[12px] text-text-dim">

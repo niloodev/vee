@@ -1,4 +1,5 @@
-import { Button } from "@/shared/components/atoms/Button";
+import { Button } from "@niloodev/frog-ui";
+
 import { Icon } from "@/shared/components/atoms/Icon";
 import { CropButton } from "@/shared/components/molecules/CropButton";
 import { ImageUpload } from "@/shared/components/molecules/ImageUpload";
@@ -18,7 +19,7 @@ export function AvatarUpload({
 
   return (
     <div className="flex items-center gap-4">
-      <span className="grid h-[60px] w-[60px] shrink-0 place-items-center overflow-hidden rounded-md border border-border-strong bg-surface-well font-pixel text-[19px] text-accent">
+      <span className="grid h-[60px] w-[60px] shrink-0 place-items-center overflow-hidden rounded-md border border-border-strong bg-surface-well font-pixel text-[19px] text-accent-text">
         {value ? (
           <img src={value} alt="" className="h-full w-full object-cover" />
         ) : (

@@ -17,6 +17,7 @@ Stack: Tauri 2 + Next 16 (export estático) + React 19, TypeScript strict, Tailw
 | Permissões, SQL, importação, MCP | `docs/SECURITY.md` |
 | Instalador, versão, local dos dados | `docs/DEPLOY.md` |
 | O que falta o dono conferir na tela | `docs/VALIDATE.md` |
+| O que o frog-ui precisa ganhar (o Vee não mexe nele) | `docs/FROG-UI.md` |
 | O que cada peça do frog-ui faz | `node_modules/@niloodev/frog-ui/HANDBOOK.md` e os `.d.ts` de `dist` |
 
 Leia a doc do assunto antes de mexer nele.
@@ -33,7 +34,7 @@ Esta versão tem mudanças incompatíveis com o que você conhece. Leia o guia e
 npm run dev       # app desktop (Tauri + Next)
 npm run dev:next  # só o front; sem SQLite, para na tela de erro da conta
 npm run dev:critic  # app de dev com a porta de depuração para o crítico (`docs/DESIGN.md`)
-npm run sync:frog   # empacota o frog-ui do WSL em vendor/ e instala; rode quando ele mudar
+npm run sync:frog   # empacota o frog-ui do WSL em vendor/ e instala; só o dono roda (decisão #69)
 npm run check     # lint, formato, tipos, testes e build
 npm run format    # Prettier
 cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test  # em src-tauri, depois do build do front

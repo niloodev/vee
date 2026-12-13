@@ -1,4 +1,6 @@
-import { IconButton } from "@/shared/components/atoms";
+import { IconButton } from "@niloodev/frog-ui";
+
+import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./Pagination.messages";
@@ -60,7 +62,8 @@ export function Pagination({
 
         <div className="flex items-center gap-2.5">
           <IconButton
-            icon="chevronLeft"
+            variant="outline"
+            icon={<Icon name="chevronLeft" size={15} />}
             label={t(messages.previous)}
             disabled={page <= 1}
             onClick={() => onPage(page - 1)}
@@ -70,7 +73,8 @@ export function Pagination({
             / {pageCount}
           </span>
           <IconButton
-            icon="chevronRight"
+            variant="outline"
+            icon={<Icon name="chevronRight" size={15} />}
             label={t(messages.next)}
             disabled={page >= pageCount}
             onClick={() => onPage(page + 1)}

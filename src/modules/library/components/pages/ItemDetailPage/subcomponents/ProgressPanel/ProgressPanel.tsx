@@ -1,5 +1,6 @@
-import { UNIT_LABELS } from "@/modules/library/library.messages";
-import { Button, Icon, ProgressBar } from "@/shared/components/atoms";
+import { Button, ProgressBar, Text } from "@niloodev/frog-ui";
+
+import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./ProgressPanel.messages";
@@ -22,19 +23,21 @@ export function ProgressPanel({
       aria-label={t(messages.progress)}
       className="mb-5 flex flex-col gap-5 rounded-md border border-border-default bg-surface-card p-[22px]"
     >
-      {item.total > 0 ? (
+      {view.bar ? (
         <ProgressBar
           label={t(view.heading)}
-          value={item.value}
-          total={item.total}
-          unit={t(UNIT_LABELS[item.unit])}
+          value={view.bar.value}
+          max={view.bar.max}
+          valueText={t(view.bar.text)}
         />
       ) : (
-        <div className="flex items-baseline justify-between text-[11px]">
-          <span className="uppercase tracking-wide text-text-dim">
+        <div className="flex items-baseline justify-between gap-3">
+          <Text as="span" size="sm" color="dim">
             {t(view.heading)}
-          </span>
-          <span className="text-text-strong">{t(view.openEnded)}</span>
+          </Text>
+          <Text as="span" size="sm" color="strong">
+            {t(view.openEnded)}
+          </Text>
         </div>
       )}
 

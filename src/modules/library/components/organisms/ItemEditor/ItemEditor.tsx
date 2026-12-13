@@ -1,22 +1,21 @@
 "use client";
 
+import { Alert, Button, Input, NumberInput, Textarea } from "@niloodev/frog-ui";
+
+import { MAX_YEAR } from "@/core/models/items";
 import { InstalledButton } from "@/modules/library/components/organisms/InstalledButton";
 import { CoverButton } from "@/modules/library/components/organisms/CoverButton";
 import {
-  Alert,
-  Button,
-  Icon,
-  Input,
-  Rating,
-  Textarea,
-} from "@/shared/components/atoms";
+  GenreInput,
+  RatingField,
+} from "@/modules/library/components/molecules";
+import { Icon } from "@/shared/components/atoms";
 import {
-  ColorPicker,
+  ColorField,
   ConfirmDialog,
   Dialog,
-  TagInput,
 } from "@/shared/components/molecules";
-import { useText } from "@/shared/i18n";
+import { frogMessages, useText } from "@/shared/i18n";
 import { COVER_LIMITS, ICON_LIMITS } from "@/shared/utils";
 
 import { GAME_COLORS } from "./ItemEditor.constants";
@@ -145,52 +144,41 @@ export function ItemEditor(props: ItemEditorProps) {
           )}
 
           {draft.domain === "games" && (
-            <ColorPicker
+            <ColorField
               label={t(messages.color)}
               hint={t(messages.colorHint)}
               value={draft.color}
               presets={GAME_COLORS}
-              onPick={(color) => change({ color })}
-              onReset={() => change({ color: "" })}
+              onValueChange={(color) => change({ color })}
             />
           )}
 
           <div className="grid grid-cols-[140px_1fr] gap-4">
-            <Input
+            <NumberInput
               label={t(messages.year)}
-              type="number"
               min={0}
-              max={9999}
-              value={draft.year ?? ""}
-              onChange={(event) =>
-                change({
-                  year:
-                    event.target.value === ""
-                      ? undefined
-                      : Math.trunc(Number(event.target.value)),
-                })
+              max={MAX_YEAR}
+              step={1}
+              value={draft.year ?? null}
+              increaseLabel={t(frogMessages.increase)}
+              decreaseLabel={t(frogMessages.decrease)}
+              onValueChange={(year) =>
+                change({ year: year === null ? undefined : Math.trunc(year) })
               }
             />
-            <div role="group" aria-label={t(messages.rating)}>
-              <span className="text-[11px] uppercase tracking-[0.14em] text-text-dim">
-                {t(messages.rating)}
-              </span>
-              <div className="pt-2.5">
-                <Rating
-                  value={draft.rating}
-                  size={22}
-                  onChange={(rating) =>
-                    change({ rating: rating === draft.rating ? 0 : rating })
-                  }
-                />
-              </div>
-            </div>
+            <RatingField
+              showLabel
+              label={t(messages.rating)}
+              value={draft.rating}
+              onValueChange={(rating) => change({ rating })}
+              clearLabel={t(messages.clearRating)}
+            />
           </div>
 
-          <TagInput
+          <GenreInput
             label={t(messages.genres)}
-            tags={draft.genres}
-            onChange={(genres) => change({ genres })}
+            value={draft.genres}
+            onValueChange={(genres) => change({ genres })}
             placeholder={t(messages.genresHint)}
             suggestions={suggestions.map(t)}
           />

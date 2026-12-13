@@ -18,6 +18,10 @@ export {
   MEDIA_TYPES,
   GAME_TYPES,
   MAX_IMAGE_LENGTH,
+  MAX_COUNT,
+  MAX_GENRES,
+  MAX_YEAR,
+  MAX_GENRE_LENGTH,
   MEDIA_UNITS,
 } from "./items.schemas";
 export { itemsSeed } from "./items.seed";

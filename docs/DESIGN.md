@@ -7,7 +7,7 @@ Fonte: o design system **frog-ui** (`@niloodev/frog-ui`), que nasceu do visual d
 - Se o Vee monta à mão algo que o frog-ui já tem, use a peça do pacote, mesmo que o layout mude. O que precisa continuar é o que a tela faz.
 - Procure de cima para baixo: organismo, molécula, átomo. Só componha com peças menores quando nada servir.
 - Proibido: CSS de remendo, sobrescrever token do pacote, classe interna `.frog-*` (só `frog-root` é pública) e import de dentro de `dist`. O ESLint barra os dois últimos.
-- Peça que quase serve se conserta no frog-ui, depois `npm run sync:frog`. Como o pacote chega ao Vee: `docs/DEPLOY.md`, Design system local. Enquanto isso, vira achado aberto no `docs/ROADMAP.md`.
+- Peça que quase serve vira pendência em `docs/FROG-UI.md` (o Vee não mexe no repositório do frog-ui, decisão #69); enquanto isso, contorne com peças do próprio pacote. Como o pacote chega ao Vee: `docs/DEPLOY.md`, Design system local.
 
 ## Tokens (`src/core/assets`)
 
@@ -52,15 +52,16 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | Vee | frog-ui | Etapa | Estado |
 |---|---|---|---|
 | Tokens, fontes, troca por domínio | `styles.css`, `tailwind.css`, `fonts.css`, `data-accent` | 0 | feito |
-| atoms `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `NumberInput`, `Switch`, `Badge`, `Alert`, `ProgressBar`, `Rating` | mesmos nomes | 1 | |
-| atoms `Chip`, `Icon` | `Tag`/`Badge`, glifos | 1 | |
-| molecules `SegmentedControl`, `TagInput`, `ColorPicker`, `ImageCropper`, `AvatarUpload` | mesmos nomes | 1 | |
-| molecules `ImageUpload`, `CropButton`; `account` `LanguageSelect`, `CopyField` | `FileUpload`, `ImageCropper`; `Select`, `CopyField` | 1 | |
+| atoms `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `NumberInput`, `Switch`, `Alert`, `ProgressBar`, `Rating`; buscas; `account` `LanguageSelect`, `CopyField` e chaves de API | os de mesmo nome; `SearchField`; `Select`, `CopyField`, `CodeBlock`, `PasswordInput` | 1 | feito |
+| atoms `Badge`, `Icon` | `StatusBadge` sobre o `Badge`; registro de ícones com glifos do pacote (decisões #65 e #71) | 1 | feito |
+| atom `Chip` | `Tag` ou `SegmentedControl` (pendência #6 de `docs/FROG-UI.md`; decisão #70) | 4 | |
+| molecules `SegmentedControl`, `TagInput`, `ColorPicker`; notas | `SegmentedControl`; `GenreInput`, `ColorField` e `RatingField` sobre `TagInput`, `ColorPicker` e `Rating` (decisão #71) | 1 | feito |
+| molecules `ImageCropper`, `AvatarUpload`, `ImageUpload`, `CropButton` | `ImageCropper`, `AvatarUpload`, `FileUpload` (decisão #70) | 2 | |
 | molecules `Dialog`, `ConfirmDialog`; avisos soltos | `Dialog`, `AlertDialog`, `Toaster` | 2 | |
 | `AccountModal`, `WelcomeModal` (com o `Stepper` do `account`), `ItemEditor`, `ImportDialog`, `LaunchDialog`, `CoverSearch`, `InstalledGames` | `Dialog` com `Tabs`, `Stepper`, `Field` | 2 | |
 | `shell/DashboardSide`, `ProfileCard`, `NavList`, `Logo` | `Sidebar`, `UserMenu`, `NavList`, `Logo` | 3 | |
-| `shell/Titlebar` | `Topbar` e `WindowDots`, ou `Titlebar` quando o pacote tiver | 3 | |
-| `BootScreen`, `GridBackground`, scanlines, `LoadError`, `EmptyState`; `account` `TerminalPrompt`, `FeatureList` | `BootLog`, `GridBackground`, `Scanlines`, `EmptyState`, `Banner`; `Terminal`, `List` | 3 | |
+| `shell/Titlebar`, `BootScreen`; `account` `TerminalPrompt`, `FeatureList` | `Titlebar`, `BootScreen`, `TerminalPrompt` quando o frog-ui entregar (decisão #73) | 6 | espera o frog-ui |
+| `GridBackground`, scanlines, `LoadError`, `EmptyState` | `GridBackground`, `Scanlines`, `EmptyState`, `Banner` | 3 | |
 | `LibraryToolbar`, `FilterPanel`, `ItemGrid`, `ItemCard`, `ItemList`, `Pagination` | `SearchField`, `Checkbox`, `Accordion`, `PosterCard`, `DataTable`, `Pagination` | 4 | |
 | `DashboardView`, `StatTile`, `StatsRow`, `FeaturedCard`, `FeaturedRow`, `SectionHead`, `ItemDetailPage` | `StatTile` em `Grid`, `FeaturedCard`, `SectionHead`, `DescriptionList`, `Card` | 4 | |
 

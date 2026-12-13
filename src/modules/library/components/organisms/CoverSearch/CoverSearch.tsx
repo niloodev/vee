@@ -1,12 +1,14 @@
 "use client";
 
-import { Alert, Button, Icon, Input } from "@/shared/components/atoms";
+import { Alert, Button, SearchField } from "@niloodev/frog-ui";
+
+import { Icon } from "@/shared/components/atoms";
 import {
   Dialog,
   EmptyState,
   ImageCropper,
 } from "@/shared/components/molecules";
-import { useText } from "@/shared/i18n";
+import { frogMessages, useText } from "@/shared/i18n";
 
 import { useCoverSearch } from "./CoverSearch.hook";
 import { messages } from "./CoverSearch.messages";
@@ -49,13 +51,13 @@ export function CoverSearch(props: CoverSearchProps) {
       <div className="flex min-h-[340px] flex-col gap-4 p-5">
         <form onSubmit={search} className="flex items-end gap-2">
           <div className="flex-1">
-            <Input
+            <SearchField
               label={t(messages.title)}
               data-autofocus
               maxLength={200}
-              prefix={<Icon name="search" size={14} />}
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              clearLabel={t(frogMessages.clear)}
+              onValueChange={setQuery}
             />
           </div>
           {hasSources && (

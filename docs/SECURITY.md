@@ -27,7 +27,7 @@ App local de um usuário. As entradas não confiáveis são o JSON importado (in
 | Ponto | Risco | Situação |
 |---|---|---|
 | Chaves do MCP, TMDB e SteamGridDB em texto puro no banco | Quem lê a conta do Windows ou um backup lê as chaves. Não saem na exportação | aceito |
-| Porta 9222 aberta durante o `dev:critic` | Qualquer programa da máquina controla a janela de dev enquanto ela está aberta; o banco de dev não tem dados reais | aceito, só em dev |
+| Porta 9222 aberta durante o `dev:critic` | Qualquer programa da máquina controla a janela de dev enquanto ela está aberta, inclusive chamando o `invoke` com as permissões dela (SQL, launcher, rede). Não é privilégio novo para um processo local, e páginas web não alcançam a porta. O banco de dev não tem dados reais | aceito, só em dev |
 | Instalador sem assinatura de código | O Windows avisa ao instalar; a página da release traz o SHA-256 | aceito |
 
 ## Checklist de mudança

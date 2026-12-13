@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
+import { Button, ProgressBar } from "@niloodev/frog-ui";
 
 import { itemBorder } from "@/shared/utils";
-import { Button, Icon, ProgressBar } from "@/shared/components/atoms";
+import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./FeaturedCard.messages";
@@ -93,14 +94,15 @@ export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
             <div className="flex items-center gap-3">
               <div className="max-w-[200px] flex-1">
                 <ProgressBar
+                  variant="bar"
+                  size="sm"
+                  aria-label={t(messages.progress)}
                   value={model.progress.value}
-                  total={model.progress.total}
-                  showCount={false}
+                  max={model.progress.total}
                 />
               </div>
               <span className="text-[11px] text-text-body">
-                {model.progress.value}/{model.progress.total}{" "}
-                {model.progress.unit} · {model.progress.pct}%
+                {model.progress.text} · {model.progress.pct}%
               </span>
             </div>
           )}

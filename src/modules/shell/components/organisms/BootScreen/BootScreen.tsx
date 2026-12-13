@@ -51,7 +51,7 @@ export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
           <BootProgress pct={pct} />
         </div>
 
-        <p className="font-pixel text-[10px] uppercase tracking-[0.14em] text-accent">
+        <p className="font-pixel text-[10px] uppercase tracking-[0.14em] text-accent-text">
           {t(caption)}
         </p>
       </div>

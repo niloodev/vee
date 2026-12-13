@@ -1,6 +1,9 @@
 "use client";
 
-import { Button, Chip, Icon, Input, Rating } from "@/shared/components/atoms";
+import { Button, Input } from "@niloodev/frog-ui";
+
+import { RatingField } from "@/modules/library/components/molecules";
+import { Chip, Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./FilterPanel.messages";
@@ -64,12 +67,12 @@ export function FilterPanel({ types, genres }: FilterPanelProps) {
         </FilterGroup>
 
         <div className="flex flex-wrap items-start gap-7">
-          <FilterGroup label={t(messages.rating)}>
-            <Rating
+          <FilterGroup label={t(messages.rating)} isNamedInside>
+            <RatingField
+              label={t(messages.rating)}
               value={filters.minRating}
-              size={20}
-              showValue={false}
-              onChange={pickRating}
+              onValueChange={pickRating}
+              clearLabel={t(messages.anyRating)}
             />
           </FilterGroup>
           <FilterGroup label={t(messages.year)}>

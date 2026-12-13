@@ -1,8 +1,10 @@
 "use client";
 
+import { Alert, Button } from "@niloodev/frog-ui";
+
 import { countOf, ITEM_NOUN } from "@/modules/library/library.utils";
 import { ImportDialog } from "@/modules/library/components/organisms";
-import { Alert, Button, Icon } from "@/shared/components/atoms";
+import { Icon } from "@/shared/components/atoms";
 import { ConfirmDialog, Dialog } from "@/shared/components/molecules";
 import { useApp } from "@/modules/shell/store/appSlice";
 import { useText } from "@/shared/i18n";
@@ -33,7 +35,6 @@ function AccountModalContent() {
     setLanguage,
     toggleMcp,
     regenKey,
-    copy,
     saveExport,
     importFile,
     setImportFile,
@@ -121,12 +122,7 @@ function AccountModalContent() {
               <ThemeTab draft={draft} setAccent={setAccent} />
             )}
             {tab === "mcp" && (
-              <McpTab
-                draft={draft}
-                onToggle={toggleMcp}
-                onRegen={regenKey}
-                onCopy={copy}
-              />
+              <McpTab draft={draft} onToggle={toggleMcp} onRegen={regenKey} />
             )}
             {tab === "data" && (
               <DataTab

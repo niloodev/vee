@@ -1,6 +1,8 @@
 "use client";
 
-import { Button, Icon, Input } from "@/shared/components/atoms";
+import { Button, Input } from "@niloodev/frog-ui";
+
+import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./PathField.messages";
@@ -28,7 +30,6 @@ export function PathField({
       <div className="min-w-0 flex-1">
         <Input
           label={label}
-          mono
           maxLength={2000}
           spellCheck={false}
           value={value}

@@ -27,8 +27,7 @@ export function useFilterPanel() {
           : [...filters.genres, genre],
       }),
     pickType: (type: string | null) => change({ type }),
-    pickRating: (rating: number) =>
-      change({ minRating: filters.minRating === rating ? 0 : rating }),
+    pickRating: (rating: number) => change({ minRating: rating }),
     changeYearFrom: (value: string) => change({ yearFrom: parseYear(value) }),
     changeYearTo: (value: string) => change({ yearTo: parseYear(value) }),
     clear: () => browseLibrary({ filters: EMPTY_FILTERS }),

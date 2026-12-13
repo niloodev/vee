@@ -1,5 +1,7 @@
+import { Button } from "@niloodev/frog-ui";
+
 import { countOf, ITEM_NOUN } from "@/modules/library/library.utils";
-import { Button, Icon } from "@/shared/components/atoms";
+import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./DataTab.messages";

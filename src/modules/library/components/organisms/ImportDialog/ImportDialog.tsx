@@ -1,6 +1,8 @@
 "use client";
 
-import { Alert, Button, Icon } from "@/shared/components/atoms";
+import { Alert, Button } from "@niloodev/frog-ui";
+
+import { Icon } from "@/shared/components/atoms";
 import { Dialog } from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
 

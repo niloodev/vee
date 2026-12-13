@@ -1,9 +1,11 @@
+import { Input, Select } from "@niloodev/frog-ui";
+
 import type { IGameItem } from "@/core/models/items";
 import { GAME_STATUSES, GAME_TYPES } from "@/core/models/items";
 import { PathField } from "@/modules/library/components/molecules";
 import { TYPE_LABELS } from "@/modules/library/library.messages";
 import { toOptions } from "@/modules/library/library.utils";
-import { Input, Select, STATUS_LABELS } from "@/shared/components/atoms";
+import { STATUS_LABELS } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./GameFields.messages";
@@ -79,7 +81,6 @@ export function GameFields({ draft, change, onPickProgram }: GameFieldsProps) {
           />
           <Input
             label={t(messages.args)}
-            mono
             maxLength={2000}
             spellCheck={false}
             value={draft.launcherArgs}

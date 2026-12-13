@@ -68,7 +68,7 @@ const openLibrary = async (item: IGameItem) => {
     </AppStoreProvider>,
   );
   await click("load");
-  await click("Games");
+  await userEvent.click(screen.getByRole("radio", { name: "Games" }));
 };
 
 beforeEach(() => {

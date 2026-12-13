@@ -1,6 +1,8 @@
 "use client";
 
-import { Alert, Button, Icon } from "@/shared/components/atoms";
+import { Alert, Button } from "@niloodev/frog-ui";
+
+import { Icon } from "@/shared/components/atoms";
 import { GridBackground } from "@/shared/components/molecules";
 
 import { Stepper } from "@/modules/account/components/molecules";

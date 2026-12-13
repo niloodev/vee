@@ -37,7 +37,7 @@ export function ProfileCard({
         onClick={toggleMenu}
         className="flex w-full cursor-pointer items-center gap-2.5 rounded-sm p-1.5 text-left transition-colors duration-200 ease-out hover:bg-surface-raised"
       >
-        <span className="grid h-[30px] w-[30px] flex-none place-items-center overflow-hidden rounded-sm border border-border-strong bg-surface-well font-pixel text-[11px] text-accent">
+        <span className="grid h-[30px] w-[30px] flex-none place-items-center overflow-hidden rounded-sm border border-border-strong bg-surface-well font-pixel text-[11px] text-accent-text">
           {avatar ? (
             <img src={avatar} alt="" className="h-full w-full object-cover" />
           ) : (
@@ -66,7 +66,7 @@ export function ProfileCard({
                 {name}
               </div>
               {username && (
-                <div className="truncate text-[10.5px] text-accent">
+                <div className="truncate text-[10.5px] text-accent-text">
                   @{username}
                 </div>
               )}

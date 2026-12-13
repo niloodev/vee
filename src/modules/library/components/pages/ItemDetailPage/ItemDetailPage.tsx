@@ -1,7 +1,7 @@
 "use client";
 
 import { typeOf } from "@/modules/library/library.utils";
-import { Badge, Icon } from "@/shared/components/atoms";
+import { StatusBadge, Icon } from "@/shared/components/atoms";
 import { ConfirmDialog, GridBackground } from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
 
@@ -75,7 +75,7 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
               {item.year !== undefined && (
                 <span className="text-[12px] text-text-dim">· {item.year}</span>
               )}
-              <Badge status={item.status} />
+              <StatusBadge status={item.status} />
             </div>
 
             <h1

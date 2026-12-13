@@ -1,7 +1,9 @@
 "use client";
 
+import { Button } from "@niloodev/frog-ui";
+
 import { InstalledGames } from "@/modules/library/components/organisms/InstalledGames";
-import { Button, Icon } from "@/shared/components/atoms";
+import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { useInstalledButton } from "./InstalledButton.hook";
