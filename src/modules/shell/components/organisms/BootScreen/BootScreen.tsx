@@ -1,6 +1,8 @@
 "use client";
 
-import { GridBackground, Logo } from "@/shared/components/molecules";
+import { Card, GridBackground, Logo, Scanlines } from "@niloodev/frog-ui";
+
+import { PlayMark } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { useBootScreen } from "./BootScreen.hook";
@@ -20,13 +22,14 @@ export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
     <div
       data-domain={phase}
       data-accent="custom"
-      className={`vee-scanlines fixed inset-0 z-[200] grid place-items-center overflow-hidden bg-background font-mono transition-opacity duration-300 ease-in-out ${
+      className={`fixed inset-0 z-[200] grid place-items-center overflow-hidden bg-background font-mono transition-opacity duration-300 ease-in-out ${
         exiting
           ? "motion-safe:animate-boot-exit motion-reduce:opacity-0"
           : "motion-safe:animate-boot-power"
       }`}
     >
-      <GridBackground />
+      <GridBackground interactive fade />
+      <Scanlines />
 
       <div
         data-tauri-drag-region
@@ -44,12 +47,17 @@ export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
       />
 
       <div className="relative z-[6] flex w-[440px] max-w-[88vw] flex-col items-center gap-7">
-        <Logo size={40} animated />
+        <Logo
+          name="VEE"
+          mark={<PlayMark size={32} animated />}
+          size="lg"
+          cursor
+        />
 
-        <div className="w-full rounded-md border border-border-default bg-surface-card/80 px-[18px] py-[16px] shadow-[0_6px_20px_rgba(0,0,0,0.5)]">
+        <Card className="w-full">
           <BootLog lines={visibleLines} complete={complete} />
           <BootProgress pct={pct} />
-        </div>
+        </Card>
 
         <p className="font-pixel text-[10px] uppercase tracking-[0.14em] text-accent-text">
           {t(caption)}

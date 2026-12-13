@@ -1,5 +1,7 @@
+import { GridBackground } from "@niloodev/frog-ui";
+
 import { accountErrors } from "@/core/controllers/account";
-import { GridBackground, LoadError } from "@/shared/components/molecules";
+import { LoadError } from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./AccountLoadError.messages";
@@ -10,7 +12,7 @@ export function AccountLoadError({ onRetry }: AccountLoadErrorProps) {
 
   return (
     <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden bg-background p-8 font-mono">
-      <GridBackground />
+      <GridBackground interactive fade />
 
       <div
         data-tauri-drag-region

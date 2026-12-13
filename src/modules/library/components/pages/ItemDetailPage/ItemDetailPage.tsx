@@ -1,10 +1,9 @@
 "use client";
 
-import { AlertDialog } from "@niloodev/frog-ui";
+import { AlertDialog, GridBackground } from "@niloodev/frog-ui";
 
 import { typeOf } from "@/modules/library/library.utils";
 import { StatusBadge, Icon } from "@/shared/components/atoms";
-import { GridBackground } from "@/shared/components/molecules";
 import { frogMessages, useText } from "@/shared/i18n";
 import { whenClosed } from "@/shared/utils";
 
@@ -48,7 +47,7 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
 
   return (
     <div className="relative flex flex-1 flex-col overflow-hidden font-mono">
-      <GridBackground />
+      <GridBackground interactive fade />
       <main className="relative flex flex-1 flex-col overflow-y-auto">
         <DetailToolbar
           section={t(config.label)}

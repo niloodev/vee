@@ -34,7 +34,7 @@ Meta seguinte: **1.2.0**, com a interface no design system frog-ui (decisão #62
 | F0 | Fundação: pacote local, tokens, fontes, troca por domínio, lint da regra de ouro e o crítico | O app abre igual em função, com as fontes e os tokens do pacote, nos dois domínios e com cor trocada | ✅ |
 | F1 | Peças básicas e campos | Nenhum átomo ou campo do Vee que o pacote já tem; textos dos componentes em pt-BR | ✅ |
 | F2 | Camadas e retorno | Diálogos, confirmações e avisos do pacote; Esc e foco como antes | ✅ |
-| F3 | Moldura e navegação | Lateral, perfil, menu do usuário e telas de erro com peças do pacote; barra de título e abertura ficam para a F6 | |
+| F3 | Moldura e navegação | Lateral, perfil, menu do usuário e telas de erro com peças do pacote; barra de título e abertura ficam para a F6 | ✅ |
 | F4 | Biblioteca, item e painel | Grade, lista, filtros, painel e detalhe do pacote; 1.000 itens sem travar | |
 | F5 | Limpeza | Sem `tokens/legacy.css`, sem peça de `shared` duplicada, docs finais | |
 | F6 | Assinatura retrô, quando o frog-ui entregar | Barra de título, tela de abertura e prompt de terminal das boas-vindas com as peças novas do pacote (`Titlebar`, `BootScreen`, `TerminalPrompt`...). Só começa depois que elas saírem no frog-ui (decisão #73) | espera o frog-ui |
@@ -43,11 +43,11 @@ Achados do crítico da F0 que moram em componentes que serão trocados. Cada um 
 
 | Etapa | Achado |
 |---|---|
-| F3 e F4 | Rótulos de 10px em VT323 ou maiúsculas espaçadas (`NavList`, `Pagination`, `StatTile`...): somem com as peças do pacote em cada etapa |
+| F4 | Rótulos de 10px em VT323 ou maiúsculas espaçadas (`Pagination`, `StatTile`...): somem com as peças do pacote |
 | F6 | Decoração lida pelo leitor de tela ("vee · library.sh _" na barra de título); sem atalho para pular a barra de título; abertura sem os botões da janela (suspeita) |
-| F4 | "Filtros" ativo parece um segundo botão primário; busca desalinhada do conteúdo a 1600px e anda 15px quando a barra de rolagem some (`Container`, `scrollbar-gutter`) |
+| F4 | "Filtros" ativo parece um segundo botão primário; busca desalinhada do conteúdo a 1600px (`Container`) |
 | F4 | Capa passa por baixo do texto no card em destaque; dois "Abrir X" por card em destaque; card colado à borda do carrossel; linhas da lista com 49 ou 57px |
-| F4 | Filtros com mais de quatro opções à vista; "Não definida" com o peso de um valor real; o "-" entre os anos lido pelo leitor de tela; ícone de Séries muda com a cor de Mídia (conferir com as cores de tipo); Ano do filtro com `NumberInput`, como o do editor |
+| F4 | Filtros com mais de quatro opções à vista; "Não definida" com o peso de um valor real; o "-" entre os anos lido pelo leitor de tela; Ano do filtro com `NumberInput`, como o do editor |
 
 ## Definido para cada etapa
 
@@ -88,3 +88,4 @@ Achados do crítico da F0 que moram em componentes que serão trocados. Cada um 
 | 2026-12-13 | F0 | crítico Impeccable na janela: 6,9 de média, Nielsen 26/40, corrigir > corrigido (anel de foco, Configurações fora do domínio, seletor de domínio) e mais seis pedidos do dono (a até f, decisão #67) · security: aprovado · quality, ui e docs: corrigir > corrigido | Validada pelo dono no app duas vezes. Achados dos componentes que serão trocados foram para o aceite da F1 a F4. CI web e release vermelhos até o frog-ui sair no npm (decisão #64). Contraste do texto sobre cor própria: conserto no frog-ui |
 | 2026-12-13 | F1 | crítico Impeccable na janela: 6,8 de média, Nielsen 27/40, corrigir > corrigido · quality: corrigir > corrigido (números inteiros, limite de gêneros, RatingField) · security: aprovado · ui: corrigir > corrigido (barra animada sem total, PasswordInput) · docs: corrigir > corrigido | Sem validação do dono no app (decisão #68): itens em `docs/VALIDATE.md`. Nove pendências do pacote em `docs/FROG-UI.md` |
 | 2026-12-13 | F2 | crítico Impeccable na janela: 6,4 de média, Nielsen 27/40, corrigir > corrigido (Cancelar traduzido, colar texto na busca, avisos no topo, foco devolvido, Configurações de altura fixa, imagem compacta) · quality: corrigir > corrigido (imagem que muda por fora, limite de arquivo, corrida na leitura) · security: aprovado, com tetos de bytes e pixels e o avatar no `imageSchema` · ui: corrigir > corrigido · docs: corrigir > corrigido | Sem validação do dono no app (decisão #68): itens em `docs/VALIDATE.md`. Pendências #11 a #14 em `docs/FROG-UI.md`; imagem colada entra sem recorte até o pacote ajustar uma imagem pronta |
+| 2026-12-13 | F3 | crítico Impeccable na janela: 7,7 de média, Nielsen 28/40, corrigir > corrigido (foco depois de limpar a busca, níveis de título, peso da lateral, abertura num `Card`) · quality: corrigir > corrigido (cursor do logo, iniciais pelo pacote, testes do menu) · security: aprovado · ui: aprovado, com CSS morto apagado · docs: corrigir > corrigido | Sem validação do dono no app (decisão #68): itens em `docs/VALIDATE.md`. Pendências #15 e #16 em `docs/FROG-UI.md`. `AppShell` e o atalho para pular a navegação ficam para a F6 |

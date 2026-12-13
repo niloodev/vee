@@ -23,7 +23,7 @@ export function DashboardView({
   return (
     <main
       ref={scrollRef}
-      className="relative flex flex-1 flex-col overflow-y-auto"
+      className="relative flex flex-1 flex-col overflow-y-auto [scrollbar-gutter:stable]"
     >
       {toolbar}
       <div className="mx-auto flex w-full max-w-[1200px] flex-col p-12">

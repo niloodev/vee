@@ -74,6 +74,7 @@ describe("browsing the library", () => {
 
     await click("Clear search");
     expect(search).toHaveValue("");
+    expect(search).toHaveFocus();
     expect(screen.getByText("Alpha")).toBeInTheDocument();
   });
 
@@ -101,7 +102,7 @@ describe("browsing the library", () => {
   it("keeps the items when switching to the list view", async () => {
     await click("List view");
 
-    const list = screen.getByRole("list");
+    const list = within(screen.getByRole("main")).getByRole("list");
     expect(within(list).getByText("Alpha")).toBeInTheDocument();
   });
 

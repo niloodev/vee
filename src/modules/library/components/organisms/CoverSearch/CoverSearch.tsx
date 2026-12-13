@@ -1,9 +1,14 @@
 "use client";
 
-import { Alert, Button, Dialog, SearchField } from "@niloodev/frog-ui";
+import {
+  Alert,
+  Button,
+  Dialog,
+  EmptyState,
+  SearchField,
+} from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
-import { EmptyState } from "@/shared/components/molecules";
 import { frogMessages, useText } from "@/shared/i18n";
 import { whenClosed } from "@/shared/utils";
 
@@ -92,7 +97,9 @@ export function CoverSearch(props: CoverSearchProps) {
         {warning && <Alert tone="warning">{t(warning)}</Alert>}
 
         {options?.length === 0 && !error && (
-          <EmptyState label={t(messages.none)} hint={t(messages.noneHint)} />
+          <EmptyState title={t(messages.none)} outlined>
+            {t(messages.noneHint)}
+          </EmptyState>
         )}
 
         {options && options.length > 0 && (

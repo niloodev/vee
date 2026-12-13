@@ -1,11 +1,15 @@
-import { useMemo } from "react";
+import { createElement, useMemo } from "react";
 
 import { useActiveModule } from "@/modules/shell/hooks/useActiveModule";
 import { shellModules } from "@/modules/shell/shell.config";
 import { useApp } from "@/modules/shell/store/appSlice";
+import { Icon } from "@/shared/components/atoms";
+import type { IconName } from "@/shared/components/atoms/Icon";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./DashboardSide.messages";
+
+const icon = (name: IconName, size = 16) => createElement(Icon, { name, size });
 
 export function useDashboardSide() {
   const t = useText();
@@ -24,7 +28,7 @@ export function useDashboardSide() {
   const moduleItems = shellModules.map((module) => ({
     value: module.id,
     label: t(module.label),
-    icon: module.icon,
+    icon: icon(module.icon, 14),
   }));
 
   const selectModule = (moduleId: string) => {
@@ -45,24 +49,40 @@ export function useDashboardSide() {
     const { library } = activeModule;
     const pool = items.data.filter((item) => item.domain === library.domain);
     return activeModule.nav.map((section) => ({
-      ...section,
+      label: section.label ? t(section.label) : undefined,
       items: section.items.map((item) => ({
-        ...item,
+        id: item.id,
+        label: t(item.label),
+        icon: icon(item.icon),
+        tone: item.tone,
         count: pool.filter(library.tabs[item.id].matches).length,
       })),
     }));
-  }, [activeModule, items.data]);
+  }, [activeModule, items.data, t]);
+
+  const name = account.data?.displayName || t(messages.guest);
+  const username = account.data?.username;
 
   return {
     moduleItems,
     domainsLabel: t(messages.domains),
+    placesLabel: t(messages.places),
     nav,
     activeModuleId: activeModule.id,
     activeTabId,
-    accountName: account.data?.displayName ?? t(messages.guest),
-    accountUsername: account.data?.username,
-    accountAvatar: account.data?.avatar || undefined,
-    openAccountModal,
+    account: {
+      name,
+      detail: username ? `@${username}` : t(messages.localProfile),
+      avatar: account.data?.avatar || undefined,
+    },
+    menuLabel: t(messages.menu),
+    menuItems: [
+      {
+        label: t(messages.settings),
+        icon: icon("settings", 15),
+        onSelect: openAccountModal,
+      },
+    ],
     selectModule,
     selectTab,
   };

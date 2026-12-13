@@ -4,6 +4,8 @@ O que a migração do Vee achou que falta ou não serve no design system. O repo
 
 | # | Peça | O que falta | Como o Vee contorna hoje | Onde no Vee |
 |---|---|---|---|---|
+| 16 | `UserMenu` | O anel de foco dos itens do menu é cinza e fino; na lateral, ele vem na cor do destaque | Nada | Menu do perfil |
+| 15 | `EmptyState` | Um `tone` (perigo, aviso) para um vazio que é um erro; hoje a arte sai em `--frog-text-dim` | O ícone recebe `text-red` direto, e o título diz que é um erro | `LoadError` |
 | 14 | `Tooltip` | Quando o conteúdo é igual ao nome do botão, o leitor de tela ouve o nome duas vezes; o tooltip não deveria descrever o que já é o nome | Mantido nos botões só com ícone, pela ajuda visual | Barra da biblioteca, paginação, pôster |
 | 13 | `ImageCropper` | Ajustar o corte de uma imagem que já veio pronta (`src`, inclusive `data:`); hoje só dá para trocar ou remover | Nada: imagem salva, colada ou vinda da busca não se recorta de novo | `ImagePicker` |
 | 12 | `ImageCropper` | Um tamanho compacto (avatar, ícone), a área vazia na proporção pedida (hoje sempre paisagem) e lugar para uma ação a mais dentro da barra | `isCompact` do `ImagePicker` limita a 14rem; a ação extra (buscar) fica embaixo | `ImagePicker` |

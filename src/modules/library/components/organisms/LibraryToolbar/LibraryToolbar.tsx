@@ -17,7 +17,12 @@ import { useLibraryToolbar } from "./LibraryToolbar.hook";
 import { messages } from "./LibraryToolbar.messages";
 import type { LibraryToolbarProps } from "./LibraryToolbar.types";
 
-export function LibraryToolbar({ config, genres, onAdd }: LibraryToolbarProps) {
+export function LibraryToolbar({
+  config,
+  genres,
+  onAdd,
+  searchRef,
+}: LibraryToolbarProps) {
   const t = useText();
   const {
     query,
@@ -37,6 +42,7 @@ export function LibraryToolbar({ config, genres, onAdd }: LibraryToolbarProps) {
       <div className="flex items-center gap-3.5 px-12 py-3">
         <div role="search" className="max-w-[400px] flex-1">
           <SearchField
+            ref={searchRef}
             aria-label={t(config.searchLabel)}
             placeholder={`${t(config.searchLabel)}…`}
             value={query}
