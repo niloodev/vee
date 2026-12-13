@@ -59,7 +59,7 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | molecules `ImageCropper`, `AvatarUpload`, `ImageUpload`, `CropButton` | `ImagePicker` sobre o `ImageCropper` (decisões #70 e #75) | 2 | feito |
 | molecules `Dialog`, `ConfirmDialog`; avisos soltos; dicas | `Dialog`, `AlertDialog`, `Toaster` (via `Notices`), `Tooltip` (decisões #74 e #76) | 2 | feito |
 | `AccountModal`, `ItemEditor`, `ImportDialog`, `LaunchDialog`, `CoverSearch`, `InstalledGames`; passos das boas-vindas | `Dialog` com `Tabs`; `Stepper` | 2 | feito |
-| `shell/DashboardSide`, `ProfileCard`, `NavList`, `Logo` | `Sidebar`, `UserMenu`, `NavList`, `Logo` com a marca do Vee (decisão #77) | 3 | feito |
+| `shell/DashboardSide`, `ProfileCard`, `NavList`, `Logo` | `Sidebar`, `UserMenu`, `NavList`, `Logo` com a marca do Vee (decisão #77). O `AppShell` fica para a F6: a barra de título ainda é do Vee | 3 | feito |
 | `shell/Titlebar`, `BootScreen`; `account` `TerminalPrompt`, `FeatureList` | `Titlebar`, `BootScreen`, `TerminalPrompt` quando o frog-ui entregar (decisão #73) | 6 | espera o frog-ui |
 | `GridBackground`, scanlines, `LoadError`, `EmptyState`; cartão das boas-vindas | `GridBackground`, `Scanlines`, `EmptyState` (o erro de carga num `Card`), `Card` | 3 | feito |
 | `LibraryToolbar`, `FilterPanel`, `ItemGrid`, `ItemCard`, `ItemList`, `Pagination` | `SearchField`, `Checkbox`, `Accordion`, `PosterCard`, `DataTable`, `Pagination` | 4 | |

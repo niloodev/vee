@@ -52,16 +52,6 @@
   }
 }
 
-@keyframes vee-boot-logo {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 6px var(--vee-accent-glow));
-  }
-  50% {
-    filter: drop-shadow(0 0 20px var(--vee-accent-glow));
-  }
-}
-
 @keyframes vee-boot-line {
   from {
     opacity: 0;

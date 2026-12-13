@@ -2,7 +2,6 @@
   --animate-boot-power: vee-boot-power 1s var(--frog-ease-out) both;
   --animate-boot-exit: vee-boot-exit 0.65s var(--frog-ease-in-out) forwards;
   --animate-boot-orb: vee-boot-orb 8s var(--frog-ease-in-out) infinite;
-  --animate-boot-logo: vee-boot-logo 2.6s var(--frog-ease-in-out) infinite;
   --animate-boot-line: vee-boot-line 0.34s var(--frog-ease-out) both;
   --animate-blink: vee-blink 1.05s step-end infinite;
   --animate-eye-blink: vee-eye-blink 4.2s var(--frog-ease-in-out) infinite;
