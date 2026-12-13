@@ -16,7 +16,7 @@ import {
 import type { CoverOption } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
 import type { Message } from "@/shared/i18n";
-import { readImage } from "@/shared/utils";
+import { findPastedImage, readImage } from "@/shared/utils";
 
 import { messages } from "./CoverSearch.messages";
 import type { CoverSearchProps } from "./CoverSearch.types";
@@ -126,16 +126,9 @@ export function useCoverSearch({
     waitingNames: namesOf(waiting),
     handlePaste: async (event: ClipboardEvent) => {
       event.stopPropagation();
-      const image = [...event.clipboardData.files].find((file) =>
-        file.type.startsWith("image/"),
-      );
+      const { image, isTypingText } = findPastedImage(event);
       if (!image) {
-        const typed = event.target;
-        const isTyping =
-          typed instanceof HTMLInputElement ||
-          typed instanceof HTMLTextAreaElement;
-        if (!(isTyping && event.clipboardData.getData("text") !== ""))
-          setError(messages.noImage);
+        if (!isTypingText) setError(messages.noImage);
         return;
       }
       event.preventDefault();

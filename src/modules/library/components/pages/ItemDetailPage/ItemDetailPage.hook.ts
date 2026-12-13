@@ -64,7 +64,6 @@ export function useItemDetailPage({ item }: ItemDetailPageProps) {
   };
 
   const confirmDelete = async () => {
-    setIsDeleting(false);
     if (!item.id) return;
     const result = await deleteLibraryItem({ id: item.id, removeItem });
     if (result.ok) openItem(null);

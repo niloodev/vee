@@ -170,6 +170,16 @@ describe("opening a title", () => {
     expect(screen.queryByRole("button", { name: "Edit" })).toBeNull();
   });
 
+  it("closes only the cover dialog with Esc, and stays on the title", async () => {
+    await click(/^(Change|Upload) cover$/);
+    expect(document.querySelector("dialog[open]")).not.toBeNull();
+
+    await userEvent.keyboard("{Escape}");
+
+    expect(document.querySelector("dialog[open]")).toBeNull();
+    expect(button("Edit")).toBeInTheDocument();
+  });
+
   it("takes the rating back to none, and keeps the focus on the stars", async () => {
     await userEvent.click(screen.getByRole("radio", { name: "4 of 5" }));
     await click("Clear rating");

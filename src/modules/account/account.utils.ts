@@ -1,6 +1,3 @@
-export const getInitials = (name: string) =>
-  name.trim().slice(0, 2).toUpperCase() || "OP";
-
 const KEY_BYTES = 32;
 
 export const generateMcpKey = () => {

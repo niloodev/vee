@@ -25,5 +25,9 @@ export const messages = {
     "That picture does not open. Try another",
     "Essa imagem não abre. Tente outra",
   ),
+  tooLargeShort: message(
+    "That picture is too large. Choose one up to 20 MB",
+    "Essa imagem é grande demais. Escolha uma de até 20 MB",
+  ),
   noImage: message("There is no image to paste", "Não há imagem para colar"),
 };

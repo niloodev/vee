@@ -1,49 +1,65 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { ClipboardEvent } from "react";
 
 import type { Message } from "@/shared/i18n";
-import { readImage } from "@/shared/utils";
+import { findPastedImage, readImage } from "@/shared/utils";
 
+import { MAX_IMAGE_FILE } from "./ImagePicker.constants";
 import { messages } from "./ImagePicker.messages";
 import type { ImagePickerProps } from "./ImagePicker.types";
 
-const isTextField = (target: EventTarget) =>
-  target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
-
 export function useImagePicker({
+  image,
   limits,
   onChange,
-}: Pick<ImagePickerProps, "limits" | "onChange">) {
+}: Pick<ImagePickerProps, "image" | "limits" | "onChange">) {
   const [error, setError] = useState<Message | null>(null);
+  const round = useRef(0);
+  const [emitted, setEmitted] = useState(image);
+  const [shown, setShown] = useState(image);
+  const [fieldKey, setFieldKey] = useState(0);
+
+  if (image !== shown) {
+    setShown(image);
+    if (image !== emitted) setFieldKey((key) => key + 1);
+  }
+
+  const emit = (next: string) => {
+    setEmitted(next);
+    onChange(next);
+  };
 
   const take = async (file: File | null) => {
+    const current = ++round.current;
     setError(null);
     if (!file) {
-      onChange("");
+      emit("");
+      return;
+    }
+    if (file.size > MAX_IMAGE_FILE) {
+      setError(messages.tooLargeShort);
       return;
     }
     try {
-      onChange(await readImage(file, limits));
+      const read = await readImage(file, limits);
+      if (current === round.current) emit(read);
     } catch {
-      setError(messages.broken);
+      if (current === round.current) setError(messages.broken);
     }
   };
 
   const handlePaste = (event: ClipboardEvent) => {
-    const image = [...event.clipboardData.files].find((file) =>
-      file.type.startsWith("image/"),
-    );
-    if (image) {
+    const { image: pasted, isTypingText } = findPastedImage(event);
+    if (pasted) {
       event.preventDefault();
       event.stopPropagation();
-      void take(image);
+      void take(pasted);
       return;
     }
-    const hasText = event.clipboardData.getData("text") !== "";
-    if (!(hasText && isTextField(event.target))) setError(messages.noImage);
+    if (!isTypingText) setError(messages.noImage);
   };
 
-  return { error, take, handlePaste };
+  return { error, fieldKey, take, handlePaste };
 }

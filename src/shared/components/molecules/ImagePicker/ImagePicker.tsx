@@ -26,7 +26,11 @@ export function ImagePicker({
   children,
 }: ImagePickerProps) {
   const t = useText();
-  const { error, take, handlePaste } = useImagePicker({ limits, onChange });
+  const { error, fieldKey, take, handlePaste } = useImagePicker({
+    image,
+    limits,
+    onChange,
+  });
 
   return (
     <div
@@ -34,6 +38,7 @@ export function ImagePicker({
       className={`flex flex-col gap-2 ${isCompact ? "max-w-56" : ""}`}
     >
       <ImageCropper
+        key={fieldKey}
         label={label}
         hint={hint}
         error={error ? t(error) : undefined}

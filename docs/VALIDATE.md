@@ -6,7 +6,7 @@ O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #6
 
 - [ ] Diálogos (editor, busca de capa, jogos instalados, importar, abrir jogo, Configurações): título traduzido, Esc fecha, o foco volta para quem abriu, "Fechar diálogo" no X
 - [ ] Esc dentro de um diálogo aberto sobre a tela do item fecha só o diálogo
-- [ ] Editor: campo de imagem do pacote (escolher, colar com Ctrl+V, ajustar o corte, trocar, remover) para capa e ícone
+- [ ] Editor: campo de imagem do pacote para capa e ícone (escolher e ajustar o corte, trocar, remover); colar com Ctrl+V entra sem recorte; buscar uma capa depois de remover mostra a nova
 - [ ] Tela do item: "Trocar capa" abre o campo num diálogo; o X remove a capa
 - [ ] Configurações: abas no topo, janela sem pular de altura, "Configurações salvas" como aviso no canto
 - [ ] Boas-vindas: passos "Idioma" e "Perfil"; foto do perfil no campo de imagem

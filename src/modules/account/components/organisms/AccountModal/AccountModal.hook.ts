@@ -123,7 +123,6 @@ export function useAccountModal() {
   }, [items.data, notify, notifyError]);
 
   const clearItems = useCallback(async () => {
-    setIsClearing(false);
     const result = await clearLibrary({ setItems, setMonthMinutes });
     if (!result.ok) {
       notifyError(result.error);

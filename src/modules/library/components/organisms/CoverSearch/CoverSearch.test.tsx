@@ -9,7 +9,7 @@ import {
   searchCovers,
 } from "@/core/controllers/covers";
 import { AppStoreProvider } from "@/modules/shell/store/appSlice";
-import { encodeImage, readImage } from "@/shared/utils";
+import { readImage } from "@/shared/utils";
 
 import { CoverSearch } from "./CoverSearch";
 import type { CoverSearchProps } from "./CoverSearch.types";
@@ -22,7 +22,6 @@ vi.mock("@/core/controllers/covers", async (importOriginal) => ({
 }));
 vi.mock("@/shared/utils", async (importOriginal) => ({
   ...(await importOriginal<object>()),
-  encodeImage: vi.fn(() => "data:image/webp;base64,P"),
   readImage: vi.fn(),
 }));
 
@@ -76,9 +75,6 @@ beforeEach(() => {
   vi.mocked(fetchImage)
     .mockReset()
     .mockResolvedValue({ message: "", payload: new Blob() });
-  vi.mocked(encodeImage)
-    .mockReset()
-    .mockReturnValue("data:image/webp;base64,P");
   vi.mocked(readImage)
     .mockReset()
     .mockResolvedValue("data:image/webp;base64,A");
