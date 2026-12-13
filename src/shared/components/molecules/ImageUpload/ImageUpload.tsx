@@ -1,9 +1,8 @@
 "use client";
 
 import { Button, Icon } from "@/shared/components/atoms";
-import { useText } from "@/shared/i18n";
+import { ImageCropper } from "@/shared/components/molecules/ImageCropper";
 
-import { messages } from "./ImageUpload.messages";
 import { useImageUpload } from "./ImageUpload.hook";
 import type { ImageUploadProps } from "./ImageUpload.types";
 
@@ -13,11 +12,8 @@ export function ImageUpload({
   limits,
   onUpload,
 }: ImageUploadProps) {
-  const t = useText();
-  const { inputRef, failed, openPicker, handleChange } = useImageUpload({
-    limits,
-    onUpload,
-  });
+  const { inputRef, source, openPicker, handleChange, closeCropper } =
+    useImageUpload();
 
   return (
     <>
@@ -38,10 +34,13 @@ export function ImageUpload({
         onChange={handleChange}
         className="hidden"
       />
-      {failed && (
-        <span role="alert" className="text-[11px] text-red">
-          {t(messages.notRead)}
-        </span>
+      {source && (
+        <ImageCropper
+          source={source}
+          limits={limits}
+          onCrop={onUpload}
+          onClose={closeCropper}
+        />
       )}
     </>
   );

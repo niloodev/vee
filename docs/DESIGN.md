@@ -19,6 +19,7 @@ Camadas: paleta (`--vee-*`) > apelidos semânticos (`--surface-*`, `--text-*`, `
 
 - Media é verde `#4ee98a`, Games é azul `#4d8bff`. Use `accent` para a troca por `data-domain` funcionar. `media` e `games` direto, só em cor de tipo e no seletor de domínio.
 - O usuário pode trocar as duas cores: as variações saem de `--vee-media` e `--vee-games` por `color-mix`, e o texto sobre a cor (`-on`) é escolhido por contraste em `applyAccent`.
+- A cor de um jogo entra só como borda, por `itemBorder` (`shared/utils`): 45% em repouso, cheia no hover.
 - Cores de tipo: Series verde, Film ciano, Podcast magenta, Video series âmbar, Native azul, Emulated âmbar.
 
 **Fontes mudam de nome no protótipo:** lá, `--font-display` é VT323 (aqui, `font-pixel`), `--font-pixel` é Silkscreen e `--font-mono` é JetBrains Mono. Silkscreen e JetBrains Mono não existem no app.

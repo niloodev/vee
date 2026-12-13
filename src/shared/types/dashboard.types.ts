@@ -41,6 +41,7 @@ export interface CardModel {
   progress?: CardProgress;
   iconChip?: IconChip;
   ready?: boolean;
+  color?: string;
 }
 
 export interface FeaturedModel {
@@ -49,6 +50,7 @@ export interface FeaturedModel {
   cover?: string;
   initials: string;
   accent: string;
+  color?: string;
   eyebrowIcon?: IconName;
   eyebrowLabel: string;
   caption?: string;

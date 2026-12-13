@@ -254,6 +254,42 @@ describe("opening a title", () => {
   });
 });
 
+describe("color of a game", () => {
+  it("is saved, shows on the card and can be removed", async () => {
+    await click("Games");
+    await click(/^Archived/);
+    const card = () => button("Open Delta").closest("article");
+    expect(card()?.style.getPropertyValue("--item-color")).toBe("");
+
+    await click("Open Delta");
+    await click("Edit");
+    await click("Game color: #a06bff");
+    await click("Save");
+    expect(controllers.updateItem).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: 2, color: "#a06bff" }),
+    );
+    await userEvent.keyboard("{Escape}");
+    expect(card()?.style.getPropertyValue("--item-color")).toBe("#a06bff");
+
+    await click("Open Delta");
+    await click("Edit");
+    await click("Reset Game color");
+    await click("Save");
+    expect(controllers.updateItem).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: 2, color: "" }),
+    );
+  });
+
+  it("is not offered for titles", async () => {
+    await click("Open Alpha");
+    await click("Edit");
+
+    expect(
+      screen.queryByRole("button", { name: /^Game color/ }),
+    ).not.toBeInTheDocument();
+  });
+});
+
 describe("icon of a game", () => {
   it("can be picked by hand and removed in the form", async () => {
     const icon = "data:image/png;base64,AAAA";

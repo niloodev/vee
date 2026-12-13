@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { IItem } from "@/core/models/items";
+import type { IGameItem, IItem } from "@/core/models/items";
 import { itemsSeed } from "@/core/models/items";
 
 import { buildLibraryFile, parseLibraryFile, planImport } from "./libraryFile";
@@ -77,6 +77,18 @@ describe("library file", () => {
       "Item 3, with no title",
     ]);
     expect([created.length, updated.length]).toEqual([0, 1]);
+  });
+
+  it("accepts games from before they had a color, and refuses a broken one", () => {
+    const { color, ...old } = library.find(
+      (item) => item.domain === "games",
+    ) as IGameItem;
+
+    expect(color).toBe("");
+    expect(plan([old]).updated).toEqual([
+      expect.objectContaining({ color: "" }),
+    ]);
+    expect(plan([{ ...old, color: "red; x" }]).rejected).toHaveLength(1);
   });
 
   it("counts broken history entries", () => {

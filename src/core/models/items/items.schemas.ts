@@ -29,6 +29,11 @@ export const imageSchema = z
   .regex(/^(data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+={0,2})?$/)
   .default("");
 
+export const colorSchema = z
+  .string()
+  .regex(/^(#[0-9a-f]{6})?$/i)
+  .default("");
+
 const baseFields = {
   id: z.number().int().positive().optional(),
   uid: z.string().min(1).max(64).optional(),
@@ -74,6 +79,7 @@ export const gameItemSchema = z.object({
   launcherArgs: z.string().trim().max(2000).default(""),
   launcherTrusted: z.boolean().default(false),
   icon: imageSchema,
+  color: colorSchema,
   description: longText,
   prevStatus: z.enum(GAME_STATUSES).optional(),
 });

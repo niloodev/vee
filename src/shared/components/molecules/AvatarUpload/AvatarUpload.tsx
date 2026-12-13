@@ -1,5 +1,6 @@
 import { Button } from "@/shared/components/atoms/Button";
 import { Icon } from "@/shared/components/atoms/Icon";
+import { CropButton } from "@/shared/components/molecules/CropButton";
 import { ImageUpload } from "@/shared/components/molecules/ImageUpload";
 import { useText } from "@/shared/i18n";
 import { AVATAR_LIMITS } from "@/shared/utils";
@@ -32,14 +33,22 @@ export function AvatarUpload({
           onUpload={onUpload}
         />
         {value && (
-          <Button
-            variant="ghost"
-            size="sm"
-            icon={<Icon name="x" size={14} />}
-            onClick={onRemove}
-          >
-            {t(messages.remove)}
-          </Button>
+          <>
+            <CropButton
+              label={t(messages.crop)}
+              image={value}
+              limits={AVATAR_LIMITS}
+              onCrop={onUpload}
+            />
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={<Icon name="x" size={14} />}
+              onClick={onRemove}
+            >
+              {t(messages.remove)}
+            </Button>
+          </>
         )}
       </div>
     </div>

@@ -1,5 +1,5 @@
 import { Button, Icon } from "@/shared/components/atoms";
-import { ImageUpload } from "@/shared/components/molecules";
+import { CropButton, ImageUpload } from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./ImageField.messages";
@@ -39,15 +39,23 @@ export function ImageField({
         />
         {children}
         {image && (
-          <Button
-            variant="ghost"
-            size="sm"
-            icon={<Icon name="x" size={14} />}
-            aria-label={t(messages.removeLabel(label.toLowerCase()))}
-            onClick={() => onChange("")}
-          >
-            {t(messages.remove)}
-          </Button>
+          <>
+            <CropButton
+              label={t(messages.crop(label.toLowerCase()))}
+              image={image}
+              limits={limits}
+              onCrop={onChange}
+            />
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={<Icon name="x" size={14} />}
+              aria-label={t(messages.removeLabel(label.toLowerCase()))}
+              onClick={() => onChange("")}
+            >
+              {t(messages.remove)}
+            </Button>
+          </>
         )}
       </div>
     </div>

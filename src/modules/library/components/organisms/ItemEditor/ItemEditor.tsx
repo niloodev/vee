@@ -9,10 +9,16 @@ import {
   Rating,
   Textarea,
 } from "@/shared/components/atoms";
-import { ConfirmDialog, Dialog, TagInput } from "@/shared/components/molecules";
+import {
+  ColorPicker,
+  ConfirmDialog,
+  Dialog,
+  TagInput,
+} from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
 import { COVER_LIMITS, ICON_LIMITS } from "@/shared/utils";
 
+import { GAME_COLORS } from "./ItemEditor.constants";
 import { messages } from "./ItemEditor.messages";
 import { useItemEditor } from "./ItemEditor.hook";
 import type { ItemEditorProps } from "./ItemEditor.types";
@@ -99,6 +105,17 @@ export function ItemEditor(props: ItemEditorProps) {
             <MediaFields draft={draft} change={change} />
           ) : (
             <GameFields draft={draft} change={change} />
+          )}
+
+          {draft.domain === "games" && (
+            <ColorPicker
+              label={t(messages.color)}
+              hint={t(messages.colorHint)}
+              value={draft.color}
+              presets={GAME_COLORS}
+              onPick={(color) => change({ color })}
+              onReset={() => change({ color: "" })}
+            />
           )}
 
           <div className="grid grid-cols-[140px_1fr] gap-4">

@@ -1,4 +1,4 @@
-export { fitWithin, readImage } from "./readImage";
+export { encodeImage, fitWithin, readImage } from "./readImage";
 export {
   AVATAR_LIMITS,
   COVER_LIMITS,

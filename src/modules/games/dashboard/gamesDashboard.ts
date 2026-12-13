@@ -78,6 +78,7 @@ export const toGameCard = (item: IGameItem, t: Translate): CardModel => ({
   meta: metaOf(item),
   iconChip: { src: item.icon || undefined, initials: initialsOf(item.title) },
   ready: canLaunch(item),
+  color: item.color || undefined,
 });
 
 const toFeatured = (item: IGameItem, t: Translate): FeaturedModel => ({
@@ -86,6 +87,7 @@ const toFeatured = (item: IGameItem, t: Translate): FeaturedModel => ({
   cover: item.cover || undefined,
   initials: initialsOf(item.title),
   accent: chipOf(item, t).color,
+  color: item.color || undefined,
   eyebrowLabel: chipOf(item, t).label,
   caption: item.platform || undefined,
   iconChip: { src: item.icon || undefined, initials: initialsOf(item.title) },

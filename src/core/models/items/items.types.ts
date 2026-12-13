@@ -38,6 +38,7 @@ export interface ItemRow {
   launcherArgs: string | null;
   launcherTrusted: number | null;
   icon: string | null;
+  color: string | null;
   description: string | null;
   prevStatus: string | null;
   createdAt: string | null;

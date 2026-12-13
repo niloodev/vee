@@ -1,3 +1,4 @@
+import { itemBorder } from "@/shared/utils";
 import { Badge, Icon, ProgressBar, Rating } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
@@ -7,9 +8,13 @@ import type { ItemCardProps } from "./ItemCard.types";
 export function ItemCard({ model, onOpen }: ItemCardProps) {
   const t = useText();
   const isGame = model.kind === "games";
+  const border = itemBorder(model.color);
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-md border border-border-default bg-surface-card transition-all duration-200 ease-out hover:-translate-y-[3px] hover:border-border-strong hover:shadow-[0_6px_20px_rgba(0,0,0,0.5)]">
+    <article
+      style={border.style}
+      className={`group relative flex flex-col overflow-hidden rounded-md border bg-surface-card transition-all duration-200 ease-out hover:-translate-y-[3px] hover:shadow-[0_6px_20px_rgba(0,0,0,0.5)] ${border.className}`}
+    >
       <button
         type="button"
         aria-label={t(messages.open(model.title))}

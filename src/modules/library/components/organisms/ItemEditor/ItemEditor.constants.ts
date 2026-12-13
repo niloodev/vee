@@ -2,6 +2,16 @@ import { message, untranslated } from "@/shared/i18n";
 import type { Message } from "@/shared/i18n";
 import type { DomainId } from "@/shared/types";
 
+export const GAME_COLORS = [
+  "#4d8bff",
+  "#a06bff",
+  "#e16bd0",
+  "#ff6b6b",
+  "#f5c451",
+  "#4ee98a",
+  "#5cc8e8",
+];
+
 export const GENRE_SUGGESTIONS: Record<DomainId, Message[]> = {
   media: [
     message("Sci-Fi", "Ficção científica"),

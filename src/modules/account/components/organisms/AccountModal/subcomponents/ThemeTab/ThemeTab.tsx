@@ -1,9 +1,9 @@
+import { ColorPicker } from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./ThemeTab.messages";
 import { GAMES_PRESETS, MEDIA_PRESETS } from "../../AccountModal.constants";
 import { SectionLabel } from "../SectionLabel";
-import { AccentPicker } from "./subcomponents";
 import type { ThemeTabProps } from "./ThemeTab.types";
 
 export function ThemeTab({ draft, setAccent }: ThemeTabProps) {
@@ -13,7 +13,8 @@ export function ThemeTab({ draft, setAccent }: ThemeTabProps) {
     <div className="flex flex-col gap-4">
       <SectionLabel>{t(messages.title)}</SectionLabel>
 
-      <AccentPicker
+      <ColorPicker
+        isForText
         label={t(messages.media)}
         hint={t(messages.mediaHint)}
         value={draft.mediaColor}
@@ -23,7 +24,8 @@ export function ThemeTab({ draft, setAccent }: ThemeTabProps) {
         onReset={() => setAccent("media", "")}
       />
 
-      <AccentPicker
+      <ColorPicker
+        isForText
         label={t(messages.games)}
         hint={t(messages.gamesHint)}
         value={draft.gamesColor}

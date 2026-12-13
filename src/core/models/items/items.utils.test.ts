@@ -58,6 +58,7 @@ const fullGame: IItem = {
   launcherArgs: "some args",
   launcherTrusted: true,
   icon: "icon.png",
+  color: "#a06bff",
   description: "a description",
 };
 

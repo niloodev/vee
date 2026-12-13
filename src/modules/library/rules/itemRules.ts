@@ -48,6 +48,7 @@ export const createBlankItem = (domain: DomainId): IItem =>
         launcherArgs: "",
         launcherTrusted: false,
         icon: "",
+        color: "",
         description: "",
       };
 

@@ -53,3 +53,6 @@ Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a ant
 | 47 | 2026-12-12 | Interface em inglês e pt-BR; vazio segue o idioma do Windows. Substitui a #7. Código, MCP, README e CHANGELOG seguem em inglês | Pedido do dono depois do primeiro usuário |
 | 48 | 2026-12-12 | Textos em um mecanismo próprio e tipado (`shared/i18n`), sem biblioteca | Dois idiomas e nenhum carregamento remoto: o TypeScript já acusa texto faltando |
 | 49 | 2026-12-12 | Gênero é texto livre e não é traduzido: "Sci-Fi" e "Ficção científica" são dois filtros. A sugestão some se o item já tem o gênero em outro idioma | Quem cria os gêneros é a pessoa; traduzir só os conhecidos deixaria a lista misturada |
+| 50 | 2026-12-12 | As etapas 10 a 13 se acumulam em branches empilhadas, com `pr-review` e validação no fim, e sobem juntas na 1.1.0. Exceção à #6, a pedido do dono | Um lançamento só para todo o feedback |
+| 51 | 2026-12-12 | Toda imagem enviada passa pelo recorte, com a proporção de onde ela aparece. Sem biblioteca | A tela já cortava pelo centro sem perguntar; a conta é pequena e o `canvas` já era usado |
+| 52 | 2026-12-12 | A cor do jogo é só enfeite: borda nos cartões e na capa, nunca em texto | Qualquer cor serve sem prejudicar a leitura |

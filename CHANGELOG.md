@@ -8,6 +8,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 - Interface in Brazilian Portuguese. It follows the language of Windows, and can be changed in the first-run setup and in Settings, Profile.
 - The installer also speaks Brazilian Portuguese.
+- Crop covers, icons and your avatar: drag, zoom or use the keyboard. Saved images can be cropped again.
+- A color for each game, shown as a subtle border.
 
 ### Fixed
 

@@ -1,3 +1,5 @@
+import type { ImageArea } from "@/shared/utils/cropArea";
+
 import type { ImageLimits } from "./readImage.types";
 
 const QUALITY = 0.85;
@@ -14,19 +16,39 @@ export const fitWithin = (
   };
 };
 
+/** Draws a piece of a decoded image and returns it as a reduced WebP data URL. */
+export function encodeImage(
+  source: CanvasImageSource,
+  area: ImageArea,
+  limits: ImageLimits,
+) {
+  const { width, height } = fitWithin(area.width, area.height, limits);
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Canvas is not available");
+  context.imageSmoothingQuality = "high";
+  context.drawImage(
+    source,
+    area.x,
+    area.y,
+    area.width,
+    area.height,
+    0,
+    0,
+    width,
+    height,
+  );
+  return canvas.toDataURL("image/webp", QUALITY);
+}
+
 /** Decodes an image and returns it as a reduced WebP data URL. Throws when the file is not an image. */
 export async function readImage(file: Blob, limits: ImageLimits) {
   const bitmap = await createImageBitmap(file);
   try {
-    const { width, height } = fitWithin(bitmap.width, bitmap.height, limits);
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("Canvas is not available");
-    context.imageSmoothingQuality = "high";
-    context.drawImage(bitmap, 0, 0, width, height);
-    return canvas.toDataURL("image/webp", QUALITY);
+    const { width, height } = bitmap;
+    return encodeImage(bitmap, { x: 0, y: 0, width, height }, limits);
   } finally {
     bitmap.close();
   }

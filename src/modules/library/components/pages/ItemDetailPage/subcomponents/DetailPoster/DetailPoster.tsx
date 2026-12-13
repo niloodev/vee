@@ -3,19 +3,24 @@ import { CoverButton } from "@/modules/library/components/organisms";
 import { IconButton } from "@/shared/components/atoms";
 import { ImageUpload } from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
-import { COVER_LIMITS } from "@/shared/utils";
+import { COVER_LIMITS, itemBorder } from "@/shared/utils";
 
 import { messages } from "./DetailPoster.messages";
 import type { DetailPosterProps } from "./DetailPoster.types";
 
 export function DetailPoster({ item, color, onPatch }: DetailPosterProps) {
   const t = useText();
+  const border = itemBorder(
+    item.domain === "games" ? item.color : undefined,
+    "border-border-default",
+  );
 
   return (
     <div>
       <div
-        className="grid aspect-[2/3] place-items-center overflow-hidden rounded-md border border-border-default"
+        className={`grid aspect-[2/3] place-items-center overflow-hidden rounded-md border ${border.className}`}
         style={{
+          ...border.style,
           background: `radial-gradient(120% 120% at 30% 20%, color-mix(in srgb, ${color} 34%, var(--surface-raised)), var(--surface-well))`,
         }}
       >

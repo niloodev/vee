@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 
+import { itemBorder } from "@/shared/utils";
 import { Button, Icon, ProgressBar } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
@@ -8,16 +9,21 @@ import type { FeaturedCardProps } from "./FeaturedCard.types";
 
 export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
   const t = useText();
+  const border = itemBorder(
+    model.color,
+    "border-border-default hover:border-[var(--feat-accent)]",
+  );
 
   return (
     <article
       style={
         {
+          ...border.style,
           "--feat-accent": model.accent,
           background: `radial-gradient(120% 130% at 78% 12%, color-mix(in srgb, ${model.accent} 28%, var(--vee-surface-2)), var(--vee-surface-1))`,
         } as CSSProperties
       }
-      className="group relative h-[184px] overflow-hidden rounded-md border border-border-default transition-all duration-200 ease-out hover:-translate-y-[3px] hover:border-[var(--feat-accent)]"
+      className={`group relative h-[184px] overflow-hidden rounded-md border transition-all duration-200 ease-out hover:-translate-y-[3px] ${border.className}`}
     >
       <button
         type="button"

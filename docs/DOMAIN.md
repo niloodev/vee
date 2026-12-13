@@ -16,6 +16,7 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Capas por upload e busca na web | pronto (busca só para Film, Series e jogos) |
 | Servidor MCP local, leitura e escrita | pronto |
 | Interface em inglês e pt-BR | pronto |
+| Recorte de imagens e cor por jogo | pronto |
 
 **Fora de escopo** (só com decisão registrada em `docs/DECISIONS.md`): conta online, sincronização, servidor remoto, telemetria, mobile, importação automática de bibliotecas (Steam, Playnite), atualização automática, preenchimento por IA, tempo de jogo medido, instalador para Linux e macOS.
 
@@ -60,6 +61,7 @@ Tipos: Native (executável) e Emulated (ROM por emulador). Estados: `installed`,
 
 - Jogo com `launcher` e instalado aparece como "Ready" e pode ser aberto.
 - Emulated usa o `emulator` e os argumentos do jogo; vazios, usa os de Settings. Se os argumentos não citam `{rom}`, ela entra no fim.
+- `color` é a cor escolhida para o jogo, em `#rrggbb`; vazia, vale a borda comum.
 - Abrir grava `lastPlayed`. O tempo de jogo não é medido.
 
 ## Regras comuns

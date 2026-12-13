@@ -2,24 +2,26 @@ import { Alert, Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 import { contrast } from "@/shared/utils";
 
-import { messages } from "./AccentPicker.messages";
-import type { AccentPickerProps } from "./AccentPicker.types";
+import { messages } from "./ColorPicker.messages";
+import type { ColorPickerProps } from "./ColorPicker.types";
 
 const CARD_COLOR = "#14171d";
 const MIN_CONTRAST = 4.5;
 
-export function AccentPicker({
+export function ColorPicker({
   label,
   hint,
   value,
   fallback,
   presets,
+  isForText = false,
   onPick,
   onReset,
-}: AccentPickerProps) {
+}: ColorPickerProps) {
   const t = useText();
-  const current = value || fallback;
-  const isHardToRead = contrast(current, CARD_COLOR) < MIN_CONTRAST;
+  const current = value || fallback || "";
+  const isHardToRead =
+    isForText && contrast(current, CARD_COLOR) < MIN_CONTRAST;
 
   return (
     <div className="flex flex-col gap-4 rounded-md border border-border-default bg-surface-raised p-4">
@@ -27,8 +29,10 @@ export function AccentPicker({
         <span
           className="h-11 w-11 flex-none rounded-sm border border-border-strong"
           style={{
-            background: current,
-            boxShadow: `0 0 14px color-mix(in srgb, ${current} 45%, transparent)`,
+            background: current || undefined,
+            boxShadow: current
+              ? `0 0 14px color-mix(in srgb, ${current} 45%, transparent)`
+              : undefined,
           }}
         />
         <div className="min-w-0 flex-1">
@@ -38,7 +42,7 @@ export function AccentPicker({
           </div>
         </div>
         <code className="flex-none rounded-sm border border-border-strong bg-surface-well px-2 py-1 font-mono text-[12px] uppercase text-text-body">
-          {current}
+          {current || t(messages.none)}
         </code>
       </div>
 
@@ -70,7 +74,7 @@ export function AccentPicker({
           <input
             type="color"
             aria-label={t(messages.custom(label))}
-            value={current}
+            value={current || presets[0]}
             onChange={(event) => onPick(event.target.value)}
             className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
           />

@@ -12,6 +12,11 @@ export const messages = {
   save: message("Save", "Salvar"),
   add: message("Add", "Adicionar"),
   cover: message("Cover", "Capa"),
+  color: message("Game color", "Cor do jogo"),
+  colorHint: message(
+    "A subtle border around the game",
+    "Uma borda sutil em volta do jogo",
+  ),
   icon: message("Icon", "Ícone"),
   title: message("Title", "Título"),
   gameExample: message("e.g. Hollow Knight", "ex.: Hollow Knight"),

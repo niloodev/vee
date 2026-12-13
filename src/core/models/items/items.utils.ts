@@ -31,6 +31,7 @@ export const ITEM_COLUMNS = [
   "launcherArgs",
   "launcherTrusted",
   "icon",
+  "color",
   "description",
   "prevStatus",
   "createdAt",
@@ -78,6 +79,7 @@ export const toItem = (row: ItemRow): IItem => {
       launcherArgs: row.launcherArgs ?? "",
       launcherTrusted: row.launcherTrusted === 1,
       icon: row.icon ?? "",
+      color: row.color ?? "",
       description: row.description ?? "",
       prevStatus: (row.prevStatus ?? undefined) as IGameItem["prevStatus"],
     };
@@ -134,6 +136,7 @@ export const toRowValues = (item: IItem): unknown[] => {
     game?.launcherArgs ?? null,
     game ? Number(game.launcherTrusted) : null,
     game?.icon ?? null,
+    game?.color ?? null,
     game?.description ?? null,
     item.prevStatus ?? null,
     item.createdAt ?? null,

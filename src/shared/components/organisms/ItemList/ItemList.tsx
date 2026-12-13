@@ -12,6 +12,13 @@ export function ItemList({ cards, onOpen }: ItemListProps) {
       {cards.map((card) => (
         <li
           key={card.id}
+          style={
+            card.color
+              ? {
+                  boxShadow: `inset 3px 0 0 color-mix(in srgb, ${card.color} 70%, transparent)`,
+                }
+              : undefined
+          }
           className="relative grid grid-cols-[minmax(0,1fr)_130px_200px_100px] items-center gap-4 border-b border-border-default bg-surface-card px-4 py-3 transition-colors last:border-b-0 hover:bg-surface-raised"
         >
           <button
