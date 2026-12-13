@@ -20,7 +20,7 @@ export function DetailToolbar({
 
   return (
     <div className="sticky top-0 z-[5] border-b border-border-default bg-background/90 py-3 backdrop-blur-md">
-      <Container size="lg" className="flex flex-col gap-3">
+      <Container size="md" className="flex flex-col gap-3">
         <div className="flex items-center gap-3">
           <Button
             variant="ghost"

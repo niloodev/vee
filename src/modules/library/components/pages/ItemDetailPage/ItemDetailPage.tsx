@@ -61,7 +61,7 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
         />
 
         <Container
-          size="lg"
+          size="md"
           className="grid grid-cols-[260px_minmax(0,1fr)] gap-9 py-12"
         >
           <DetailPoster item={item} onPatch={patch} />
