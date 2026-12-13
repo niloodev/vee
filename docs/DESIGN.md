@@ -56,9 +56,9 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | atoms `Badge`, `Icon` | `StatusBadge` sobre o `Badge`; registro de ícones com glifos do pacote (decisões #65 e #71) | 1 | feito |
 | atom `Chip` | `Tag` ou `SegmentedControl` (pendência #6 de `docs/FROG-UI.md`; decisão #70) | 4 | |
 | molecules `SegmentedControl`, `TagInput`, `ColorPicker`; notas | `SegmentedControl`; `GenreInput`, `ColorField` e `RatingField` sobre `TagInput`, `ColorPicker` e `Rating` (decisão #71) | 1 | feito |
-| molecules `ImageCropper`, `AvatarUpload`, `ImageUpload`, `CropButton` | `ImageCropper`, `AvatarUpload`, `FileUpload` (decisão #70) | 2 | |
-| molecules `Dialog`, `ConfirmDialog`; avisos soltos | `Dialog`, `AlertDialog`, `Toaster` | 2 | |
-| `AccountModal`, `WelcomeModal` (com o `Stepper` do `account`), `ItemEditor`, `ImportDialog`, `LaunchDialog`, `CoverSearch`, `InstalledGames` | `Dialog` com `Tabs`, `Stepper`, `Field` | 2 | |
+| molecules `ImageCropper`, `AvatarUpload`, `ImageUpload`, `CropButton` | `ImagePicker` sobre o `ImageCropper` (decisões #70 e #75) | 2 | feito |
+| molecules `Dialog`, `ConfirmDialog`; avisos soltos; dicas | `Dialog`, `AlertDialog`, `Toaster` (via `Notices`), `Tooltip` (decisões #74 e #76) | 2 | feito |
+| `AccountModal`, `ItemEditor`, `ImportDialog`, `LaunchDialog`, `CoverSearch`, `InstalledGames`; passos das boas-vindas | `Dialog` com `Tabs`; `Stepper` | 2 | feito |
 | `shell/DashboardSide`, `ProfileCard`, `NavList`, `Logo` | `Sidebar`, `UserMenu`, `NavList`, `Logo` | 3 | |
 | `shell/Titlebar`, `BootScreen`; `account` `TerminalPrompt`, `FeatureList` | `Titlebar`, `BootScreen`, `TerminalPrompt` quando o frog-ui entregar (decisão #73) | 6 | espera o frog-ui |
 | `GridBackground`, scanlines, `LoadError`, `EmptyState` | `GridBackground`, `Scanlines`, `EmptyState`, `Banner` | 3 | |

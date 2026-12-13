@@ -43,11 +43,8 @@ Achados do crítico da F0 que moram em componentes que serão trocados. Cada um 
 
 | Etapa | Achado |
 |---|---|
-| F2 | Botão "Procurar" com 37px ao lado de campo com 42px (`PathField`); botões de capa com dois estilos (`ImageField`): `ButtonGroup` |
-| F2 a F4 | Rótulos de 10px em VT323 ou maiúsculas espaçadas (`SectionLabel`, `NavList`, `Pagination`, `StatTile`...): somem com as peças do pacote em cada etapa |
-| F2 | O foco não volta para quem abriu o diálogo (Esc em "Novo jogo" deixa o foco no `body`); "Fechar" duas vezes em Configurações (o X e o rodapé) |
-| F2 | Configurações muda de altura a cada aba (de 477 a 569px); "Identidade" com o estilo de rótulo de campo; dica do Tema fala em "phosphor-green" com a cor trocada |
-| F2 e F6 | Decoração lida pelo leitor de tela ("vee · settings.sh _" nos diálogos na F2, na barra de título na F6); sem atalho para pular a barra de título; abertura sem os botões da janela (suspeita) |
+| F3 e F4 | Rótulos de 10px em VT323 ou maiúsculas espaçadas (`NavList`, `Pagination`, `StatTile`...): somem com as peças do pacote em cada etapa |
+| F6 | Decoração lida pelo leitor de tela ("vee · library.sh _" na barra de título); sem atalho para pular a barra de título; abertura sem os botões da janela (suspeita) |
 | F4 | "Filtros" ativo parece um segundo botão primário; busca desalinhada do conteúdo a 1600px e anda 15px quando a barra de rolagem some (`Container`, `scrollbar-gutter`) |
 | F4 | Capa passa por baixo do texto no card em destaque; dois "Abrir X" por card em destaque; card colado à borda do carrossel; linhas da lista com 49 ou 57px |
 | F4 | Filtros com mais de quatro opções à vista; "Não definida" com o peso de um valor real; o "-" entre os anos lido pelo leitor de tela; ícone de Séries muda com a cor de Mídia (conferir com as cores de tipo); Ano do filtro com `NumberInput`, como o do editor |

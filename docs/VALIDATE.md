@@ -2,6 +2,16 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-13 · F2, camadas e retorno
+
+- [ ] Diálogos (editor, busca de capa, jogos instalados, importar, abrir jogo, Configurações): título traduzido, Esc fecha, o foco volta para quem abriu, "Fechar diálogo" no X
+- [ ] Esc dentro de um diálogo aberto sobre a tela do item fecha só o diálogo
+- [ ] Editor: campo de imagem do pacote (escolher, colar com Ctrl+V, ajustar o corte, trocar, remover) para capa e ícone
+- [ ] Tela do item: "Trocar capa" abre o campo num diálogo; o X remove a capa
+- [ ] Configurações: abas no topo, janela sem pular de altura, "Configurações salvas" como aviso no canto
+- [ ] Boas-vindas: passos "Idioma" e "Perfil"; foto do perfil no campo de imagem
+- [ ] Busca de capa: colar uma imagem copiada do navegador aplica na hora
+
 ## 2026-12-13 · F1, peças básicas e campos
 
 Crítico na janela: 6,8 de média, todos os achados corrigidos ou levados para `docs/FROG-UI.md`.

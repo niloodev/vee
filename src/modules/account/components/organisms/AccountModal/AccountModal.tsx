@@ -106,7 +106,9 @@ function AccountModalContent() {
             value: item.id,
             label: t(item.label),
             icon: <Icon name={item.icon} size={15} />,
-            content: <div className="pt-4">{panels[item.id]}</div>,
+            content: (
+              <div className="min-h-[24rem] pt-4">{panels[item.id]}</div>
+            ),
           }))}
         />
       </Dialog>

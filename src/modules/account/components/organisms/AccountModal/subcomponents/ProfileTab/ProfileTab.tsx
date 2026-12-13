@@ -1,4 +1,4 @@
-import { Input } from "@niloodev/frog-ui";
+import { Heading, Input } from "@niloodev/frog-ui";
 
 import { profileMessages } from "@/modules/account/account.messages";
 import { LanguageSelect } from "@/modules/account/components/molecules";
@@ -9,7 +9,6 @@ import { AVATAR_LIMITS } from "@/shared/utils";
 
 import { messages } from "./ProfileTab.messages";
 import type { ProfileTabProps } from "../../AccountModal.types";
-import { SectionLabel } from "../SectionLabel";
 
 export function ProfileTab({ draft, setField, setLanguage }: ProfileTabProps) {
   const t = useText();
@@ -26,7 +25,9 @@ export function ProfileTab({ draft, setField, setLanguage }: ProfileTabProps) {
       />
 
       <div className="flex flex-col gap-4">
-        <SectionLabel>{t(messages.identity)}</SectionLabel>
+        <Heading level={3} size="sm">
+          {t(messages.identity)}
+        </Heading>
         <Input
           label={t(messages.displayName)}
           icon={<Icon name="note" size={14} />}

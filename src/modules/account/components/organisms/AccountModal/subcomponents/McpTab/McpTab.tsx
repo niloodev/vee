@@ -1,13 +1,19 @@
 "use client";
 
-import { Alert, Button, CodeBlock, CopyField, Switch } from "@niloodev/frog-ui";
+import {
+  Alert,
+  Button,
+  CodeBlock,
+  CopyField,
+  Heading,
+  Switch,
+} from "@niloodev/frog-ui";
 
 import { MCP_URL } from "@/modules/mcp/mcp.constants";
 import { Icon } from "@/shared/components/atoms";
 import { frogMessages, useText } from "@/shared/i18n";
 
 import { messages } from "./McpTab.messages";
-import { SectionLabel } from "../SectionLabel";
 import { useMcpTab } from "./McpTab.hook";
 import type { McpTabProps } from "./McpTab.types";
 
@@ -43,7 +49,9 @@ export function McpTab({ draft, onToggle, onRegen }: McpTabProps) {
 
       {draft.mcpEnabled && (
         <>
-          <SectionLabel>{t(messages.connection)}</SectionLabel>
+          <Heading level={3} size="sm">
+            {t(messages.connection)}
+          </Heading>
           <CopyField
             label={t(messages.url)}
             value={MCP_URL}
@@ -71,7 +79,9 @@ export function McpTab({ draft, onToggle, onRegen }: McpTabProps) {
             </Button>
           </div>
 
-          <SectionLabel>{t(messages.quickStart)}</SectionLabel>
+          <Heading level={3} size="sm">
+            {t(messages.quickStart)}
+          </Heading>
           <p className="text-[12px] leading-relaxed text-text-dim">
             {t(messages.share)}
           </p>

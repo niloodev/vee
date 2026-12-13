@@ -1,18 +1,19 @@
-import { Input } from "@niloodev/frog-ui";
+import { Heading, Input } from "@niloodev/frog-ui";
 
 import { PathField } from "@/modules/library/components/molecules";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./GamesTab.messages";
 import type { AccountTabProps } from "../../AccountModal.types";
-import { SectionLabel } from "../SectionLabel";
 
 export function GamesTab({ draft, setField }: AccountTabProps) {
   const t = useText();
 
   return (
     <div className="flex flex-col gap-4">
-      <SectionLabel>{t(messages.title)}</SectionLabel>
+      <Heading level={3} size="sm">
+        {t(messages.title)}
+      </Heading>
       <p className="text-[12px] leading-relaxed text-text-dim">
         {t(messages.about)}
       </p>

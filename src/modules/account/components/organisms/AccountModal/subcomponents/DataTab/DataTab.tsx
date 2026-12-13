@@ -1,11 +1,10 @@
-import { Button } from "@niloodev/frog-ui";
+import { Button, Heading } from "@niloodev/frog-ui";
 
 import { countOf, ITEM_NOUN } from "@/modules/library/library.utils";
 import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./DataTab.messages";
-import { SectionLabel } from "../SectionLabel";
 import { useDataTab } from "./DataTab.hook";
 import type { DataTabProps } from "./DataTab.types";
 
@@ -21,7 +20,9 @@ export function DataTab({
 
   return (
     <div className="flex flex-col gap-4">
-      <SectionLabel>{t(messages.file)}</SectionLabel>
+      <Heading level={3} size="sm">
+        {t(messages.file)}
+      </Heading>
 
       <div className="flex items-center gap-3 rounded-md border border-border-default bg-surface-raised p-4">
         <Icon name="upload" size={18} className="rotate-180 text-text-dim" />
@@ -91,7 +92,9 @@ export function DataTab({
         </Button>
       </div>
 
-      <SectionLabel>{t(messages.storage)}</SectionLabel>
+      <Heading level={3} size="sm">
+        {t(messages.storage)}
+      </Heading>
       <div className="flex items-center gap-3 rounded-md border border-border-default bg-surface-raised p-4">
         <Icon name="folder" size={18} className="text-text-dim" />
         <div className="min-w-0 flex-1">
@@ -112,7 +115,9 @@ export function DataTab({
         </div>
       </div>
 
-      <SectionLabel>{t(messages.setup)}</SectionLabel>
+      <Heading level={3} size="sm">
+        {t(messages.setup)}
+      </Heading>
       <div className="flex items-center gap-3 rounded-md border border-border-default bg-surface-raised p-4">
         <Icon name="refresh" size={18} className="text-text-dim" />
         <div className="flex-1">
