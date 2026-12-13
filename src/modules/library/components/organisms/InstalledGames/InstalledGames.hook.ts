@@ -5,6 +5,7 @@ import type { MouseEvent } from "react";
 
 import type { IInstalledGame } from "@/core/models/installed";
 import { findInstalledGames } from "@/modules/library/services";
+import { useReturnFocus } from "@/shared/hooks";
 
 import { messages } from "./InstalledGames.messages";
 import type {
@@ -20,6 +21,7 @@ const statusOf = (list: InstalledList, count: number) => {
 };
 
 export function useInstalledGames({ onPick, onClose }: InstalledGamesProps) {
+  useReturnFocus();
   const [list, setList] = useState<InstalledList>({ status: "loading" });
   const [query, setQuery] = useState("");
   const [attempt, setAttempt] = useState(0);

@@ -8,7 +8,7 @@ O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #6
 - [ ] Esc dentro de um diálogo aberto sobre a tela do item fecha só o diálogo
 - [ ] Editor: campo de imagem do pacote para capa e ícone (escolher e ajustar o corte, trocar, remover); colar com Ctrl+V entra sem recorte; buscar uma capa depois de remover mostra a nova
 - [ ] Tela do item: "Trocar capa" abre o campo num diálogo; o X remove a capa
-- [ ] Configurações: abas no topo, janela sem pular de altura, "Configurações salvas" como aviso no canto
+- [ ] Configurações: abas no topo, janela sem pular de altura, "Configurações salvas" como aviso no topo
 - [ ] Boas-vindas: passos "Idioma" e "Perfil"; foto do perfil no campo de imagem
 - [ ] Busca de capa: colar uma imagem copiada do navegador aplica na hora
 

@@ -85,7 +85,7 @@ export function ItemEditor(props: ItemEditorProps) {
               <InstalledButton onPick={pickProgram} />
             </div>
           )}
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] items-start gap-4">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] items-start gap-4">
             <ImagePicker
               label={t(messages.cover)}
               aspect={2 / 3}

@@ -4,6 +4,7 @@ import { Icon } from "@/shared/components/atoms";
 import { frogMessages, useText } from "@/shared/i18n";
 import { whenClosed } from "@/shared/utils";
 
+import { useLaunchDialog } from "./LaunchDialog.hook";
 import { messages } from "./LaunchDialog.messages";
 import type { LaunchDialogProps } from "./LaunchDialog.types";
 
@@ -13,6 +14,7 @@ export function LaunchDialog({
   onClose,
 }: LaunchDialogProps) {
   const t = useText();
+  useLaunchDialog();
   const { game, command, error } = prompt;
 
   return (

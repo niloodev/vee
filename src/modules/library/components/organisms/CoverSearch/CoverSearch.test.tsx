@@ -200,6 +200,17 @@ describe("CoverSearch", () => {
     expect(onClose).toHaveBeenCalled();
   });
 
+  it("says a pasted picture over 20 MB is too large, without reading it", () => {
+    open();
+    const huge = new File(["x"], "huge.png", { type: "image/png" });
+    Object.defineProperty(huge, "size", { value: 21 * 1024 * 1024 });
+
+    paste([huge]);
+
+    expect(screen.getByRole("alert")).toHaveTextContent(/too large/);
+    expect(readImage).not.toHaveBeenCalled();
+  });
+
   it("lets a title be pasted in the search field", () => {
     open();
 

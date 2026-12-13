@@ -13,7 +13,6 @@ export const messages = {
   zoom: message("Zoom", "Zoom"),
   turn: message("Turn to the right", "Girar para a direita"),
   done: message("Use it", "Usar"),
-  cancel: message("Cancel", "Cancelar"),
   adjust: message("Adjust", "Ajustar"),
   change: message("Change", "Trocar"),
   remove: message("Remove", "Remover"),
@@ -21,13 +20,5 @@ export const messages = {
   wrongType: message("Choose an image file", "Escolha um arquivo de imagem"),
   tooLarge: (size: string) =>
     message(`Choose one up to ${size}`, `Escolha uma de até ${size}`),
-  broken: message(
-    "That picture does not open. Try another",
-    "Essa imagem não abre. Tente outra",
-  ),
-  tooLargeShort: message(
-    "That picture is too large. Choose one up to 20 MB",
-    "Essa imagem é grande demais. Escolha uma de até 20 MB",
-  ),
   noImage: message("There is no image to paste", "Não há imagem para colar"),
 };

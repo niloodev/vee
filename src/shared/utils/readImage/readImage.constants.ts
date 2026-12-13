@@ -6,5 +6,7 @@ export const AVATAR_LIMITS: ImageLimits = { maxWidth: 256, maxHeight: 256 };
 
 /** Largest file read, in bytes. */
 export const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
+/** The file limit as people read it. */
+export const MAX_IMAGE_SIZE_LABEL = `${MAX_IMAGE_BYTES / 1024 / 1024} MB`;
 /** Largest image decoded, in pixels: a small file can still unfold into a huge bitmap. */
 export const MAX_IMAGE_PIXELS = 50_000_000;

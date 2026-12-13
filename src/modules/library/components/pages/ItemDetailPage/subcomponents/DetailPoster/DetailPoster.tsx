@@ -76,15 +76,8 @@ export function DetailPoster({ item, color, onPatch }: DetailPosterProps) {
       <Dialog
         open={isPicking}
         onOpenChange={whenClosed(closePicker)}
-        title={t(messages.change)}
+        title={t(item.cover ? messages.change : messages.upload)}
         closeLabel={t(frogMessages.closeDialog)}
-        footer={(close) => (
-          <div className="flex justify-end">
-            <Button variant="primary" onClick={close}>
-              {t(frogMessages.close)}
-            </Button>
-          </div>
-        )}
       >
         <ImagePicker
           label={t(messages.cover)}

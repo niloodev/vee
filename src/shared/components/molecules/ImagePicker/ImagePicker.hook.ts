@@ -4,7 +4,12 @@ import { useRef, useState } from "react";
 import type { ClipboardEvent } from "react";
 
 import type { Message } from "@/shared/i18n";
-import { findPastedImage, MAX_IMAGE_BYTES, readImage } from "@/shared/utils";
+import {
+  findPastedImage,
+  imageMessages,
+  MAX_IMAGE_BYTES,
+  readImage,
+} from "@/shared/utils";
 
 import { messages } from "./ImagePicker.messages";
 import type { ImagePickerProps } from "./ImagePicker.types";
@@ -22,7 +27,10 @@ export function useImagePicker({
 
   if (image !== shown) {
     setShown(image);
-    if (image !== emitted) setFieldKey((key) => key + 1);
+    if (image !== emitted) {
+      setFieldKey((key) => key + 1);
+      setError(null);
+    }
   }
 
   const emit = (next: string) => {
@@ -38,14 +46,14 @@ export function useImagePicker({
       return;
     }
     if (file.size > MAX_IMAGE_BYTES) {
-      setError(messages.tooLargeShort);
+      setError(imageMessages.tooLarge);
       return;
     }
     try {
       const read = await readImage(file, limits);
       if (current === round.current) emit(read);
     } catch {
-      if (current === round.current) setError(messages.broken);
+      if (current === round.current) setError(imageMessages.broken);
     }
   };
 

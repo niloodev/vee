@@ -16,7 +16,13 @@ import {
 import type { CoverOption } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
 import type { Message } from "@/shared/i18n";
-import { findPastedImage, readImage } from "@/shared/utils";
+import { useReturnFocus } from "@/shared/hooks";
+import {
+  findPastedImage,
+  imageMessages,
+  MAX_IMAGE_BYTES,
+  readImage,
+} from "@/shared/utils";
 
 import { messages } from "./CoverSearch.messages";
 import type { CoverSearchProps } from "./CoverSearch.types";
@@ -31,6 +37,7 @@ export function useCoverSearch({
   onPick,
   onClose,
 }: CoverSearchProps) {
+  useReturnFocus();
   const { account } = useApp();
   const [query, setQuery] = useState(title);
   const [options, setOptions] = useState<CoverOption[] | null>(null);
@@ -132,12 +139,17 @@ export function useCoverSearch({
         return;
       }
       event.preventDefault();
+      if (isBusy) return;
+      if (image.size > MAX_IMAGE_BYTES) {
+        setError(imageMessages.tooLarge);
+        return;
+      }
       setError(null);
       try {
         onPick(await readImage(image, IMAGE_LIMITS[shape]));
         onClose();
       } catch {
-        setError(messages.notAnImage);
+        setError(imageMessages.broken);
       }
     },
     search,
