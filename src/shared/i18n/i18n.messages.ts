@@ -26,4 +26,6 @@ export const frogMessages = {
   dismiss: message("Dismiss", "Dispensar"),
   stepDone: message("done", "concluído"),
   stepInvalid: message("needs attention", "precisa de atenção"),
+  cancel: message("Cancel", "Cancelar"),
+  close: message("Close", "Fechar"),
 };

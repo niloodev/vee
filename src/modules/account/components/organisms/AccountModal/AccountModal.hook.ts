@@ -8,6 +8,7 @@ import { generateMcpKey } from "@/modules/account/account.utils";
 import { updateAccount } from "@/modules/account/services";
 import { clearLibrary, exportLibrary } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
+import { useReturnFocus } from "@/shared/hooks";
 import { useText } from "@/shared/i18n";
 import type { LanguagePreference, Message } from "@/shared/i18n";
 import { applyAccent, downloadText } from "@/shared/utils";
@@ -17,6 +18,7 @@ import { messages } from "./AccountModal.messages";
 import type { AccountTab } from "./AccountModal.types";
 
 export function useAccountModal() {
+  useReturnFocus();
   const {
     account,
     items,

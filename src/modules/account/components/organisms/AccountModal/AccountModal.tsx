@@ -90,7 +90,7 @@ function AccountModalContent() {
                 variant="primary"
                 icon={<Icon name="check" size={15} />}
                 onClick={save}
-                disabled={isSaving}
+                loading={isSaving}
               >
                 {t(messages.save)}
               </Button>
@@ -126,6 +126,7 @@ function AccountModalContent() {
       </AlertDialog>
       <AlertDialog
         tone="danger"
+        cancelLabel={t(frogMessages.cancel)}
         open={isClearing}
         title={t(messages.clearLibrary)}
         confirmLabel={t(messages.clearLibrary)}

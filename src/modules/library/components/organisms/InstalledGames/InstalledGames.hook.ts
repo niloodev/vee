@@ -56,7 +56,7 @@ export function useInstalledGames({ onPick, onClose }: InstalledGamesProps) {
     })).filter((group) => group.games.length > 0),
     retry: (event: MouseEvent<HTMLElement>) => {
       event.currentTarget
-        .closest("[role=dialog]")
+        .closest("dialog, [role=dialog]")
         ?.querySelector<HTMLElement>("[data-autofocus]")
         ?.focus();
       setList({ status: "loading" });

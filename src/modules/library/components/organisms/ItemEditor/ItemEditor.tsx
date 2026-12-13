@@ -44,7 +44,7 @@ export function ItemEditor(props: ItemEditorProps) {
     save,
     error,
     isLeaving,
-    canSave,
+    isSaving,
     titleError,
     titleRef,
     requestClose,
@@ -70,7 +70,8 @@ export function ItemEditor(props: ItemEditorProps) {
                 variant="primary"
                 icon={<Icon name={item ? "check" : "plus"} size={15} />}
                 onClick={save}
-                disabled={!canSave}
+                loading={isSaving}
+                disabled={isReading}
               >
                 {t(item ? messages.save : messages.add)}
               </Button>
@@ -78,7 +79,7 @@ export function ItemEditor(props: ItemEditorProps) {
           </div>
         }
       >
-        <div className="flex flex-col gap-4 p-5">
+        <div className="flex flex-col gap-4">
           {canChooseInstalled && (
             <div>
               <InstalledButton onPick={pickProgram} />
@@ -98,6 +99,7 @@ export function ItemEditor(props: ItemEditorProps) {
               <ImagePicker
                 label={t(messages.icon)}
                 aspect={1}
+                isCompact
                 image={draft.icon}
                 limits={ICON_LIMITS}
                 onChange={(icon) => change({ icon })}

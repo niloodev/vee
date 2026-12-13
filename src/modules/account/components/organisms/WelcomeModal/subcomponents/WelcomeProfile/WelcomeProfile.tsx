@@ -25,6 +25,7 @@ export function WelcomeProfile({ draft, setField, samples }: WelcomeStepProps) {
         limits={AVATAR_LIMITS}
         aspect={1}
         shape="circle"
+        isCompact
       />
 
       <Input

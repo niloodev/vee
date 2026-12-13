@@ -46,7 +46,7 @@ export function ImportDialog(props: ImportDialogProps) {
         </div>
       }
     >
-      <div className="flex flex-col gap-4 p-5 text-[13px] leading-relaxed text-text-body">
+      <div className="flex flex-col gap-4 text-[13px] leading-relaxed text-text-body">
         <p className="truncate text-text-strong" title={file.name}>
           {file.name}
         </p>

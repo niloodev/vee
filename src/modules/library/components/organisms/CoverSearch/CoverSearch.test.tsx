@@ -204,6 +204,16 @@ describe("CoverSearch", () => {
     expect(onClose).toHaveBeenCalled();
   });
 
+  it("lets a title be pasted in the search field", () => {
+    open();
+
+    fireEvent.paste(screen.getByRole("searchbox", { name: /Title/ }), {
+      clipboardData: { files: [], getData: () => "Alien" },
+    });
+
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
   it("forgets a paste with no image when a search starts", async () => {
     open();
     paste([]);

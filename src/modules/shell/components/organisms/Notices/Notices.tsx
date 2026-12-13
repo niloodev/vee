@@ -9,6 +9,7 @@ export function Notices() {
   const t = useText();
   return (
     <Toaster
+      placement="top-center"
       label={t(frogMessages.notices)}
       dismissLabel={t(frogMessages.dismiss)}
     />

@@ -130,7 +130,12 @@ export function useCoverSearch({
         file.type.startsWith("image/"),
       );
       if (!image) {
-        setError(messages.noImage);
+        const typed = event.target;
+        const isTyping =
+          typed instanceof HTMLInputElement ||
+          typed instanceof HTMLTextAreaElement;
+        if (!(isTyping && event.clipboardData.getData("text") !== ""))
+          setError(messages.noImage);
         return;
       }
       event.preventDefault();

@@ -5,7 +5,7 @@ import { AlertDialog } from "@niloodev/frog-ui";
 import { typeOf } from "@/modules/library/library.utils";
 import { StatusBadge, Icon } from "@/shared/components/atoms";
 import { GridBackground } from "@/shared/components/molecules";
-import { useText } from "@/shared/i18n";
+import { frogMessages, useText } from "@/shared/i18n";
 import { whenClosed } from "@/shared/utils";
 
 import { messages } from "./ItemDetailPage.messages";
@@ -116,6 +116,7 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
 
       <AlertDialog
         tone="danger"
+        cancelLabel={t(frogMessages.cancel)}
         open={isDeleting}
         title={t(messages.deleteDialog)}
         confirmLabel={t(messages.delete)}

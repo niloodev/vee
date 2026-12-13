@@ -43,7 +43,7 @@ export function CoverSearch(props: CoverSearchProps) {
       size="lg"
       onPaste={handlePaste}
     >
-      <div className="flex min-h-[340px] flex-col gap-4 p-5">
+      <div className="flex min-h-[340px] flex-col gap-4">
         <form onSubmit={search} className="flex items-end gap-2">
           <div className="flex-1">
             <SearchField

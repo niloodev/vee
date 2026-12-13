@@ -3,8 +3,8 @@ import { message } from "@/shared/i18n";
 export const messages = {
   prompt: message("Drop a picture here", "Solte uma imagem aqui"),
   details: message(
-    "or press to choose. Ctrl+V pastes one",
-    "ou aperte para escolher. Ctrl+V cola uma",
+    "or press to choose, or paste with Ctrl+V",
+    "ou aperte para escolher, ou cole com Ctrl+V",
   ),
   stage: message(
     "Picture. Arrow keys move it, plus and minus zoom, R turns, Escape cancels",

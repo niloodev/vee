@@ -39,7 +39,7 @@ export function LaunchDialog({
         </div>
       }
     >
-      <div className="flex flex-col gap-4 p-5 text-[13px] leading-relaxed text-text-body">
+      <div className="flex flex-col gap-4 text-[13px] leading-relaxed text-text-body">
         {error ? (
           <Alert tone="danger">{t(error)}</Alert>
         ) : (

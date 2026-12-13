@@ -22,6 +22,7 @@ export function ProfileTab({ draft, setField, setLanguage }: ProfileTabProps) {
         limits={AVATAR_LIMITS}
         aspect={1}
         shape="circle"
+        isCompact
       />
 
       <div className="flex flex-col gap-4">

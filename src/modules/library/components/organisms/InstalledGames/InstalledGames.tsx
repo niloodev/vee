@@ -25,7 +25,7 @@ export function InstalledGames(props: InstalledGamesProps) {
       title={t(messages.dialog)}
       size="md"
     >
-      <div className="flex min-h-[380px] flex-col gap-4 p-5">
+      <div className="flex min-h-[380px] flex-col gap-4">
         <SearchField
           data-autofocus
           aria-label={t(messages.search)}

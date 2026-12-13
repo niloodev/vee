@@ -6,4 +6,3 @@ export * from "./focusSibling";
 export * from "./itemBorder";
 export * from "./readImage";
 export * from "./whenClosed";
-export * from "./keepPasteInside";

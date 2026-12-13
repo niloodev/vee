@@ -22,13 +22,17 @@ export function ImagePicker({
   limits,
   aspect,
   shape = "square",
+  isCompact = false,
   children,
 }: ImagePickerProps) {
   const t = useText();
   const { error, take, handlePaste } = useImagePicker({ limits, onChange });
 
   return (
-    <div onPaste={handlePaste} className="flex flex-col gap-2">
+    <div
+      onPaste={handlePaste}
+      className={`flex flex-col gap-2 ${isCompact ? "max-w-56" : ""}`}
+    >
       <ImageCropper
         label={label}
         hint={hint}

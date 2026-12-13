@@ -26,7 +26,7 @@ describe("DetailPoster", () => {
     renderPoster(onPatch);
 
     await userEvent.click(screen.getByRole("button", { name: "Change cover" }));
-    const dialog = screen.getByRole("dialog", { name: "Cover" });
+    const dialog = screen.getByRole("dialog", { name: "Change cover" });
     await userEvent.click(
       within(dialog).getByRole("button", { name: /Remove/ }),
     );

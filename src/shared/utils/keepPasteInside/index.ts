@@ -1,1 +1,0 @@
-export { keepPasteInside } from "./keepPasteInside";
