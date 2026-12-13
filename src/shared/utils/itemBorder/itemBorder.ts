@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 const PLAIN = "border-border-default hover:border-border-strong";
 const COLORED =
-  "border-[color-mix(in_srgb,var(--item-color)_45%,var(--border-default))]";
+  "border-[color-mix(in_srgb,var(--item-color)_45%,var(--frog-border))]";
 
 interface ItemBorderOptions {
   /** Classes used when the item has no color. */

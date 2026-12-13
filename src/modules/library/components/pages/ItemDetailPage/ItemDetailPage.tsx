@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertDialog, GridBackground, Tag } from "@niloodev/frog-ui";
+import { AlertDialog, Container, GridBackground, Tag } from "@niloodev/frog-ui";
 
 import { typeOf } from "@/modules/library/library.utils";
 import { StatusBadge, Icon } from "@/shared/components/atoms";
@@ -60,7 +60,10 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
           onDelete={askToDelete}
         />
 
-        <div className="mx-auto grid w-full max-w-[1100px] grid-cols-[260px_minmax(0,1fr)] gap-9 p-12">
+        <Container
+          size="lg"
+          className="grid grid-cols-[260px_minmax(0,1fr)] gap-9 py-12"
+        >
           <DetailPoster item={item} onPatch={patch} />
 
           <div className="min-w-0">
@@ -104,7 +107,7 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
               onSave={(notes) => patch({ notes })}
             />
           </div>
-        </div>
+        </Container>
       </main>
 
       <AlertDialog

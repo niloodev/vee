@@ -50,3 +50,20 @@ describe("ColorField", () => {
     expect(screen.queryByText(/too dark/)).not.toBeInTheDocument();
   });
 });
+
+describe("ColorField card color", () => {
+  it("matches the card surface of the design system", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { CARD_COLOR } = await import("./ColorField.constants");
+    const styles = readFileSync(
+      "node_modules/@niloodev/frog-ui/dist/styles.css",
+      "utf8",
+    );
+    const gray = styles.match(/--frog-surface-card:var\((--frog-[a-z0-9-]+)\)/);
+    const value = gray
+      ? styles.match(new RegExp(`${gray[1]}:(#[0-9a-f]{6})`))?.[1]
+      : styles.match(/--frog-surface-card:(#[0-9a-f]{6})/)?.[1];
+
+    expect(value).toBe(CARD_COLOR);
+  });
+});

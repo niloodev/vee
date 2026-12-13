@@ -44,7 +44,6 @@ Achados do crítico da F0 que moram em componentes que serão trocados. Cada um 
 | Etapa | Achado |
 |---|---|
 | F6 | Decoração lida pelo leitor de tela ("vee · library.sh _" na barra de título); sem atalho para pular a barra de título; abertura sem os botões da janela (suspeita) |
-| F5 | Busca desalinhada do conteúdo a 1600px (`Container`) |
 
 ## Definido para cada etapa
 
@@ -56,8 +55,6 @@ Achados do crítico da F0 que moram em componentes que serão trocados. Cada um 
 
 | Etapa | Achado |
 |---|---|
-| F5 | Views com `var(--vee-*)` direto e sombras em `rgba` (hoje apontam para o frog-ui por `tokens/legacy.css`) |
-| F5 | Sombras e durações soltas (`shadow-[...]`, `duration-150`/`-200`/`-300`); `CARD_COLOR` do `ColorField` copia `--frog-surface-card` |
 | até o frog-ui sair no npm | O job web do CI e o `release.yml` falham no `npm ci`: o pacote vem de `vendor/`, fora do git (decisão #64). Nenhuma tag antes da publicação |
 | depois da 1.1 | A tela de abertura usa o idioma do Windows até a conta carregar e pode trocar no meio, se a conta usa outro |
 | depois da 1.1 | O dono quer revisitar as telas novas (recorte, jogos instalados, busca de imagens) |

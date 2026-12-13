@@ -4,11 +4,11 @@ export interface PlayMarkPixel {
   fill: string;
 }
 
-const ACCENT = "var(--vee-accent)";
-const ACCENT_BRIGHT = "var(--vee-accent-bright)";
-const ACCENT_DIM = "var(--vee-accent-dim)";
+const ACCENT = "var(--frog-accent)";
+const ACCENT_BRIGHT = "var(--frog-accent-bright)";
+const ACCENT_DIM = "var(--frog-accent-dim)";
 const EYE_WHITE = "#eafff3";
-const PUPIL = "var(--vee-black)";
+const PUPIL = "var(--frog-black)";
 
 function buildPlayMark(): {
   pixels: PlayMarkPixel[];

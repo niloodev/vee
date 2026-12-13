@@ -2,6 +2,7 @@
 
 import {
   Button,
+  Container,
   SearchField,
   SegmentedControl,
   Select,
@@ -37,7 +38,7 @@ export function LibraryToolbar({
 
   return (
     <div className="sticky top-0 z-[5] border-b border-border-default bg-background/90 backdrop-blur-md">
-      <div className="flex items-center gap-3.5 px-12 py-3">
+      <Container size="lg" className="flex items-center gap-3.5 py-3">
         <div role="search" className="max-w-[400px] flex-1">
           <SearchField
             ref={searchRef}
@@ -100,7 +101,7 @@ export function LibraryToolbar({
             {t(config.addLabel)}
           </Button>
         </div>
-      </div>
+      </Container>
 
       {filtersOpen && <FilterPanel types={config.types} genres={genres} />}
     </div>

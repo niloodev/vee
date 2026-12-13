@@ -2,9 +2,9 @@ import type { WindowControlButtonProps } from "./WindowControlButton.types";
 
 const intentClasses = {
   default:
-    "text-text-dim before:bg-accent before:shadow-[0_0_8px_var(--vee-accent-glow)] hover:bg-surface-well hover:text-accent-text",
+    "text-text-dim before:bg-accent before:shadow-[0_0_8px_var(--frog-accent-glow)] hover:bg-surface-well hover:text-accent-text",
   close:
-    "text-text-dim before:bg-red before:shadow-[0_0_8px_rgba(255,107,107,0.5)] hover:bg-red hover:text-[#1a0808]",
+    "text-text-dim before:bg-red before:shadow-[0_0_8px_color-mix(in_srgb,var(--frog-red)_50%,transparent)] hover:bg-red hover:text-[#1a0808]",
 } as const;
 
 export function WindowControlButton({

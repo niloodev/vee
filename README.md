@@ -66,7 +66,7 @@ Full guide in [`docs/ARCH.md`](./docs/ARCH.md) (docs for contributors and agents
 
 - **Entry** (`src/app`): a thin route layer (App Router, static export). A `(shell)` route group provides the window chrome to every screen.
 - **Features** (`src/modules/*`): vertical slices, `shell` (title bar, boot screen, navigation), `library` (library and item screens), `media`, `games`, `account` and `mcp` (local server tools).
-- **Core** (`src/core`): domain layer (Zod schemas, SQLite models, controllers) and the styles that connect the app to the frog-ui design system (`core/assets`: domain colors, theme, animations, legacy tokens).
+- **Core** (`src/core`): domain layer (Zod schemas, SQLite models, controllers) and the styles that connect the app to the frog-ui design system (`core/assets`: domain colors, theme, animations).
 - **Shared** (`src/shared`): cross-feature primitives such as the `PlayMark` brand mark and the `ImagePicker`.
 - Components follow **Atomic Design** (atoms → molecules → organisms → pages) with co-located `.hook` / `.types` files, nested `subcomponents/`, and barrel exports, so dependencies flow one way (entry → features → core). ESLint enforces the layers.
 

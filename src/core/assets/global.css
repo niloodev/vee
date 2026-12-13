@@ -4,7 +4,6 @@
 @import "@niloodev/frog-ui/tailwind.css";
 
 @import "./styles/tokens/domains.css";
-@import "./styles/tokens/legacy.css";
 @import "./styles/theme.css";
 @import "./styles/base.css";
 @import "./styles/animations.css";
