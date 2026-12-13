@@ -9,13 +9,6 @@ import { useText } from "@/shared/i18n";
 
 import { messages } from "./DashboardSide.messages";
 
-const initialsOf = (name: string) => {
-  const words = name.trim().split(/\s+/);
-  const letters =
-    words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2);
-  return letters.toUpperCase();
-};
-
 const icon = (name: IconName, size = 16) => createElement(Icon, { name, size });
 
 export function useDashboardSide() {
@@ -81,7 +74,6 @@ export function useDashboardSide() {
       name,
       detail: username ? `@${username}` : t(messages.localProfile),
       avatar: account.data?.avatar || undefined,
-      initials: initialsOf(name),
     },
     menuLabel: t(messages.menu),
     menuItems: [

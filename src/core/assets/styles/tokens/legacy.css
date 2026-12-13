@@ -16,14 +16,10 @@
   --vee-magenta: var(--frog-magenta);
   --vee-red: var(--frog-red);
 
-  --surface-app: var(--frog-surface-app);
   --surface-raised: var(--frog-surface-raised);
   --surface-well: var(--frog-surface-well);
   --text-strong: var(--frog-text-strong);
   --border-default: var(--frog-border);
-
-  --vee-ease-out: var(--frog-ease-out);
-  --vee-dur-slow: var(--frog-dur-slow);
 }
 
 :root,

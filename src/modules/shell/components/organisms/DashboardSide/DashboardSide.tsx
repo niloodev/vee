@@ -30,7 +30,12 @@ export function DashboardSide() {
         onSelect={selectTab}
         header={
           <div className="flex flex-col gap-4">
-            <Logo name="VEE" mark={<PlayMark size={20} />} size="md" />
+            <Logo
+              name="VEE"
+              mark={<PlayMark size={20} />}
+              size="md"
+              cursor={false}
+            />
             <SegmentedControl
               label={domainsLabel}
               fill="soft"
@@ -46,7 +51,6 @@ export function DashboardSide() {
             name={account.name}
             detail={account.detail}
             src={account.avatar}
-            initials={account.initials}
             label={menuLabel}
             items={menuItems}
             side="top"
