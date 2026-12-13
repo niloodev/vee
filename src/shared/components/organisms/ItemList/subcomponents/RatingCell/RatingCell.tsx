@@ -3,7 +3,7 @@ import { Rating } from "@niloodev/frog-ui";
 import { frogMessages, useText } from "@/shared/i18n";
 
 import { messages } from "../../ItemList.messages";
-import type { CellProps } from "../cell.types";
+import type { CellProps } from "../../ItemList.types";
 
 export function RatingCell({ card }: CellProps) {
   const t = useText();

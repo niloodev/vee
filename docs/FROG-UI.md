@@ -6,7 +6,6 @@ O que a migração do Vee achou que falta ou não serve no design system. O repo
 |---|---|---|---|---|
 | 24 | `SegmentedControl` | Dica visível (tooltip) nos itens `iconOnly` | Nada: o nome acessível continua, a dica visual sumiu | Grade ou lista na barra |
 | 23 | `PosterCard` ou peça de capa | Uma capa com iniciais e brilho fora do cartão, para o pôster da tela do item sem imagem | Fundo liso `bg-surface-well` com as iniciais | `DetailPoster` |
-| 22 | `Rating` | Rótulo de campo do pacote (`Field`) no `Rating` editável | O `RatingField` mostra o rótulo como `Text` | Filtros, tela do item |
 | 21 | `FeaturedCard` | Véu sob o texto quando há imagem: hoje o texto sobre a capa fica entre 2,5:1 e 2,9:1 | O destaque fica sem a capa de fundo (iniciais do pacote) até o véu chegar | Painel |
 | 20 | `DataTable` | Coluna que encolhe ou quebra a linha: hoje as células não passam de `max-content` e um título longo empurra as outras para fora | O título tem largura máxima e `title` com o nome inteiro | `ItemList` |
 | 19 | `DataTable` | Abrir uma linha pelo clique nela (hoje só um botão dentro da célula) e uma marca de cor por linha | O título é um botão na primeira coluna; a cor do jogo é uma faixa desenhada na célula | `ItemList` |
@@ -21,7 +20,7 @@ O que a migração do Vee achou que falta ou não serve no design system. O repo
 | 10 | `ProgressBar` | Um modo "total desconhecido" parado (como uma série ainda em andamento), diferente do indeterminado de "carregando", que anima sem parar | Sem barra: título e "em andamento" em texto | `ProgressPanel` |
 | 9 | `Tag` | O × da tag realçada (repetida, em vermelho) quase some sobre o vermelho | Nada | `GenreInput` |
 | 8 | `Rating` | Estrelas vazias do modo editável (#3a414d) com cerca de 1,8:1 sobre o card, abaixo dos 3:1 de gráficos (WCAG 1.4.11) | Nada | Notas do editor, do detalhe e do filtro |
-| 7 | `Rating` | Rótulo visível no padrão dos campos (como `label` dos outros campos); hoje o nome é só para leitor de tela | `Text` do pacote acima das estrelas, escondido do leitor de tela | `ItemEditor`, `DetailPanel` |
+| 7 | `Rating` | Rótulo visível no padrão dos campos (como `label` dos outros campos); hoje o nome é só para leitor de tela | `Text` do pacote acima das estrelas, escondido do leitor de tela | `ItemEditor`, `DetailPanel`, filtros |
 | 5 | `ColorPicker` | Nome para cada amostra (`swatches` com `{ value, label }`): hoje o leitor de tela lê o código, como "#a06bff", e não "Roxo" | Nada; o Vee tinha os nomes e os perdeu | `ColorField` (Tema, cor do jogo) |
 | 4 | `TagInput` | Sugestões para adicionar com um toque (prop `suggestions`), como os gêneros sugeridos, anunciadas como as tags digitadas (hoje uma sugestão adicionada por fora não passa pelo `addedLabel`) | `GenreInput` (`library/molecules`): o `TagInput` do pacote com botões de sugestão | `ItemEditor` |
 | 3 | `Rating` | Voltar a "sem nota" (zero) escolhendo a nota atual de novo, como uma prop `clearable` | `RatingField`: botão "Limpar nota" ao lado das estrelas, sempre no lugar e desativado sem nota | `ItemEditor`, `DetailPanel`, `FilterPanel` ("Qualquer nota") |

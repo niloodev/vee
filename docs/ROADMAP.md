@@ -35,7 +35,7 @@ Meta seguinte: **1.2.0**, com a interface no design system frog-ui (decisão #62
 | F1 | Peças básicas e campos | Nenhum átomo ou campo do Vee que o pacote já tem; textos dos componentes em pt-BR | ✅ |
 | F2 | Camadas e retorno | Diálogos, confirmações e avisos do pacote; Esc e foco como antes | ✅ |
 | F3 | Moldura e navegação | Lateral, perfil, menu do usuário e telas de erro com peças do pacote; barra de título e abertura ficam para a F6 | ✅ |
-| F4 | Biblioteca, item e painel | Grade, lista, filtros, painel e detalhe do pacote; 1.000 itens sem travar | |
+| F4 | Biblioteca, item e painel | Grade, lista, filtros, painel e detalhe do pacote; 1.000 itens sem travar | ✅ |
 | F5 | Limpeza | Sem `tokens/legacy.css`, sem peça de `shared` duplicada, docs finais | |
 | F6 | Assinatura retrô, quando o frog-ui entregar | Barra de título, tela de abertura e prompt de terminal das boas-vindas com as peças novas do pacote (`Titlebar`, `BootScreen`, `TerminalPrompt`...). Só começa depois que elas saírem no frog-ui (decisão #73) | espera o frog-ui |
 
@@ -56,9 +56,8 @@ Achados do crítico da F0 que moram em componentes que serão trocados. Cada um 
 
 | Etapa | Achado |
 |---|---|
-| depois da 1.0 | Título longo sobre capa clara nos destaques pode perder contraste à direita |
 | F5 | Views com `var(--vee-*)` direto e sombras em `rgba` (hoje apontam para o frog-ui por `tokens/legacy.css`) |
-| F5 | Sombras e durações soltas (`shadow-[...]`, `duration-150`/`-200`/`-300`) e as cores de tipo em `style` (`color: model.accent` no `FeaturedCard`, `model.typeChip.color` no `ItemCard`); `CARD_COLOR` do `ColorField` copia `--frog-surface-card` |
+| F5 | Sombras e durações soltas (`shadow-[...]`, `duration-150`/`-200`/`-300`); `CARD_COLOR` do `ColorField` copia `--frog-surface-card` |
 | até o frog-ui sair no npm | O job web do CI e o `release.yml` falham no `npm ci`: o pacote vem de `vendor/`, fora do git (decisão #64). Nenhuma tag antes da publicação |
 | depois da 1.1 | A tela de abertura usa o idioma do Windows até a conta carregar e pode trocar no meio, se a conta usa outro |
 | depois da 1.1 | O dono quer revisitar as telas novas (recorte, jogos instalados, busca de imagens) |
@@ -86,3 +85,4 @@ Achados do crítico da F0 que moram em componentes que serão trocados. Cada um 
 | 2026-12-13 | F1 | crítico Impeccable na janela: 6,8 de média, Nielsen 27/40, corrigir > corrigido · quality: corrigir > corrigido (números inteiros, limite de gêneros, RatingField) · security: aprovado · ui: corrigir > corrigido (barra animada sem total, PasswordInput) · docs: corrigir > corrigido | Sem validação do dono no app (decisão #68): itens em `docs/VALIDATE.md`. Nove pendências do pacote em `docs/FROG-UI.md` |
 | 2026-12-13 | F2 | crítico Impeccable na janela: 6,4 de média, Nielsen 27/40, corrigir > corrigido (Cancelar traduzido, colar texto na busca, avisos no topo, foco devolvido, Configurações de altura fixa, imagem compacta) · quality: corrigir > corrigido (imagem que muda por fora, limite de arquivo, corrida na leitura) · security: aprovado, com tetos de bytes e pixels e o avatar no `imageSchema` · ui: corrigir > corrigido · docs: corrigir > corrigido | Sem validação do dono no app (decisão #68): itens em `docs/VALIDATE.md`. Pendências #11 a #14 em `docs/FROG-UI.md`; imagem colada entra sem recorte até o pacote ajustar uma imagem pronta |
 | 2026-12-13 | F3 | crítico Impeccable na janela: 7,7 de média, Nielsen 28/40, corrigir > corrigido (foco depois de limpar a busca, níveis de título, peso da lateral, abertura num `Card`) · quality: corrigir > corrigido (cursor do logo, iniciais pelo pacote, testes do menu) · security: aprovado · ui: aprovado, com CSS morto apagado · docs: corrigir > corrigido | Sem validação do dono no app (decisão #68): itens em `docs/VALIDATE.md`. Pendências #15 e #16 em `docs/FROG-UI.md`. `AppShell` e o atalho para pular a navegação ficam para a F6 |
+| 2026-12-13 | F4 | crítico Impeccable na janela: 7,2 de média, Nielsen 27/40, corrigir > corrigido (título longo na lista, paginação, Abrir duplicado, fatos, filtros numa linha) · quality: corrigir > corrigido (células em subcomponentes, testes de tipo, ano e página) · security: aprovado · ui: corrigir > corrigido (destaque sem capa até o véu do pacote) · docs: corrigir > corrigido | Sem validação do dono no app (decisão #68): itens em `docs/VALIDATE.md`. Pendências #17 a #24 em `docs/FROG-UI.md`; a #6 saiu porque o Vee trocou de peça (decisão #79). A busca desalinhada a 1600px foi para a F5, junto da limpeza do `Container` |

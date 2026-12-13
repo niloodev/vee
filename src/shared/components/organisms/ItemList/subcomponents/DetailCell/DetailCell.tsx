@@ -3,7 +3,7 @@ import { ProgressBar } from "@niloodev/frog-ui";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "../../ItemList.messages";
-import type { CellProps } from "../cell.types";
+import type { CellProps } from "../../ItemList.types";
 
 export function DetailCell({ card }: CellProps) {
   const t = useText();
