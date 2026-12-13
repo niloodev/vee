@@ -89,7 +89,9 @@ describe("language of the interface", () => {
     expect(screen.getByText("Horas neste mês")).toBeInTheDocument();
 
     await click("Salvar");
-    expect(await screen.findAllByText("Configurações salvas")).not.toHaveLength(0);
+    expect(await screen.findAllByText("Configurações salvas")).not.toHaveLength(
+      0,
+    );
     expect(saveAccount).toHaveBeenCalledWith(
       expect.objectContaining({ language: "pt-BR" }),
     );

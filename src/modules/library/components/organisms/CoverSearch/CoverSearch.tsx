@@ -3,7 +3,7 @@
 import { Alert, Button, Dialog, SearchField } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
-import { EmptyState, ImageCropper } from "@/shared/components/molecules";
+import { EmptyState } from "@/shared/components/molecules";
 import { frogMessages, useText } from "@/shared/i18n";
 import { whenClosed } from "@/shared/utils";
 
@@ -27,12 +27,10 @@ export function CoverSearch(props: CoverSearchProps) {
     hasTvmaze,
     readyNames,
     waitingNames,
-    limits,
-    pasted,
+    handlePaste,
     search,
     browse,
     pick,
-    usePasted: applyPasted,
   } = useCoverSearch(props);
   const isIcon = shape === "icon";
 
@@ -43,7 +41,7 @@ export function CoverSearch(props: CoverSearchProps) {
       onOpenChange={whenClosed(onClose)}
       title={t(isIcon ? messages.iconDialog : messages.coverDialog)}
       size="lg"
-      onPaste={pasted.handlePaste}
+      onPaste={handlePaste}
     >
       <div className="flex min-h-[340px] flex-col gap-4 p-5">
         <form onSubmit={search} className="flex items-end gap-2">
@@ -130,15 +128,6 @@ export function CoverSearch(props: CoverSearchProps) {
           </ul>
         )}
       </div>
-      {pasted.source && (
-        <ImageCropper
-          key={pasted.source}
-          source={pasted.source}
-          limits={limits}
-          onCrop={applyPasted}
-          onClose={pasted.close}
-        />
-      )}
     </Dialog>
   );
 }

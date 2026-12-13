@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -322,8 +322,10 @@ describe("icon of a game", () => {
     );
 
     await click("Edit");
-    expect(button("Upload icon")).toBeEnabled();
-    await click("Remove icon");
+    const iconField = screen.getByRole("group", { name: "Icon" });
+    await userEvent.click(
+      within(iconField).getByRole("button", { name: /Remove/ }),
+    );
     await click("Save");
 
     expect(controllers.updateItem).toHaveBeenLastCalledWith(

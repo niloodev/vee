@@ -1,6 +1,4 @@
-import type { ImageArea } from "@/shared/utils/cropArea";
-
-import type { ImageLimits } from "./readImage.types";
+import type { ImageArea, ImageLimits } from "./readImage.types";
 
 const QUALITY = 0.85;
 

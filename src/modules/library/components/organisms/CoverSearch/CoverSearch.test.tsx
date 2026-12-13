@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -188,25 +188,20 @@ describe("CoverSearch", () => {
     expect(openImageSearch).toHaveBeenCalledWith("Alien cover");
   });
 
-  it("crops a pasted image and returns it", async () => {
+  it("keeps a pasted image within the limits and returns it", async () => {
     open({ shape: "icon", kind: "game" });
 
-    paste([new File(["x"], "a.png", { type: "image/png" })]);
-    const image = screen
-      .getByRole("dialog", { name: "Crop image" })
-      .querySelector("img") as HTMLImageElement;
-    Object.defineProperty(image, "naturalWidth", { value: 200 });
-    Object.defineProperty(image, "naturalHeight", { value: 100 });
-    fireEvent.load(image);
-    await userEvent.click(screen.getByRole("button", { name: "Use image" }));
+    const file = new File(["x"], "a.png", { type: "image/png" });
+    paste([file]);
 
-    expect(vi.mocked(encodeImage).mock.calls[0][2]).toEqual({
+    await waitFor(() =>
+      expect(onPick).toHaveBeenCalledWith("data:image/webp;base64,A"),
+    );
+    expect(readImage).toHaveBeenCalledWith(file, {
       maxWidth: 128,
       maxHeight: 128,
     });
-    expect(onPick).toHaveBeenCalledWith("data:image/webp;base64,P");
     expect(onClose).toHaveBeenCalled();
-    expect(revoke).toHaveBeenCalledWith("blob:preview");
   });
 
   it("forgets a paste with no image when a search starts", async () => {

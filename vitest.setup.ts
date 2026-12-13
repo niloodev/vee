@@ -28,6 +28,26 @@ if (typeof HTMLElement !== "undefined") {
   Element.prototype.getAnimations = () => [];
 }
 
+if (typeof HTMLInputElement !== "undefined") {
+  const held = new WeakMap<HTMLInputElement, unknown>();
+  Object.defineProperty(HTMLInputElement.prototype, "files", {
+    configurable: true,
+    get(this: HTMLInputElement) {
+      return held.get(this) ?? [];
+    },
+    set(this: HTMLInputElement, files: unknown) {
+      held.set(this, files);
+    },
+  });
+  vi.stubGlobal(
+    "DataTransfer",
+    class {
+      files: File[] = [];
+      items = { add: (file: File) => void this.files.push(file) };
+    },
+  );
+}
+
 if (typeof document !== "undefined") {
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || event.defaultPrevented) return;

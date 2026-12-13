@@ -5,4 +5,5 @@ export const profileMessages = {
   username: message("Username", "Nome de usuário"),
   displayPlaceholder: message("Operator", "Operador"),
   usernamePlaceholder: message("operator", "operador"),
+  avatar: message("Profile picture", "Foto do perfil"),
 };

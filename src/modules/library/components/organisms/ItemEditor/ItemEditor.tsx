@@ -18,7 +18,7 @@ import {
   RatingField,
 } from "@/modules/library/components/molecules";
 import { Icon } from "@/shared/components/atoms";
-import { ColorField } from "@/shared/components/molecules";
+import { ColorField, ImagePicker } from "@/shared/components/molecules";
 import { frogMessages, useText } from "@/shared/i18n";
 import { COVER_LIMITS, ICON_LIMITS, whenClosed } from "@/shared/utils";
 
@@ -26,7 +26,7 @@ import { GAME_COLORS } from "./ItemEditor.constants";
 import { messages } from "./ItemEditor.messages";
 import { useItemEditor } from "./ItemEditor.hook";
 import type { ItemEditorProps } from "./ItemEditor.types";
-import { GameFields, ImageField, MediaFields } from "./subcomponents";
+import { GameFields, MediaFields } from "./subcomponents";
 
 export function ItemEditor(props: ItemEditorProps) {
   const t = useText();
@@ -84,20 +84,20 @@ export function ItemEditor(props: ItemEditorProps) {
               <InstalledButton onPick={pickProgram} />
             </div>
           )}
-          <div className="flex items-start gap-6">
-            <ImageField
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] items-start gap-4">
+            <ImagePicker
               label={t(messages.cover)}
-              shape="cover"
+              aspect={2 / 3}
               image={draft.cover}
               limits={COVER_LIMITS}
               onChange={(cover) => change({ cover })}
             >
               <CoverButton item={draft} onPick={(cover) => change({ cover })} />
-            </ImageField>
+            </ImagePicker>
             {draft.domain === "games" && (
-              <ImageField
+              <ImagePicker
                 label={t(messages.icon)}
-                shape="icon"
+                aspect={1}
                 image={draft.icon}
                 limits={ICON_LIMITS}
                 onChange={(icon) => change({ icon })}
@@ -119,7 +119,7 @@ export function ItemEditor(props: ItemEditorProps) {
                     {t(messages.programIconShort)}
                   </Button>
                 )}
-              </ImageField>
+              </ImagePicker>
             )}
           </div>
 

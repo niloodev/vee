@@ -26,6 +26,10 @@ export const messages = {
     "Opens your browser. Copy an image there and paste it here with Ctrl+V.",
     "Abre o navegador. Copie uma imagem lá e cole aqui com Ctrl+V.",
   ),
+  notAnImage: message(
+    "That picture does not open. Try another",
+    "Essa imagem não abre. Tente outra",
+  ),
   noImage: message(
     "There is no image to paste. In the browser, use Copy image",
     "Nenhuma imagem copiada. Use Copiar imagem no navegador",

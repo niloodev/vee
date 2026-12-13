@@ -1,28 +1,30 @@
 import { Input, Switch } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
-import { AvatarUpload } from "@/shared/components/molecules";
+import { ImagePicker } from "@/shared/components/molecules";
 
-import { getInitials } from "@/modules/account/account.utils";
+import { profileMessages } from "@/modules/account/account.messages";
 import { TerminalPrompt } from "@/modules/account/components/molecules";
 import { useText } from "@/shared/i18n";
+import { AVATAR_LIMITS } from "@/shared/utils";
 
 import { messages } from "./WelcomeProfile.messages";
 import type { WelcomeStepProps } from "../../WelcomeModal.types";
 
 export function WelcomeProfile({ draft, setField, samples }: WelcomeStepProps) {
   const t = useText();
-  const initials = getInitials(draft.displayName || draft.username);
 
   return (
     <div className="flex flex-col gap-[18px]">
       <TerminalPrompt label={t(messages.prompt)} />
 
-      <AvatarUpload
-        value={draft.avatar}
-        initials={initials}
-        onUpload={(dataUrl) => setField("avatar", dataUrl)}
-        onRemove={() => setField("avatar", "")}
+      <ImagePicker
+        label={t(profileMessages.avatar)}
+        image={draft.avatar}
+        onChange={(avatar) => setField("avatar", avatar)}
+        limits={AVATAR_LIMITS}
+        aspect={1}
+        shape="circle"
       />
 
       <Input
