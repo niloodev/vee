@@ -1,7 +1,12 @@
 import { Button, Icon } from "@/shared/components/atoms";
-import { CropButton, ImageUpload } from "@/shared/components/molecules";
+import {
+  CropButton,
+  ImageCropper,
+  ImageUpload,
+} from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
 
+import { useImageField } from "./ImageField.hook";
 import { messages } from "./ImageField.messages";
 import type { ImageFieldProps } from "./ImageField.types";
 
@@ -16,9 +21,15 @@ export function ImageField({
   children,
 }: ImageFieldProps) {
   const t = useText();
+  const { pasted, isMissing, handlePaste, closePasted } = useImageField();
 
   return (
-    <div role="group" aria-label={label} className="flex items-center gap-4">
+    <div
+      role="group"
+      aria-label={label}
+      onPaste={handlePaste}
+      className="flex items-start gap-4"
+    >
       <span
         className={`grid flex-none place-items-center overflow-hidden rounded-md border border-border-strong bg-surface-well text-text-faint ${SHAPES[shape]}`}
       >
@@ -34,6 +45,7 @@ export function ImageField({
         </span>
         <ImageUpload
           label={t(messages.upload(label.toLowerCase()))}
+          text={t(messages.uploadShort)}
           limits={limits}
           onUpload={onChange}
         />
@@ -57,7 +69,20 @@ export function ImageField({
             </Button>
           </>
         )}
+        {isMissing && (
+          <span role="alert" className="text-[11px] text-red">
+            {t(messages.noImage)}
+          </span>
+        )}
       </div>
+      {pasted && (
+        <ImageCropper
+          source={pasted}
+          limits={limits}
+          onCrop={onChange}
+          onClose={closePasted}
+        />
+      )}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { InstalledButton } from "@/modules/library/components/organisms/InstalledButton";
 import { CoverButton } from "@/modules/library/components/organisms/CoverButton";
 import {
   Alert,
@@ -35,6 +36,7 @@ export function ItemEditor(props: ItemEditorProps) {
     pickProgram,
     takeProgramIcon,
     hasProgram,
+    canChooseInstalled,
     save,
     error,
     isLeaving,
@@ -71,6 +73,11 @@ export function ItemEditor(props: ItemEditorProps) {
         }
       >
         <div className="flex flex-col gap-4 p-5">
+          {canChooseInstalled && (
+            <div>
+              <InstalledButton onPick={pickProgram} />
+            </div>
+          )}
           <div className="flex items-start gap-6">
             <ImageField
               label={t(messages.cover)}
@@ -89,14 +96,20 @@ export function ItemEditor(props: ItemEditorProps) {
                 limits={ICON_LIMITS}
                 onChange={(icon) => change({ icon })}
               >
+                <CoverButton
+                  item={draft}
+                  shape="icon"
+                  onPick={(icon) => change({ icon })}
+                />
                 {hasProgram && (
                   <Button
                     variant="secondary"
                     size="sm"
                     icon={<Icon name="monitor" size={14} />}
+                    aria-label={t(messages.programIcon)}
                     onClick={takeProgramIcon}
                   >
-                    {t(messages.useProgramIcon)}
+                    {t(messages.programIconShort)}
                   </Button>
                 )}
               </ImageField>

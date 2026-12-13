@@ -1,29 +1,53 @@
 "use client";
 
 import { Alert, Button, Icon, Input } from "@/shared/components/atoms";
-import { Dialog, EmptyState } from "@/shared/components/molecules";
+import {
+  Dialog,
+  EmptyState,
+  ImageCropper,
+} from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
 
-import { messages } from "./CoverSearch.messages";
 import { useCoverSearch } from "./CoverSearch.hook";
+import { messages } from "./CoverSearch.messages";
 import type { CoverSearchProps } from "./CoverSearch.types";
 
 export function CoverSearch(props: CoverSearchProps) {
+  const { shape, onClose } = props;
   const t = useText();
-  const { kind, onClose } = props;
-  const { query, setQuery, options, isBusy, error, search, pick } =
-    useCoverSearch(props);
-  const source = kind === "game" ? "SteamGridDB" : "TMDB";
+  const {
+    query,
+    setQuery,
+    options,
+    isBusy,
+    error,
+    warning,
+    canSearch,
+    hasSources,
+    hasTvmaze,
+    readyNames,
+    waitingNames,
+    limits,
+    pasted,
+    search,
+    browse,
+    pick,
+    usePasted: applyPasted,
+  } = useCoverSearch(props);
+  const isIcon = shape === "icon";
 
   return (
     <Dialog
       open
       onClose={onClose}
-      title="search-covers.sh"
-      label={t(messages.dialog)}
+      title={isIcon ? "search-icons.sh" : "search-covers.sh"}
+      label={t(isIcon ? messages.iconDialog : messages.coverDialog)}
       width={720}
     >
-      <div className="flex min-h-[340px] flex-col gap-4 p-5">
+      <div
+        onPaste={pasted.handlePaste}
+        className="flex min-h-[340px] flex-col gap-4 p-5"
+      >
         <form onSubmit={search} className="flex items-end gap-2">
           <div className="flex-1">
             <Input
@@ -35,19 +59,37 @@ export function CoverSearch(props: CoverSearchProps) {
               onChange={(event) => setQuery(event.target.value)}
             />
           </div>
-          <Button
-            type="submit"
-            variant="primary"
-            disabled={isBusy || query.trim() === ""}
-          >
-            {t(isBusy ? messages.loading : messages.search)}
-          </Button>
+          {hasSources && (
+            <Button type="submit" variant="primary" disabled={!canSearch}>
+              {t(isBusy ? messages.loading : messages.search)}
+            </Button>
+          )}
         </form>
-        <p className="text-[11px] text-text-dim">
-          {t(messages.privacy(source))}
-        </p>
+
+        <div className="flex items-center gap-3 rounded-md border border-border-default bg-surface-raised px-4 py-3">
+          <p className="flex-1 text-[12px] text-text-body">
+            {t(messages.googleHint)}
+          </p>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            icon={<Icon name="image" size={14} />}
+            disabled={query.trim() === ""}
+            onClick={browse}
+          >
+            {t(messages.google)}
+          </Button>
+        </div>
+
+        <div className="flex flex-col gap-1 text-[11px] text-text-dim">
+          {hasSources && <p>{t(messages.privacy(readyNames))}</p>}
+          {waitingNames && <p>{t(messages.waiting(waitingNames))}</p>}
+          {hasTvmaze && <p>{t(messages.credits)}</p>}
+        </div>
 
         {error && <Alert tone="danger">{t(error)}</Alert>}
+        {warning && <Alert tone="warning">{t(warning)}</Alert>}
 
         {options?.length === 0 && !error && (
           <EmptyState label={t(messages.none)} hint={t(messages.noneHint)} />
@@ -70,7 +112,11 @@ export function CoverSearch(props: CoverSearchProps) {
                   <img
                     src={option.preview}
                     alt=""
-                    className="aspect-[2/3] w-full rounded-sm border border-border-default object-cover transition-colors hover:border-accent"
+                    className={`w-full rounded-sm border border-border-default transition-colors hover:border-accent ${
+                      isIcon
+                        ? "aspect-square object-contain"
+                        : "aspect-[2/3] object-cover"
+                    }`}
                   />
                   <span className="line-clamp-2 text-[11px] leading-snug text-text-body">
                     {option.title}
@@ -82,6 +128,14 @@ export function CoverSearch(props: CoverSearchProps) {
           </ul>
         )}
       </div>
+      {pasted.source && (
+        <ImageCropper
+          source={pasted.source}
+          limits={limits}
+          onCrop={applyPasted}
+          onClose={pasted.close}
+        />
+      )}
     </Dialog>
   );
 }

@@ -63,7 +63,7 @@ export function InstalledGames(props: InstalledGamesProps) {
             <ul className="flex flex-col overflow-hidden rounded-md border border-border-default">
               {group.games.map((game) => (
                 <li
-                  key={`${game.program} ${game.args}`}
+                  key={[game.program, game.args].join(" ")}
                   className="border-b border-border-default last:border-b-0"
                 >
                   <button
@@ -79,7 +79,7 @@ export function InstalledGames(props: InstalledGamesProps) {
                       aria-hidden
                       className="min-w-0 flex-1 truncate text-right text-[11px] text-text-dim"
                     >
-                      {game.program}
+                      {[game.program, game.args].join(" ")}
                     </span>
                   </button>
                 </li>

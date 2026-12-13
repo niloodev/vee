@@ -6,8 +6,8 @@ const TMDB_NOTICE =
 export const messages = {
   search: message("Cover search", "Busca de capas"),
   about: message(
-    "Vee goes online only when you search for a cover. Each service needs a free key of your own, stored only on this machine.",
-    "O Vee só usa a internet ao buscar capas. Cada serviço pede uma chave gratuita sua, guardada só neste computador.",
+    "Vee goes online only when you search for an image. Games and series work without a key. A free key of your own, stored only on this machine, adds more results.",
+    "O Vee só usa a internet ao buscar imagens. Jogos e séries funcionam sem chave. Uma chave gratuita sua, guardada só neste computador, traz mais resultados.",
   ),
   tmdb: message(
     "TMDB read access token, for films and series",
@@ -27,7 +27,7 @@ export const messages = {
   ),
   credits: message("Credits", "Créditos"),
   notice: message(
-    `${TMDB_NOTICE} Game covers come from SteamGridDB.`,
-    `${TMDB_NOTICE} As capas de jogos vêm do SteamGridDB.`,
+    `${TMDB_NOTICE} Game images come from Steam and SteamGridDB, and series images from TVmaze, under CC BY-SA.`,
+    `${TMDB_NOTICE} As imagens de jogos vêm da Steam e do SteamGridDB, e as de séries também do TVmaze, sob CC BY-SA.`,
   ),
 };

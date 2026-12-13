@@ -1,20 +1,23 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   coverErrors,
   fetchImage,
+  openImageSearch,
   searchCovers,
 } from "@/core/controllers/covers";
 import { AppStoreProvider } from "@/modules/shell/store/appSlice";
 import { readImage } from "@/shared/utils";
 
 import { CoverSearch } from "./CoverSearch";
+import type { CoverSearchProps } from "./CoverSearch.types";
 
 vi.mock("@/core/controllers/covers", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   fetchImage: vi.fn(),
+  openImageSearch: vi.fn(),
   searchCovers: vi.fn(),
 }));
 vi.mock("@/shared/utils", async (importOriginal) => ({
@@ -33,21 +36,29 @@ const onPick = vi.fn();
 const onClose = vi.fn();
 const revoke = vi.fn();
 
-const search = async () => {
-  const view = render(
+const open = (props: Partial<CoverSearchProps> = {}) =>
+  render(
     <AppStoreProvider>
       <CoverSearch
-        kind="film"
+        kind="series"
+        shape="cover"
         title="Alien"
         onPick={onPick}
         onClose={onClose}
+        {...props}
       />
     </AppStoreProvider>,
   );
+const search = async () => {
+  const view = open();
   expect(searchCovers).not.toHaveBeenCalled();
   await userEvent.click(screen.getByRole("button", { name: "Search" }));
   return view;
 };
+const paste = (files: File[], text = "") =>
+  fireEvent.paste(screen.getByRole("button", { name: "Search on Google" }), {
+    clipboardData: { files, getData: () => text },
+  });
 
 beforeEach(() => {
   vi.stubGlobal(
@@ -60,7 +71,7 @@ beforeEach(() => {
   for (const mock of [onPick, onClose, revoke]) mock.mockReset();
   vi.mocked(searchCovers)
     .mockReset()
-    .mockResolvedValue({ message: "", payload: [candidate] });
+    .mockResolvedValue({ message: "", payload: { candidates: [candidate] } });
   vi.mocked(fetchImage)
     .mockReset()
     .mockResolvedValue({ message: "", payload: new Blob() });
@@ -93,10 +104,13 @@ describe("CoverSearch", () => {
   });
 
   it("says when nothing was found", async () => {
-    vi.mocked(searchCovers).mockResolvedValue({ message: "", payload: [] });
+    vi.mocked(searchCovers).mockResolvedValue({
+      message: "",
+      payload: { candidates: [] },
+    });
     await search();
 
-    expect(await screen.findByText("No covers")).toBeInTheDocument();
+    expect(await screen.findByText("Nothing found")).toBeInTheDocument();
   });
 
   it("keeps the search open when the cover is not an image", async () => {
@@ -118,5 +132,76 @@ describe("CoverSearch", () => {
     view.unmount();
 
     expect(revoke).toHaveBeenCalledWith("blob:preview");
+  });
+
+  it("uses the small image when the source has no large one", async () => {
+    vi.mocked(fetchImage).mockImplementation(async (url) =>
+      url === "image"
+        ? { error: coverErrors.imageNotLoaded }
+        : { message: "", payload: new Blob() },
+    );
+    await search();
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Alien (1979)" }),
+    );
+
+    expect(onPick).toHaveBeenCalledWith("data:image/webp;base64,A");
+  });
+
+  it("shows the results and warns when part of the sources failed", async () => {
+    vi.mocked(searchCovers).mockResolvedValue({
+      message: "",
+      payload: { candidates: [candidate], warning: coverErrors.invalidKey },
+    });
+    await search();
+
+    expect(await screen.findByText(coverErrors.invalidKey.en)).toBeVisible();
+    expect(screen.getByRole("button", { name: "Alien (1979)" })).toBeEnabled();
+  });
+
+  it("searches only the sources that need no key, and tells about the others", async () => {
+    await search();
+
+    expect(searchCovers).toHaveBeenCalledWith(
+      expect.objectContaining({ sources: ["tvmaze"] }),
+    );
+    expect(screen.getByText(/add your TMDB key/)).toBeInTheDocument();
+  });
+
+  it("offers only the browser when there is no source", async () => {
+    vi.mocked(openImageSearch).mockResolvedValue({
+      message: "",
+      payload: null,
+    });
+    open({ kind: "other" });
+
+    expect(
+      screen.queryByRole("button", { name: "Search" }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Search on Google" }),
+    );
+    expect(openImageSearch).toHaveBeenCalledWith("Alien cover");
+  });
+
+  it("crops a pasted image", () => {
+    open({ shape: "icon", kind: "game" });
+
+    paste([new File(["x"], "a.png", { type: "image/png" })]);
+
+    expect(screen.getByRole("dialog", { name: "Crop image" })).toBeVisible();
+  });
+
+  it("says when what was pasted is not an image", () => {
+    open();
+
+    paste([], "some text");
+
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "There is no image to paste",
+    );
+    expect(
+      screen.queryByRole("dialog", { name: "Crop image" }),
+    ).not.toBeInTheDocument();
   });
 });

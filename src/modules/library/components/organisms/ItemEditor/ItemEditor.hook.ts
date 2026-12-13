@@ -47,6 +47,10 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
   });
   const lastPick = useRef(0);
   const draft = applyChanges(initial, changes);
+  const canChooseInstalled =
+    draft.domain === "games" &&
+    draft.gameType === "Native" &&
+    draft.status === "installed";
   const [isSaving, setIsSaving] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
   const [error, setError] = useState<Message | null>(null);
@@ -115,10 +119,8 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
     change,
     pickProgram,
     takeProgramIcon,
-    hasProgram:
-      draft.domain === "games" &&
-      draft.gameType === "Native" &&
-      draft.launcher !== "",
+    canChooseInstalled,
+    hasProgram: canChooseInstalled && draft.launcher !== "",
     save,
     error,
     isLeaving,

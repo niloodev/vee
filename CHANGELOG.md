@@ -4,6 +4,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-12
+
 ### Added
 
 - Interface in Brazilian Portuguese. It follows the language of Windows, and can be changed in the first-run setup and in Settings, Profile.
@@ -13,6 +15,13 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Choose an installed game from a list, with your Steam games and the shortcuts of the Start menu and the desktop.
 - Browse accepts shortcuts and brings their arguments.
 - The icon of the program, and the cover Steam already has, are filled in when you choose a game. What you picked yourself is never replaced.
+- Search covers without a key: games in the Steam store and series in TVmaze.
+- Search icons in SteamGridDB, with your key.
+- Search on Google opens your browser. Paste the image you copied, for any kind of item.
+
+### Changed
+
+- When one of the cover services fails, the results of the others still show.
 
 ### Fixed
 

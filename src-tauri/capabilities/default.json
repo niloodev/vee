@@ -24,7 +24,13 @@
         { "url": "https://api.themoviedb.org/3/search/*" },
         { "url": "https://image.tmdb.org/t/p/*" },
         { "url": "https://www.steamgriddb.com/api/v2/*" },
-        { "url": "https://cdn2.steamgriddb.com/*" }
+        { "url": "https://cdn2.steamgriddb.com/*" },
+        { "url": "https://store.steampowered.com/api/storesearch/*" },
+        {
+          "url": "https://shared.steamstatic.com/store_item_assets/steam/apps/*"
+        },
+        { "url": "https://api.tvmaze.com/search/shows*" },
+        { "url": "https://static.tvmaze.com/uploads/images/*" }
       ]
     }
   ]

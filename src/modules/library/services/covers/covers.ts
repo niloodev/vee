@@ -1,7 +1,20 @@
-import { fetchImage, searchCovers } from "@/core/controllers/covers";
-import type { CoverKeys, CoverKind } from "@/core/models/covers";
+import {
+  fetchImage,
+  openImageSearch,
+  searchCovers,
+} from "@/core/controllers/covers";
+import { COVER_SOURCES } from "@/core/models/covers";
+import type {
+  CoverKeys,
+  CoverKind,
+  CoverQuery,
+  CoverShape,
+  CoverSourceId,
+  CoverSourceInfo,
+} from "@/core/models/covers";
 import type { IItem } from "@/core/models/items";
-import { COVER_LIMITS, readImage } from "@/shared/utils";
+import { COVER_LIMITS, ICON_LIMITS, readImage } from "@/shared/utils";
+import type { ImageLimits } from "@/shared/utils";
 
 import { messages } from "./covers.messages";
 import type {
@@ -17,39 +30,82 @@ const KIND_OF_TYPE: Partial<Record<string, CoverKind>> = {
   Emulated: "game",
 };
 
-/** Podcasts and video series have no source, so they take an upload only. */
-export const coverKindOf = (item: IItem) =>
-  KIND_OF_TYPE[item.domain === "media" ? item.type : item.gameType];
+const SEARCH_WORDS: Record<CoverKind, Record<CoverShape, string>> = {
+  film: { cover: "movie poster", icon: "icon" },
+  series: { cover: "tv series poster", icon: "icon" },
+  game: { cover: "game cover art", icon: "game icon" },
+  other: { cover: "cover", icon: "icon" },
+};
+
+export const IMAGE_LIMITS: Record<CoverShape, ImageLimits> = {
+  cover: COVER_LIMITS,
+  icon: ICON_LIMITS,
+};
+
+/** Podcasts and video series have no source, only the search in the browser. */
+export const coverKindOf = (item: IItem): CoverKind =>
+  KIND_OF_TYPE[item.domain === "media" ? item.type : item.gameType] ?? "other";
+
+/** Splits the sources for an image into the ones ready to search and the ones waiting for a key. */
+export const sourcesFor = (
+  kind: CoverKind,
+  shape: CoverShape,
+  keys: CoverKeys,
+) => {
+  const entries = Object.entries(COVER_SOURCES) as [
+    CoverSourceId,
+    CoverSourceInfo,
+  ][];
+  const offered = entries.filter(([, source]) =>
+    source.offers[kind]?.includes(shape),
+  );
+  const isReady = ({ key }: CoverSourceInfo) => !key || keys[key] !== "";
+  return {
+    ready: offered.filter(([, source]) => isReady(source)).map(([id]) => id),
+    waiting: offered.filter(([, source]) => !isReady(source)).map(([id]) => id),
+  };
+};
 
 /** Searches covers and loads their thumbnails as object URLs. Call releaseCovers when they leave the screen. */
-export async function findCovers(
-  kind: CoverKind,
-  title: string,
-  keys: CoverKeys,
-): Promise<FindCoversResult> {
-  const found = await searchCovers({ kind, title, keys });
+export async function findCovers(query: CoverQuery): Promise<FindCoversResult> {
+  const found = await searchCovers(query);
   if ("error" in found) return { ok: false, error: found.error };
 
   const options = await Promise.all(
-    found.payload.map(async (candidate): Promise<CoverOption[]> => {
+    found.payload.candidates.map(async (candidate): Promise<CoverOption[]> => {
       const thumb = await fetchImage(candidate.thumb);
       return "error" in thumb
         ? []
         : [{ ...candidate, preview: URL.createObjectURL(thumb.payload) }];
     }),
   );
-  return { ok: true, options: options.flat() };
+  return { ok: true, options: options.flat(), warning: found.payload.warning };
 }
 
 export const releaseCovers = (options: CoverOption[]) =>
   options.forEach(({ preview }) => URL.revokeObjectURL(preview));
 
-export async function downloadCover(option: CoverOption): Promise<CoverResult> {
-  const image = await fetchImage(option.image);
+/** Downloads the large image, or the thumbnail when the source has no large one. */
+export async function downloadCover(
+  option: CoverOption,
+  shape: CoverShape,
+): Promise<CoverResult> {
+  const large = await fetchImage(option.image);
+  const image = "error" in large ? await fetchImage(option.thumb) : large;
   if ("error" in image) return { ok: false, error: image.error };
   try {
-    return { ok: true, cover: await readImage(image.payload, COVER_LIMITS) };
+    return {
+      ok: true,
+      cover: await readImage(image.payload, IMAGE_LIMITS[shape]),
+    };
   } catch {
     return { ok: false, error: messages.notAnImage };
   }
 }
+
+/** Opens an image search in the browser of the person. Nothing is read back from it. */
+export const browseImages = (
+  title: string,
+  kind: CoverKind,
+  shape: CoverShape,
+) => openImageSearch(`${title} ${SEARCH_WORDS[kind][shape]}`);

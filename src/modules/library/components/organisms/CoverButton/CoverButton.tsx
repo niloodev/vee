@@ -8,11 +8,13 @@ import { messages } from "./CoverButton.messages";
 import { useCoverButton } from "./CoverButton.hook";
 import type { CoverButtonProps } from "./CoverButton.types";
 
-export function CoverButton({ item, onPick }: CoverButtonProps) {
+export function CoverButton({
+  item,
+  shape = "cover",
+  onPick,
+}: CoverButtonProps) {
   const t = useText();
   const { kind, isOpen, open, close } = useCoverButton({ item });
-
-  if (!kind) return null;
 
   return (
     <>
@@ -20,7 +22,7 @@ export function CoverButton({ item, onPick }: CoverButtonProps) {
         variant="secondary"
         size="sm"
         icon={<Icon name="search" size={14} />}
-        aria-label={t(messages.search)}
+        aria-label={t(messages[shape])}
         onClick={open}
       >
         {t(messages.searchShort)}
@@ -28,6 +30,7 @@ export function CoverButton({ item, onPick }: CoverButtonProps) {
       {isOpen && (
         <CoverSearch
           kind={kind}
+          shape={shape}
           title={item.title}
           onPick={onPick}
           onClose={close}

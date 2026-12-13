@@ -60,3 +60,6 @@ Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a ant
 | 54 | 2026-12-12 | Jogos instalados: Steam pelos arquivos locais dela, e atalhos do Menu Iniciar e da Área de Trabalho, um por vez e a pedido. Importação automática segue fora de escopo | Cobre as lojas sem integrar com cada uma, e nada entra na biblioteca sem a pessoa escolher |
 | 55 | 2026-12-12 | Ao escolher um programa, o Vee preenche título, ícone, capa e argumentos, mas só o que está vazio ou o que ele mesmo preencheu | O ícone automático não pode tirar o que a pessoa escolheu |
 | 56 | 2026-12-12 | Seletor de programa próprio em Rust, no lugar do plugin de diálogo | O plugin devolve o destino do atalho e perde os argumentos |
+| 57 | 2026-12-12 | Steam (jogos) e TVmaze (séries) entram como fontes de capa sem chave. Complementa a #17, a #18 e a #37; a #36 segue valendo | O primeiro usuário não quis criar chaves, e as duas respondem sem cadastro |
+| 58 | 2026-12-12 | Google só no navegador da pessoa: o Vee abre a busca e aceita a imagem colada. Sem raspagem | Raspar fere os termos, quebra sempre e abriria a rede para qualquer endereço |
+| 59 | 2026-12-12 | Se parte das fontes falha, mostra o que veio com um aviso | Uma chave errada não pode esconder o que as outras acharam |

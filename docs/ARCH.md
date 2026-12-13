@@ -26,6 +26,7 @@ NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, pr
 | Controller | `core/controllers/<x>/<x>.ts` | Valida com o schema, chama o model, traduz exceção e devolve o envelope |
 | Erros | `core/controllers/<x>/<x>.errors.ts` | Catálogo de `Message`, referenciado por nome |
 | Nativo | `core/models/backup`, `launcher`, `installed`, `covers`, `mcp` | Comando do Rust (`invoke`), plugin nativo e rede também só se usam em um model |
+| Fontes de imagem | `core/models/covers` | `COVER_SOURCES` diz o que cada uma oferece; a busca fica em `sources/<fonte>.ts`. Fonte nova: os dois, o endereço em `capabilities/default.json` e uma decisão |
 | Conexão | `core/services/database` | Conexão única e preguiçosa com `sqlite:vee.db` |
 | Caso de uso | `modules/<x>/services` | Chama controllers e atualiza a store. Do model, só schema, tipos, constantes e o seed; nunca funções |
 

@@ -1,4 +1,3 @@
-import { InstalledButton } from "@/modules/library/components/organisms/InstalledButton";
 import type { IGameItem } from "@/core/models/items";
 import { GAME_STATUSES, GAME_TYPES } from "@/core/models/items";
 import { PathField } from "@/modules/library/components/molecules";
@@ -59,7 +58,7 @@ export function GameFields({ draft, change, onPickProgram }: GameFieldsProps) {
         </p>
       ) : (
         <>
-          {isEmulated ? (
+          {isEmulated && (
             <PathField
               label={t(messages.emulator)}
               kind="program"
@@ -67,10 +66,6 @@ export function GameFields({ draft, change, onPickProgram }: GameFieldsProps) {
               onChange={(emulator) => change({ emulator })}
               placeholder={t(messages.emulatorHint)}
             />
-          ) : (
-            <div>
-              <InstalledButton onPick={onPickProgram} />
-            </div>
           )}
           <PathField
             label={t(isEmulated ? messages.rom : messages.launcher)}

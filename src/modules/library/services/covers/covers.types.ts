@@ -6,7 +6,8 @@ export interface CoverOption extends CoverCandidate {
 }
 
 export type FindCoversResult =
-  { ok: true; options: CoverOption[] } | { ok: false; error: Message };
+  | { ok: true; options: CoverOption[]; warning?: Message }
+  | { ok: false; error: Message };
 
 export type CoverResult =
   { ok: true; cover: string } | { ok: false; error: Message };

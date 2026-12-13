@@ -2,5 +2,6 @@ import { message } from "@/shared/i18n";
 
 export const messages = {
   searchShort: message("Search", "Buscar"),
-  search: message("Search cover", "Buscar capa"),
+  cover: message("Search cover", "Buscar capa"),
+  icon: message("Search icon", "Buscar ícone"),
 };

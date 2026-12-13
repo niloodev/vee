@@ -3,19 +3,30 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 
+import { COVER_SOURCES } from "@/core/models/covers";
+import type { CoverSourceId } from "@/core/models/covers";
 import {
+  browseImages,
   downloadCover,
   findCovers,
+  IMAGE_LIMITS,
   releaseCovers,
+  sourcesFor,
 } from "@/modules/library/services";
 import type { CoverOption } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
+import { usePastedImage } from "@/shared/hooks";
 import type { Message } from "@/shared/i18n";
 
+import { messages } from "./CoverSearch.messages";
 import type { CoverSearchProps } from "./CoverSearch.types";
+
+const namesOf = (sources: CoverSourceId[]) =>
+  sources.map((source) => COVER_SOURCES[source].name).join(", ");
 
 export function useCoverSearch({
   kind,
+  shape,
   title,
   onPick,
   onClose,
@@ -25,6 +36,13 @@ export function useCoverSearch({
   const [options, setOptions] = useState<CoverOption[] | null>(null);
   const [isBusy, setIsBusy] = useState(false);
   const [error, setError] = useState<Message | null>(null);
+  const [warning, setWarning] = useState<Message | null>(null);
+  const pasted = usePastedImage();
+  const keys = {
+    tmdbToken: account.data?.tmdbToken ?? "",
+    steamGridDbKey: account.data?.steamGridDbKey ?? "",
+  };
+  const { ready, waiting } = sourcesFor(kind, shape, keys);
   const shown = useRef<CoverOption[]>([]);
   const isMounted = useRef(true);
 
@@ -47,27 +65,41 @@ export function useCoverSearch({
     event.preventDefault();
     event.stopPropagation();
     const term = query.trim();
-    if (!term || isBusy) return;
+    if (!term || isBusy || ready.length === 0) return;
 
     setIsBusy(true);
     setError(null);
-    const result = await findCovers(kind, term, {
-      tmdbToken: account.data?.tmdbToken ?? "",
-      steamGridDbKey: account.data?.steamGridDbKey ?? "",
+    setWarning(null);
+    const result = await findCovers({
+      kind,
+      shape,
+      title: term,
+      keys,
+      sources: ready,
     });
     if (!isMounted.current) {
       if (result.ok) releaseCovers(result.options);
       return;
     }
     setIsBusy(false);
-    if (result.ok) show(result.options);
-    else setError(result.error);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    show(result.options);
+    setWarning(result.warning ?? null);
+  };
+
+  const browse = async () => {
+    setError(null);
+    const result = await browseImages(query.trim(), kind, shape);
+    if ("error" in result) setError(result.error);
   };
 
   const pick = async (option: CoverOption) => {
     setIsBusy(true);
     setError(null);
-    const result = await downloadCover(option);
+    const result = await downloadCover(option, shape);
     if (!isMounted.current) return;
     setIsBusy(false);
     if (!result.ok) {
@@ -78,5 +110,26 @@ export function useCoverSearch({
     onClose();
   };
 
-  return { query, setQuery, options, isBusy, error, search, pick };
+  return {
+    query,
+    setQuery,
+    options,
+    isBusy,
+    error: pasted.isMissing ? messages.noImage : error,
+    warning,
+    canSearch: query.trim() !== "" && !isBusy,
+    hasSources: ready.length > 0,
+    hasTvmaze: ready.includes("tvmaze"),
+    readyNames: namesOf(ready),
+    waitingNames: namesOf(waiting),
+    limits: IMAGE_LIMITS[shape],
+    pasted,
+    search,
+    browse,
+    pick,
+    usePasted: (image: string) => {
+      onPick(image);
+      onClose();
+    },
+  };
 }

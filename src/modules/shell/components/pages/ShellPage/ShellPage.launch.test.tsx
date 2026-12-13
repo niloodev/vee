@@ -266,7 +266,7 @@ describe("choosing an installed game", () => {
 
     await click("Edit");
     await userEvent.type(screen.getByLabelText("Launcher"), "steam://run/1");
-    await click("Use program icon");
+    await click("Icon from program");
     await click("Save");
     expect(updateItem).toHaveBeenLastCalledWith(
       expect.objectContaining({ icon: ICON }),
@@ -297,7 +297,7 @@ describe("choosing an installed game", () => {
   it("explains when the program has no icon", async () => {
     await edit({ launcher: "D:\\Games\\alpha.exe" });
 
-    await click("Use program icon");
+    await click("Icon from program");
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "This program has no icon",

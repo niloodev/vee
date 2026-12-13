@@ -1,3 +1,7 @@
-export { fetchImage, searchCovers } from "./covers";
+export { fetchImage, openImageSearch, searchCovers } from "./covers";
 export { coverErrors } from "./covers.errors";
-export type { CoverErrorMessage, ICoverController } from "./covers.types";
+export type {
+  CoverErrorMessage,
+  CoversFound,
+  ICoverController,
+} from "./covers.types";

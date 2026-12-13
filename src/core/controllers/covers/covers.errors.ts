@@ -17,6 +17,10 @@ export const coverErrors = {
     "The search did not work. Check your connection and try again",
     "A busca não funcionou. Confira sua conexão e tente de novo",
   ),
+  browserNotOpened: message(
+    "Could not open the browser",
+    "Não foi possível abrir o navegador",
+  ),
   imageNotLoaded: message(
     "Could not download this cover. Try another one",
     "Não foi possível baixar esta capa. Tente outra",

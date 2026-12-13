@@ -13,7 +13,7 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Progresso com histórico e horas do mês | pronto |
 | Exportar e importar JSON, backup do banco | pronto |
 | Abrir jogos pelo app | pronto |
-| Capas por upload e busca na web | pronto (busca só para Film, Series e jogos) |
+| Capas e ícones por upload, colando e por busca na web | pronto (Podcast e Video series só pelo navegador) |
 | Servidor MCP local, leitura e escrita | pronto |
 | Interface em inglês e pt-BR | pronto |
 | Recorte de imagens e cor por jogo | pronto |

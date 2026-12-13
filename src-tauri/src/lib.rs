@@ -1,4 +1,5 @@
 mod backup;
+mod browser;
 mod files;
 mod installed;
 mod launcher;
@@ -137,6 +138,7 @@ pub fn run() {
             backup::storage_info,
             backup::new_backup,
             backup::prune_backups,
+            browser::open_image_search,
             installed::list_installed_games,
             installed::pick_program,
             installed::read_program_images,

@@ -32,9 +32,9 @@
 2. Run it. The installer has no code signing certificate, so Windows SmartScreen shows a warning: choose **More info**, then **Run anyway**. To be sure of the file, compare its SHA-256 with the one in the release (`Get-FileHash <file>` in PowerShell).
 3. To update, install the new version over the old one. Your library stays in `%APPDATA%\com.vee.app`, also after uninstalling, unless you choose to delete it.
 
-Cover search is optional and needs your own free keys from [TMDB](https://www.themoviedb.org/settings/api) and [SteamGridDB](https://www.steamgriddb.com/profile/preferences/api), in Settings > Covers.
+Cover search is optional. Games (Steam) and series (TVmaze) work without a key; films and more results need your own free keys from [TMDB](https://www.themoviedb.org/settings/api) and [SteamGridDB](https://www.steamgriddb.com/profile/preferences/api), in Settings > Covers.
 
-This product uses the TMDB API but is not endorsed or certified by TMDB.
+This product uses the TMDB API but is not endorsed or certified by TMDB. Series images from [TVmaze](https://www.tvmaze.com), under CC BY-SA.
 
 ## MCP server
 

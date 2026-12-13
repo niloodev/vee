@@ -7,11 +7,13 @@ import type { CoverQuery } from "./covers.types";
 vi.mock("@tauri-apps/plugin-http", () => ({ fetch: vi.fn() }));
 
 const keys = { tmdbToken: "tmdb", steamGridDbKey: "grid" };
-const query = (kind: CoverQuery["kind"], title = "Alien & Co"): CoverQuery => ({
-  kind,
-  title,
-  keys,
-});
+const query = (
+  kind: CoverQuery["kind"],
+  sources: CoverQuery["sources"],
+  title = "Alien & Co",
+): CoverQuery => ({ kind, shape: "cover", title, keys, sources });
+const candidates = async (wanted: CoverQuery) =>
+  (await searchCovers(wanted)).candidates;
 const answer = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status });
 const calls = () => vi.mocked(fetch).mock.calls.map(([url]) => String(url));
@@ -37,9 +39,9 @@ describe("TMDB covers", () => {
       }),
     );
 
-    expect(await searchCovers(query("film"))).toEqual([
+    expect(await candidates(query("film", ["tmdb"]))).toEqual([
       {
-        id: "348",
+        id: "tmdb-348",
         title: "Alien",
         year: 1979,
         thumb: "https://image.tmdb.org/t/p/w185/a1.jpg",
@@ -68,7 +70,7 @@ describe("TMDB covers", () => {
       }),
     );
 
-    expect(await searchCovers(query("series"))).toMatchObject([
+    expect(await candidates(query("series", ["tmdb"]))).toMatchObject([
       { title: "Severance", year: 2022 },
     ]);
     expect(calls()[0]).toContain("/search/tv?");
@@ -90,9 +92,9 @@ describe("SteamGridDB covers", () => {
         }),
       );
 
-    expect(await searchCovers(query("game", "a/b?c"))).toEqual([
+    expect(await candidates(query("game", ["steamGridDb"], "a/b?c"))).toEqual([
       {
-        id: "9",
+        id: "steamgriddb-9",
         title: "Celeste",
         year: 2018,
         thumb: `${host}/t.jpg`,
@@ -116,7 +118,9 @@ describe("SteamGridDB covers", () => {
         }),
       );
 
-    await expect(searchCovers(query("game"))).rejects.toThrow();
+    await expect(
+      searchCovers(query("game", ["steamGridDb"])),
+    ).rejects.toThrow();
   });
 });
 
@@ -128,15 +132,113 @@ describe("failures", () => {
   ])("turns the status %i into %s", async (status, reason) => {
     vi.mocked(fetch).mockResolvedValue(answer({}, status));
 
-    await expect(searchCovers(query("film"))).rejects.toMatchObject({ reason });
+    await expect(searchCovers(query("film", ["tmdb"]))).rejects.toMatchObject({
+      reason,
+    });
   });
 
   it("makes no request without a key", async () => {
     const noKeys = { tmdbToken: "", steamGridDbKey: "" };
 
     await expect(
-      searchCovers({ ...query("game"), keys: noKeys }),
+      searchCovers({ ...query("game", ["steamGridDb"]), keys: noKeys }),
     ).rejects.toMatchObject({ reason: "missingKey" });
     expect(fetch).not.toHaveBeenCalled();
+  });
+});
+
+describe("sources without a key", () => {
+  it("finds games in the Steam store, with no key sent", async () => {
+    vi.mocked(fetch).mockResolvedValue(
+      answer({
+        items: [
+          { type: "app", id: 504230, name: "Celeste" },
+          { type: "bundle", id: 1, name: "A bundle" },
+        ],
+      }),
+    );
+
+    const apps = "https://shared.steamstatic.com/store_item_assets/steam/apps";
+    expect(await candidates(query("game", ["steam"]))).toEqual([
+      {
+        id: "steam-504230",
+        title: "Celeste",
+        thumb: `${apps}/504230/library_600x900.jpg`,
+        image: `${apps}/504230/library_600x900_2x.jpg`,
+      },
+    ]);
+    expect(calls()[0]).toBe(
+      "https://store.steampowered.com/api/storesearch/?term=Alien+%26+Co&l=english&cc=us",
+    );
+    expect(vi.mocked(fetch).mock.calls[0][1]?.headers).not.toHaveProperty(
+      "Authorization",
+    );
+  });
+
+  it("finds series in TVmaze, and only with its own images", async () => {
+    const show = (image: object | null) => ({
+      show: { id: 1, name: "Severance", premiered: "2022-02-18", image },
+    });
+    const host = "https://static.tvmaze.com/uploads/images";
+    vi.mocked(fetch).mockResolvedValueOnce(
+      answer([
+        show({ medium: `${host}/m.jpg`, original: `${host}/o.jpg` }),
+        show(null),
+      ]),
+    );
+    expect(await candidates(query("series", ["tvmaze"]))).toEqual([
+      {
+        id: "tvmaze-1",
+        title: "Severance",
+        year: 2022,
+        thumb: `${host}/m.jpg`,
+        image: `${host}/o.jpg`,
+      },
+    ]);
+
+    vi.mocked(fetch).mockResolvedValueOnce(
+      answer([
+        show({ medium: "https://evil.com/m", original: "https://evil.com/o" }),
+      ]),
+    );
+    await expect(
+      searchCovers(query("series", ["tvmaze"])),
+    ).rejects.toMatchObject({ reason: "failed" });
+  });
+});
+
+describe("several sources", () => {
+  const steam = { items: [{ type: "app", id: 1, name: "Celeste" }] };
+  const both = query("game", ["steam", "steamGridDb"]);
+  const answerBySite = (grid: Response) =>
+    vi
+      .mocked(fetch)
+      .mockImplementation(async (url) =>
+        String(url).includes("steampowered") ? answer(steam) : grid,
+      );
+
+  it("shows what came when one of them fails, and says why", async () => {
+    answerBySite(answer({}, 401));
+
+    expect(await searchCovers(both)).toMatchObject({
+      candidates: [{ id: "steam-1" }],
+      failure: "invalidKey",
+    });
+  });
+
+  it("reports no failure when all of them answer", async () => {
+    answerBySite(answer({ data: [] }));
+
+    expect((await searchCovers(both)).failure).toBeUndefined();
+  });
+
+  it("asks SteamGridDB for icons", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(answer({ data: [{ id: 7, name: "Celeste" }] }))
+      .mockResolvedValueOnce(answer({ data: [] }));
+
+    await searchCovers({ ...query("game", ["steamGridDb"]), shape: "icon" });
+
+    expect(calls()[1]).toContain("/icons/game/7?");
   });
 });

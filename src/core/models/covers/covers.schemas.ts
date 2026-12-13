@@ -32,3 +32,26 @@ const gridUrl = z.string().startsWith("https://cdn2.steamgriddb.com/");
 export const gridSearchSchema = z.object({
   data: z.array(z.object({ id: z.number(), url: gridUrl, thumb: gridUrl })),
 });
+
+export const steamSearchSchema = z.object({
+  items: z.array(
+    z.object({
+      type: z.string(),
+      id: z.number().int().positive(),
+      name: z.string(),
+    }),
+  ),
+});
+
+const tvmazeUrl = z.string().startsWith("https://static.tvmaze.com/");
+
+export const tvmazeSearchSchema = z.array(
+  z.object({
+    show: z.object({
+      id: z.number(),
+      name: z.string(),
+      premiered: optionalText,
+      image: z.object({ medium: tvmazeUrl, original: tvmazeUrl }).nullish(),
+    }),
+  }),
+);
