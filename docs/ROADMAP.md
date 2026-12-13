@@ -27,7 +27,7 @@ Meta seguinte: **1.1.0**, com o feedback do primeiro usuário. As etapas se acum
 | 12 | Atalhos, ícone do programa e jogos instalados | Escolher um jogo da Steam ou do Menu Iniciar preenche o launcher e o ícone, e ele abre; escolher o ícone à mão continua possível | ✅ |
 | 13 | Capas e ícones sem chave, e release 1.1.0 | Achar capa sem chave e colar uma imagem do navegador; o instalador em pt-BR atualiza a 1.0.0 | ✅ |
 
-Meta seguinte: **1.2.0**, com a interface no design system frog-ui (decisão #62). Uma branch e um PR por etapa (`frog-N-nome`). No fim de cada uma, o `ui-reviewer` roda o crítico do Impeccable na janela real e todos os achados são corrigidos antes da validação do dono. O layout pode mudar; o que cada tela faz, não. Mapa das peças em `docs/DESIGN.md`.
+Meta seguinte: **1.2.0**, com a interface no design system frog-ui (decisão #62). Uma branch e um PR por etapa (`frog-N-nome`), com merge na `main` sem esperar o dono; o que ele precisa ver na tela vai para `docs/VALIDATE.md` (decisão #68). No fim de cada uma, o `ui-reviewer` roda o crítico do Impeccable na janela real e todos os achados são corrigidos antes da validação do dono. O layout pode mudar; o que cada tela faz, não. Mapa das peças em `docs/DESIGN.md`.
 
 | # | Entrega | Critério de aceite | Estado |
 |---|---|---|---|
