@@ -53,3 +53,12 @@ export async function readImage(file: Blob, limits: ImageLimits) {
     bitmap.close();
   }
 }
+
+/** Same as readImage, for an image that is already a data URL. */
+export async function readDataUrl(source: string, limits: ImageLimits) {
+  const image = new Image();
+  image.src = source;
+  await image.decode();
+  const { naturalWidth: width, naturalHeight: height } = image;
+  return encodeImage(image, { x: 0, y: 0, width, height }, limits);
+}

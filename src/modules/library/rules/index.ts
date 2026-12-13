@@ -1,3 +1,4 @@
+export * from "./fillRules";
 export {
   applyChanges,
   changeStatus,

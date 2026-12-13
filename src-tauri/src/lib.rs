@@ -1,6 +1,10 @@
 mod backup;
+mod files;
+mod installed;
 mod launcher;
 mod mcp;
+mod shell;
+mod steam;
 
 use tauri::Manager;
 use tauri_plugin_sql::{Migration, MigrationKind};
@@ -133,6 +137,9 @@ pub fn run() {
             backup::storage_info,
             backup::new_backup,
             backup::prune_backups,
+            installed::list_installed_games,
+            installed::pick_program,
+            installed::read_program_images,
             launcher::launch_game,
             mcp::mcp_start,
             mcp::mcp_stop,

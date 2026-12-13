@@ -56,3 +56,7 @@ Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a ant
 | 50 | 2026-12-12 | As etapas 10 a 13 se acumulam em branches empilhadas, com `pr-review` e validação no fim, e sobem juntas na 1.1.0. Exceção à #6, a pedido do dono | Um lançamento só para todo o feedback |
 | 51 | 2026-12-12 | Toda imagem enviada passa pelo recorte, com a proporção de onde ela aparece. Sem biblioteca | A tela já cortava pelo centro sem perguntar; a conta é pequena e o `canvas` já era usado |
 | 52 | 2026-12-12 | A cor do jogo é só enfeite: borda nos cartões e na capa, nunca em texto | Qualquer cor serve sem prejudicar a leitura |
+| 53 | 2026-12-12 | Atalho (`.lnk` ou `.url`) só serve para descobrir o programa: o que se grava continua sendo `.exe` local ou `steam://`. Complementa a #33 | O launcher segue com a menor superfície, e o atalho traz os argumentos certos |
+| 54 | 2026-12-12 | Jogos instalados: Steam pelos arquivos locais dela, e atalhos do Menu Iniciar e da Área de Trabalho, um por vez e a pedido. Importação automática segue fora de escopo | Cobre as lojas sem integrar com cada uma, e nada entra na biblioteca sem a pessoa escolher |
+| 55 | 2026-12-12 | Ao escolher um programa, o Vee preenche título, ícone, capa e argumentos, mas só o que está vazio ou o que ele mesmo preencheu | O ícone automático não pode tirar o que a pessoa escolheu |
+| 56 | 2026-12-12 | Seletor de programa próprio em Rust, no lugar do plugin de diálogo | O plugin devolve o destino do atalho e perde os argumentos |

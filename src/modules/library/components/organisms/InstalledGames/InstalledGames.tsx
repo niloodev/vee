@@ -1,0 +1,93 @@
+"use client";
+
+import { Alert, Button, Icon, Input } from "@/shared/components/atoms";
+import { Dialog, EmptyState } from "@/shared/components/molecules";
+import { useText } from "@/shared/i18n";
+
+import { useInstalledGames } from "./InstalledGames.hook";
+import { messages } from "./InstalledGames.messages";
+import type { InstalledGamesProps } from "./InstalledGames.types";
+
+export function InstalledGames(props: InstalledGamesProps) {
+  const { onClose } = props;
+  const t = useText();
+  const { list, query, setQuery, isEmpty, groups, retry, pick } =
+    useInstalledGames(props);
+
+  return (
+    <Dialog
+      open
+      onClose={onClose}
+      title="installed-games.sh"
+      label={t(messages.dialog)}
+      width={560}
+    >
+      <div className="flex min-h-[380px] flex-col gap-4 p-5">
+        <Input
+          type="search"
+          data-autofocus
+          aria-label={t(messages.search)}
+          placeholder={t(messages.search)}
+          prefix={<Icon name="search" size={14} />}
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+
+        {list.status === "loading" && (
+          <p role="status" className="text-[12px] text-text-dim">
+            {t(messages.loading)}
+          </p>
+        )}
+        {list.status === "error" && (
+          <div className="flex flex-col items-start gap-3">
+            <Alert tone="danger">{t(list.error)}</Alert>
+            <Button
+              variant="secondary"
+              size="sm"
+              icon={<Icon name="refresh" size={14} />}
+              onClick={retry}
+            >
+              {t(messages.retry)}
+            </Button>
+          </div>
+        )}
+        {isEmpty && (
+          <EmptyState label={t(messages.none)} hint={t(messages.noneHint)} />
+        )}
+
+        {groups.map((group) => (
+          <section key={group.source} aria-label={t(group.label)}>
+            <h3 className="mb-2 text-[10px] uppercase tracking-[0.14em] text-text-dim">
+              {t(group.label)}
+            </h3>
+            <ul className="flex flex-col overflow-hidden rounded-md border border-border-default">
+              {group.games.map((game) => (
+                <li
+                  key={`${game.program} ${game.args}`}
+                  className="border-b border-border-default last:border-b-0"
+                >
+                  <button
+                    type="button"
+                    title={`${game.program} ${game.args}`.trim()}
+                    onClick={() => pick(game)}
+                    className="flex w-full cursor-pointer items-baseline gap-3 bg-surface-card px-3 py-2.5 text-left transition-colors hover:bg-surface-raised focus-visible:-outline-offset-2"
+                  >
+                    <span className="flex-none text-[13px] text-text-strong">
+                      {game.name}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="min-w-0 flex-1 truncate text-right text-[11px] text-text-dim"
+                    >
+                      {game.program}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </Dialog>
+  );
+}

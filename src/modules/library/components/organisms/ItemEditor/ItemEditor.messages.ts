@@ -17,6 +17,11 @@ export const messages = {
     "A subtle border around the game",
     "Uma borda sutil em volta do jogo",
   ),
+  useProgramIcon: message("Use program icon", "Usar ícone do programa"),
+  noProgramIcon: message(
+    "This program has no icon",
+    "Este programa não tem ícone",
+  ),
   icon: message("Icon", "Ícone"),
   title: message("Title", "Título"),
   gameExample: message("e.g. Hollow Knight", "ex.: Hollow Knight"),

@@ -9,7 +9,7 @@ ENTRADA    src/app        rotas do App Router, finas: só compõem páginas e ga
 FEATURES   src/modules    shell, library, media, games, account, mcp
 DOMÍNIO    src/core       controllers > models > services, providers, tokens CSS
 FOLHA      src/shared     componentes, tipos e idiomas (i18n), sem conhecer o domínio
-NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, servidor MCP, instância única, permissões
+NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, programas instalados, servidor MCP, instância única, permissões
 ```
 
 - As dependências só descem. `shared` não importa nenhuma outra camada.
@@ -25,7 +25,7 @@ NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, se
 | Conversão | `core/models/<x>/<x>.utils.ts` | Linha do SQLite <> item do domínio |
 | Controller | `core/controllers/<x>/<x>.ts` | Valida com o schema, chama o model, traduz exceção e devolve o envelope |
 | Erros | `core/controllers/<x>/<x>.errors.ts` | Catálogo de `Message`, referenciado por nome |
-| Nativo | `core/models/backup`, `launcher`, `covers`, `mcp` | Comando do Rust (`invoke`), plugin nativo e rede também só se usam em um model |
+| Nativo | `core/models/backup`, `launcher`, `installed`, `covers`, `mcp` | Comando do Rust (`invoke`), plugin nativo e rede também só se usam em um model |
 | Conexão | `core/services/database` | Conexão única e preguiçosa com `sqlite:vee.db` |
 | Caso de uso | `modules/<x>/services` | Chama controllers e atualiza a store. Do model, só schema, tipos, constantes e o seed; nunca funções |
 

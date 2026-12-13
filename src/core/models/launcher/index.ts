@@ -1,6 +1,2 @@
-export { launchGame, pickFile } from "./launcher";
-export type {
-  ILauncherModels,
-  LaunchCommand,
-  PickedFileKind,
-} from "./launcher.types";
+export { launchGame, pickRom } from "./launcher";
+export type { ILauncherModels, LaunchCommand } from "./launcher.types";

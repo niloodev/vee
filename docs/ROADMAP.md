@@ -24,7 +24,7 @@ Meta seguinte: **1.1.0**, com o feedback do primeiro usuário. As etapas se acum
 |---|---|---|---|
 | 10 | Interface em inglês e pt-BR | Trocar o idioma muda tudo na hora e continua ao reabrir | ◐ (falta subir) |
 | 11 | Recortar imagens e cor por jogo | Recortar capa, ícone e avatar; a cor aparece como borda sutil | ✅ (validar) |
-| 12 | Atalhos, ícone do programa e jogos instalados | Escolher um jogo da Steam ou do Menu Iniciar preenche o launcher e o ícone, e ele abre; escolher o ícone à mão continua possível | |
+| 12 | Atalhos, ícone do programa e jogos instalados | Escolher um jogo da Steam ou do Menu Iniciar preenche o launcher e o ícone, e ele abre; escolher o ícone à mão continua possível | ✅ (validar) |
 | 13 | Capas e ícones sem chave, e release 1.1.0 | Achar capa sem chave e colar uma imagem do navegador | |
 
 ## Definido para cada etapa

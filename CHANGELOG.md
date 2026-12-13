@@ -10,6 +10,9 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - The installer also speaks Brazilian Portuguese.
 - Crop covers, icons and your avatar: drag, zoom or use the keyboard. Saved images can be cropped again.
 - A color for each game, shown as a subtle border.
+- Choose an installed game from a list, with your Steam games and the shortcuts of the Start menu and the desktop.
+- Browse accepts shortcuts and brings their arguments.
+- The icon of the program, and the cover Steam already has, are filled in when you choose a game. What you picked yourself is never replaced.
 
 ### Fixed
 

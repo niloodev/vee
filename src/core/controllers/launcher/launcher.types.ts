@@ -1,5 +1,5 @@
 import { ControllerResult } from "@/core/controllers/controllers.types";
-import { LaunchCommand, PickedFileKind } from "@/core/models/launcher";
+import { LaunchCommand } from "@/core/models/launcher";
 
 import { launcherErrors } from "./launcher.errors";
 
@@ -10,7 +10,5 @@ export interface ILauncherController {
   launchGame: (
     command: LaunchCommand,
   ) => Promise<ControllerResult<null, LauncherError>>;
-  pickFile: (
-    kind: PickedFileKind,
-  ) => Promise<ControllerResult<string | null, LauncherError>>;
+  pickRom: () => Promise<ControllerResult<string | null, LauncherError>>;
 }

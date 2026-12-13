@@ -17,12 +17,12 @@ pub enum LaunchError {
 }
 
 #[derive(Debug, PartialEq)]
-enum Program<'a> {
+pub enum Program<'a> {
     Steam(&'a str),
     Executable(&'a Path),
 }
 
-fn is_steam_link(text: &str) -> bool {
+pub fn is_steam_link(text: &str) -> bool {
     let Some((action, id)) = text
         .strip_prefix("steam://")
         .and_then(|rest| rest.split_once('/'))
@@ -35,7 +35,7 @@ fn is_steam_link(text: &str) -> bool {
 }
 
 /// Only paths on a drive letter. Network paths could leak credentials to another machine.
-fn is_local_path(path: &Path) -> bool {
+pub fn is_local_path(path: &Path) -> bool {
     path.is_absolute()
         && matches!(
             path.components().next(),
@@ -43,7 +43,7 @@ fn is_local_path(path: &Path) -> bool {
         )
 }
 
-fn parse_program(text: &str) -> Result<Program<'_>, LaunchError> {
+pub fn parse_program(text: &str) -> Result<Program<'_>, LaunchError> {
     if is_steam_link(text) {
         return Ok(Program::Steam(text));
     }

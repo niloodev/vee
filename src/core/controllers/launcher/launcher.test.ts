@@ -2,12 +2,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as models from "@/core/models/launcher";
 
-import { launchGame, pickFile } from "./launcher";
+import { launchGame, pickRom } from "./launcher";
 import { launcherErrors } from "./launcher.errors";
 
 vi.mock("@/core/models/launcher", () => ({
   launchGame: vi.fn(),
-  pickFile: vi.fn(),
+  pickRom: vi.fn(),
 }));
 
 const command = { program: "C:\\game.exe", args: [] };
@@ -31,10 +31,10 @@ describe("launcher controller", () => {
   });
 
   it("returns the picked file, or nothing when canceled", async () => {
-    vi.mocked(models.pickFile).mockResolvedValueOnce("C:\\a.exe");
-    vi.mocked(models.pickFile).mockResolvedValueOnce(null);
+    vi.mocked(models.pickRom).mockResolvedValueOnce("C:\\a.sfc");
+    vi.mocked(models.pickRom).mockResolvedValueOnce(null);
 
-    expect(await pickFile("program")).toMatchObject({ payload: "C:\\a.exe" });
-    expect(await pickFile("program")).toMatchObject({ payload: null });
+    expect(await pickRom()).toMatchObject({ payload: "C:\\a.sfc" });
+    expect(await pickRom()).toMatchObject({ payload: null });
   });
 });

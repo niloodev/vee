@@ -5270,8 +5270,10 @@ name = "vee"
 version = "1.0.0"
 dependencies = [
  "axum",
+ "base64 0.22.1",
  "futures",
  "log",
+ "png",
  "rmcp",
  "serde",
  "serde_json",
@@ -5286,6 +5288,7 @@ dependencies = [
  "time",
  "tokio",
  "tokio-util",
+ "windows",
 ]
 
 [[package]]

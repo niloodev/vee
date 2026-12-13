@@ -2,6 +2,8 @@ export * from "./CoverButton";
 export * from "./CoverSearch";
 export * from "./FilterPanel";
 export * from "./ImportDialog";
+export * from "./InstalledButton";
+export * from "./InstalledGames";
 export * from "./ItemEditor";
 export * from "./LaunchDialog";
 export * from "./LibraryToolbar";

@@ -1,17 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import type { IItem } from "@/core/models/items";
-import { applyChanges, createBlankItem } from "@/modules/library/rules";
-import { addItem, changeItem } from "@/modules/library/services";
+import {
+  applyChanges,
+  createBlankItem,
+  fillGame,
+} from "@/modules/library/rules";
+import type { FilledFields } from "@/modules/library/rules";
+import {
+  addItem,
+  changeItem,
+  findProgramImages,
+} from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
 import type { Message } from "@/shared/i18n";
 import type { DomainId } from "@/shared/types";
 
 import { GENRE_SUGGESTIONS } from "./ItemEditor.constants";
 import { messages } from "./ItemEditor.messages";
-import type { ItemEditorProps } from "./ItemEditor.types";
+import type {
+  EditorChanges,
+  ItemEditorProps,
+  PickedProgram,
+} from "./ItemEditor.types";
 
 const dialogLabelOf = (domain: DomainId, isEditing: boolean) => {
   if (domain === "games")
@@ -28,14 +41,50 @@ const isTagged = (genre: Message, tags: string[]) =>
 export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
   const { upsertItem, openItem } = useApp();
   const [initial] = useState<IItem>(() => item ?? createBlankItem(domain));
-  const [changes, setChanges] = useState<Partial<IItem>>({});
+  const [{ changes }, setEdited] = useState<EditorChanges>({
+    changes: {},
+    filled: {},
+  });
+  const lastPick = useRef(0);
   const draft = applyChanges(initial, changes);
   const [isSaving, setIsSaving] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
   const [error, setError] = useState<Message | null>(null);
 
   const change = (update: Partial<IItem>) =>
-    setChanges((current) => ({ ...current, ...update }) as Partial<IItem>);
+    setEdited(({ changes, filled }) => ({
+      changes: { ...changes, ...update } as Partial<IItem>,
+      filled,
+    }));
+
+  const fill = (found: FilledFields) =>
+    setEdited((current) => {
+      const game = applyChanges(initial, current.changes);
+      if (game.domain !== "games") return current;
+      const update = fillGame(game, found, current.filled);
+      return {
+        changes: { ...current.changes, ...update } as Partial<IItem>,
+        filled: { ...current.filled, ...update },
+      };
+    });
+
+  const pickProgram = async ({ program, args, name }: PickedProgram) => {
+    const pick = ++lastPick.current;
+    change({ launcher: program });
+    fill({ title: name, launcherArgs: args });
+    const images = await findProgramImages(program);
+    if (pick === lastPick.current && images.ok)
+      fill({ icon: images.icon, cover: images.cover });
+  };
+
+  const takeProgramIcon = async () => {
+    if (draft.domain !== "games") return;
+    setError(null);
+    const images = await findProgramImages(draft.launcher);
+    if (!images.ok) setError(images.error);
+    else if (images.icon) change({ icon: images.icon });
+    else setError(messages.noProgramIcon);
+  };
 
   const save = async () => {
     setIsSaving(true);
@@ -64,6 +113,12 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
       (genre) => !isTagged(genre, draft.genres),
     ),
     change,
+    pickProgram,
+    takeProgramIcon,
+    hasProgram:
+      draft.domain === "games" &&
+      draft.gameType === "Native" &&
+      draft.launcher !== "",
     save,
     error,
     isLeaving,

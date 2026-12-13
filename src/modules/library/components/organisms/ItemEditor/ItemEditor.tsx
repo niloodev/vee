@@ -32,6 +32,9 @@ export function ItemEditor(props: ItemEditorProps) {
     dialogLabel,
     suggestions,
     change,
+    pickProgram,
+    takeProgramIcon,
+    hasProgram,
     save,
     error,
     isLeaving,
@@ -85,7 +88,18 @@ export function ItemEditor(props: ItemEditorProps) {
                 image={draft.icon}
                 limits={ICON_LIMITS}
                 onChange={(icon) => change({ icon })}
-              />
+              >
+                {hasProgram && (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    icon={<Icon name="monitor" size={14} />}
+                    onClick={takeProgramIcon}
+                  >
+                    {t(messages.useProgramIcon)}
+                  </Button>
+                )}
+              </ImageField>
             )}
           </div>
 
@@ -104,7 +118,11 @@ export function ItemEditor(props: ItemEditorProps) {
           {draft.domain === "media" ? (
             <MediaFields draft={draft} change={change} />
           ) : (
-            <GameFields draft={draft} change={change} />
+            <GameFields
+              draft={draft}
+              change={change}
+              onPickProgram={pickProgram}
+            />
           )}
 
           {draft.domain === "games" && (

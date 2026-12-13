@@ -1,5 +1,4 @@
-import { launchGame, pickFile } from "@/core/controllers/launcher";
-import type { PickedFileKind } from "@/core/models/launcher";
+import { launchGame, pickRom } from "@/core/controllers/launcher";
 import { isSameLaunch, launchCommandOf } from "@/modules/library/rules";
 import { changeItem } from "@/modules/library/services/items";
 import type { ItemsResult } from "@/modules/library/services/items";
@@ -35,4 +34,4 @@ export async function openGame({
   return saved.ok ? { ok: true } : saved;
 }
 
-export const pickPath = (kind: PickedFileKind) => pickFile(kind);
+export const browseRom = () => pickRom();

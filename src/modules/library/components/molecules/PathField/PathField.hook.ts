@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { pickPath } from "@/modules/library/services";
+import { browseProgram, browseRom } from "@/modules/library/services";
 import type { Message } from "@/shared/i18n";
 
 import type { PathFieldProps } from "./PathField.types";
@@ -10,17 +10,20 @@ import type { PathFieldProps } from "./PathField.types";
 export function usePathField({
   kind,
   onChange,
-}: Pick<PathFieldProps, "kind" | "onChange">) {
+  onPickProgram = ({ program }) => onChange(program),
+}: Pick<PathFieldProps, "kind" | "onChange" | "onPickProgram">) {
   const [error, setError] = useState<Message>();
 
   const browse = async () => {
-    const result = await pickPath(kind);
+    const result =
+      kind === "program" ? await browseProgram() : await browseRom();
     if ("error" in result) {
       setError(result.error);
       return;
     }
     setError(undefined);
-    if (result.payload) onChange(result.payload);
+    if (typeof result.payload === "string") onChange(result.payload);
+    else if (result.payload) onPickProgram(result.payload);
   };
 
   return { error, browse };

@@ -6,11 +6,7 @@ import { ILauncherModels } from "./launcher.types";
 const launchGame: ILauncherModels["launchGame"] = ({ program, args, rom }) =>
   invoke("launch_game", { program, args, rom });
 
-const pickFile: ILauncherModels["pickFile"] = (kind) =>
-  open({
-    multiple: false,
-    directory: false,
-    filters: kind === "program" ? [{ name: ".exe", extensions: ["exe"] }] : [],
-  });
+const pickRom: ILauncherModels["pickRom"] = () =>
+  open({ multiple: false, directory: false });
 
-export { launchGame, pickFile };
+export { launchGame, pickRom };

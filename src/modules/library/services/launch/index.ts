@@ -1,1 +1,1 @@
-export { openGame, pickPath } from "./launch";
+export { openGame, browseRom } from "./launch";

@@ -1,3 +1,4 @@
+import { InstalledButton } from "@/modules/library/components/organisms/InstalledButton";
 import type { IGameItem } from "@/core/models/items";
 import { GAME_STATUSES, GAME_TYPES } from "@/core/models/items";
 import { PathField } from "@/modules/library/components/molecules";
@@ -9,7 +10,7 @@ import { useText } from "@/shared/i18n";
 import { messages } from "./GameFields.messages";
 import type { GameFieldsProps } from "../../ItemEditor.types";
 
-export function GameFields({ draft, change }: GameFieldsProps) {
+export function GameFields({ draft, change, onPickProgram }: GameFieldsProps) {
   const t = useText();
   const isEmulated = draft.gameType === "Emulated";
 
@@ -58,7 +59,7 @@ export function GameFields({ draft, change }: GameFieldsProps) {
         </p>
       ) : (
         <>
-          {isEmulated && (
+          {isEmulated ? (
             <PathField
               label={t(messages.emulator)}
               kind="program"
@@ -66,12 +67,17 @@ export function GameFields({ draft, change }: GameFieldsProps) {
               onChange={(emulator) => change({ emulator })}
               placeholder={t(messages.emulatorHint)}
             />
+          ) : (
+            <div>
+              <InstalledButton onPick={onPickProgram} />
+            </div>
           )}
           <PathField
             label={t(isEmulated ? messages.rom : messages.launcher)}
             kind={isEmulated ? "rom" : "program"}
             value={draft.launcher}
             onChange={(launcher) => change({ launcher })}
+            onPickProgram={onPickProgram}
             placeholder={
               isEmulated ? "D:\\ROMs\\game.sfc" : t(messages.launcherExample)
             }

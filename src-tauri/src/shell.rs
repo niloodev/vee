@@ -1,0 +1,236 @@
+//! Windows shell: shortcuts, program icons, known folders and the program picker.
+
+use std::os::windows::ffi::OsStrExt;
+use std::path::{Path, PathBuf};
+
+use windows::core::{w, Interface, Result, GUID, HSTRING, PCWSTR, PWSTR};
+use windows::Win32::Foundation::{ERROR_CANCELLED, HWND};
+use windows::Win32::Graphics::Gdi::{
+    DeleteObject, GetDC, GetDIBits, GetObjectW, ReleaseDC, BITMAP, BITMAPINFO, BITMAPINFOHEADER,
+    BI_RGB, DIB_RGB_COLORS, HBITMAP,
+};
+use windows::Win32::System::Com::{
+    CoCreateInstance, CoInitializeEx, CoTaskMemFree, CoUninitialize, IPersistFile,
+    CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, COINIT_DISABLE_OLE1DDE, STGM_READ,
+};
+use windows::Win32::UI::Shell::Common::COMDLG_FILTERSPEC;
+use windows::Win32::UI::Shell::{
+    FileOpenDialog, IFileOpenDialog, IShellItem, IShellLinkW, SHGetKnownFolderPath, ShellLink,
+    FOS_FILEMUSTEXIST, FOS_FORCEFILESYSTEM, FOS_NODEREFERENCELINKS, KF_FLAG_DEFAULT,
+    SIGDN_FILESYSPATH, SLGP_RAWPATH,
+};
+use windows::Win32::UI::WindowsAndMessaging::{
+    DestroyIcon, GetIconInfo, PrivateExtractIconsW, HICON, ICONINFO,
+};
+
+const ICON_SIZE: i32 = 128;
+const MAX_TEXT: usize = 4096;
+
+/// Keeps COM running on this thread while it is alive.
+pub struct Com(bool);
+
+impl Com {
+    pub fn start() -> Self {
+        let mode = COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE;
+        Self(unsafe { CoInitializeEx(None, mode) }.is_ok())
+    }
+}
+
+impl Drop for Com {
+    fn drop(&mut self) {
+        if self.0 {
+            unsafe { CoUninitialize() };
+        }
+    }
+}
+
+pub struct Link {
+    pub target: String,
+    pub args: String,
+}
+
+pub struct Pixels {
+    pub width: usize,
+    pub height: usize,
+    /// RGBA, from the top.
+    pub data: Vec<u8>,
+}
+
+fn text(buffer: &[u16]) -> String {
+    let end = buffer
+        .iter()
+        .position(|&unit| unit == 0)
+        .unwrap_or(buffer.len());
+    String::from_utf16_lossy(&buffer[..end])
+}
+
+fn take(pointer: PWSTR) -> Option<String> {
+    let value = unsafe { pointer.to_string() }.ok();
+    unsafe { CoTaskMemFree(Some(pointer.0 as _)) };
+    value
+}
+
+/// Reads where a `.lnk` points to. It never resolves it, which could reach the network.
+pub fn read_link(path: &Path) -> Result<Link> {
+    unsafe {
+        let link: IShellLinkW = CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER)?;
+        link.cast::<IPersistFile>()?
+            .Load(&HSTRING::from(path), STGM_READ)?;
+        let mut target = [0u16; MAX_TEXT];
+        link.GetPath(&mut target, std::ptr::null_mut(), SLGP_RAWPATH.0 as u32)?;
+        let mut args = [0u16; MAX_TEXT];
+        link.GetArguments(&mut args)?;
+        Ok(Link {
+            target: text(&target),
+            args: text(&args),
+        })
+    }
+}
+
+pub fn known_folder(id: &GUID) -> Option<PathBuf> {
+    unsafe { SHGetKnownFolderPath(id, KF_FLAG_DEFAULT, None) }
+        .ok()
+        .and_then(take)
+        .map(PathBuf::from)
+}
+
+fn read_bitmap(bitmap: HBITMAP) -> Option<Pixels> {
+    unsafe {
+        let mut info = BITMAP::default();
+        let size = size_of::<BITMAP>() as i32;
+        if GetObjectW(bitmap.into(), size, Some(&mut info as *mut _ as _)) == 0 {
+            return None;
+        }
+        let (width, height) = (info.bmWidth, info.bmHeight.abs());
+        let mut header = BITMAPINFO {
+            bmiHeader: BITMAPINFOHEADER {
+                biSize: size_of::<BITMAPINFOHEADER>() as u32,
+                biWidth: width,
+                biHeight: -height,
+                biPlanes: 1,
+                biBitCount: 32,
+                biCompression: BI_RGB.0,
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        let mut data = vec![0u8; width as usize * height as usize * 4];
+        let screen = GetDC(None);
+        let lines = GetDIBits(
+            screen,
+            bitmap,
+            0,
+            height as u32,
+            Some(data.as_mut_ptr() as _),
+            &mut header,
+            DIB_RGB_COLORS,
+        );
+        ReleaseDC(None, screen);
+        (lines == height).then_some(Pixels {
+            width: width as usize,
+            height: height as usize,
+            data,
+        })
+    }
+}
+
+fn has_alpha(data: &[u8]) -> bool {
+    data.chunks_exact(4).any(|pixel| pixel[3] != 0)
+}
+
+/// Turns BGRA into RGBA. Old icons have no alpha: there, the mask says what is see-through.
+fn to_rgba(data: &mut [u8], mask: Option<&[u8]>) {
+    let has_alpha = has_alpha(data);
+    for (index, pixel) in data.chunks_exact_mut(4).enumerate() {
+        pixel.swap(0, 2);
+        if !has_alpha {
+            let is_hidden = mask
+                .and_then(|mask| mask.get(index * 4))
+                .is_some_and(|&value| value != 0);
+            pixel[3] = if is_hidden { 0 } else { 255 };
+        }
+    }
+}
+
+fn read_icon_pixels(icon: HICON) -> Option<Pixels> {
+    unsafe {
+        let mut info = ICONINFO::default();
+        GetIconInfo(icon, &mut info).ok()?;
+        let color = read_bitmap(info.hbmColor);
+        let mask = read_bitmap(info.hbmMask);
+        let _ = DeleteObject(info.hbmColor.into());
+        let _ = DeleteObject(info.hbmMask.into());
+        color.map(|mut pixels| {
+            to_rgba(&mut pixels.data, mask.map(|mask| mask.data).as_deref());
+            pixels
+        })
+    }
+}
+
+/// First icon of a program, from the size closest to the one Vee needs. Nothing when it has no icon.
+pub fn read_icon(path: &Path) -> Option<Pixels> {
+    let mut name = [0u16; 260];
+    let wide: Vec<u16> = path.as_os_str().encode_wide().collect();
+    if wide.len() >= name.len() {
+        return None;
+    }
+    name[..wide.len()].copy_from_slice(&wide);
+    unsafe {
+        let mut icons = [HICON::default()];
+        let found = PrivateExtractIconsW(&name, 0, ICON_SIZE, ICON_SIZE, Some(&mut icons), None, 0);
+        if found != 1 || icons[0].is_invalid() {
+            return None;
+        }
+        let pixels = read_icon_pixels(icons[0]);
+        let _ = DestroyIcon(icons[0]);
+        pixels
+    }
+}
+
+/// Opens the file picker for a program or a shortcut. Returns the shortcut itself, not its target.
+pub fn pick_program(owner: HWND) -> Result<Option<PathBuf>> {
+    unsafe {
+        let dialog: IFileOpenDialog =
+            CoCreateInstance(&FileOpenDialog, None, CLSCTX_INPROC_SERVER)?;
+        dialog.SetOptions(
+            dialog.GetOptions()? | FOS_NODEREFERENCELINKS | FOS_FORCEFILESYSTEM | FOS_FILEMUSTEXIST,
+        )?;
+        let patterns: PCWSTR = w!("*.exe;*.lnk;*.url");
+        dialog.SetFileTypes(&[COMDLG_FILTERSPEC {
+            pszName: patterns,
+            pszSpec: patterns,
+        }])?;
+        match dialog.Show(Some(owner)) {
+            Err(error) if error.code() == ERROR_CANCELLED.to_hresult() => return Ok(None),
+            shown => shown?,
+        }
+        let item: IShellItem = dialog.GetResult()?;
+        Ok(take(item.GetDisplayName(SIGDN_FILESYSPATH)?).map(PathBuf::from))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn keeps_the_alpha_of_an_icon() {
+        let mut data = vec![10, 20, 30, 128, 0, 0, 0, 0];
+        to_rgba(&mut data, Some(&[255; 8]));
+        assert_eq!(data, [30, 20, 10, 128, 0, 0, 0, 0]);
+    }
+
+    #[test]
+    fn uses_the_mask_of_icons_without_alpha() {
+        let mut data = vec![1, 2, 3, 0, 4, 5, 6, 0];
+        to_rgba(&mut data, Some(&[0, 0, 0, 0, 255, 255, 255, 0]));
+        assert_eq!(data, [3, 2, 1, 255, 6, 5, 4, 0]);
+    }
+
+    #[test]
+    fn reads_the_icon_of_a_program() {
+        let icon = read_icon(Path::new(r"C:\Windows\explorer.exe")).expect("an icon");
+        assert!(icon.width > 0 && icon.data.len() == icon.width * icon.height * 4);
+        assert!(icon.data.chunks_exact(4).any(|pixel| pixel[3] > 0));
+    }
+}

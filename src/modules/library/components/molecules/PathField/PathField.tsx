@@ -12,11 +12,16 @@ export function PathField({
   kind,
   value,
   onChange,
+  onPickProgram,
   placeholder,
   hint,
 }: PathFieldProps) {
   const t = useText();
-  const { error, browse } = usePathField({ kind, onChange });
+  const { error, browse } = usePathField({
+    kind,
+    onChange,
+    onPickProgram,
+  });
 
   return (
     <div className="flex items-start gap-2">

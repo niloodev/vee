@@ -1,3 +1,5 @@
+import type { FilledFields } from "@/modules/library/rules";
+import type { IProgram } from "@/core/models/installed";
 import type { IGameItem, IItem, IMediaItem } from "@/core/models/items";
 import type { DomainId } from "@/shared/types";
 
@@ -15,4 +17,16 @@ export interface ItemFieldsProps<T extends IItem> {
 }
 
 export type MediaFieldsProps = ItemFieldsProps<IMediaItem>;
-export type GameFieldsProps = ItemFieldsProps<IGameItem>;
+export interface PickedProgram extends IProgram {
+  name?: string;
+}
+
+export interface GameFieldsProps extends ItemFieldsProps<IGameItem> {
+  onPickProgram: (program: PickedProgram) => void;
+}
+
+export interface EditorChanges {
+  changes: Partial<IItem>;
+  /** What Vee filled in by itself, which another program can replace. */
+  filled: FilledFields;
+}
