@@ -54,7 +54,7 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | atoms `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `NumberInput`, `Switch`, `Alert`, `ProgressBar`, `Rating`; buscas; `account` `LanguageSelect`, `CopyField` e chaves de API | os de mesmo nome; `SearchField`; `Select`, `CopyField`, `CodeBlock`, `PasswordInput` | 1 | feito |
 | atoms `Badge`, `Icon` | `StatusBadge` sobre o `Badge`; registro de ícones com glifos do pacote (decisões #65 e #71) | 1 | feito |
 | atom `Chip` | `MultiSelect` (gêneros) e `Select` (tipo) nos filtros (decisão #79) | 4 | feito |
-| molecules `SegmentedControl`, `TagInput`, `ColorPicker`; notas | `SegmentedControl`; `GenreInput` e `ColorField` sobre `TagInput` e `ColorPicker` (decisão #71); `Rating` direto (decisão #83) | 1 | feito |
+| molecules `SegmentedControl`, `TagInput`, `ColorPicker`; notas | `SegmentedControl`; `GenreInput`, `ColorField` e `RatingField` sobre `TagInput`, `ColorPicker` e `Rating` (decisões #71 e #83) | 1 | feito |
 | molecules `ImageCropper`, `AvatarUpload`, `ImageUpload`, `CropButton` | `ImagePicker` sobre o `ImageCropper` (decisões #70 e #75) | 2 | feito |
 | molecules `Dialog`, `ConfirmDialog`; avisos soltos; dicas | `Dialog`, `AlertDialog`, `Toaster` (via `Notices`), `Tooltip` (decisões #74 e #76) | 2 | feito |
 | `AccountModal`, `ItemEditor`, `ImportDialog`, `LaunchDialog`, `CoverSearch`, `InstalledGames`; passos das boas-vindas | `Dialog` com `Tabs`; `Stepper` | 2 | feito |
@@ -63,7 +63,7 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | `GridBackground`, scanlines, `LoadError`, `EmptyState`; cartão das boas-vindas | `GridBackground`, `Scanlines`, `EmptyState` (o erro de carga num `Card`), `Card` | 3 | feito |
 | `LibraryToolbar`, `FilterPanel`, `ItemGrid`, `ItemCard`, `ItemList`, `Pagination` | `SegmentedControl` (grade ou lista), `MultiSelect`, `Select`, `NumberInput`, `PosterCard` em `Grid`, `DataTable`, `Pagination` com `SegmentedControl` (decisão #79) | 4 | feito |
 | `DashboardView`, `StatTile`, `StatsRow`, `FeaturedCard`, `FeaturedRow`, `SectionHead`, `ItemDetailPage` | `StatTile` em `Grid`, `FeaturedCard`, `SectionHead`, `DescriptionList`, `Card`, `Tag` do tipo (decisão #80) | 4 | feito |
-| Contornos de `docs/FROG-UI.md`: `RatingField`, sugestões do `GenreInput`, `useReturnFocus`, `itemBorder`, botão "Abrir" do destaque, pôster da tela do item | `Rating clearable`, `TagInput suggestions`, `Dialog`, prop `color`, `FeaturedCard onSelect`, `Cover`, `DataTable onRowOpen` e `rowColor` (decisão #83) | 6 | feito |
+| Contornos de `docs/FROG-UI.md`: sugestões do `GenreInput`, `useReturnFocus`, `itemBorder`, botão "Abrir" do destaque, pôster da tela do item | `RatingField` sobre o `Rating clearable` (o botão fica, #26), `TagInput suggestions`, `Dialog`, prop `color`, `FeaturedCard onSelect`, `Cover`, `DataTable onRowOpen` e `rowColor` (decisão #83) | 6 | feito |
 
 ## Crítico visual
 

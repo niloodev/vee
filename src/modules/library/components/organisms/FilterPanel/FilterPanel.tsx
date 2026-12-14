@@ -5,10 +5,10 @@ import {
   Container,
   MultiSelect,
   NumberInput,
-  Rating,
   Select,
 } from "@niloodev/frog-ui";
 
+import { RatingField } from "@/modules/library/components/molecules";
 import { MAX_YEAR } from "@/core/models/items";
 import { Icon } from "@/shared/components/atoms";
 import { frogMessages, useText } from "@/shared/i18n";
@@ -62,14 +62,12 @@ export function FilterPanel({ types, genres }: FilterPanelProps) {
           onValueChange={(type) => pickType(type || null)}
         />
 
-        <Rating
+        <RatingField
           label={t(messages.rating)}
           value={filters.minRating}
           onValueChange={pickRating}
           showLabel
-          size="md"
-          clearable
-          scoreLabel={(score, max) => t(frogMessages.score(score, max))}
+          clearLabel={t(messages.anyRating)}
         />
 
         <div className="flex items-end gap-2">

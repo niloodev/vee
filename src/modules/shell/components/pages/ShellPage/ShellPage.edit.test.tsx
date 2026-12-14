@@ -182,6 +182,17 @@ describe("opening a title", () => {
     expect(button("Edit")).toBeInTheDocument();
   });
 
+  it("takes the rating back to none, and keeps the focus on the stars", async () => {
+    await userEvent.click(screen.getByRole("radio", { name: "4 of 5" }));
+    await click("Clear rating");
+
+    expect(controllers.updateItem).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: 1, rating: 0 }),
+    );
+    expect(screen.getByRole("button", { name: "Clear rating" })).toBeDisabled();
+    expect(screen.getByRole("radio", { name: "1 of 5" })).toHaveFocus();
+  });
+
   it("takes the rating back to none when the chosen star is picked again", async () => {
     const fourStars = () => screen.getByRole("radio", { name: "4 of 5" });
     await userEvent.click(fourStars());

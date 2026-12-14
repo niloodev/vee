@@ -4,12 +4,13 @@ O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #6
 
 ## 2026-12-14 · F6, pacote do npm e pendências
 
-- [ ] Nota: escolher de novo a estrela atual volta a "sem nota", no editor, na tela do item e no filtro (sai o botão "Limpar nota")
+- [ ] Nota: escolher de novo a estrela atual volta a "sem nota", no editor, na tela do item e no filtro; o botão "Limpar nota" continua para o teclado
 - [ ] Destaques do painel com a capa de fundo e o texto legível sobre ela; o cartão inteiro abre o item, e só jogos que abrem pelo app têm o botão Jogar
 - [ ] Grade, destaques e pôster da tela do item com a cor do jogo na borda e no brilho; na lista, um ponto na cor do jogo antes do nome
 - [ ] Lista: clicar em qualquer lugar da linha abre o item; título longo cortado com reticências, inteiro ao parar o ponteiro
 - [ ] Pôster da tela do item sem capa: iniciais com brilho
-- [ ] Barra "em andamento" parada numa série sem total
+- [ ] Barra "em andamento" parada numa série sem total: diga se parece progresso (o crítico achou que sim); filme sem duração segue em texto
+- [ ] Tipo do cartão ("NATIVO") na cor do jogo quando ele tem cor: diga se incomoda (`docs/FROG-UI.md` #27)
 - [ ] Gêneros sugeridos embaixo do campo; amostras de cor com nome (leitor de tela)
 - [ ] Ícone do jogo e avatar no recorte compacto, com Buscar (e Do programa) na barra do recorte; recortar de novo uma imagem já salva ou colada
 - [ ] Diálogos devolvem o foco a quem abriu e começam no primeiro campo

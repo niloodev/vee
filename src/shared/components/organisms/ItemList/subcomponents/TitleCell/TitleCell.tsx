@@ -8,9 +8,9 @@ export function TitleCell({ card }: CellProps) {
   return (
     <span
       data-open-item={card.id}
-      className="inline-flex min-w-0 items-center gap-2.5"
+      className="flex w-full min-w-0 items-center gap-2.5"
     >
-      <Icon name={card.typeChip.icon} size={16} />
+      <Icon name={card.typeChip.icon} size={16} className="flex-none" />
       <VisuallyHidden>{card.typeChip.label}</VisuallyHidden>
       <span className="truncate text-[14px] text-text-strong">
         {card.title}

@@ -56,6 +56,7 @@ Achados do crítico da F0 que moram em componentes que serão trocados. Cada um 
 
 | Etapa | Achado |
 |---|---|
+| F6 | "Launcher" sem tradução em pt-BR e tamanhos de texto soltos (`text-[11..14px]`) em `DataTab`, `CoversTab`, `CoverSearch` e `TitleCell` (anterior à etapa) |
 | depois da 1.1 | A tela de abertura usa o idioma do Windows até a conta carregar e pode trocar no meio, se a conta usa outro |
 | depois da 1.1 | O dono quer revisitar as telas novas (recorte, jogos instalados, busca de imagens) |
 

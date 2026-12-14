@@ -8,7 +8,6 @@ import {
   IconButton,
   Input,
   NumberInput,
-  Rating,
   Textarea,
   Tooltip,
 } from "@niloodev/frog-ui";
@@ -16,7 +15,10 @@ import {
 import { MAX_YEAR } from "@/core/models/items";
 import { InstalledButton } from "@/modules/library/components/organisms/InstalledButton";
 import { CoverButton } from "@/modules/library/components/organisms/CoverButton";
-import { GenreInput } from "@/modules/library/components/molecules";
+import {
+  GenreInput,
+  RatingField,
+} from "@/modules/library/components/molecules";
 import { Icon } from "@/shared/components/atoms";
 import { ColorField, ImagePicker } from "@/shared/components/molecules";
 import { frogMessages, useText } from "@/shared/i18n";
@@ -95,6 +97,7 @@ export function ItemEditor(props: ItemEditorProps) {
               actions={
                 <CoverButton
                   item={draft}
+                  isIconOnly
                   onPick={(cover) => change({ cover })}
                 />
               }
@@ -180,14 +183,12 @@ export function ItemEditor(props: ItemEditorProps) {
                 change({ year: year === null ? undefined : Math.trunc(year) })
               }
             />
-            <Rating
+            <RatingField
               showLabel
               label={t(messages.rating)}
               value={draft.rating}
               onValueChange={(rating) => change({ rating })}
-              size="md"
-              clearable
-              scoreLabel={(score, max) => t(frogMessages.score(score, max))}
+              clearLabel={t(messages.clearRating)}
             />
           </div>
 

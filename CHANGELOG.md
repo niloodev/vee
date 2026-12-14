@@ -7,11 +7,12 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 ### Changed
 
 - frog-ui now comes from npm, so a fresh clone builds with `npm ci` alone.
-- A rating goes back to none by picking the current star again; the Clear rating and Any rating buttons are gone.
+- A rating also goes back to none by picking the current star again.
 - Featured titles show their cover again under a veil that keeps the text readable, open from the whole card, and only games that launch from Vee keep a Launch button.
 - In the list, a press anywhere on a row opens the title, long titles are cut with an ellipsis, and the color of a game is a dot before its name.
 - The poster of a title page glows, in the color of the game when it has one.
 - A series with no total shows a still "ongoing" bar.
+- Game colors now also tint the type label of their cards.
 - Ready colors are read aloud by name, and genre suggestions sit under the genre field.
 - The game icon and the avatar use a compact cropper, with search in its bar, and a saved or pasted image can be cropped again.
 - The toolbar, filters and content line up at every window width.
@@ -25,6 +26,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Searches have a button to clear them.
 - The MCP address, key and client configuration copy with their own buttons, and the configuration shows as code.
 - The year of a title has buttons to step it up and down.
+- A rating goes back to none with a Clear rating button beside the stars; the minimum rating filter has Any rating.
 - Genre suggestions add with one press, and genres longer than the library keeps are refused with a message.
 - Color fields take a typed code and, where Windows allows, a color picked from the screen.
 - API keys in Settings, Covers can be shown to check what was pasted.
