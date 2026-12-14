@@ -11,22 +11,18 @@ export function Titlebar() {
 
   return (
     <Bar
-      data-tauri-drag-region
+      data-tauri-drag-region="deep"
       className="select-none pr-0"
-      title={
-        <span aria-hidden className="pointer-events-none">
-          {title}
-        </span>
-      }
+      title={<span aria-hidden>{title}</span>}
       aside={
         <>
-          <span
+          <StatusDot
             aria-hidden
-            className="pointer-events-none flex min-w-0 items-center gap-2 text-text-dim"
+            tone="accent"
+            className="min-w-0 text-text-dim"
           >
-            <StatusDot />
             {statusPath}
-          </span>
+          </StatusDot>
           <WindowControls
             isMaximized={isMaximized}
             onMinimize={minimize}

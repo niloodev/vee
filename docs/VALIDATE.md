@@ -4,7 +4,7 @@ O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #6
 
 ## 2026-12-14 · F7, assinatura retrô
 
-- [ ] Barra de título: três pontos, "vee · <aba>.sh", o caminho com o ponto aceso e os botões da janela; arrastar pela barra (inclusive pelo texto), duplo clique para maximizar, minimizar, maximizar e fechar
+- [ ] Barra de título: três pontos (diga se parecem botões: o crítico achou que sim), "vee · <aba>.sh", o caminho com o ponto aceso e os botões da janela; arrastar pela barra (inclusive pelo texto), duplo clique para maximizar, minimizar, maximizar e fechar
 - [ ] Abertura: logo maior, linhas com "ok" aceso, barra com a porcentagem, sem o orbe de brilho; entra sozinha quando os dados ficam prontos
 - [ ] Boas-vindas: lista com ícones e a linha "> ..." do perfil
 

@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+import { useText } from "@/shared/i18n";
+
 import {
   BOOT_EXIT_MS,
   BOOT_HOLD_MS,
@@ -11,8 +13,6 @@ import {
   BOOT_START_DELAY_MS,
   BOOT_STEP_MS,
 } from "./BootScreen.constants";
-import { useText } from "@/shared/i18n";
-
 import { messages } from "./BootScreen.messages";
 import type { BootScreenProps } from "./BootScreen.types";
 

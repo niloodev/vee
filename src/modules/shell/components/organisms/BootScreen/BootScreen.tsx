@@ -7,6 +7,7 @@ import {
   Logo,
   ProgressBar,
   Scanlines,
+  Text,
 } from "@niloodev/frog-ui";
 
 import { PlayMark } from "@/shared/components/atoms";
@@ -46,20 +47,21 @@ export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
       <div className="relative z-[6] flex w-[440px] max-w-[88vw] flex-col items-center gap-7">
         <Logo
           name="VEE"
-          mark={<PlayMark size={32} animated />}
+          mark={<PlayMark size={32} animated className="h-full w-full" />}
           size="xl"
           cursor
         />
 
         <Card className="w-full">
-          <BootLog
-            lines={lines}
-            prompt=">"
-            interval={0}
-            delay={0}
-            reserve={false}
-            className="min-h-[156px]"
-          />
+          <div className="min-h-[156px]">
+            <BootLog
+              lines={lines}
+              prompt=">"
+              interval={0}
+              delay={0}
+              reserve={false}
+            />
+          </div>
           <ProgressBar
             variant="bar"
             size="sm"
@@ -71,9 +73,9 @@ export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
           />
         </Card>
 
-        <p className="font-pixel text-[10px] uppercase tracking-[0.14em] text-accent-text">
+        <Text as="p" size="xs" color="accent" role="status">
           {t(caption)}
-        </p>
+        </Text>
       </div>
     </div>
   );

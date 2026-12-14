@@ -52,6 +52,7 @@ Meta seguinte: **1.2.0**, com a interface no design system frog-ui (decisão #62
 |---|---|
 | F6 | "Launcher" sem tradução em pt-BR e tamanhos de texto soltos (`text-[11..14px]`) em `DataTab`, `CoversTab`, `CoverSearch` e `TitleCell` (anterior à etapa) |
 | F7 | Sem atalho para pular a barra de título e a lateral até o `AppShell` servir (`docs/FROG-UI.md` #28); abertura sem os botões da janela (suspeita) |
+| F7 | Com um diálogo aberto a 1280 x 720, ele cobre a barra de título e não dá para arrastar nem fechar a janela (suspeita, anterior à etapa) |
 | depois da 1.1 | A tela de abertura usa o idioma do Windows até a conta carregar e pode trocar no meio, se a conta usa outro |
 | depois da 1.1 | O dono quer revisitar as telas novas (recorte, jogos instalados, busca de imagens) |
 
