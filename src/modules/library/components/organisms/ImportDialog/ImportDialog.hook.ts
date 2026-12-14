@@ -4,12 +4,10 @@ import { useEffect, useRef, useState } from "react";
 
 import { importLibrary, readImport } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
-import { useReturnFocus } from "@/shared/hooks";
 
 import type { ImportDialogProps, ImportStep } from "./ImportDialog.types";
 
 export function useImportDialog({ file, onClose }: ImportDialogProps) {
-  useReturnFocus();
   const { items, setItems, setMonthMinutes } = useApp();
   const [step, setStep] = useState<ImportStep>({ name: "reading" });
   const current = useRef(items.data);

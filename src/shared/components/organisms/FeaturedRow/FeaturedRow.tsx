@@ -7,7 +7,7 @@ import type { FeaturedRowProps } from "./FeaturedRow.types";
 
 export function FeaturedRow({ featured, onOpen, onAction }: FeaturedRowProps) {
   return (
-    <section className="mb-[34px]">
+    <section aria-label={featured.title} className="mb-[34px]">
       <SectionHead
         level={2}
         icon={<Icon name={featured.icon} size={16} />}

@@ -126,7 +126,7 @@ describe("AccountGate", () => {
     await userEvent.type(screen.getByLabelText("Display name"), "New");
     await userEvent.type(screen.getByLabelText("Username"), "new");
     await userEvent.click(
-      screen.getByRole("switch", { name: /^Add sample titles/ }),
+      screen.getByRole("switch", { name: "Add sample titles" }),
     );
     await click("Enter Vee");
 
@@ -143,7 +143,7 @@ describe("AccountGate", () => {
     await userEvent.type(screen.getByLabelText("Display name"), "New");
     await userEvent.type(screen.getByLabelText("Username"), "new");
     await userEvent.click(
-      screen.getByRole("switch", { name: /^Add sample titles/ }),
+      screen.getByRole("switch", { name: "Add sample titles" }),
     );
 
     await click("Enter Vee");

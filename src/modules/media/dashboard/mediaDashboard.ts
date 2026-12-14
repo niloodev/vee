@@ -103,9 +103,6 @@ const toFeatured = (item: IMediaItem, t: Translate): FeaturedModel => ({
   eyebrowLabel: chipOf(item, t).label,
   caption: t(progressLabel(item)),
   progress: progressOf(item, t),
-  actionLabel: t(messages.open),
-  actionIcon: "chevronRight",
-  isOpenAction: true,
 });
 
 export const buildMediaDashboard = (

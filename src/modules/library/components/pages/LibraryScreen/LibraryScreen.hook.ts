@@ -10,9 +10,9 @@ const focusOpener = (id: number | undefined) => {
   const opener = document.querySelector<HTMLElement>(
     `[data-open-item="${id}"]`,
   );
-  const target = opener?.matches("button")
-    ? opener
-    : opener?.querySelector<HTMLElement>("button");
+  const target =
+    opener?.closest<HTMLElement>("button") ??
+    opener?.querySelector<HTMLElement>("button");
   target?.focus();
 };
 

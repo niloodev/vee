@@ -2,20 +2,13 @@
 
 App desktop, sem servidor e sem variáveis de ambiente. Só o Windows é suportado hoje: desenvolva e gere o instalador nele, não no WSL.
 
-## Design system local
+## Design system
 
-Até o frog-ui sair no npm, ele vem de `vendor/niloodev-frog-ui-0.0.0.tgz`, fora do git (decisão #64). Num clone novo, ou quando o frog-ui mudar, o dono roda (agentes não, decisão #69: o build escreve no repositório do frog-ui):
-
-```bash
-npm run sync:frog
-```
-
-O script faz o build do frog-ui no WSL (`FROG_UI_DIR`, padrão `~/projects-wsl/froggie-projects/frog-ui`, na distro `FROG_UI_DISTRO`, padrão `Ubuntu`, com o Node do `.nvmrc` dele pelo nvm), empacota em `vendor/` e instala; se o build falhar, o pacote anterior fica. O `package-lock.json` muda junto: o hash do pacote é outro a cada build. Sem o `.tgz`, `npm ci` falha: o job web do CI e o `release.yml` ficam vermelhos até a publicação, então não crie tag de versão antes disso. Quando sair no npm: troque a dependência pela versão publicada, apague `sync:frog` e `vendor/` e volte o CI ao verde.
+O frog-ui vem do npm (`@niloodev/frog-ui`, decisão #82). Para trazer uma versão nova: `npm install @niloodev/frog-ui@latest`, leia o `CHANGELOG.md` dele em `node_modules/@niloodev/frog-ui/` e rode `npm run check`. O que o pacote ainda não tem vai para `docs/FROG-UI.md`.
 
 ## Gerar o instalador
 
 ```bash
-npm run sync:frog
 npm ci
 npm run check
 npm run tauri build

@@ -9,7 +9,6 @@ import {
 
 import { Icon, StatusBadge } from "@/shared/components/atoms";
 import { frogMessages, useText } from "@/shared/i18n";
-import { itemBorder } from "@/shared/utils";
 
 import { messages } from "./ItemCard.messages";
 import type { ItemCardProps } from "./ItemCard.types";
@@ -17,7 +16,6 @@ import type { ItemCardProps } from "./ItemCard.types";
 export function ItemCard({ model, onOpen, titleLevel }: ItemCardProps) {
   const t = useText();
   const isGame = model.kind === "games";
-  const border = itemBorder(model.color);
 
   return (
     <PosterCard
@@ -27,9 +25,8 @@ export function ItemCard({ model, onOpen, titleLevel }: ItemCardProps) {
       subtitle={model.subtitle}
       src={model.cover}
       tone={model.typeChip.tone}
+      color={model.color}
       onSelect={onOpen}
-      style={border.style}
-      className={border.className}
       badge={<StatusBadge status={model.status} />}
       corner={
         <>

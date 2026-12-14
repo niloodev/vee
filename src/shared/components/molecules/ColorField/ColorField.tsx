@@ -20,9 +20,10 @@ export function ColorField({
   onValueChange,
 }: ColorFieldProps) {
   const t = useText();
-  const { inputRef, reset, isHardToRead } = useColorField({
+  const { inputRef, swatches, reset, isHardToRead } = useColorField({
     value,
     fallback,
+    presets,
     isForText,
     onValueChange,
   });
@@ -35,7 +36,7 @@ export function ColorField({
         hint={hint}
         value={value}
         placeholder={fallback ?? t(messages.noColor)}
-        swatches={presets}
+        swatches={swatches}
         onValueChange={onValueChange}
         openLabel={t(messages.open(label))}
         dialogLabel={t(messages.colors)}

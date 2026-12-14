@@ -59,10 +59,8 @@ export interface FeaturedModel {
   progress?: CardProgress;
   iconChip?: IconChip;
   meta?: { genres?: string; lastPlayed?: string };
-  actionLabel: string;
-  actionIcon?: IconName;
-  /** The main action already opens the item: no second Open button. */
-  isOpenAction: boolean;
+  /** Button beside the title, such as Launch. Without it, the card only opens the item. */
+  actionLabel?: string;
 }
 
 export interface DashboardFeatured {

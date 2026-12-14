@@ -95,9 +95,7 @@ const toFeatured = (item: IGameItem, t: Translate): FeaturedModel => ({
       ? t(formatLastPlayed(item.lastPlayed))
       : undefined,
   },
-  actionLabel: t(canLaunch(item) ? messages.launch : messages.open),
-  actionIcon: canLaunch(item) ? "play" : "chevronRight",
-  isOpenAction: !canLaunch(item),
+  actionLabel: canLaunch(item) ? t(messages.launch) : undefined,
 });
 
 export const buildGamesDashboard = (

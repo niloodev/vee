@@ -30,7 +30,7 @@ export function ProgressPanel({
           max={view.bar.max}
           valueText={t(view.bar.text)}
         />
-      ) : (
+      ) : view.isFilm ? (
         <div className="flex items-baseline justify-between gap-3">
           <Text as="span" size="sm" color="dim">
             {t(view.heading)}
@@ -39,6 +39,12 @@ export function ProgressPanel({
             {t(view.openEnded)}
           </Text>
         </div>
+      ) : (
+        <ProgressBar
+          label={t(view.heading)}
+          ongoing
+          valueText={t(view.openEnded)}
+        />
       )}
 
       {!view.isFilm && !view.isDone && (

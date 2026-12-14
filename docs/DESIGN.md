@@ -7,7 +7,7 @@ Fonte: o design system **frog-ui** (`@niloodev/frog-ui`), que nasceu do visual d
 - Se o Vee monta à mão algo que o frog-ui já tem, use a peça do pacote, mesmo que o layout mude. O que precisa continuar é o que a tela faz.
 - Procure de cima para baixo: organismo, molécula, átomo. Só componha com peças menores quando nada servir.
 - Proibido: CSS de remendo, sobrescrever token do pacote, classe interna `.frog-*` (só `frog-root` é pública) e import de dentro de `dist`. O ESLint barra os dois últimos.
-- Peça que quase serve vira pendência em `docs/FROG-UI.md` (o Vee não mexe no repositório do frog-ui, decisão #69); enquanto isso, contorne com peças do próprio pacote. Como o pacote chega ao Vee: `docs/DEPLOY.md`, Design system local.
+- Peça que quase serve vira pendência em `docs/FROG-UI.md` (o Vee não mexe no repositório do frog-ui, decisão #69); enquanto isso, contorne com peças do próprio pacote. Como o pacote chega ao Vee: `docs/DEPLOY.md`, Design system.
 
 ## Tokens (`src/core/assets`)
 
@@ -37,7 +37,7 @@ Camadas do Vee, em `styles/`:
 
 - O `DomainScope` (`shell/organisms`) envolve todo o shell, diálogos inclusive, com `data-domain` do domínio ativo e `data-accent="custom"`: `domains.css` aponta `--frog-accent` para a cor do domínio, e o pacote calcula o resto (texto legível, brilho, base). Só a abertura e as boas-vindas têm domínio próprio.
 - O usuário pode trocar as duas cores. `applyAccent` grava `--vee-media` e `--vee-games` na raiz e só aceita `#rrggbb`; qualquer outra coisa volta ao padrão.
-- A cor de um jogo entra só como borda, por `itemBorder` (`shared/utils`): 45% em repouso, cheia no hover (decisão #52); na lista, como faixa ao lado do nome (decisão #80).
+- A cor de um jogo entra pela prop `color` do `PosterCard`, do `FeaturedCard` e do `Cover` (borda e brilho, decisão #52) e, na lista, como o ponto antes do nome (`rowColor` do `DataTable`, decisão #83).
 - Cores de tipo: Series verde, Film ciano, Podcast magenta, Video series âmbar, Native azul, Emulated âmbar. Na lateral, nos números, nos cartões e no tipo da tela do item, viram o `tone` (`accent`, `info`, `highlight`, `warning`). Series e Native seguem a cor do domínio (decisão #77).
 
 ## Ícones
@@ -54,15 +54,16 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | atoms `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `NumberInput`, `Switch`, `Alert`, `ProgressBar`, `Rating`; buscas; `account` `LanguageSelect`, `CopyField` e chaves de API | os de mesmo nome; `SearchField`; `Select`, `CopyField`, `CodeBlock`, `PasswordInput` | 1 | feito |
 | atoms `Badge`, `Icon` | `StatusBadge` sobre o `Badge`; registro de ícones com glifos do pacote (decisões #65 e #71) | 1 | feito |
 | atom `Chip` | `MultiSelect` (gêneros) e `Select` (tipo) nos filtros (decisão #79) | 4 | feito |
-| molecules `SegmentedControl`, `TagInput`, `ColorPicker`; notas | `SegmentedControl`; `GenreInput`, `ColorField` e `RatingField` sobre `TagInput`, `ColorPicker` e `Rating` (decisão #71) | 1 | feito |
+| molecules `SegmentedControl`, `TagInput`, `ColorPicker`; notas | `SegmentedControl`; `GenreInput`, `ColorField` e `RatingField` sobre `TagInput`, `ColorPicker` e `Rating` (decisões #71 e #83) | 1 | feito |
 | molecules `ImageCropper`, `AvatarUpload`, `ImageUpload`, `CropButton` | `ImagePicker` sobre o `ImageCropper` (decisões #70 e #75) | 2 | feito |
 | molecules `Dialog`, `ConfirmDialog`; avisos soltos; dicas | `Dialog`, `AlertDialog`, `Toaster` (via `Notices`), `Tooltip` (decisões #74 e #76) | 2 | feito |
 | `AccountModal`, `ItemEditor`, `ImportDialog`, `LaunchDialog`, `CoverSearch`, `InstalledGames`; passos das boas-vindas | `Dialog` com `Tabs`; `Stepper` | 2 | feito |
-| `shell/DashboardSide`, `ProfileCard`, `NavList`, `Logo` | `Sidebar`, `UserMenu`, `NavList`, `Logo` com a marca do Vee (decisão #77); `AppShell` só na F6 | 3 | feito |
-| `shell/Titlebar`, `BootScreen`; `account` `TerminalPrompt`, `FeatureList` | `Titlebar`, `BootScreen`, `TerminalPrompt` quando o frog-ui entregar (decisão #73) | 6 | espera o frog-ui |
+| `shell/DashboardSide`, `ProfileCard`, `NavList`, `Logo` | `Sidebar`, `UserMenu`, `NavList`, `Logo` com a marca do Vee (decisão #77); `AppShell` só na F7 | 3 | feito |
+| `shell/Titlebar`, `BootScreen`; `account` `TerminalPrompt`, `FeatureList` | `Titlebar`; a abertura segue do Vee com peças do pacote por dentro (decisão #84); `List` nas boas-vindas | 7 | a fazer |
 | `GridBackground`, scanlines, `LoadError`, `EmptyState`; cartão das boas-vindas | `GridBackground`, `Scanlines`, `EmptyState` (o erro de carga num `Card`), `Card` | 3 | feito |
 | `LibraryToolbar`, `FilterPanel`, `ItemGrid`, `ItemCard`, `ItemList`, `Pagination` | `SegmentedControl` (grade ou lista), `MultiSelect`, `Select`, `NumberInput`, `PosterCard` em `Grid`, `DataTable`, `Pagination` com `SegmentedControl` (decisão #79) | 4 | feito |
 | `DashboardView`, `StatTile`, `StatsRow`, `FeaturedCard`, `FeaturedRow`, `SectionHead`, `ItemDetailPage` | `StatTile` em `Grid`, `FeaturedCard`, `SectionHead`, `DescriptionList`, `Card`, `Tag` do tipo (decisão #80) | 4 | feito |
+| Contornos de `docs/FROG-UI.md`: notas, sugestões do `GenreInput`, `useReturnFocus`, `itemBorder`, botão "Abrir" do destaque, pôster da tela do item, `isCompact` e botões extras do `ImagePicker` | `RatingField` sobre o `Rating clearable` (o botão fica, #26), `TagInput suggestions`, `Dialog`, prop `color`, `FeaturedCard onSelect`, `Cover`, `DataTable onRowOpen` e `rowColor`, `ImageCropper size="sm"` e `actions` (decisão #83) | 6 | feito |
 
 ## Crítico visual
 
@@ -84,7 +85,7 @@ node scripts/critic/capture.mjs --help   # fotos, cliques (--eval) e upload (--u
 - Tudo funciona por teclado, com foco visível. Botão só com ícone tem nome acessível.
 - Estado nunca só por cor: vem com texto ou ícone.
 - Movimento reduzido vem do pacote e de `base.css`; `motion-safe:` só se o estado final precisar ser outro.
-- Diálogo fecha com Esc, prende o foco e o devolve; para começar num campo, use `data-autofocus`. Diálogo montado por condição chama `useReturnFocus` no hook (`docs/FROG-UI.md`, #11).
+- Diálogo fecha com Esc, prende o foco e o devolve; para começar num campo, use `data-autofocus`.
 - Texto fixo dos componentes do pacote é traduzido pelos `*Label`/`labels`, com `Message` (`docs/ARCH.md`, Idiomas).
 - Janela mínima de 1280 x 720; o texto precisa aguentar títulos longos.
 

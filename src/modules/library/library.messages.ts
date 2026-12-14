@@ -45,7 +45,6 @@ export const domainMessages = {
   archived: message("Archived", "Arquivados"),
   emptyHint: message("Nothing here yet.", "Nada por aqui ainda."),
   avgRating: message("Avg rating", "Nota média"),
-  open: message("Open", "Abrir"),
 };
 
 export const messages = {

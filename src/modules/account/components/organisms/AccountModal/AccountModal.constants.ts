@@ -1,4 +1,6 @@
 import type { IAccount } from "@/core/models/account";
+import { colorNames } from "@/shared/components/molecules";
+import type { ColorPreset } from "@/shared/components/molecules";
 
 import { messages } from "./AccountModal.messages";
 import type { AccountTabDef } from "./AccountModal.types";
@@ -12,22 +14,22 @@ export const ACCOUNT_TABS: AccountTabDef[] = [
   { id: "data", label: messages.data, icon: "folder" },
 ];
 
-export const MEDIA_PRESETS = [
-  "#4ee98a",
-  "#6bffa3",
-  "#5cc8e8",
-  "#f5c451",
-  "#e16bd0",
-  "#ff6b6b",
+export const MEDIA_PRESETS: ColorPreset[] = [
+  { value: "#4ee98a", label: colorNames.green },
+  { value: "#6bffa3", label: colorNames.mint },
+  { value: "#5cc8e8", label: colorNames.cyan },
+  { value: "#f5c451", label: colorNames.amber },
+  { value: "#e16bd0", label: colorNames.magenta },
+  { value: "#ff6b6b", label: colorNames.red },
 ];
 
-export const GAMES_PRESETS = [
-  "#4d8bff",
-  "#7aa8ff",
-  "#a06bff",
-  "#5cc8e8",
-  "#4ee98a",
-  "#e16bd0",
+export const GAMES_PRESETS: ColorPreset[] = [
+  { value: "#4d8bff", label: colorNames.blue },
+  { value: "#7aa8ff", label: colorNames.skyBlue },
+  { value: "#a06bff", label: colorNames.purple },
+  { value: "#5cc8e8", label: colorNames.cyan },
+  { value: "#4ee98a", label: colorNames.green },
+  { value: "#e16bd0", label: colorNames.magenta },
 ];
 
 export const EMPTY_ACCOUNT: IAccount = {

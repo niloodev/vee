@@ -34,7 +34,6 @@ Esta versão tem mudanças incompatíveis com o que você conhece. Leia o guia e
 npm run dev       # app desktop (Tauri + Next)
 npm run dev:next  # só o front; sem SQLite, para na tela de erro da conta
 npm run dev:critic  # app de dev com a porta de depuração para o crítico (`docs/DESIGN.md`)
-npm run sync:frog   # empacota o frog-ui do WSL em vendor/ e instala; só o dono roda (decisão #69)
 npm run check     # lint, formato, tipos, testes e build
 npm run format    # Prettier
 cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test  # em src-tauri, depois do build do front

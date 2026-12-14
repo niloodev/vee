@@ -14,6 +14,6 @@ export interface ImagePickerProps {
   shape?: "square" | "circle";
   /** Keeps a small image, such as an avatar or an icon, at a small size. */
   isCompact?: boolean;
-  /** More ways to get an image, such as a search, shown under the field. */
-  children?: ReactNode;
+  /** One more way to get an image, such as a search, in the bar of the cropper. */
+  actions?: ReactNode;
 }

@@ -2,34 +2,22 @@ import { VisuallyHidden } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
 
-import type { TitleCellProps } from "./TitleCell.types";
+import type { CellProps } from "../../ItemList.types";
 
-export function TitleCell({ card, onOpen }: TitleCellProps) {
+export function TitleCell({ card }: CellProps) {
   return (
-    <div className="flex min-w-0 items-center gap-2.5">
-      <span
-        aria-hidden
-        className="h-5 w-[3px] flex-none rounded-full"
-        style={{
-          background: card.color
-            ? `color-mix(in srgb, ${card.color} 70%, transparent)`
-            : "transparent",
-        }}
-      />
-      <Icon name={card.typeChip.icon} size={16} />
-      <VisuallyHidden>{card.typeChip.label}</VisuallyHidden>
-      <button
-        type="button"
-        data-open-item={card.id}
-        title={card.title}
-        onClick={() => onOpen(card.id)}
-        className="block max-w-[28rem] cursor-pointer truncate text-left text-[14px] text-text-strong hover:underline"
-      >
+    <span
+      data-open-item={card.id}
+      className="flex w-full min-w-0 items-center gap-2.5"
+    >
+      <Icon name={card.typeChip.icon} size={16} className="flex-none" />
+      <span className="truncate text-[14px] text-text-strong">
         {card.title}
-      </button>
+      </span>
       {card.year !== undefined && (
-        <span className="text-[12px] text-text-dim">{card.year}</span>
+        <span className="flex-none text-[12px] text-text-dim">{card.year}</span>
       )}
-    </div>
+      <VisuallyHidden>{card.typeChip.label}</VisuallyHidden>
+    </span>
   );
 }

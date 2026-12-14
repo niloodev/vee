@@ -5,9 +5,11 @@ import {
   AlertDialog,
   Button,
   Dialog,
+  IconButton,
   Input,
   NumberInput,
   Textarea,
+  Tooltip,
 } from "@niloodev/frog-ui";
 
 import { MAX_YEAR } from "@/core/models/items";
@@ -92,9 +94,14 @@ export function ItemEditor(props: ItemEditorProps) {
               image={draft.cover}
               limits={COVER_LIMITS}
               onChange={(cover) => change({ cover })}
-            >
-              <CoverButton item={draft} onPick={(cover) => change({ cover })} />
-            </ImagePicker>
+              actions={
+                <CoverButton
+                  item={draft}
+                  isIconOnly
+                  onPick={(cover) => change({ cover })}
+                />
+              }
+            />
             {draft.domain === "games" && (
               <ImagePicker
                 label={t(messages.icon)}
@@ -103,25 +110,29 @@ export function ItemEditor(props: ItemEditorProps) {
                 image={draft.icon}
                 limits={ICON_LIMITS}
                 onChange={(icon) => change({ icon })}
-              >
-                <CoverButton
-                  item={draft}
-                  shape="icon"
-                  onPick={(icon) => change({ icon })}
-                />
-                {hasProgram && (
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    icon={<Icon name="monitor" size={14} />}
-                    aria-label={t(messages.programIcon)}
-                    disabled={isReading}
-                    onClick={takeProgramIcon}
-                  >
-                    {t(messages.programIconShort)}
-                  </Button>
-                )}
-              </ImagePicker>
+                actions={
+                  <>
+                    <CoverButton
+                      item={draft}
+                      shape="icon"
+                      isIconOnly
+                      onPick={(icon) => change({ icon })}
+                    />
+                    {hasProgram && (
+                      <Tooltip content={t(messages.programIcon)}>
+                        <IconButton
+                          variant="outline"
+                          size="sm"
+                          icon={<Icon name="monitor" size={14} />}
+                          label={t(messages.programIcon)}
+                          disabled={isReading}
+                          onClick={takeProgramIcon}
+                        />
+                      </Tooltip>
+                    )}
+                  </>
+                }
+              />
             )}
           </div>
 
@@ -155,6 +166,7 @@ export function ItemEditor(props: ItemEditorProps) {
               hint={t(messages.colorHint)}
               value={draft.color}
               presets={GAME_COLORS}
+              isForText
               onValueChange={(color) => change({ color })}
             />
           )}

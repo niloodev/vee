@@ -18,7 +18,6 @@ export const messages = {
     "Uma borda sutil em volta do jogo",
   ),
   programIcon: message("Icon from program", "Ícone do programa"),
-  programIconShort: message("From program", "Do programa"),
   noProgramIcon: message(
     "This program has no icon",
     "Este programa não tem ícone",

@@ -2,9 +2,23 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-14 · F6, pacote do npm e pendências
+
+- [ ] Nota: escolher de novo a estrela atual volta a "sem nota", no editor, na tela do item e no filtro; o botão "Limpar nota" continua para o teclado
+- [ ] Destaques do painel com a capa de fundo e o texto legível sobre ela; o cartão inteiro abre o item, e só jogos que abrem pelo app têm o botão Jogar
+- [ ] Grade, destaques e pôster da tela do item com a cor do jogo na borda e no brilho; na lista, um ponto na cor do jogo antes do nome
+- [ ] Lista: clicar em qualquer lugar da linha abre o item; título longo cortado com reticências, inteiro ao parar o ponteiro
+- [ ] Pôster da tela do item sem capa: iniciais com brilho
+- [ ] Barra "em andamento" parada numa série sem total: diga se parece progresso (o crítico achou que sim); filme sem duração segue em texto
+- [ ] Tipo do cartão ("NATIVO") na cor do jogo quando ele tem cor: diga se incomoda (`docs/FROG-UI.md` #27); uma cor de jogo escura mostra o aviso de contraste no editor
+- [ ] Gêneros sugeridos embaixo do campo; amostras de cor com nome (leitor de tela)
+- [ ] Ícone do jogo e avatar no recorte compacto, com Buscar (e Do programa) na barra do recorte; recortar de novo uma imagem já salva ou colada
+- [ ] Diálogos devolvem o foco a quem abriu e começam no primeiro campo
+- [ ] Barra da biblioteca alinhada pelo meio, com a mesma altura em todos os controles
+
 ## 2026-12-13 · F5, limpeza
 
-- [ ] Barra, filtros e conteúdo alinhados a 1280 e a 1600; os controles da barra da biblioteca com a mesma altura e o mesmo topo; tela do item mais estreita (64rem), com a barra dela alinhada
+- [ ] Barra, filtros e conteúdo alinhados a 1280 e a 1600; ~~os controles da barra da biblioteca com a mesma altura e o mesmo topo~~ (trocado na F6: alinhados pelo meio); tela do item mais estreita (64rem), com a barra dela alinhada
 - [ ] Nada mudou de cor depois da saída dos tokens antigos (abertura, barra de título, logo, bordas dos jogos)
 
 ## 2026-12-13 · F4, biblioteca, item e painel
@@ -13,11 +27,11 @@ O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #6
 - [ ] Lista: tabela com título, estado, progresso e nota, na mesma ordem da barra
 - [ ] Filtros: gêneros num campo de escolha múltipla, tipo numa lista, nota mínima e anos com setas
 - [ ] Paginação: números de página e o tamanho da página
-- [ ] Painel: números com ícone na cor do tipo, destaques com a ação; "Abrir" à parte só quando a ação é jogar
+- [ ] Painel: números com ícone na cor do tipo, destaques com a ação; ~~"Abrir" à parte só quando a ação é jogar~~ (trocado na F6: o cartão inteiro abre)
 - [ ] Tela do item: tipo numa etiqueta (diferente do selo de estado), fatos do jogo, detalhes num cartão
 - [ ] Fatos do jogo: "Não definida" apagado; filtro de um gênero que nenhum título tem mais continua visível e removível
 - [ ] 1.000 itens sem travar (critério da etapa)
-- [ ] Regressões aceitas até o frog-ui resolver (`docs/FROG-UI.md` #21 e #24): destaques sem a capa de fundo, e os botões de grade ou lista sem a dica visível
+- [ ] ~~Regressões aceitas até o frog-ui resolver (`docs/FROG-UI.md` #21 e #24)~~ resolvidas na F6. Antes: destaques sem a capa de fundo, e os botões de grade ou lista sem a dica visível
 
 ## 2026-12-13 · F3, moldura e navegação
 
@@ -47,8 +61,8 @@ Crítico na janela: 6,8 de média, todos os achados corrigidos ou levados para `
 - [ ] Configurações > Tema: escolher uma cor escura mostra o aviso e "Padrão" volta à cor original sem o campo pular
 - [ ] Configurações > MCP: copiar o endereço, a chave e a configuração (o aviso "Copiado" aparece)
 - [ ] Seletor Mídia e Jogos na lateral: agora um par de opções (rádios), acende na cor do domínio
-- [ ] Regressões aceitas até o frog-ui resolver (`docs/FROG-UI.md` #5 e #8): estrelas vazias com pouco contraste nas notas editáveis, e as amostras de cor lidas pelo código ("#a06bff") e não pelo nome
-- [ ] Detalhe de uma série sem total: aparece "em andamento" em texto, sem barra animada
+- [ ] ~~Regressões aceitas até o frog-ui resolver (`docs/FROG-UI.md` #5 e #8)~~ resolvidas na F6. Antes: estrelas vazias com pouco contraste nas notas editáveis, e as amostras de cor lidas pelo código ("#a06bff") e não pelo nome
+- [ ] ~~Detalhe de uma série sem total: aparece "em andamento" em texto, sem barra animada~~ (trocado na F6: barra "em andamento" parada)
 - [ ] A conta do banco de dev ficou com Mídia em magenta e Jogos em verde (achado pelo crítico): volte ao padrão no Tema, se quiser
 
 ## 2026-12-13 · F0, fundação do frog-ui

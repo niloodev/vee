@@ -114,7 +114,25 @@ describe("browsing the library", () => {
     await userEvent.click(screen.getByRole("radio", { name: "List view" }));
 
     const table = screen.getByRole("table", { name: "Titles" });
-    expect(within(table).getByRole("button", { name: "Alpha" })).toBeVisible();
+    expect(within(table).getByRole("button", { name: /Alpha/ })).toBeVisible();
+  });
+
+  it("opens a title from its row and gives the focus back to the row", async () => {
+    await userEvent.click(screen.getByRole("radio", { name: "List view" }));
+    const row = () =>
+      within(screen.getByRole("table", { name: "Titles" })).getByRole(
+        "button",
+        { name: /Alpha/ },
+      );
+
+    await userEvent.click(row());
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Alpha" }),
+    ).toHaveFocus();
+
+    await userEvent.keyboard("{Escape}");
+
+    expect(row()).toHaveFocus();
   });
 
   it("filters by type and goes back to every type", async () => {
