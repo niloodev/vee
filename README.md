@@ -82,7 +82,7 @@ This application uses the following open-source packages:
 
 ##### Stylization.
 
-- frog-ui (Retro terminal design system: components, tokens and fonts)
+- [frog-ui](https://frog-ui.niloo.dev/) (Retro terminal design system: components, tokens and fonts)
 - [Tailwind CSS](https://tailwindcss.com/) (Utility-first CSS framework, mapped to the frog-ui tokens)
 
 ##### Data and state.

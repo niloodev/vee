@@ -1,6 +1,6 @@
 # Design
 
-Fonte: o design system **frog-ui** (`@niloodev/frog-ui`), que nasceu do visual do Vee. O que o pacote oferece está em `node_modules/@niloodev/frog-ui/HANDBOOK.md` e nos `.d.ts` de `dist`; cada peça viva está no showcase e no Storybook dele. A skill `vee-design` é só referência histórica (decisão #62).
+Fonte: o design system **frog-ui** (`@niloodev/frog-ui`), que nasceu do visual do Vee. O que o pacote oferece está em `node_modules/@niloodev/frog-ui/HANDBOOK.md` e nos `.d.ts` de `dist`; cada peça viva está no site dele (https://frog-ui.niloo.dev/), com o showcase e o Storybook. A skill `vee-design` é só referência histórica (decisão #62).
 
 ## Regra de ouro: não brigar com o design system
 
