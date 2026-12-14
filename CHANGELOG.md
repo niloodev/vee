@@ -4,6 +4,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-14
+
 ### Added
 
 - A wide cover for each title, cut on its own, shown in the featured cards (they fall back to the cover). It can be searched on Steam, SteamGridDB and TMDB.
