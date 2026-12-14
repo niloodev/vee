@@ -114,7 +114,7 @@ describe("browsing the library", () => {
     await userEvent.click(screen.getByRole("radio", { name: "List view" }));
 
     const table = screen.getByRole("table", { name: "Titles" });
-    expect(within(table).getByRole("button", { name: "Alpha" })).toBeVisible();
+    expect(within(table).getByRole("button", { name: /Alpha/ })).toBeVisible();
   });
 
   it("filters by type and goes back to every type", async () => {

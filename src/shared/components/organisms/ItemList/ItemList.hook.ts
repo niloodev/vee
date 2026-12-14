@@ -6,10 +6,9 @@ import { useText } from "@/shared/i18n";
 import type { CardModel } from "@/shared/types";
 
 import { messages } from "./ItemList.messages";
-import type { ItemListProps } from "./ItemList.types";
 import { DetailCell, RatingCell, TitleCell } from "./subcomponents";
 
-export function useItemList({ onOpen }: Pick<ItemListProps, "onOpen">) {
+export function useItemList() {
   const t = useText();
 
   const columns = useMemo<DataColumn<CardModel>[]>(
@@ -17,7 +16,9 @@ export function useItemList({ onOpen }: Pick<ItemListProps, "onOpen">) {
       {
         id: "title",
         label: t(messages.title),
-        render: (card) => createElement(TitleCell, { card, onOpen }),
+        value: (card) => card.title,
+        overflow: "truncate",
+        render: (card) => createElement(TitleCell, { card }),
       },
       {
         id: "status",
@@ -38,7 +39,7 @@ export function useItemList({ onOpen }: Pick<ItemListProps, "onOpen">) {
         render: (card) => createElement(RatingCell, { card }),
       },
     ],
-    [t, onOpen],
+    [t],
   );
 
   return { columns, caption: t(messages.caption) };

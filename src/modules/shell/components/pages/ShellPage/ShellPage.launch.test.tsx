@@ -144,7 +144,7 @@ describe("launching a game", () => {
   it("opens the item when there is nothing to launch", async () => {
     await openLibrary({ ...game, launcher: "" });
 
-    await userEvent.click(screen.getByRole("button", { name: "Open Alpha" }));
+    await userEvent.click(screen.getAllByRole("button", { name: "Alpha" })[0]);
 
     expect(button("Launch game")).toBeDisabled();
   });
@@ -156,9 +156,7 @@ describe("launching a game", () => {
       emulator: "C:\\cmd.exe",
       launcherArgs: "/c x",
     });
-    await userEvent.click(
-      screen.getAllByRole("button", { name: "Open Alpha" })[0],
-    );
+    await userEvent.click(screen.getAllByRole("button", { name: "Alpha" })[0]);
 
     await click("Edit");
     await userEvent.type(screen.getByLabelText("ROM"), "2");
@@ -178,9 +176,7 @@ describe("launching a game", () => {
       payload: { program: "E:\\new.exe", args },
     });
     await openLibrary({ ...game, launcher: "" });
-    await userEvent.click(
-      screen.getAllByRole("button", { name: "Open Alpha" })[0],
-    );
+    await userEvent.click(screen.getAllByRole("button", { name: "Alpha" })[0]);
 
     await click("Edit");
     await click("Browse for Launcher");
@@ -197,9 +193,7 @@ describe("launching a game", () => {
 
   it("does not trust an imported launcher because another field was edited", async () => {
     await openLibrary(game);
-    await userEvent.click(
-      screen.getAllByRole("button", { name: "Open Alpha" })[0],
-    );
+    await userEvent.click(screen.getAllByRole("button", { name: "Alpha" })[0]);
 
     await click("Edit");
     await userEvent.type(screen.getByLabelText("Platform"), "!");
@@ -220,7 +214,7 @@ describe("choosing an installed game", () => {
   });
   const edit = async (item: Partial<IGameItem>) => {
     await openLibrary({ ...game, launcher: "", ...item });
-    await userEvent.click(screen.getAllByRole("button", { name: /^Open / })[0]);
+    await userEvent.click(screen.getAllByRole("button", { name: "Alpha" })[0]);
     await click("Edit");
   };
   const choose = async (name: RegExp) => {

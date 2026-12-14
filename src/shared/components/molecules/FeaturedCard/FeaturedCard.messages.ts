@@ -5,5 +5,4 @@ export const messages = {
   ...cardMessages,
   action: (label: string, title: string) =>
     message(`${label} ${title}`, `${label} ${title}`),
-  openShort: message("Open", "Abrir"),
 };

@@ -1,4 +1,4 @@
-import { Button, ProgressBar, Text } from "@niloodev/frog-ui";
+import { Button, ProgressBar } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
@@ -31,14 +31,11 @@ export function ProgressPanel({
           valueText={t(view.bar.text)}
         />
       ) : (
-        <div className="flex items-baseline justify-between gap-3">
-          <Text as="span" size="sm" color="dim">
-            {t(view.heading)}
-          </Text>
-          <Text as="span" size="sm" color="strong">
-            {t(view.openEnded)}
-          </Text>
-        </div>
+        <ProgressBar
+          label={t(view.heading)}
+          ongoing
+          valueText={t(view.openEnded)}
+        />
       )}
 
       {!view.isFilm && !view.isDone && (

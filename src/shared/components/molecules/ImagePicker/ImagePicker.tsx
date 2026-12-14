@@ -24,7 +24,7 @@ export function ImagePicker({
   aspect,
   shape = "square",
   isCompact = false,
-  children,
+  actions,
 }: ImagePickerProps) {
   const t = useText();
   const { error, fieldKey, take, handlePaste } = useImagePicker({
@@ -34,10 +34,7 @@ export function ImagePicker({
   });
 
   return (
-    <div
-      onPaste={handlePaste}
-      className={`flex flex-col gap-2 ${isCompact ? "max-w-56" : ""}`}
-    >
+    <div onPaste={handlePaste}>
       <ImageCropper
         key={fieldKey}
         label={label}
@@ -46,6 +43,8 @@ export function ImagePicker({
         src={image || undefined}
         aspect={aspect}
         shape={shape}
+        size={isCompact ? "sm" : "md"}
+        actions={actions}
         outputWidth={limits.maxWidth}
         outputType="image/png"
         accept={IMAGE_TYPES.join(",")}
@@ -68,7 +67,6 @@ export function ImagePicker({
           broken: t(imageMessages.broken),
         }}
       />
-      {children && <div className="flex flex-wrap gap-2">{children}</div>}
     </div>
   );
 }

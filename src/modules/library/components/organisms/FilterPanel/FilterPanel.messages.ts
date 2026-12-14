@@ -7,7 +7,6 @@ export const messages = {
   type: message("Type", "Tipo"),
   all: message("All", "Todos"),
   rating: message("Minimum rating", "Nota mínima"),
-  anyRating: message("Any rating", "Qualquer nota"),
   yearFrom: message("Year from", "Do ano"),
   yearTo: message("Year to", "Até o ano"),
   clear: (count: number) =>

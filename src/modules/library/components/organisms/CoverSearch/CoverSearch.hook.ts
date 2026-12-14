@@ -16,7 +16,6 @@ import {
 import type { CoverOption } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
 import type { Message } from "@/shared/i18n";
-import { useReturnFocus } from "@/shared/hooks";
 import {
   findPastedImage,
   imageMessages,
@@ -37,7 +36,6 @@ export function useCoverSearch({
   onPick,
   onClose,
 }: CoverSearchProps) {
-  useReturnFocus();
   const { account } = useApp();
   const [query, setQuery] = useState(title);
   const [options, setOptions] = useState<CoverOption[] | null>(null);

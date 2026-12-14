@@ -21,7 +21,7 @@ export function ThemeTab({ draft, setAccent }: ThemeTabProps) {
         label={t(messages.media)}
         hint={t(messages.mediaHint)}
         value={draft.mediaColor}
-        fallback={MEDIA_PRESETS[0]}
+        fallback={MEDIA_PRESETS[0].value}
         presets={MEDIA_PRESETS}
         onValueChange={(color) => setAccent("media", color)}
       />
@@ -31,7 +31,7 @@ export function ThemeTab({ draft, setAccent }: ThemeTabProps) {
         label={t(messages.games)}
         hint={t(messages.gamesHint)}
         value={draft.gamesColor}
-        fallback={GAMES_PRESETS[0]}
+        fallback={GAMES_PRESETS[0].value}
         presets={GAMES_PRESETS}
         onValueChange={(color) => setAccent("games", color)}
       />

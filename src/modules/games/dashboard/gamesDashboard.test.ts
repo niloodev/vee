@@ -29,15 +29,15 @@ describe("buildGamesDashboard", () => {
     },
   );
 
-  it("offers a second Open only when the main action runs the game", () => {
-    const opens = (launcher: string) =>
+  it("offers an action only when it runs the game", () => {
+    const action = (launcher: string) =>
       buildGamesDashboard(
         [game(1, { status: "installed", launcher })],
         (message) => message.en,
-      ).featured?.items[0].isOpenAction;
+      ).featured?.items[0].actionLabel;
 
-    expect(opens("steam://run/1")).toBe(false);
-    expect(opens("")).toBe(true);
+    expect(action("steam://run/1")).toBe("Launch");
+    expect(action("")).toBeUndefined();
   });
 
   it("ignores the other domain", () => {

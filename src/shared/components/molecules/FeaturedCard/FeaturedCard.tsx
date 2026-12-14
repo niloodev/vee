@@ -7,23 +7,22 @@ import {
 
 import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
-import { itemBorder } from "@/shared/utils";
 
 import { messages } from "./FeaturedCard.messages";
 import type { FeaturedCardProps } from "./FeaturedCard.types";
 
 export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
   const t = useText();
-  const border = itemBorder(model.color);
 
   return (
     <Featured
       title={model.title}
       kind={model.eyebrowLabel}
       caption={model.caption}
+      src={model.cover}
       tone={model.tone}
-      style={border.style}
-      className={border.className}
+      color={model.color}
+      onSelect={onOpen}
       icon={
         model.iconChip ? (
           <Avatar
@@ -39,15 +38,17 @@ export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
         )
       }
       action={
-        <Button
-          aria-label={t(messages.action(model.actionLabel, model.title))}
-          onClick={onAction}
-          variant="primary"
-          size="sm"
-          icon={<Icon name={model.actionIcon ?? "play"} size={13} />}
-        >
-          {model.actionLabel}
-        </Button>
+        model.actionLabel && (
+          <Button
+            aria-label={t(messages.action(model.actionLabel, model.title))}
+            onClick={onAction}
+            variant="primary"
+            size="sm"
+            icon={<Icon name="play" size={13} />}
+          >
+            {model.actionLabel}
+          </Button>
+        )
       }
     >
       <div className="flex flex-col gap-3">
@@ -82,19 +83,6 @@ export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
                 {model.meta.lastPlayed}
               </span>
             )}
-          </div>
-        )}
-
-        {!model.isOpenAction && (
-          <div>
-            <Button
-              variant="ghost"
-              size="sm"
-              aria-label={t(messages.open(model.title))}
-              onClick={onOpen}
-            >
-              {t(messages.openShort)}
-            </Button>
           </div>
         )}
       </div>

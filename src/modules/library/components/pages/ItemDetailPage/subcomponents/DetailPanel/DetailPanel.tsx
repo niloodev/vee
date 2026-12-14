@@ -1,13 +1,10 @@
-import { Card, Select } from "@niloodev/frog-ui";
+import { Card, Rating, Select } from "@niloodev/frog-ui";
 
 import { GAME_STATUSES, MEDIA_STATUSES } from "@/core/models/items";
 import { toOptions } from "@/modules/library/library.utils";
 import { STATUS_LABELS } from "@/shared/components/atoms";
-import {
-  GenreInput,
-  RatingField,
-} from "@/modules/library/components/molecules";
-import { useText } from "@/shared/i18n";
+import { GenreInput } from "@/modules/library/components/molecules";
+import { frogMessages, useText } from "@/shared/i18n";
 
 import { messages } from "./DetailPanel.messages";
 import { DetailFacts } from "../DetailFacts";
@@ -29,12 +26,14 @@ export function DetailPanel({ item, onPatch, onStatus }: DetailPanelProps) {
             value={item.status}
             onChange={(event) => onStatus(event.target.value)}
           />
-          <RatingField
+          <Rating
             showLabel
             label={t(messages.rating)}
             value={item.rating}
             onValueChange={(rating) => onPatch({ rating })}
-            clearLabel={t(messages.clearRating)}
+            size="md"
+            clearable
+            scoreLabel={(score, max) => t(frogMessages.score(score, max))}
           />
         </div>
 

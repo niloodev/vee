@@ -7,6 +7,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { ColorField } from "./ColorField";
 import { CARD_COLOR } from "./ColorField.constants";
+import { colorNames } from "./ColorField.messages";
 
 const renderField = (value: string, onValueChange = vi.fn()) =>
   render(
@@ -15,7 +16,10 @@ const renderField = (value: string, onValueChange = vi.fn()) =>
       hint="Color of media"
       value={value}
       fallback="#4ee98a"
-      presets={["#4ee98a", "#101060"]}
+      presets={[
+        { value: "#4ee98a", label: colorNames.green },
+        { value: "#101060", label: colorNames.blue },
+      ]}
       isForText
       onValueChange={onValueChange}
     />,
@@ -46,6 +50,17 @@ describe("ColorField", () => {
     renderField("#101060");
 
     expect(screen.getByText(/too dark/).closest("[aria-live]")).toBeTruthy();
+  });
+
+  it("names each ready color instead of reading its code", async () => {
+    renderField("");
+
+    await userEvent.click(screen.getByRole("button", { name: "Choose Media" }));
+
+    expect(
+      await screen.findByRole("button", { name: /Green/ }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /#4ee98a/ })).toBeNull();
   });
 
   it("stays quiet for a readable color", () => {

@@ -1,2 +1,3 @@
 export * from "./ColorField";
-export type { ColorFieldProps } from "./ColorField.types";
+export { colorNames } from "./ColorField.messages";
+export type { ColorFieldProps, ColorPreset } from "./ColorField.types";

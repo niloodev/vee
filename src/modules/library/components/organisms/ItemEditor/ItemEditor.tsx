@@ -5,18 +5,18 @@ import {
   AlertDialog,
   Button,
   Dialog,
+  IconButton,
   Input,
   NumberInput,
+  Rating,
   Textarea,
+  Tooltip,
 } from "@niloodev/frog-ui";
 
 import { MAX_YEAR } from "@/core/models/items";
 import { InstalledButton } from "@/modules/library/components/organisms/InstalledButton";
 import { CoverButton } from "@/modules/library/components/organisms/CoverButton";
-import {
-  GenreInput,
-  RatingField,
-} from "@/modules/library/components/molecules";
+import { GenreInput } from "@/modules/library/components/molecules";
 import { Icon } from "@/shared/components/atoms";
 import { ColorField, ImagePicker } from "@/shared/components/molecules";
 import { frogMessages, useText } from "@/shared/i18n";
@@ -92,9 +92,13 @@ export function ItemEditor(props: ItemEditorProps) {
               image={draft.cover}
               limits={COVER_LIMITS}
               onChange={(cover) => change({ cover })}
-            >
-              <CoverButton item={draft} onPick={(cover) => change({ cover })} />
-            </ImagePicker>
+              actions={
+                <CoverButton
+                  item={draft}
+                  onPick={(cover) => change({ cover })}
+                />
+              }
+            />
             {draft.domain === "games" && (
               <ImagePicker
                 label={t(messages.icon)}
@@ -103,25 +107,29 @@ export function ItemEditor(props: ItemEditorProps) {
                 image={draft.icon}
                 limits={ICON_LIMITS}
                 onChange={(icon) => change({ icon })}
-              >
-                <CoverButton
-                  item={draft}
-                  shape="icon"
-                  onPick={(icon) => change({ icon })}
-                />
-                {hasProgram && (
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    icon={<Icon name="monitor" size={14} />}
-                    aria-label={t(messages.programIcon)}
-                    disabled={isReading}
-                    onClick={takeProgramIcon}
-                  >
-                    {t(messages.programIconShort)}
-                  </Button>
-                )}
-              </ImagePicker>
+                actions={
+                  <>
+                    <CoverButton
+                      item={draft}
+                      shape="icon"
+                      isIconOnly
+                      onPick={(icon) => change({ icon })}
+                    />
+                    {hasProgram && (
+                      <Tooltip content={t(messages.programIcon)}>
+                        <IconButton
+                          variant="outline"
+                          size="sm"
+                          icon={<Icon name="monitor" size={14} />}
+                          label={t(messages.programIcon)}
+                          disabled={isReading}
+                          onClick={takeProgramIcon}
+                        />
+                      </Tooltip>
+                    )}
+                  </>
+                }
+              />
             )}
           </div>
 
@@ -172,12 +180,14 @@ export function ItemEditor(props: ItemEditorProps) {
                 change({ year: year === null ? undefined : Math.trunc(year) })
               }
             />
-            <RatingField
+            <Rating
               showLabel
               label={t(messages.rating)}
               value={draft.rating}
               onValueChange={(rating) => change({ rating })}
-              clearLabel={t(messages.clearRating)}
+              size="md"
+              clearable
+              scoreLabel={(score, max) => t(frogMessages.score(score, max))}
             />
           </div>
 

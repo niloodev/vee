@@ -182,15 +182,17 @@ describe("opening a title", () => {
     expect(button("Edit")).toBeInTheDocument();
   });
 
-  it("takes the rating back to none, and keeps the focus on the stars", async () => {
-    await userEvent.click(screen.getByRole("radio", { name: "4 of 5" }));
-    await click("Clear rating");
+  it("takes the rating back to none when the chosen star is picked again", async () => {
+    const fourStars = () => screen.getByRole("radio", { name: "4 of 5" });
+    await userEvent.click(fourStars());
+    expect(fourStars()).toBeChecked();
+
+    await userEvent.click(fourStars());
 
     expect(controllers.updateItem).toHaveBeenLastCalledWith(
       expect.objectContaining({ id: 1, rating: 0 }),
     );
-    expect(screen.getByRole("button", { name: "Clear rating" })).toBeDisabled();
-    expect(screen.getByRole("radio", { name: "1 of 5" })).toHaveFocus();
+    expect(fourStars()).not.toBeChecked();
   });
 
   it("tracks progress and shows it in the hours of the month", async () => {
@@ -286,18 +288,18 @@ describe("color of a game", () => {
     await userEvent.click(screen.getByRole("radio", { name: "Games" }));
     await click(/^Archived/);
     const card = () => button("Delta").closest("article");
-    expect(card()?.style.getPropertyValue("--item-color")).toBe("");
+    expect(card()?.style.getPropertyValue("--frog-tone")).toBe("");
 
     await click("Delta");
     await click("Edit");
     await click("Choose Game color");
-    await click("#a06bff");
+    await click(/Purple/);
     await click("Save");
     expect(controllers.updateItem).toHaveBeenLastCalledWith(
       expect.objectContaining({ id: 2, color: "#a06bff" }),
     );
     await userEvent.keyboard("{Escape}");
-    expect(card()?.style.getPropertyValue("--item-color")).toBe("#a06bff");
+    expect(card()?.style.getPropertyValue("--frog-tone")).toBe("#a06bff");
 
     await click("Delta");
     await click("Edit");

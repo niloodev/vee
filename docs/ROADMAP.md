@@ -37,13 +37,14 @@ Meta seguinte: **1.2.0**, com a interface no design system frog-ui (decisão #62
 | F3 | Moldura e navegação | Lateral, perfil, menu do usuário e telas de erro com peças do pacote; barra de título e abertura ficam para a F6 | ✅ |
 | F4 | Biblioteca, item e painel | Grade, lista, filtros, painel e detalhe do pacote; 1.000 itens sem travar | ✅ |
 | F5 | Limpeza | Sem `tokens/legacy.css`, sem peça de `shared` duplicada, docs finais | ✅ |
-| F6 | Assinatura retrô, quando o frog-ui entregar | Barra de título, tela de abertura e prompt de terminal das boas-vindas com as peças novas do pacote (`Titlebar`, `BootScreen`, `TerminalPrompt`...), levando junto os brilhos com medida solta da barra de título e da abertura e pondo a moldura no `AppShell`. Só começa depois que elas saírem no frog-ui (decisão #73) | espera o frog-ui |
+| F6 | Pacote do npm e pendências | O frog-ui vem do npm e o CI volta a instalar com `npm ci`; nenhum contorno de `docs/FROG-UI.md` sobra no Vee (decisões #82 e #83) | ✅ |
+| F7 | Assinatura retrô | Barra de título e prompt e lista das boas-vindas com peças do pacote (`Titlebar`, `List`...), a abertura com as peças dele por dentro (decisão #84), sem os brilhos com medida solta, e a moldura no `AppShell` se a barra dele puder ser a área de arrastar da janela | |
 
 Achados do crítico da F0 que moram em componentes que serão trocados. Cada um entra no aceite da etapa que troca o componente:
 
 | Etapa | Achado |
 |---|---|
-| F6 | Decoração lida pelo leitor de tela ("vee · library.sh _" na barra de título); sem atalho para pular a barra de título; abertura sem os botões da janela (suspeita) |
+| F7 | Decoração lida pelo leitor de tela ("vee · library.sh _" na barra de título); sem atalho para pular a barra de título; abertura sem os botões da janela (suspeita) |
 
 ## Definido para cada etapa
 
@@ -55,7 +56,6 @@ Achados do crítico da F0 que moram em componentes que serão trocados. Cada um 
 
 | Etapa | Achado |
 |---|---|
-| até o frog-ui sair no npm | O job web do CI e o `release.yml` falham no `npm ci`: o pacote vem de `vendor/`, fora do git (decisão #64). Nenhuma tag antes da publicação |
 | depois da 1.1 | A tela de abertura usa o idioma do Windows até a conta carregar e pode trocar no meio, se a conta usa outro |
 | depois da 1.1 | O dono quer revisitar as telas novas (recorte, jogos instalados, busca de imagens) |
 

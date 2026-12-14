@@ -24,3 +24,16 @@ export const messages = {
   swatches: message("Ready colors", "Cores prontas"),
   eyeDropper: message("Pick from the screen", "Pegar da tela"),
 };
+
+/** Names of the ready colors, read aloud in place of the code. */
+export const colorNames = {
+  green: message("Green", "Verde"),
+  mint: message("Mint", "Menta"),
+  cyan: message("Cyan", "Ciano"),
+  amber: message("Amber", "Âmbar"),
+  magenta: message("Magenta", "Magenta"),
+  red: message("Red", "Vermelho"),
+  blue: message("Blue", "Azul"),
+  skyBlue: message("Sky blue", "Azul-claro"),
+  purple: message("Purple", "Roxo"),
+};

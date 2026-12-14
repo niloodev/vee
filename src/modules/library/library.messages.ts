@@ -31,7 +31,6 @@ export const unitLabel = (unit: IMediaItem["unit"], count: number) =>
 
 export const fieldMessages = {
   rating: message("Your rating", "Sua nota"),
-  clearRating: message("Clear rating", "Limpar nota"),
   genres: message("Genres", "Gêneros"),
   genresHint: message("add a genre, Enter to confirm", "novo gênero + Enter"),
   platform: message("Platform", "Plataforma"),
@@ -45,7 +44,6 @@ export const domainMessages = {
   archived: message("Archived", "Arquivados"),
   emptyHint: message("Nothing here yet.", "Nada por aqui ainda."),
   avgRating: message("Avg rating", "Nota média"),
-  open: message("Open", "Abrir"),
 };
 
 export const messages = {

@@ -14,7 +14,8 @@ export function LoadError({ message, hint, onRetry }: LoadErrorProps) {
       <EmptyState
         title={message}
         titleLevel={1}
-        art={<Icon name="triangleAlert" size={32} className="text-red" />}
+        tone="danger"
+        art={<Icon name="triangleAlert" size={32} />}
         action={
           <Button
             variant="primary"
