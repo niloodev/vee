@@ -144,7 +144,14 @@ describe("launching a game", () => {
   it("opens the item when there is nothing to launch", async () => {
     await openLibrary({ ...game, launcher: "" });
 
-    await userEvent.click(screen.getAllByRole("button", { name: "Alpha" })[0]);
+    const featured = screen.getByRole("region", { name: "Jump back in" });
+    expect(
+      within(featured).queryByRole("button", { name: /^Launch/ }),
+    ).toBeNull();
+
+    await userEvent.click(
+      within(featured).getByRole("button", { name: "Alpha" }),
+    );
 
     expect(button("Launch game")).toBeDisabled();
   });

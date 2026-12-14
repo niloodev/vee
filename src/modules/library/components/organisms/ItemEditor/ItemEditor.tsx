@@ -166,6 +166,7 @@ export function ItemEditor(props: ItemEditorProps) {
               hint={t(messages.colorHint)}
               value={draft.color}
               presets={GAME_COLORS}
+              isForText
               onValueChange={(color) => change({ color })}
             />
           )}

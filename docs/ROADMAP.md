@@ -34,10 +34,10 @@ Meta seguinte: **1.2.0**, com a interface no design system frog-ui (decisão #62
 | F0 | Fundação: pacote local, tokens, fontes, troca por domínio, lint da regra de ouro e o crítico | O app abre igual em função, com as fontes e os tokens do pacote, nos dois domínios e com cor trocada | ✅ |
 | F1 | Peças básicas e campos | Nenhum átomo ou campo do Vee que o pacote já tem; textos dos componentes em pt-BR | ✅ |
 | F2 | Camadas e retorno | Diálogos, confirmações e avisos do pacote; Esc e foco como antes | ✅ |
-| F3 | Moldura e navegação | Lateral, perfil, menu do usuário e telas de erro com peças do pacote; barra de título e abertura ficam para a F6 | ✅ |
+| F3 | Moldura e navegação | Lateral, perfil, menu do usuário e telas de erro com peças do pacote; barra de título e abertura ficam para a F7 | ✅ |
 | F4 | Biblioteca, item e painel | Grade, lista, filtros, painel e detalhe do pacote; 1.000 itens sem travar | ✅ |
 | F5 | Limpeza | Sem `tokens/legacy.css`, sem peça de `shared` duplicada, docs finais | ✅ |
-| F6 | Pacote do npm e pendências | O frog-ui vem do npm e o CI volta a instalar com `npm ci`; nenhum contorno de `docs/FROG-UI.md` sobra no Vee (decisões #82 e #83) | ✅ |
+| F6 | Pacote do npm e pendências | O frog-ui vem do npm e o CI volta a instalar com `npm ci`; só sobram os contornos das pendências #26 e #27 (decisões #82 e #83) | ✅ |
 | F7 | Assinatura retrô | Barra de título e prompt e lista das boas-vindas com peças do pacote (`Titlebar`, `List`...), a abertura com as peças dele por dentro (decisão #84), sem os brilhos com medida solta, e a moldura no `AppShell` se a barra dele puder ser a área de arrastar da janela | |
 
 Achados do crítico da F0 que moram em componentes que serão trocados. Cada um entra no aceite da etapa que troca o componente:

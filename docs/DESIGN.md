@@ -63,7 +63,7 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | `GridBackground`, scanlines, `LoadError`, `EmptyState`; cartão das boas-vindas | `GridBackground`, `Scanlines`, `EmptyState` (o erro de carga num `Card`), `Card` | 3 | feito |
 | `LibraryToolbar`, `FilterPanel`, `ItemGrid`, `ItemCard`, `ItemList`, `Pagination` | `SegmentedControl` (grade ou lista), `MultiSelect`, `Select`, `NumberInput`, `PosterCard` em `Grid`, `DataTable`, `Pagination` com `SegmentedControl` (decisão #79) | 4 | feito |
 | `DashboardView`, `StatTile`, `StatsRow`, `FeaturedCard`, `FeaturedRow`, `SectionHead`, `ItemDetailPage` | `StatTile` em `Grid`, `FeaturedCard`, `SectionHead`, `DescriptionList`, `Card`, `Tag` do tipo (decisão #80) | 4 | feito |
-| Contornos de `docs/FROG-UI.md`: sugestões do `GenreInput`, `useReturnFocus`, `itemBorder`, botão "Abrir" do destaque, pôster da tela do item | `RatingField` sobre o `Rating clearable` (o botão fica, #26), `TagInput suggestions`, `Dialog`, prop `color`, `FeaturedCard onSelect`, `Cover`, `DataTable onRowOpen` e `rowColor` (decisão #83) | 6 | feito |
+| Contornos de `docs/FROG-UI.md`: notas, sugestões do `GenreInput`, `useReturnFocus`, `itemBorder`, botão "Abrir" do destaque, pôster da tela do item, `isCompact` e botões extras do `ImagePicker` | `RatingField` sobre o `Rating clearable` (o botão fica, #26), `TagInput suggestions`, `Dialog`, prop `color`, `FeaturedCard onSelect`, `Cover`, `DataTable onRowOpen` e `rowColor`, `ImageCropper size="sm"` e `actions` (decisão #83) | 6 | feito |
 
 ## Crítico visual
 

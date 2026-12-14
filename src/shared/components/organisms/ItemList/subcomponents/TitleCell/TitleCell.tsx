@@ -11,13 +11,13 @@ export function TitleCell({ card }: CellProps) {
       className="flex w-full min-w-0 items-center gap-2.5"
     >
       <Icon name={card.typeChip.icon} size={16} className="flex-none" />
-      <VisuallyHidden>{card.typeChip.label}</VisuallyHidden>
       <span className="truncate text-[14px] text-text-strong">
         {card.title}
       </span>
       {card.year !== undefined && (
         <span className="flex-none text-[12px] text-text-dim">{card.year}</span>
       )}
+      <VisuallyHidden>{card.typeChip.label}</VisuallyHidden>
     </span>
   );
 }

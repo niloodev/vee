@@ -16,7 +16,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Ready colors are read aloud by name, and genre suggestions sit under the genre field.
 - The game icon and the avatar use a compact cropper, with search in its bar, and a saved or pasted image can be cropped again.
 - The toolbar, filters and content line up at every window width.
-- Library cards, the list, filters, pages, dashboard numbers, featured titles and the title page come from frog-ui: genres and type are picked from fields, the list is a table, and featured titles open from the whole card.
+- Library cards, the list, filters, pages, dashboard numbers, featured titles and the title page come from frog-ui: genres and type are picked from fields, the list is a table.
 - The side panel, the profile menu, the logo, the grid background, the scanlines, empty lists and loading errors come from frog-ui; Settings open from the profile menu.
 - Dialogs and confirmations come from frog-ui: native dialogs named by what they do, the focus goes back where it was, and the close button reads "Close dialog".
 - Settings switch sections with tabs, and saved or failed changes show as notices at the top.
