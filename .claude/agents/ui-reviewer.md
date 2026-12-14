@@ -10,7 +10,7 @@ Contexto obrigatório: `docs/DESIGN.md` (inclui a regra de ouro do frog-ui). Par
 
 ## 1. Código
 
-1. **Regra de ouro:** componente do Vee que refaz algo que o frog-ui já tem (organismo, molécula ou átomo), CSS de remendo, token do pacote sobrescrito, classe interna `.frog-*`. Diga qual peça do pacote usar. Defeito ou falta do próprio pacote não se conserta no Vee: aponte como pendência para `docs/FROG-UI.md`.
+1. **Regra de ouro:** componente do Vee que refaz algo que o frog-ui já tem (organismo, molécula ou átomo), CSS de remendo, token do pacote sobrescrito, classe interna `.frog-*`. Diga qual peça do pacote usar. Defeito ou falta do próprio pacote não se conserta no Vee: aponte como pendência para `docs/FROG-UI-NEXT.md`.
 2. **Tokens:** cor, raio, sombra ou duração solta; qualquer `var(--vee-*)` fora de `--vee-media` e `--vee-games` (decisão #81); `media` ou `games` onde deveria ser `accent`.
 3. **Tema:** funciona nos dois domínios (`data-domain` com `data-accent="custom"`) e com as cores trocadas pelo usuário.
 4. **Teclado e foco:** tudo alcançável, foco visível, ordem lógica; diálogo prende e devolve o foco.

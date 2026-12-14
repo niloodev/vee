@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Button, ColorPicker } from "@niloodev/frog-ui";
+import { Alert, ColorPicker, IconButton, Tooltip } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
@@ -20,13 +20,15 @@ export function ColorField({
   onValueChange,
 }: ColorFieldProps) {
   const t = useText();
-  const { inputRef, swatches, reset, isHardToRead } = useColorField({
-    value,
-    fallback,
-    presets,
-    isForText,
-    onValueChange,
-  });
+  const { inputRef, swatches, reset, resetLabel, resetHint, isHardToRead } =
+    useColorField({
+      label,
+      value,
+      fallback,
+      presets,
+      isForText,
+      onValueChange,
+    });
 
   return (
     <div className="flex flex-col gap-2">
@@ -49,23 +51,19 @@ export function ColorField({
           swatches: t(messages.swatches),
           eyeDropper: t(messages.eyeDropper),
         }}
+        suffix={
+          <Tooltip content={t(resetHint)}>
+            <IconButton
+              disabled={!value}
+              variant="ghost"
+              size="sm"
+              icon={<Icon name={fallback ? "undo" : "x"} size={14} />}
+              label={t(resetLabel)}
+              onClick={reset}
+            />
+          </Tooltip>
+        }
       />
-      <div className="flex justify-end">
-        <Button
-          disabled={!value}
-          variant="ghost"
-          size="sm"
-          icon={<Icon name={fallback ? "refresh" : "x"} size={13} />}
-          aria-label={t(
-            fallback
-              ? messages.defaultLabel(label)
-              : messages.clearLabel(label),
-          )}
-          onClick={reset}
-        >
-          {t(fallback ? messages.default : messages.clear)}
-        </Button>
-      </div>
       <div aria-live="polite">
         {isHardToRead && (
           <Alert tone="warning" role="none">

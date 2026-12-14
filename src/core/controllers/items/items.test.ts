@@ -73,6 +73,8 @@ describe("items controller", () => {
   it.each([
     ["an external cover", { cover: "https://example.com/a.png" }],
     ["an SVG cover", { cover: "data:image/svg+xml;base64,AAAA" }],
+    ["an external wide cover", { banner: "https://example.com/a.png" }],
+    ["an SVG wide cover", { banner: "data:image/svg+xml;base64,AAAA" }],
     ["a blank title", { title: "   " }],
     ["a negative progress", { value: -1 }],
     ["a fractional year", { year: 2000.5 }],

@@ -4,7 +4,7 @@ App desktop, sem servidor e sem variáveis de ambiente. Só o Windows é suporta
 
 ## Design system
 
-O frog-ui vem do npm (`@niloodev/frog-ui`, decisão #82). Para trazer uma versão nova: `npm install @niloodev/frog-ui@latest`, leia o `CHANGELOG.md` dele em `node_modules/@niloodev/frog-ui/` e rode `npm run check`. O que o pacote ainda não tem vai para `docs/FROG-UI.md`.
+O frog-ui vem do npm (`@niloodev/frog-ui`, decisão #82). Para trazer uma versão nova: `npm install @niloodev/frog-ui@latest`, leia o `CHANGELOG.md` dele em `node_modules/@niloodev/frog-ui/` e rode `npm run check`. O que o pacote ainda não tem: `docs/FROG-UI-NEXT.md`.
 
 ## Gerar o instalador
 

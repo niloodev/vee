@@ -12,6 +12,11 @@ export const messages = {
   save: message("Save", "Salvar"),
   add: message("Add", "Adicionar"),
   cover: message("Cover", "Capa"),
+  banner: message("Wide cover", "Capa horizontal"),
+  bannerHint: message(
+    "For the featured cards. Without it, they use the cover.",
+    "Para os destaques. Sem ela, eles usam a capa.",
+  ),
   color: message("Game color", "Cor do jogo"),
   colorHint: message(
     "A subtle border around the game",

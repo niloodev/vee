@@ -83,7 +83,7 @@ export const toGameCard = (item: IGameItem, t: Translate): CardModel => ({
 const toFeatured = (item: IGameItem, t: Translate): FeaturedModel => ({
   id: item.id ?? 0,
   title: item.title,
-  cover: item.cover || undefined,
+  image: item.banner || item.cover || undefined,
   tone: chipOf(item, t).tone,
   color: item.color || undefined,
   eyebrowLabel: chipOf(item, t).label,

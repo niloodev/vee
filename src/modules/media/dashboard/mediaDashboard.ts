@@ -97,7 +97,7 @@ export const toMediaCard = (item: IMediaItem, t: Translate): CardModel => {
 const toFeatured = (item: IMediaItem, t: Translate): FeaturedModel => ({
   id: item.id ?? 0,
   title: item.title,
-  cover: item.cover || undefined,
+  image: item.banner || item.cover || undefined,
   tone: chipOf(item, t).tone,
   eyebrowIcon: chipOf(item, t).icon,
   eyebrowLabel: chipOf(item, t).label,

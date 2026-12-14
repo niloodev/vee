@@ -31,18 +31,30 @@ describe("ColorField", () => {
     renderField("#101060", onValueChange);
 
     await userEvent.click(
-      screen.getByRole("button", { name: "Default for Media" }),
+      screen.getByRole("button", { name: "Media: use the default color" }),
     );
 
     expect(onValueChange).toHaveBeenCalledWith("");
     expect(screen.getByRole("textbox", { name: "Media" })).toHaveFocus();
   });
 
+  it("keeps the way back inside the field, with the hint describing it", () => {
+    renderField("#101060");
+
+    const field = screen.getByRole("textbox", { name: "Media" });
+    const back = screen.getByRole("button", {
+      name: "Media: use the default color",
+    });
+    expect(field).toHaveAccessibleDescription("Color of media");
+    expect(field.parentElement).toContainElement(back);
+    expect(back).toHaveTextContent("");
+  });
+
   it("offers no way back while the default is in use", () => {
     renderField("");
 
     expect(
-      screen.getByRole("button", { name: "Default for Media" }),
+      screen.getByRole("button", { name: "Media: use the default color" }),
     ).toBeDisabled();
   });
 

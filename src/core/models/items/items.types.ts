@@ -16,6 +16,7 @@ export interface ItemRow {
   genres: string;
   notes: string;
   cover: string;
+  banner: string | null;
   type: string | null;
   status: string | null;
   value: number | null;

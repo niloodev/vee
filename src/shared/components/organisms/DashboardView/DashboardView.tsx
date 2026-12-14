@@ -1,6 +1,6 @@
 "use client";
 
-import { Container, Grid, StatTile } from "@niloodev/frog-ui";
+import { Container, Grid, Stack, StatTile } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
 import { FeaturedRow } from "@/shared/components/organisms/FeaturedRow";
@@ -67,7 +67,7 @@ export function DashboardView({
           />
         )}
 
-        {children}
+        <Stack gap={4}>{children}</Stack>
       </Container>
     </main>
   );

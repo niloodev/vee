@@ -9,6 +9,8 @@ const MAX_GAMES = 3;
 const PATHS: Record<CoverShape, (gameId: number) => string> = {
   cover: (gameId) =>
     `grids/game/${gameId}?dimensions=600x900&${SAFE}&mimes=image/png,image/jpeg,image/webp`,
+  banner: (gameId) =>
+    `heroes/game/${gameId}?${SAFE}&mimes=image/png,image/jpeg,image/webp`,
   icon: (gameId) => `icons/game/${gameId}?${SAFE}&mimes=image/png`,
 };
 

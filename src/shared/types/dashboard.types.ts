@@ -50,7 +50,8 @@ export interface CardModel {
 export interface FeaturedModel {
   id: number;
   title: string;
-  cover?: string;
+  /** The wide cover, or the standing one when there is none. */
+  image?: string;
   tone: Tone;
   color?: string;
   eyebrowIcon?: IconName;

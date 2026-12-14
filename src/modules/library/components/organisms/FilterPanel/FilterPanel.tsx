@@ -67,7 +67,7 @@ export function FilterPanel({ types, genres }: FilterPanelProps) {
           value={filters.minRating}
           onValueChange={pickRating}
           showLabel
-          clearLabel={t(messages.anyRating)}
+          emptyLabel={t(messages.anyRating)}
         />
 
         <div className="flex items-end gap-2">

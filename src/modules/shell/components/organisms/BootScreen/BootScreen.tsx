@@ -14,13 +14,23 @@ import {
 import { PlayMark } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
+import { BOOT_START_DELAY_MS, BOOT_STEP_MS } from "./BootScreen.constants";
 import { useBootScreen } from "./BootScreen.hook";
 import { messages } from "./BootScreen.messages";
 import type { BootScreenProps } from "./BootScreen.types";
 
 export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
   const t = useText();
-  const { lines, pct, exiting, phase, caption, announcement } = useBootScreen({
+  const {
+    lines,
+    pct,
+    exiting,
+    phase,
+    caption,
+    announcement,
+    onLine,
+    onLogDone,
+  } = useBootScreen({
     ready,
     onExit,
     onDone,
@@ -42,27 +52,27 @@ export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
       <div
         data-tauri-drag-region
         aria-hidden
-        className="absolute inset-x-0 top-0 z-[10] h-[38px]"
+        className="absolute inset-x-0 top-0 z-[10] h-11"
       />
 
       <div className="relative z-[6] flex w-[440px] max-w-[88vw] flex-col items-center gap-7">
         <Logo
           name="VEE"
-          mark={<PlayMark size={32} animated className="h-full w-full" />}
+          mark={<PlayMark size={32} animated />}
           size="xl"
           cursor
         />
 
         <Card className="w-full">
-          <div className="min-h-[156px]">
-            <BootLog
-              lines={lines}
-              prompt=">"
-              interval={0}
-              delay={0}
-              reserve={false}
-            />
-          </div>
+          <BootLog
+            lines={lines}
+            prompt=">"
+            interval={BOOT_STEP_MS}
+            delay={BOOT_START_DELAY_MS}
+            reserve
+            onLine={onLine}
+            onDone={onLogDone}
+          />
           <ProgressBar
             variant="bar"
             size="sm"

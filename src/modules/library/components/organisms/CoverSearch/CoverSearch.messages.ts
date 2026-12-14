@@ -1,8 +1,11 @@
 import { message } from "@/shared/i18n";
 
 export const messages = {
-  coverDialog: message("Search covers", "Buscar capas"),
-  iconDialog: message("Search icons", "Buscar ícones"),
+  dialogs: {
+    cover: message("Search covers", "Buscar capas"),
+    banner: message("Search wide covers", "Buscar capas horizontais"),
+    icon: message("Search icons", "Buscar ícones"),
+  },
   title: message("Title", "Título"),
   loading: message("Loading…", "Carregando…"),
   search: message("Search", "Buscar"),

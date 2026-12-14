@@ -9,7 +9,7 @@ import {
   searchCovers,
 } from "@/core/controllers/covers";
 import { AppStoreProvider } from "@/modules/shell/store/appSlice";
-import { readImage } from "@/shared/utils";
+import { BANNER_LIMITS, readImage } from "@/shared/utils";
 
 import { CoverSearch } from "./CoverSearch";
 import type { CoverSearchProps } from "./CoverSearch.types";
@@ -90,6 +90,23 @@ describe("CoverSearch", () => {
     expect(fetchImage).toHaveBeenLastCalledWith("image");
     expect(onPick).toHaveBeenCalledWith("data:image/webp;base64,A");
     expect(onClose).toHaveBeenCalled();
+  });
+
+  it("searches wide covers and cuts the picked one to the wide size", async () => {
+    open({ kind: "game", shape: "banner" });
+    expect(
+      screen.getByRole("dialog", { name: "Search wide covers" }),
+    ).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Search" }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Alien (1979)" }),
+    );
+
+    expect(readImage).toHaveBeenLastCalledWith(
+      expect.anything(),
+      BANNER_LIMITS,
+    );
   });
 
   it("explains why the search failed", async () => {

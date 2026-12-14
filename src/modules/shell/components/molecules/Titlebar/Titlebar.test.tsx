@@ -27,11 +27,11 @@ const renderBar = () =>
 
 describe("Titlebar", () => {
   it("lets the whole bar, its text included, drag the window and keeps its decoration from the screen reader", () => {
-    const { container } = renderBar();
+    renderBar();
 
-    expect(screen.getByRole("banner")).toBeInTheDocument();
-    const bar = container.querySelector("header > div");
+    const bar = screen.getByRole("banner");
     expect(bar).toHaveAttribute("data-tauri-drag-region", "deep");
+    expect(bar).toHaveAttribute("data-flush");
     expect(screen.getByText(/^vee · /).closest("[aria-hidden]")).toBeTruthy();
     expect(screen.getByText(/^~\/vee\//).closest("[aria-hidden]")).toBeTruthy();
   });

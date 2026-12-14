@@ -1,11 +1,12 @@
 import { message } from "@/shared/i18n";
 
 export const messages = {
-  default: message("Default", "Padrão"),
-  clear: message("Clear", "Limpar"),
+  useDefault: message("Use the default color", "Voltar à cor padrão"),
+  clearColor: message("Clear color", "Limpar cor"),
   defaultLabel: (label: string) =>
-    message(`Default for ${label}`, `Padrão de ${label}`),
-  clearLabel: (label: string) => message(`Clear ${label}`, `Limpar ${label}`),
+    message(`${label}: use the default color`, `${label}: voltar à cor padrão`),
+  clearLabel: (label: string) =>
+    message(`${label}: clear color`, `${label}: limpar cor`),
   tooDark: message(
     "This color is too dark: buttons and highlights fade. Pick a lighter shade.",
     "Cor escura demais: botões e destaques ficam apagados. Escolha um tom mais claro.",

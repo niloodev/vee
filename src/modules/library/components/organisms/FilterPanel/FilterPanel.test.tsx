@@ -42,7 +42,7 @@ describe("FilterPanel genres", () => {
       screen.getByRole("button", { name: "Remove Sci-fi" }),
     );
 
-    expect(screen.getByRole("status")).toHaveTextContent("");
+    expect(screen.queryByRole("button", { name: "Remove Sci-fi" })).toBeNull();
   });
 });
 
@@ -54,7 +54,7 @@ describe("FilterPanel hidden genres", () => {
       screen.getByRole("button", { name: "Remove Horror" }),
     );
 
-    expect(screen.getByRole("status")).toHaveTextContent("");
+    expect(screen.queryByRole("button", { name: "Remove Horror" })).toBeNull();
   });
 });
 

@@ -1,7 +1,8 @@
 import type { COVER_SOURCES } from "./covers.constants";
 
 export type CoverKind = "film" | "series" | "game" | "other";
-export type CoverShape = "cover" | "icon";
+/** `cover` stands up (2:3), `banner` lies down (2:1), `icon` is square. */
+export type CoverShape = "cover" | "banner" | "icon";
 export type CoverSourceId = keyof typeof COVER_SOURCES;
 
 export interface CoverKeys {

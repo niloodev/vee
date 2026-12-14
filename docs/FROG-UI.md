@@ -1,13 +1,22 @@
-# Pendências para o frog-ui
+# Pendências resolvidas do frog-ui
 
-O que a migração do Vee acha que falta ou não serve no design system. O repositório do frog-ui é cuidado por outro agente e o Vee não mexe nele (decisão #69): cada item fica aqui até sair numa versão do pacote no npm (decisão #82). Mais novo primeiro.
+O que o Vee pediu ao design system e já saiu numa versão do pacote no npm. Como uma pendência nasce e se resolve: `docs/FROG-UI-NEXT.md`.
 
-| # | Peça | O que falta | Como o Vee contorna hoje | Onde no Vee |
-|---|---|---|---|---|
-| 30 | `Logo` | O `mark` não se ajusta ao quadrado: no `size="xl"`, um ícone de 32px ocupa metade | `PlayMark` com `h-full w-full` | Abertura |
-| 29 | `BootLog` | Dizer em que linha está (um `onLine` ou um `count` controlado), para quem acompanha o progresso de fora poder usar o `interval` e o `reserve` do pacote | O Vee mede o tempo das linhas e passa só as já mostradas, com `interval={0}` e `reserve={false}`, e uma altura mínima em volta | Abertura |
-| 28 | `AppShell` (`Topbar`) | Repassar atributos para a barra de cima (como `data-tauri-drag-region`) e deixar os botões de janela no fim, colados à borda (o `Titlebar` também: hoje o Vee usa `pr-0` e uma altura fixa nos botões), para a barra servir de barra de título de uma janela sem moldura; com isso vem o atalho para pular a navegação | O Vee não usa o `AppShell`: o `Titlebar` do pacote no layout do shell e o `Sidebar` no `ShellPage` | `ShellPage`, barra de título |
-| 27 | `PosterCard`, `FeaturedCard` | `color` vence o `tone` também no texto e no ícone do tipo ("NATIVO" na cor do jogo); a cor do jogo devia ficar só na borda e na luz, e o tipo seguir o `tone`; uma cor escura deixa o texto do tipo abaixo de 4,5:1 | Aceito por enquanto: o tipo continua escrito, e o campo da cor do jogo avisa quando ela fica escura demais para texto (decisão #83) | Grade, destaques |
-| 26 | `Rating` | `clearable` só zera com clique: no WebView2, Espaço na estrela marcada não gera clique, e Delete ou Backspace não fazem nada. Zerar pelo teclado e anunciar "sem nota", e um texto de vazio quando o valor é 0 | `RatingField` (`library/molecules`): `Rating clearable` com o botão "Limpar nota" ao lado | Editor, tela do item, filtro |
+| Pendências | Versão do pacote | Adotadas em |
+|---|---|---|
+| #1 a #25 | 0.1.0 a 0.3.0 | F6, Vee 1.2.0 (decisão #83) |
+| #26 a #34 | 0.4.0 | depois da 1.2.0, em `[Unreleased]` (decisão #88) |
 
-As pendências até a #25 saíram entre a 0.1.0 e a 0.3.0 e foram adotadas na F6 (decisão #83).
+| # | Peça | O que faltava |
+|---|---|---|
+| 34 | `Rating` | Com `showLabel`, o rótulo desalinhava 7 px do rótulo de um `Field` ao lado |
+| 33 | `ImageCropper` | Vazio, a dica ficava entre a área e os botões de `actions` |
+| 32 | `ImageCropper` | No `size="sm"` estreito, o texto da área vazia passava da borda |
+| 31 | `ColorPicker` | Um lugar para uma ação no fim do campo (`suffix`) |
+| 30 | `Logo` | O `mark` não enchia o quadrado |
+| 29 | `BootLog` | Dizer em que linha está (`onLine`), para acompanhar o progresso de fora |
+| 28 | `AppShell`, `Titlebar` | Repassar atributos à barra (área de arrastar) e levar os botões da janela à borda (`flush`) |
+| 27 | `PosterCard`, `FeaturedCard` | `color` pintava também o tipo do cartão |
+| 26 | `Rating` | `clearable` não zerava pelo teclado nem anunciava "sem nota" |
+
+O texto das pendências até a #25 está no histórico do git deste arquivo.

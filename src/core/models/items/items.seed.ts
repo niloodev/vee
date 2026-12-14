@@ -19,6 +19,7 @@ export const itemsSeed: IItem[] = [
       "A hardened detective and a rogue ship's crew unravel a conspiracy that threatens the solar system.",
     notes: "Read the books first: the show diverges around S4.",
     cover: "",
+    banner: "",
   },
   {
     domain: "media",
@@ -38,6 +39,7 @@ export const itemsSeed: IItem[] = [
       "Office workers surgically divide their work and personal memories.",
     notes: "",
     cover: "",
+    banner: "",
   },
   {
     domain: "media",
@@ -57,6 +59,7 @@ export const itemsSeed: IItem[] = [
       "A young blade runner uncovers a secret that could plunge society into chaos.",
     notes: "Denis Villeneuve at his best.",
     cover: "",
+    banner: "",
   },
   {
     domain: "media",
@@ -76,6 +79,7 @@ export const itemsSeed: IItem[] = [
       "A band of exiles races to save humanity across a crumbling galactic empire.",
     notes: "",
     cover: "",
+    banner: "",
   },
   {
     domain: "media",
@@ -94,6 +98,7 @@ export const itemsSeed: IItem[] = [
     synopsis: "True stories from the dark side of the internet.",
     notes: "",
     cover: "",
+    banner: "",
   },
   {
     domain: "games",
@@ -119,6 +124,7 @@ export const itemsSeed: IItem[] = [
     description: "A 2D action-adventure through a ruined insect kingdom.",
     notes: "",
     cover: "",
+    banner: "",
   },
   {
     domain: "games",
@@ -144,6 +150,7 @@ export const itemsSeed: IItem[] = [
     description: "A time-spanning JRPG masterpiece.",
     notes: "Run on the Snes9x core.",
     cover: "",
+    banner: "",
   },
   {
     domain: "games",
@@ -169,6 +176,7 @@ export const itemsSeed: IItem[] = [
     description: "Climb a mountain and confront your inner self.",
     notes: "",
     cover: "",
+    banner: "",
   },
   {
     domain: "games",
@@ -195,5 +203,6 @@ export const itemsSeed: IItem[] = [
       "A monster hunter searches a war-torn world for his adopted daughter.",
     notes: "",
     cover: "",
+    banner: "",
   },
 ];

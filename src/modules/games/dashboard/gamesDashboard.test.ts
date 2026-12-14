@@ -51,6 +51,17 @@ describe("buildGamesDashboard", () => {
     );
   });
 
+  it("shows the wide cover in the featured card, or the standing one without it", () => {
+    const image = (banner: string) =>
+      buildGamesDashboard(
+        [game(1, { status: "installed", cover: "cover.png", banner })],
+        english,
+      ).featured?.items[0].image;
+
+    expect(image("banner.png")).toBe("banner.png");
+    expect(image("")).toBe("cover.png");
+  });
+
   it("features installed games only", () => {
     const { featured } = buildGamesDashboard(
       [game(1, { status: "installed" }), game(2, { status: "archived" })],

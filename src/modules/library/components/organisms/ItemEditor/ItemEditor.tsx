@@ -7,28 +7,28 @@ import {
   Dialog,
   IconButton,
   Input,
-  NumberInput,
   Textarea,
   Tooltip,
 } from "@niloodev/frog-ui";
 
-import { MAX_YEAR } from "@/core/models/items";
 import { InstalledButton } from "@/modules/library/components/organisms/InstalledButton";
 import { CoverButton } from "@/modules/library/components/organisms/CoverButton";
-import {
-  GenreInput,
-  RatingField,
-} from "@/modules/library/components/molecules";
+import { GenreInput } from "@/modules/library/components/molecules";
 import { Icon } from "@/shared/components/atoms";
 import { ColorField, ImagePicker } from "@/shared/components/molecules";
 import { frogMessages, useText } from "@/shared/i18n";
-import { COVER_LIMITS, ICON_LIMITS, whenClosed } from "@/shared/utils";
+import {
+  BANNER_LIMITS,
+  COVER_LIMITS,
+  ICON_LIMITS,
+  whenClosed,
+} from "@/shared/utils";
 
 import { GAME_COLORS } from "./ItemEditor.constants";
 import { messages } from "./ItemEditor.messages";
 import { useItemEditor } from "./ItemEditor.hook";
 import type { ItemEditorProps } from "./ItemEditor.types";
-import { GameFields, MediaFields } from "./subcomponents";
+import { GameFields, MediaFields, YearAndRating } from "./subcomponents";
 
 export function ItemEditor(props: ItemEditorProps) {
   const t = useText();
@@ -87,55 +87,6 @@ export function ItemEditor(props: ItemEditorProps) {
               <InstalledButton onPick={pickProgram} />
             </div>
           )}
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] items-start gap-4">
-            <ImagePicker
-              label={t(messages.cover)}
-              aspect={2 / 3}
-              image={draft.cover}
-              limits={COVER_LIMITS}
-              onChange={(cover) => change({ cover })}
-              actions={
-                <CoverButton
-                  item={draft}
-                  isIconOnly
-                  onPick={(cover) => change({ cover })}
-                />
-              }
-            />
-            {draft.domain === "games" && (
-              <ImagePicker
-                label={t(messages.icon)}
-                aspect={1}
-                isCompact
-                image={draft.icon}
-                limits={ICON_LIMITS}
-                onChange={(icon) => change({ icon })}
-                actions={
-                  <>
-                    <CoverButton
-                      item={draft}
-                      shape="icon"
-                      isIconOnly
-                      onPick={(icon) => change({ icon })}
-                    />
-                    {hasProgram && (
-                      <Tooltip content={t(messages.programIcon)}>
-                        <IconButton
-                          variant="outline"
-                          size="sm"
-                          icon={<Icon name="monitor" size={14} />}
-                          label={t(messages.programIcon)}
-                          disabled={isReading}
-                          onClick={takeProgramIcon}
-                        />
-                      </Tooltip>
-                    )}
-                  </>
-                }
-              />
-            )}
-          </div>
-
           <Input
             ref={titleRef}
             label={t(messages.title)}
@@ -150,6 +101,84 @@ export function ItemEditor(props: ItemEditorProps) {
             )}
           />
 
+          <div className="grid grid-cols-[16rem_minmax(0,1fr)] items-start gap-5">
+            <ImagePicker
+              label={t(messages.cover)}
+              aspect={2 / 3}
+              image={draft.cover}
+              limits={COVER_LIMITS}
+              onChange={(cover) => change({ cover })}
+              actions={
+                <CoverButton
+                  item={draft}
+                  isIconOnly
+                  onPick={(cover) => change({ cover })}
+                />
+              }
+            />
+            <div className="flex min-w-0 flex-col gap-4">
+              <ImagePicker
+                label={t(messages.banner)}
+                hint={t(messages.bannerHint)}
+                aspect={2}
+                image={draft.banner}
+                limits={BANNER_LIMITS}
+                onChange={(banner) => change({ banner })}
+                actions={
+                  <CoverButton
+                    item={draft}
+                    shape="banner"
+                    isIconOnly
+                    onPick={(banner) => change({ banner })}
+                  />
+                }
+              />
+              {draft.domain === "games" ? (
+                <div className="grid grid-cols-[12rem_minmax(0,1fr)] items-start gap-4">
+                  <ImagePicker
+                    label={t(messages.icon)}
+                    aspect={1}
+                    isCompact
+                    image={draft.icon}
+                    limits={ICON_LIMITS}
+                    onChange={(icon) => change({ icon })}
+                    actions={
+                      <>
+                        <CoverButton
+                          item={draft}
+                          shape="icon"
+                          isIconOnly
+                          onPick={(icon) => change({ icon })}
+                        />
+                        {hasProgram && (
+                          <Tooltip content={t(messages.programIcon)}>
+                            <IconButton
+                              variant="outline"
+                              size="sm"
+                              icon={<Icon name="monitor" size={14} />}
+                              label={t(messages.programIcon)}
+                              disabled={isReading}
+                              onClick={takeProgramIcon}
+                            />
+                          </Tooltip>
+                        )}
+                      </>
+                    }
+                  />
+                  <ColorField
+                    label={t(messages.color)}
+                    hint={t(messages.colorHint)}
+                    value={draft.color}
+                    presets={GAME_COLORS}
+                    onValueChange={(color) => change({ color })}
+                  />
+                </div>
+              ) : (
+                <YearAndRating draft={draft} change={change} />
+              )}
+            </div>
+          </div>
+
           {draft.domain === "media" ? (
             <MediaFields draft={draft} change={change} />
           ) : (
@@ -161,37 +190,8 @@ export function ItemEditor(props: ItemEditorProps) {
           )}
 
           {draft.domain === "games" && (
-            <ColorField
-              label={t(messages.color)}
-              hint={t(messages.colorHint)}
-              value={draft.color}
-              presets={GAME_COLORS}
-              isForText
-              onValueChange={(color) => change({ color })}
-            />
+            <YearAndRating draft={draft} change={change} />
           )}
-
-          <div className="grid grid-cols-[140px_1fr] gap-4">
-            <NumberInput
-              label={t(messages.year)}
-              min={0}
-              max={MAX_YEAR}
-              step={1}
-              value={draft.year ?? null}
-              increaseLabel={t(frogMessages.increase)}
-              decreaseLabel={t(frogMessages.decrease)}
-              onValueChange={(year) =>
-                change({ year: year === null ? undefined : Math.trunc(year) })
-              }
-            />
-            <RatingField
-              showLabel
-              label={t(messages.rating)}
-              value={draft.rating}
-              onValueChange={(rating) => change({ rating })}
-              clearLabel={t(messages.clearRating)}
-            />
-          </div>
 
           <GenreInput
             label={t(messages.genres)}

@@ -1,4 +1,4 @@
-import { SectionHead } from "@niloodev/frog-ui";
+import { SectionHead, Stack } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
 import { FeaturedCard } from "@/shared/components/molecules";
@@ -7,7 +7,12 @@ import type { FeaturedRowProps } from "./FeaturedRow.types";
 
 export function FeaturedRow({ featured, onOpen, onAction }: FeaturedRowProps) {
   return (
-    <section aria-label={featured.title} className="mb-[34px]">
+    <Stack
+      as="section"
+      gap={3}
+      aria-label={featured.title}
+      className="mb-[34px]"
+    >
       <SectionHead
         level={2}
         icon={<Icon name={featured.icon} size={16} />}
@@ -24,6 +29,6 @@ export function FeaturedRow({ featured, onOpen, onAction }: FeaturedRowProps) {
           />
         ))}
       </div>
-    </section>
+    </Stack>
   );
 }

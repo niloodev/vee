@@ -260,4 +260,57 @@ describe("several sources", () => {
 
     expect(calls()[1]).toContain("/icons/game/7?");
   });
+
+  it("asks SteamGridDB for heroes, without logos, when the cover lies down", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(answer({ data: [{ id: 7, name: "Celeste" }] }))
+      .mockResolvedValueOnce(answer({ data: [] }));
+
+    await searchCovers({ ...query("game", ["steamGridDb"]), shape: "banner" });
+
+    expect(calls()[1]).toContain("/heroes/game/7?");
+  });
+
+  it("takes the Steam library hero, without the logo, as the wide cover", async () => {
+    vi.mocked(fetch).mockResolvedValue(
+      answer({ items: [{ type: "app", id: 504230, name: "Celeste" }] }),
+    );
+
+    const apps = "https://shared.steamstatic.com/store_item_assets/steam/apps";
+    expect(
+      await candidates({ ...query("game", ["steam"]), shape: "banner" }),
+    ).toMatchObject([
+      {
+        thumb: `${apps}/504230/library_hero.jpg`,
+        image: `${apps}/504230/library_hero.jpg`,
+      },
+    ]);
+  });
+
+  it("takes the TMDB backdrop as the wide cover and skips what has none", async () => {
+    vi.mocked(fetch).mockResolvedValue(
+      answer({
+        results: [
+          {
+            id: 1,
+            title: "Alien",
+            poster_path: "/p.jpg",
+            backdrop_path: "/b.jpg",
+          },
+          { id: 2, title: "No backdrop", poster_path: "/p.jpg" },
+          { id: 3, title: "Odd path", backdrop_path: "//evil.com/b.jpg" },
+        ],
+      }),
+    );
+
+    expect(
+      await candidates({ ...query("film", ["tmdb"]), shape: "banner" }),
+    ).toMatchObject([
+      {
+        id: "tmdb-1",
+        thumb: "https://image.tmdb.org/t/p/w300/b.jpg",
+        image: "https://image.tmdb.org/t/p/w780/b.jpg",
+      },
+    ]);
+  });
 });

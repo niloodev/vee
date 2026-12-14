@@ -9,6 +9,7 @@ export const ITEM_COLUMNS = [
   "genres",
   "notes",
   "cover",
+  "banner",
   "type",
   "status",
   "value",
@@ -57,6 +58,7 @@ export const toItem = (row: ItemRow): IItem => {
     genres: parseGenres(row.genres),
     notes: row.notes,
     cover: row.cover,
+    banner: row.banner ?? "",
     createdAt: row.createdAt ?? undefined,
     updatedAt: row.updatedAt ?? undefined,
   };
@@ -114,6 +116,7 @@ export const toRowValues = (item: IItem): unknown[] => {
     JSON.stringify(item.genres),
     item.notes,
     item.cover,
+    item.banner,
     media?.type ?? null,
     item.status,
     media?.value ?? null,
