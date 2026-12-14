@@ -1,11 +1,8 @@
-import { Logo } from "@niloodev/frog-ui";
+import { List, Logo } from "@niloodev/frog-ui";
 
-import { PlayMark } from "@/shared/components/atoms";
+import { Icon, PlayMark } from "@/shared/components/atoms";
 
-import {
-  FeatureList,
-  LanguageSelect,
-} from "@/modules/account/components/molecules";
+import { LanguageSelect } from "@/modules/account/components/molecules";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./WelcomeIntro.messages";
@@ -29,7 +26,23 @@ export function WelcomeIntro(props: WelcomeIntroProps) {
       <p className="max-w-[360px] text-[13px] leading-relaxed text-text-dim">
         {t(messages.about)}
       </p>
-      <FeatureList items={FEATURES} />
+      <List
+        marker="none"
+        className="text-left"
+        items={FEATURES.map((feature) => ({
+          id: feature.icon,
+          content: (
+            <span className="flex items-center gap-2.5">
+              <Icon
+                name={feature.icon}
+                size={14}
+                className="text-accent-text"
+              />
+              {t(feature.text)}
+            </span>
+          ),
+        }))}
+      />
       <div className="w-[240px] text-left">
         <LanguageSelect {...props} />
       </div>

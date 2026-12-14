@@ -1,25 +1,40 @@
 "use client";
 
+import { StatusDot, Titlebar as Bar } from "@niloodev/frog-ui";
+
 import { useTitlebar } from "./Titlebar.hook";
-import { TitlebarBrand, TitlebarStatus, WindowControls } from "./subcomponents";
+import { WindowControls } from "./subcomponents";
 
 export function Titlebar() {
-  const { isMaximized, minimize, toggleMaximize, close, script, statusPath } =
+  const { isMaximized, minimize, toggleMaximize, close, title, statusPath } =
     useTitlebar();
 
   return (
-    <header
+    <Bar
       data-tauri-drag-region
-      className="flex h-[38px] select-none items-center gap-3 border-b border-border-default bg-surface-raised pl-4 font-mono"
-    >
-      <TitlebarBrand script={script} />
-      <TitlebarStatus status={statusPath} />
-      <WindowControls
-        isMaximized={isMaximized}
-        onMinimize={minimize}
-        onToggleMaximize={toggleMaximize}
-        onClose={close}
-      />
-    </header>
+      className="select-none pr-0"
+      title={
+        <span aria-hidden className="pointer-events-none">
+          {title}
+        </span>
+      }
+      aside={
+        <>
+          <span
+            aria-hidden
+            className="pointer-events-none flex min-w-0 items-center gap-2 text-text-dim"
+          >
+            <StatusDot />
+            {statusPath}
+          </span>
+          <WindowControls
+            isMaximized={isMaximized}
+            onMinimize={minimize}
+            onToggleMaximize={toggleMaximize}
+            onClose={close}
+          />
+        </>
+      }
+    />
   );
 }

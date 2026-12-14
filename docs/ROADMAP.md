@@ -38,13 +38,7 @@ Meta seguinte: **1.2.0**, com a interface no design system frog-ui (decisão #62
 | F4 | Biblioteca, item e painel | Grade, lista, filtros, painel e detalhe do pacote; 1.000 itens sem travar | ✅ |
 | F5 | Limpeza | Sem `tokens/legacy.css`, sem peça de `shared` duplicada, docs finais | ✅ |
 | F6 | Pacote do npm e pendências | O frog-ui vem do npm e o CI volta a instalar com `npm ci`; só sobram os contornos das pendências #26 e #27 (decisões #82 e #83) | ✅ |
-| F7 | Assinatura retrô | Barra de título e prompt e lista das boas-vindas com peças do pacote (`Titlebar`, `List`...), a abertura com as peças dele por dentro (decisão #84), sem os brilhos com medida solta, e a moldura no `AppShell` se a barra dele puder ser a área de arrastar da janela | |
-
-Achados do crítico da F0 que moram em componentes que serão trocados. Cada um entra no aceite da etapa que troca o componente:
-
-| Etapa | Achado |
-|---|---|
-| F7 | Decoração lida pelo leitor de tela ("vee · library.sh _" na barra de título); sem atalho para pular a barra de título; abertura sem os botões da janela (suspeita) |
+| F7 | Assinatura retrô | Barra de título e prompt e lista das boas-vindas com peças do pacote (`Titlebar`, `List`...), a abertura com as peças dele por dentro (decisão #84), sem os brilhos com medida solta, e a moldura no `AppShell` se a barra dele puder ser a área de arrastar da janela (não pode: pendência #28, decisão #85) | ✅ |
 
 ## Definido para cada etapa
 
@@ -57,6 +51,7 @@ Achados do crítico da F0 que moram em componentes que serão trocados. Cada um 
 | Etapa | Achado |
 |---|---|
 | F6 | "Launcher" sem tradução em pt-BR e tamanhos de texto soltos (`text-[11..14px]`) em `DataTab`, `CoversTab`, `CoverSearch` e `TitleCell` (anterior à etapa) |
+| F7 | Sem atalho para pular a barra de título e a lateral até o `AppShell` servir (`docs/FROG-UI.md` #28); abertura sem os botões da janela (suspeita) |
 | depois da 1.1 | A tela de abertura usa o idioma do Windows até a conta carregar e pode trocar no meio, se a conta usa outro |
 | depois da 1.1 | O dono quer revisitar as telas novas (recorte, jogos instalados, busca de imagens) |
 

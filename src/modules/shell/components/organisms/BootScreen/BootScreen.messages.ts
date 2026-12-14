@@ -13,4 +13,5 @@ export const messages = {
   done: message("Ready", "Pronto"),
   syncing: message("Syncing local data", "Sincronizando dados locais"),
   booting: message("Booting local library", "Iniciando biblioteca local"),
+  progress: message("Opening Vee", "Abrindo o Vee"),
 };

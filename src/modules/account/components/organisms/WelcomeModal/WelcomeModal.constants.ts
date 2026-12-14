@@ -1,7 +1,7 @@
 import type { AccountDraft } from "@/modules/account/account.types";
-import type { FeatureItem } from "@/modules/account/components/molecules";
 
 import { messages } from "./WelcomeModal.messages";
+import type { FeatureItem } from "./WelcomeModal.types";
 
 export const STEPS = [messages.stepLanguage, messages.stepProfile];
 export const STEP_COUNT = STEPS.length;

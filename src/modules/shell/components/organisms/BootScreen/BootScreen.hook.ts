@@ -11,6 +11,8 @@ import {
   BOOT_START_DELAY_MS,
   BOOT_STEP_MS,
 } from "./BootScreen.constants";
+import { useText } from "@/shared/i18n";
+
 import { messages } from "./BootScreen.messages";
 import type { BootScreenProps } from "./BootScreen.types";
 
@@ -19,6 +21,7 @@ export function useBootScreen({
   onExit,
   onDone,
 }: BootScreenProps) {
+  const t = useText();
   const prefersReducedMotion = useMemo(
     () =>
       typeof window !== "undefined" &&
@@ -85,5 +88,9 @@ export function useBootScreen({
       ? messages.syncing
       : (current?.label ?? messages.booting);
 
-  return { visibleLines, pct, exiting, phase, caption, complete };
+  const lines = visibleLines.map(
+    (line) => `${t(line.label)}${line.dots ?? ""}${line.ok ? " ok" : ""}`,
+  );
+
+  return { lines, pct, exiting, phase, caption };
 }
