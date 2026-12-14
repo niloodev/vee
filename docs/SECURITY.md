@@ -20,7 +20,7 @@ App local de um usuário. As entradas não confiáveis são o JSON importado (in
 | Servidor MCP | Desligado por padrão, só em `127.0.0.1:2215`. Chave de 256 bits por cabeçalho, comparada em tempo constante; `Host` só de loopback, `Origin` recusado, corpo até 1 MB. Não exclui nem toca em launcher, emulador, argumentos ou imagens | `src-tauri/src/mcp.rs`, `modules/mcp/tools` |
 | Segredos | Nenhum no repositório; `.env*` fora do git | `.gitignore` |
 | Porta de depuração do crítico | Só em `npm run dev:critic`, com o banco de dev, em `127.0.0.1:9222`. Nunca entra na config do instalador | `scripts/critic/dev.mjs` |
-| Design system local | O `.tgz` do frog-ui é feito pelo `sync:frog` a partir do repositório do autor, nunca baixado de fora | `scripts/sync-frog.mjs` |
+| Design system | O frog-ui vem do npm, do escopo do autor (`@niloodev`), com versão travada no `package-lock.json` e `npm ci` no CI | `package.json` |
 
 ## Pontos abertos
 

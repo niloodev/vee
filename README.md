@@ -44,7 +44,6 @@ Turn it on in Settings > MCP and copy the configuration into your MCP client. It
 
 - Follow the usual flow of a Tauri + Next.js project.
 - Node 26 (see [`.nvmrc`](./.nvmrc)), plus the [Rust toolchain](https://www.rust-lang.org/tools/install) (Tauri's prerequisites). On Windows you also need WebView2 (preinstalled on Windows 11).
-- The frog-ui design system is not on npm yet, so for now Vee only builds on a Windows machine that also has the frog-ui source in WSL: run (`npm run sync:frog`) first. It builds frog-ui there and installs it from `vendor/` (see [`docs/DEPLOY.md`](./docs/DEPLOY.md)).
 - Run (`npm install`) to install the packages.
 - Use (`npm run dev`) to launch the desktop app in development (Tauri and Next.js together). It keeps its own database, so it never touches the library of an installed Vee.
 - Prefer the browser? (`npm run dev:next`) runs just the Next.js frontend on port 3000 (no database, so it stops at the account error screen).
