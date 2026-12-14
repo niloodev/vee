@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+import { useText } from "@/shared/i18n";
+
 import {
   BOOT_EXIT_MS,
   BOOT_HOLD_MS,
@@ -19,6 +21,7 @@ export function useBootScreen({
   onExit,
   onDone,
 }: BootScreenProps) {
+  const t = useText();
   const prefersReducedMotion = useMemo(
     () =>
       typeof window !== "undefined" &&
@@ -85,5 +88,16 @@ export function useBootScreen({
       ? messages.syncing
       : (current?.label ?? messages.booting);
 
-  return { visibleLines, pct, exiting, phase, caption, complete };
+  const lines = visibleLines.map(
+    (line) => `${t(line.label)}${line.dots ?? ""}${line.ok ? " ok" : ""}`,
+  );
+
+  return {
+    lines,
+    pct,
+    exiting,
+    phase,
+    caption,
+    announcement: complete ? messages.done : waiting ? messages.syncing : null,
+  };
 }

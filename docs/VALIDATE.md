@@ -2,6 +2,12 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-14 · F7, assinatura retrô
+
+- [ ] Barra de título: três pontos (diga se parecem botões: o crítico achou que sim), "vee · <aba>.sh", o caminho com o ponto aceso e os botões da janela; arrastar pela barra (inclusive pelo texto), duplo clique para maximizar, minimizar, maximizar e fechar
+- [ ] Abertura: logo maior, linhas com "ok" aceso, barra com a porcentagem, sem o orbe de brilho; entra sozinha quando os dados ficam prontos
+- [ ] Boas-vindas: lista com ícones e a linha "> ..." do perfil
+
 ## 2026-12-14 · F6, pacote do npm e pendências
 
 - [ ] Nota: escolher de novo a estrela atual volta a "sem nota", no editor, na tela do item e no filtro; o botão "Limpar nota" continua para o teclado

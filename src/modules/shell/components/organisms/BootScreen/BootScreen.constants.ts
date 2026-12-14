@@ -30,7 +30,7 @@ export const BOOT_LINES: BootLine[] = [
     ok: true,
     domain: "games",
   },
-  { label: messages.ready, ready: true, domain: "games" },
+  { label: messages.ready, domain: "games" },
 ];
 
 export const BOOT_START_DELAY_MS = 300;

@@ -1,5 +1,7 @@
 import type { AccountDraft } from "@/modules/account/account.types";
 import type { LanguageSelectProps } from "@/modules/account/components/molecules";
+import type { IconName } from "@/shared/components/atoms";
+import type { Message } from "@/shared/i18n";
 
 export interface WelcomeModalProps {
   onComplete?: () => void;
@@ -14,4 +16,9 @@ export interface WelcomeStepProps {
     value: AccountDraft[K],
   ) => void;
   samples?: { checked: boolean; onChange: (checked: boolean) => void };
+}
+
+export interface FeatureItem {
+  icon: IconName;
+  text: Message;
 }

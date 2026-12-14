@@ -13,7 +13,7 @@ export function WindowControls({
   const t = useText();
 
   return (
-    <div className="ml-auto flex h-full">
+    <div className="ml-2 flex h-[38px]">
       <WindowControlButton
         aria-label={t(messages.minimize)}
         title={t(messages.minimize)}

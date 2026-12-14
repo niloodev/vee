@@ -1,22 +1,30 @@
 "use client";
 
-import { Card, GridBackground, Logo, Scanlines } from "@niloodev/frog-ui";
+import {
+  BootLog,
+  Card,
+  GridBackground,
+  Logo,
+  ProgressBar,
+  Scanlines,
+  Text,
+  VisuallyHidden,
+} from "@niloodev/frog-ui";
 
 import { PlayMark } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { useBootScreen } from "./BootScreen.hook";
+import { messages } from "./BootScreen.messages";
 import type { BootScreenProps } from "./BootScreen.types";
-import { BootLog, BootProgress } from "./subcomponents";
 
 export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
   const t = useText();
-  const { visibleLines, pct, exiting, phase, caption, complete } =
-    useBootScreen({
-      ready,
-      onExit,
-      onDone,
-    });
+  const { lines, pct, exiting, phase, caption, announcement } = useBootScreen({
+    ready,
+    onExit,
+    onDone,
+  });
 
   return (
     <div
@@ -37,31 +45,41 @@ export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
         className="absolute inset-x-0 top-0 z-[10] h-[38px]"
       />
 
-      <div
-        aria-hidden
-        className="pointer-events-none absolute h-[560px] w-[560px] rounded-full blur-[44px] motion-safe:animate-boot-orb"
-        style={{
-          background:
-            "radial-gradient(circle, var(--frog-accent-glow), transparent 65%)",
-        }}
-      />
-
       <div className="relative z-[6] flex w-[440px] max-w-[88vw] flex-col items-center gap-7">
         <Logo
           name="VEE"
-          mark={<PlayMark size={32} animated />}
-          size="lg"
+          mark={<PlayMark size={32} animated className="h-full w-full" />}
+          size="xl"
           cursor
         />
 
         <Card className="w-full">
-          <BootLog lines={visibleLines} complete={complete} />
-          <BootProgress pct={pct} />
+          <div className="min-h-[156px]">
+            <BootLog
+              lines={lines}
+              prompt=">"
+              interval={0}
+              delay={0}
+              reserve={false}
+            />
+          </div>
+          <ProgressBar
+            variant="bar"
+            size="sm"
+            aria-label={t(messages.progress)}
+            value={pct}
+            max={100}
+            valueText
+            className="mt-4"
+          />
         </Card>
 
-        <p className="font-pixel text-[10px] uppercase tracking-[0.14em] text-accent-text">
+        <Text as="p" size="xs" color="accent" aria-hidden>
           {t(caption)}
-        </p>
+        </Text>
+        <VisuallyHidden role="status">
+          {announcement && t(announcement)}
+        </VisuallyHidden>
       </div>
     </div>
   );

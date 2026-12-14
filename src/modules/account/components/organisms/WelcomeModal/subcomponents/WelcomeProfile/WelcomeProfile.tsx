@@ -1,10 +1,9 @@
-import { Input, Switch } from "@niloodev/frog-ui";
+import { Input, Switch, Text } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
 import { ImagePicker } from "@/shared/components/molecules";
 
 import { profileMessages } from "@/modules/account/account.messages";
-import { TerminalPrompt } from "@/modules/account/components/molecules";
 import { useText } from "@/shared/i18n";
 import { AVATAR_LIMITS } from "@/shared/utils";
 
@@ -16,7 +15,12 @@ export function WelcomeProfile({ draft, setField, samples }: WelcomeStepProps) {
 
   return (
     <div className="flex flex-col gap-[18px]">
-      <TerminalPrompt label={t(messages.prompt)} />
+      <Text as="p" size="sm" color="dim">
+        <span aria-hidden className="text-accent-text">
+          {">"}
+        </span>{" "}
+        {t(messages.prompt)}
+      </Text>
 
       <ImagePicker
         label={t(profileMessages.avatar)}

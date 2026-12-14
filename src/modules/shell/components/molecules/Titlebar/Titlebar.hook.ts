@@ -32,7 +32,7 @@ export function useTitlebar() {
     minimize,
     toggleMaximize,
     close,
-    script: `${activeTabId}.sh`,
+    title: `vee · ${activeTabId}.sh`,
     statusPath: `~/vee/${activeModule.domain}/${activeTabId}`,
   };
 }

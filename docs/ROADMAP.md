@@ -38,13 +38,7 @@ Meta seguinte: **1.2.0**, com a interface no design system frog-ui (decisão #62
 | F4 | Biblioteca, item e painel | Grade, lista, filtros, painel e detalhe do pacote; 1.000 itens sem travar | ✅ |
 | F5 | Limpeza | Sem `tokens/legacy.css`, sem peça de `shared` duplicada, docs finais | ✅ |
 | F6 | Pacote do npm e pendências | O frog-ui vem do npm e o CI volta a instalar com `npm ci`; só sobram os contornos das pendências #26 e #27 (decisões #82 e #83) | ✅ |
-| F7 | Assinatura retrô | Barra de título e prompt e lista das boas-vindas com peças do pacote (`Titlebar`, `List`...), a abertura com as peças dele por dentro (decisão #84), sem os brilhos com medida solta, e a moldura no `AppShell` se a barra dele puder ser a área de arrastar da janela | |
-
-Achados do crítico da F0 que moram em componentes que serão trocados. Cada um entra no aceite da etapa que troca o componente:
-
-| Etapa | Achado |
-|---|---|
-| F7 | Decoração lida pelo leitor de tela ("vee · library.sh _" na barra de título); sem atalho para pular a barra de título; abertura sem os botões da janela (suspeita) |
+| F7 | Assinatura retrô | Barra de título e prompt e lista das boas-vindas com peças do pacote (`Titlebar`, `List`...), a abertura com as peças dele por dentro (decisão #84), sem os brilhos com medida solta, e a moldura no `AppShell` se a barra dele puder ser a área de arrastar da janela (não pode: pendência #28, decisão #85) | ✅ |
 
 ## Definido para cada etapa
 
@@ -57,6 +51,8 @@ Achados do crítico da F0 que moram em componentes que serão trocados. Cada um 
 | Etapa | Achado |
 |---|---|
 | F6 | "Launcher" sem tradução em pt-BR e tamanhos de texto soltos (`text-[11..14px]`) em `DataTab`, `CoversTab`, `CoverSearch` e `TitleCell` (anterior à etapa) |
+| F7 | Sem atalho para pular a barra de título e a lateral até o `AppShell` servir (`docs/FROG-UI.md` #28); abertura sem os botões da janela (suspeita) |
+| F7 | Com um diálogo aberto a 1280 x 720, ele cobre a barra de título e não dá para arrastar nem fechar a janela (suspeita, anterior à etapa) |
 | depois da 1.1 | A tela de abertura usa o idioma do Windows até a conta carregar e pode trocar no meio, se a conta usa outro |
 | depois da 1.1 | O dono quer revisitar as telas novas (recorte, jogos instalados, busca de imagens) |
 
@@ -86,3 +82,4 @@ Achados do crítico da F0 que moram em componentes que serão trocados. Cada um 
 | 2026-12-13 | F4 | crítico Impeccable na janela: 7,2 de média, Nielsen 27/40, corrigir > corrigido (título longo na lista, paginação, Abrir duplicado, fatos, filtros numa linha) · quality: corrigir > corrigido (células em subcomponentes, testes de tipo, ano e página) · security: aprovado · ui: corrigir > corrigido (destaque sem capa até o véu do pacote) · docs: corrigir > corrigido | Sem validação do dono no app (decisão #68): itens em `docs/VALIDATE.md`. Pendências #17 a #24 em `docs/FROG-UI.md`; a #6 saiu porque o Vee trocou de peça (decisão #79). A busca desalinhada a 1600px foi para a F5, junto da limpeza do `Container` |
 | 2026-12-13 | F5 | crítico Impeccable na janela: 8,5 de média, Nielsen 30/40, aprovado (cor fixa do Fechar e largura da tela do item corrigidas) e o alinhamento da barra pedido pelo dono · quality, security, ui e docs: aprovado, com ajustes no teste do `CARD_COLOR` | Sem `tokens/legacy.css`. Nenhuma peça de `shared` refaz o pacote: `ItemCard`, `FeaturedCard`, `Pagination`, `LoadError`, `ItemGrid`, `ItemList` e `FeaturedRow` são camadas sobre peças dele. Sobra só a F6, que espera o frog-ui. Pendência #25 em `docs/FROG-UI.md` |
 | 2026-12-14 | F6 | crítico Impeccable na janela: 7,8 de média, Nielsen 29/40, corrigir > corrigido (nota limpável sem teclado, título cortado sem reticências, busca da capa com ícone, filme sem duração em texto) · quality: aprovado, com testes da linha da lista, do destaque e da barra em andamento · security: aprovado, `npm audit --omit=dev` limpo · ui: corrigir > corrigido (aviso de contraste na cor do jogo, tipo depois do título; a busca da capa segue só com ícone porque o recorte alto já desenha a barra assim) · docs: corrigir > corrigido | frog-ui do npm (0.3.0). Pendências #26 e #27 em `docs/FROG-UI.md`. Itens em `docs/VALIDATE.md` |
+| 2026-12-14 | F7 | crítico Impeccable na janela: 7,3 de média, Nielsen 28/40, corrigir > corrigido (texto da barra que não arrastava, linhas da abertura que pulavam, legenda ilegível, marca pequena no logo) · quality: aprovado, com testes do fim da abertura e campo morto removido · security: aprovado · ui: corrigir > corrigido (leitor de tela ouve só a fase da abertura, landmark da barra de volta) · docs: corrigir > corrigido | Pendências #28 a #30 em `docs/FROG-UI.md`. Os pontos da barra ficam como decoração de terminal; o dono confere em `docs/VALIDATE.md` |
