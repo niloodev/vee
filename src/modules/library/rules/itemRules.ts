@@ -14,6 +14,7 @@ const COMMON_FIELDS = {
   genres: [],
   notes: "",
   cover: "",
+  banner: "",
 };
 
 export const createBlankItem = (domain: DomainId): IItem =>

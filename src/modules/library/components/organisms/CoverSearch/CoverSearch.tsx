@@ -12,6 +12,7 @@ import { Icon } from "@/shared/components/atoms";
 import { frogMessages, useText } from "@/shared/i18n";
 import { whenClosed } from "@/shared/utils";
 
+import { GRID_CLASSES, THUMB_CLASSES } from "./CoverSearch.constants";
 import { useCoverSearch } from "./CoverSearch.hook";
 import { messages } from "./CoverSearch.messages";
 import type { CoverSearchProps } from "./CoverSearch.types";
@@ -37,14 +38,13 @@ export function CoverSearch(props: CoverSearchProps) {
     browse,
     pick,
   } = useCoverSearch(props);
-  const isIcon = shape === "icon";
 
   return (
     <Dialog
       closeLabel={t(frogMessages.closeDialog)}
       open
       onOpenChange={whenClosed(onClose)}
-      title={t(isIcon ? messages.iconDialog : messages.coverDialog)}
+      title={t(messages.dialogs[shape])}
       size="lg"
       onPaste={handlePaste}
     >
@@ -106,7 +106,7 @@ export function CoverSearch(props: CoverSearchProps) {
           <ul
             aria-label={t(messages.found)}
             aria-busy={isBusy}
-            className="grid grid-cols-6 gap-3"
+            className={`grid gap-3 ${GRID_CLASSES[shape]}`}
           >
             {options.map((option) => (
               <li key={option.id}>
@@ -119,11 +119,7 @@ export function CoverSearch(props: CoverSearchProps) {
                   <img
                     src={option.preview}
                     alt=""
-                    className={`w-full rounded-sm border border-border-default transition-colors hover:border-accent ${
-                      isIcon
-                        ? "aspect-square object-contain"
-                        : "aspect-[2/3] object-cover"
-                    }`}
+                    className={`w-full rounded-sm border border-border-default transition-colors duration-(--frog-dur-fast) hover:border-accent ${THUMB_CLASSES[shape]}`}
                   />
                   <span className="line-clamp-2 text-[11px] leading-snug text-text-body">
                     {option.title}

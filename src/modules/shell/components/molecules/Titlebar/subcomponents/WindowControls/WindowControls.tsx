@@ -1,9 +1,12 @@
+import { IconButton } from "@niloodev/frog-ui";
+
+import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./WindowControls.messages";
-import { WindowControlButton } from "./subcomponents";
 import type { WindowControlsProps } from "./WindowControls.types";
 
+/** The window buttons, grouped so the flush `Topbar` takes them to the edge and turns the last one red. */
 export function WindowControls({
   isMaximized,
   onMinimize,
@@ -11,101 +14,28 @@ export function WindowControls({
   onClose,
 }: WindowControlsProps) {
   const t = useText();
+  const toggle = t(isMaximized ? messages.restore : messages.maximize);
 
   return (
-    <div className="ml-2 flex h-[38px]">
-      <WindowControlButton
-        aria-label={t(messages.minimize)}
-        title={t(messages.minimize)}
+    <div>
+      <IconButton
+        variant="ghost"
+        icon={<Icon name="minus" size={14} />}
+        label={t(messages.minimize)}
         onClick={onMinimize}
-      >
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 12 12"
-          shapeRendering="crispEdges"
-        >
-          <rect x="1" y="6" width="10" height="1.4" fill="currentColor" />
-        </svg>
-      </WindowControlButton>
-
-      <WindowControlButton
-        aria-label={t(isMaximized ? messages.restore : messages.maximize)}
-        title={t(isMaximized ? messages.restore : messages.maximize)}
+      />
+      <IconButton
+        variant="ghost"
+        icon={<Icon name={isMaximized ? "copy" : "square"} size={12} />}
+        label={toggle}
         onClick={onToggleMaximize}
-      >
-        {isMaximized ? (
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 12 12"
-            shapeRendering="crispEdges"
-          >
-            <rect
-              x="3"
-              y="1.5"
-              width="7.5"
-              height="7.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.2"
-            />
-            <rect
-              x="1.5"
-              y="3"
-              width="7.5"
-              height="7.5"
-              fill="var(--frog-surface-raised)"
-              stroke="currentColor"
-              strokeWidth="1.2"
-            />
-          </svg>
-        ) : (
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 12 12"
-            shapeRendering="crispEdges"
-          >
-            <rect
-              x="1.5"
-              y="1.5"
-              width="9"
-              height="9"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.4"
-            />
-            <rect x="1.5" y="1.5" width="9" height="2.6" fill="currentColor" />
-          </svg>
-        )}
-      </WindowControlButton>
-
-      <WindowControlButton
-        intent="close"
-        aria-label={t(messages.close)}
-        title={t(messages.close)}
+      />
+      <IconButton
+        variant="ghost"
+        icon={<Icon name="x" size={14} />}
+        label={t(messages.close)}
         onClick={onClose}
-      >
-        <svg width="12" height="12" viewBox="0 0 12 12">
-          <line
-            x1="2"
-            y1="2"
-            x2="10"
-            y2="10"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-          <line
-            x1="10"
-            y1="2"
-            x2="2"
-            y2="10"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-        </svg>
-      </WindowControlButton>
+      />
     </div>
   );
 }

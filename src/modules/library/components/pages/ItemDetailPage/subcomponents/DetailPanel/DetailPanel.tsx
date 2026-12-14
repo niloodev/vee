@@ -34,7 +34,7 @@ export function DetailPanel({ item, onPatch, onStatus }: DetailPanelProps) {
             label={t(messages.rating)}
             value={item.rating}
             onValueChange={(rating) => onPatch({ rating })}
-            clearLabel={t(messages.clearRating)}
+            emptyLabel={t(messages.noRating)}
           />
         </div>
 

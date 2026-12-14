@@ -80,21 +80,16 @@ export function ItemCard({ model, onOpen, titleLevel }: ItemCardProps) {
             </div>
           )}
 
-          {model.rating > 0 ? (
+          {(model.rating > 0 || isGame) && (
             <Rating
               readOnly
               label={t(messages.rating)}
               size="sm"
+              emptyLabel={t(messages.unrated)}
               scoreLabel={(score, max) => t(frogMessages.score(score, max))}
               value={model.rating}
-              showValue={!isGame}
+              showValue={!isGame || model.rating === 0}
             />
-          ) : (
-            isGame && (
-              <span className="text-[12px] text-text-dim">
-                {t(messages.unrated)}
-              </span>
-            )
           )}
         </div>
       }

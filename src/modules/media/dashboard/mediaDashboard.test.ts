@@ -28,6 +28,18 @@ describe("buildMediaDashboard", () => {
     );
   });
 
+  it("shows the wide cover in the featured card, or the standing one without it", () => {
+    const image = (banner: string) =>
+      buildMediaDashboard(
+        [title(1, { status: "watching", cover: "cover.png", banner })],
+        english,
+        0,
+      ).featured?.items[0].image;
+
+    expect(image("banner.png")).toBe("banner.png");
+    expect(image("")).toBe("cover.png");
+  });
+
   it("features titles being watched", () => {
     const { featured } = buildMediaDashboard(
       [title(1, { status: "watching" }), title(2, { status: "completed" })],

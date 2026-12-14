@@ -4,6 +4,21 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+
+- A wide cover for each title, cut on its own, shown in the featured cards (they fall back to the cover). It can be searched on Steam, SteamGridDB and TMDB.
+
+### Changed
+
+- The add and edit dialog puts the cover beside the wide cover, with the icon and color of a game, or the year and rating of a title, under it.
+- The way back to the default color sits inside the color field, and dark game colors no longer warn: they only tint the border and glow of a card, while its type label keeps its own color.
+- A rating goes back to none with Delete or Backspace, or by picking the current star again; the Clear rating button is gone, and an editable rating writes its value, or "No rating", beside the stars.
+- The title bar centers its path, and the window buttons reach its edge, with close turning red on hover.
+- The boot lines appear one by one without the box changing height.
+- frog-ui 0.4.0.
+- Section titles get some room before the cards below them.
+- The title bar no longer shows window dots.
+
 ## [1.2.0] - 2026-12-14
 
 ### Changed

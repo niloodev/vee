@@ -1,6 +1,8 @@
 import type { ImageLimits } from "./readImage.types";
 
 export const COVER_LIMITS: ImageLimits = { maxWidth: 480, maxHeight: 720 };
+/** The lying down cover of the featured cards, about 2:1. */
+export const BANNER_LIMITS: ImageLimits = { maxWidth: 960, maxHeight: 480 };
 export const ICON_LIMITS: ImageLimits = { maxWidth: 128, maxHeight: 128 };
 export const AVATAR_LIMITS: ImageLimits = { maxWidth: 256, maxHeight: 256 };
 

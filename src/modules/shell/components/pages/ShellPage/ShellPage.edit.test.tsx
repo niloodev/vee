@@ -182,14 +182,13 @@ describe("opening a title", () => {
     expect(button("Edit")).toBeInTheDocument();
   });
 
-  it("takes the rating back to none, and keeps the focus on the stars", async () => {
+  it("takes the rating back to none with Delete, and keeps the focus on the stars", async () => {
     await userEvent.click(screen.getByRole("radio", { name: "4 of 5" }));
-    await click("Clear rating");
+    await userEvent.keyboard("{Delete}");
 
     expect(controllers.updateItem).toHaveBeenLastCalledWith(
       expect.objectContaining({ id: 1, rating: 0 }),
     );
-    expect(screen.getByRole("button", { name: "Clear rating" })).toBeDisabled();
     expect(screen.getByRole("radio", { name: "1 of 5" })).toHaveFocus();
   });
 
@@ -314,7 +313,7 @@ describe("color of a game", () => {
 
     await click("Delta");
     await click("Edit");
-    await click("Clear Game color");
+    await click("Game color: clear color");
     await click("Save");
     expect(controllers.updateItem).toHaveBeenLastCalledWith(
       expect.objectContaining({ id: 2, color: "" }),

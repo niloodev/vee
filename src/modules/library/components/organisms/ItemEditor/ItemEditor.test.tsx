@@ -76,3 +76,35 @@ describe("ItemEditor title of a saved item", () => {
     expect(changeItem).not.toHaveBeenCalled();
   });
 });
+
+describe("ItemEditor images", () => {
+  const banner = "data:image/png;base64,iVBORw0KGgo=";
+
+  it("shows the wide cover of the item beside the cover", () => {
+    const media = itemsSeed.find(
+      (item) => item.domain === "media",
+    ) as IMediaItem;
+    renderEditor({ ...media, id: 3, banner });
+
+    const field = screen.getByRole("group", { name: "Wide cover" });
+    expect(field.querySelector("img")).toHaveAttribute("src", banner);
+  });
+
+  it("asks for the icon and the color of games only", () => {
+    const { unmount } = renderEditor();
+
+    expect(screen.queryByRole("group", { name: "Icon" })).toBeNull();
+    expect(screen.queryByRole("textbox", { name: "Game color" })).toBeNull();
+    unmount();
+
+    render(
+      <AppStoreProvider>
+        <ItemEditor domain="games" onClose={() => {}} />
+      </AppStoreProvider>,
+    );
+    expect(screen.getByRole("group", { name: "Icon" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("textbox", { name: "Game color" }),
+    ).toBeInTheDocument();
+  });
+});

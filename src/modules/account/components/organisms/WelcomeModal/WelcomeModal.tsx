@@ -51,7 +51,7 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
       <div
         data-tauri-drag-region
         aria-hidden
-        className="absolute inset-x-0 top-0 z-[10] h-[38px]"
+        className="absolute inset-x-0 top-0 z-[10] h-11"
       />
 
       <Card className="relative z-[1] max-h-full w-[500px] max-w-[90vw] overflow-y-auto">

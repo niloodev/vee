@@ -113,6 +113,12 @@ pub fn run() {
             sql: include_str!("../migrations/0010_add_item_color.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 11,
+            description: "add_item_banner",
+            sql: include_str!("../migrations/0011_add_item_banner.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
     let schema_version = migrations.last().map_or(0, |migration| migration.version);

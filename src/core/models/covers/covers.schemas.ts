@@ -2,17 +2,20 @@ import { z } from "zod";
 
 const optionalText = z.string().nullish();
 
+const tmdbPath = z
+  .string()
+  .regex(/^\/[\w.-]+$/)
+  .nullish()
+  .catch(null);
+
 const tmdbTitle = z.object({
   id: z.number(),
   title: optionalText,
   name: optionalText,
   release_date: optionalText,
   first_air_date: optionalText,
-  poster_path: z
-    .string()
-    .regex(/^\/[\w.-]+$/)
-    .nullish()
-    .catch(null),
+  poster_path: tmdbPath,
+  backdrop_path: tmdbPath,
 });
 
 export const tmdbSearchSchema = z.object({ results: z.array(tmdbTitle) });

@@ -56,6 +56,7 @@ const baseFields = {
     .default([]),
   notes: longText,
   cover: imageSchema,
+  banner: imageSchema,
   createdAt: z.string().optional(),
   updatedAt: z.string().optional(),
 };

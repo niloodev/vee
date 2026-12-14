@@ -19,7 +19,7 @@ export function FeaturedCard({ model, onOpen, onAction }: FeaturedCardProps) {
       title={model.title}
       kind={model.eyebrowLabel}
       caption={model.caption}
-      src={model.cover}
+      src={model.image}
       tone={model.tone}
       color={model.color}
       onSelect={onOpen}

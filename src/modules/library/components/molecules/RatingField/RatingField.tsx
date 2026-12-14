@@ -1,44 +1,39 @@
 "use client";
 
-import { Button, Rating } from "@niloodev/frog-ui";
+import { useId } from "react";
+import { Rating, VisuallyHidden } from "@niloodev/frog-ui";
 
-import { Icon } from "@/shared/components/atoms";
 import { frogMessages, useText } from "@/shared/i18n";
 
-import { useRatingField } from "./RatingField.hook";
+import { messages } from "./RatingField.messages";
 import type { RatingFieldProps } from "./RatingField.types";
 
-/** The clearable Rating of frog-ui, plus a button back to no rating, which the keyboard cannot reach in the package yet (docs/FROG-UI.md #26). */
+/** The clearable Rating of frog-ui, in the size and words of Vee, with the value written beside it (the empty label at zero) and the keys that clear it told to the screen reader until the package says it (docs/FROG-UI-NEXT.md #36). */
 export function RatingField({
   label,
   value,
   onValueChange,
-  clearLabel,
+  emptyLabel,
   showLabel = false,
 }: RatingFieldProps) {
   const t = useText();
-  const { clear } = useRatingField({ onValueChange });
+  const hintId = useId();
 
   return (
-    <div className="flex items-end gap-2">
+    <>
       <Rating
         label={label}
         showLabel={showLabel}
         clearable
         size="md"
+        showValue
+        emptyLabel={emptyLabel}
+        aria-describedby={hintId}
         scoreLabel={(score, max) => t(frogMessages.score(score, max))}
         value={value}
         onValueChange={onValueChange}
       />
-      <Button
-        disabled={value === 0}
-        variant="ghost"
-        size="sm"
-        icon={<Icon name="x" size={14} />}
-        onClick={clear}
-      >
-        {clearLabel}
-      </Button>
-    </div>
+      <VisuallyHidden id={hintId}>{t(messages.clearHint)}</VisuallyHidden>
+    </>
   );
 }

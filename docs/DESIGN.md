@@ -7,7 +7,7 @@ Fonte: o design system **frog-ui** (`@niloodev/frog-ui`), que nasceu do visual d
 - Se o Vee monta à mão algo que o frog-ui já tem, use a peça do pacote, mesmo que o layout mude. O que precisa continuar é o que a tela faz.
 - Procure de cima para baixo: organismo, molécula, átomo. Só componha com peças menores quando nada servir.
 - Proibido: CSS de remendo, sobrescrever token do pacote, classe interna `.frog-*` (só `frog-root` é pública) e import de dentro de `dist`. O ESLint barra os dois últimos.
-- Peça que quase serve vira pendência em `docs/FROG-UI.md` (o Vee não mexe no repositório do frog-ui, decisão #69); enquanto isso, contorne com peças do próprio pacote. Como o pacote chega ao Vee: `docs/DEPLOY.md`, Design system.
+- Peça que quase serve vira pendência em `docs/FROG-UI-NEXT.md` (o Vee não mexe no repositório do frog-ui, decisão #69); enquanto isso, contorne com peças do próprio pacote. Como o pacote chega ao Vee: `docs/DEPLOY.md`, Design system.
 
 ## Tokens (`src/core/assets`)
 
@@ -59,11 +59,12 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | molecules `Dialog`, `ConfirmDialog`; avisos soltos; dicas | `Dialog`, `AlertDialog`, `Toaster` (via `Notices`), `Tooltip` (decisões #74 e #76) | 2 | feito |
 | `AccountModal`, `ItemEditor`, `ImportDialog`, `LaunchDialog`, `CoverSearch`, `InstalledGames`; passos das boas-vindas | `Dialog` com `Tabs`; `Stepper` | 2 | feito |
 | `shell/DashboardSide`, `ProfileCard`, `NavList`, `Logo` | `Sidebar`, `UserMenu`, `NavList`, `Logo` com a marca do Vee (decisão #77); sem `AppShell` (decisão #85) | 3 | feito |
-| `shell/Titlebar`, `BootScreen`; `account` `TerminalPrompt`, `FeatureList` | `Titlebar` com os botões da janela no `aside`; a abertura segue do Vee com `BootLog` e `ProgressBar` do pacote (decisões #84 e #85); `List` e `Text` nas boas-vindas | 7 | feito |
+| `shell/Titlebar`, `BootScreen`; `account` `TerminalPrompt`, `FeatureList` | `Topbar flush` com o caminho no centro e os botões da janela (`IconButton`) num grupo no fim; a abertura segue do Vee com `BootLog` e `ProgressBar` do pacote (decisões #84, #85 e #88); `List` e `Text` nas boas-vindas | 7 | feito |
 | `GridBackground`, scanlines, `LoadError`, `EmptyState`; cartão das boas-vindas | `GridBackground`, `Scanlines`, `EmptyState` (o erro de carga num `Card`), `Card` | 3 | feito |
 | `LibraryToolbar`, `FilterPanel`, `ItemGrid`, `ItemCard`, `ItemList`, `Pagination` | `SegmentedControl` (grade ou lista), `MultiSelect`, `Select`, `NumberInput`, `PosterCard` em `Grid`, `DataTable`, `Pagination` com `SegmentedControl` (decisão #79) | 4 | feito |
 | `DashboardView`, `StatTile`, `StatsRow`, `FeaturedCard`, `FeaturedRow`, `SectionHead`, `ItemDetailPage` | `StatTile` em `Grid`, `FeaturedCard`, `SectionHead`, `DescriptionList`, `Card`, `Tag` do tipo (decisão #80) | 4 | feito |
-| Contornos de `docs/FROG-UI.md`: notas, sugestões do `GenreInput`, `useReturnFocus`, `itemBorder`, botão "Abrir" do destaque, pôster da tela do item, `isCompact` e botões extras do `ImagePicker` | `RatingField` sobre o `Rating clearable` (o botão fica, #26), `TagInput suggestions`, `Dialog`, prop `color`, `FeaturedCard onSelect`, `Cover`, `DataTable onRowOpen` e `rowColor`, `ImageCropper size="sm"` e `actions` (decisão #83) | 6 | feito |
+| Contornos de `docs/FROG-UI.md`: notas, sugestões do `GenreInput`, `useReturnFocus`, `itemBorder`, botão "Abrir" do destaque, pôster da tela do item, `isCompact` e botões extras do `ImagePicker` | `RatingField` sobre o `Rating clearable`, `TagInput suggestions`, `Dialog`, prop `color`, `FeaturedCard onSelect`, `Cover`, `DataTable onRowOpen` e `rowColor`, `ImageCropper size="sm"` e `actions` (decisão #83) | 6 | feito |
+| Contornos das pendências #26 a #34: botão "Limpar nota", botões próprios da janela, tempo das linhas da abertura, classe no `Logo`, botão da cor fora do campo | `Rating clearable` com `emptyLabel`, `Topbar flush` com `IconButton`, `BootLog onLine`, `Logo mark`, `ColorPicker suffix` e `hint` (decisão #88, frog-ui 0.4.0) | depois da 1.2 | feito |
 
 ## Crítico visual
 

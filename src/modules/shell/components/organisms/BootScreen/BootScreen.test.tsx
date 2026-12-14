@@ -1,12 +1,25 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { BootScreen } from "./BootScreen";
 import {
+  BOOT_HOLD_MS,
   BOOT_LINES,
   BOOT_REDUCED_EXIT_MS,
   BOOT_REDUCED_HOLD_MS,
+  BOOT_START_DELAY_MS,
+  BOOT_STEP_MS,
 } from "./BootScreen.constants";
+
+const pendingLines = (container: HTMLElement) =>
+  container.querySelectorAll("[data-pending]").length;
+const progress = () =>
+  Number(screen.getByRole("progressbar").getAttribute("aria-valuenow"));
+const advance = async (ms: number) => {
+  await act(async () => {
+    vi.advanceTimersByTime(ms);
+  });
+};
 
 describe("BootScreen", () => {
   beforeEach(() => {
@@ -25,9 +38,10 @@ describe("BootScreen", () => {
   });
 
   it("shows every start up line at once when motion is reduced, with the checks marked ok", async () => {
-    render(<BootScreen ready={false} />);
+    const { container } = render(<BootScreen ready={false} />);
 
-    expect(await screen.findByText("vee boot --local")).toBeInTheDocument();
+    await waitFor(() => expect(pendingLines(container)).toBe(0));
+    expect(screen.getByText("vee boot --local")).toBeInTheDocument();
     const checks = BOOT_LINES.filter((line) => line.ok).length;
     expect(screen.getAllByText("ok")).toHaveLength(checks);
   });
@@ -45,6 +59,9 @@ describe("BootScreen", () => {
     const onDone = vi.fn();
     render(<BootScreen ready onExit={onExit} onDone={onDone} />);
 
+    await act(async () => {
+      vi.advanceTimersByTime(0);
+    });
     await act(async () => {
       vi.advanceTimersByTime(BOOT_REDUCED_HOLD_MS);
     });
@@ -70,10 +87,72 @@ describe("BootScreen", () => {
     expect(screen.getByRole("status")).toBeEmptyDOMElement();
 
     await act(async () => {
+      vi.advanceTimersByTime(0);
+    });
+    await act(async () => {
       vi.advanceTimersByTime(BOOT_REDUCED_HOLD_MS);
     });
 
     expect(screen.getByRole("status")).toHaveTextContent("Syncing local data");
     vi.useRealTimers();
+  });
+});
+
+describe("BootScreen with motion", () => {
+  beforeEach(() => {
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn(() => ({
+        matches: false,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      })),
+    );
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it("reveals the lines one by one, with the bar and the phase following them", async () => {
+    const onExit = vi.fn();
+    const { container } = render(<BootScreen ready onExit={onExit} />);
+    const root = () => container.querySelector("[data-domain]");
+
+    expect(pendingLines(container)).toBe(BOOT_LINES.length);
+    expect(progress()).toBe(0);
+    expect(screen.getByText("Booting local library")).toBeInTheDocument();
+
+    await advance(BOOT_START_DELAY_MS);
+    expect(pendingLines(container)).toBe(BOOT_LINES.length - 1);
+    expect(progress()).toBeGreaterThan(0);
+    expect(root()).toHaveAttribute(
+      "data-domain",
+      BOOT_LINES[0].domain ?? "media",
+    );
+
+    for (let step = 1; step < BOOT_LINES.length; step++) {
+      await advance(BOOT_STEP_MS);
+    }
+    expect(pendingLines(container)).toBe(0);
+    expect(progress()).toBe(100);
+    expect(root()).toHaveAttribute(
+      "data-domain",
+      BOOT_LINES.at(-1)?.domain ?? "media",
+    );
+    expect(onExit).not.toHaveBeenCalled();
+
+    await advance(BOOT_HOLD_MS);
+    expect(onExit).toHaveBeenCalledTimes(1);
   });
 });

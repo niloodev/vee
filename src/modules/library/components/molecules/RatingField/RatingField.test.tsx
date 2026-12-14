@@ -10,24 +10,41 @@ const renderField = (value: number, onValueChange = vi.fn()) =>
       label="Minimum rating"
       value={value}
       onValueChange={onValueChange}
-      clearLabel="Any rating"
+      emptyLabel="Any rating"
     />,
   );
 
 describe("RatingField", () => {
-  it("goes back to no rating and keeps the focus on the stars", async () => {
+  it("goes back to no rating from the keyboard", async () => {
     const onValueChange = vi.fn();
     renderField(3, onValueChange);
 
-    await userEvent.click(screen.getByRole("button", { name: "Any rating" }));
+    screen.getByRole("radio", { name: "3 of 5" }).focus();
+    await userEvent.keyboard("{Delete}");
 
     expect(onValueChange).toHaveBeenCalledWith(0);
-    expect(screen.getByRole("radio", { name: "1 of 5" })).toHaveFocus();
   });
 
-  it("has nothing to clear without a rating", () => {
+  it("tells the screen reader which keys clear it", () => {
+    renderField(3);
+
+    expect(
+      screen.getByRole("group", { name: "Minimum rating" }),
+    ).toHaveAccessibleDescription(/Delete or Backspace clears the rating/);
+  });
+
+  it("has no button of its own to clear, the stars do it", () => {
+    renderField(3);
+
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("writes the empty label beside the stars at zero", () => {
     renderField(0);
 
-    expect(screen.getByRole("button", { name: "Any rating" })).toBeDisabled();
+    const shown = screen
+      .getAllByText("Any rating")
+      .filter((element) => !element.closest("[role=status]"));
+    expect(shown).toHaveLength(1);
   });
 });

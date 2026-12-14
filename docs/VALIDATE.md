@@ -2,21 +2,32 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-14 · Editor e capa horizontal
+
+- [ ] Editor (novo e editar, nos dois domínios): capa numa coluna; na outra, a capa horizontal e, embaixo, ícone e cor (jogos) ou ano e nota (mídia); sem espaço vazio entre as imagens
+- [ ] Cor: o botão de padrão (seta de voltar) ou limpar dentro do campo, antes do botão das cores, com o nome ao parar o ponteiro; a dica embaixo do campo (editor e Configurações > tema)
+- [ ] Nota: sem o botão "Limpar nota"; clicar na estrela marcada, Delete ou Backspace zeram (editor, tela do item e filtro, onde zero é "Qualquer nota"); o valor ou "Sem nota" escrito ao lado das estrelas
+- [ ] Barra de título: "vee · <aba>.sh" à esquerda, o caminho no centro, os botões da janela colados na borda direita e na altura da barra, o fechar vermelho ao passar o ponteiro; arrastar e maximizar continuam
+- [ ] Abertura: as linhas entram uma a uma sem a caixa mudar de altura, e a barra de progresso acompanha
+- [ ] Cartões de jogo com cor: o tipo ("NATIVO") volta à cor do tipo, a cor do jogo só na borda e na luz; o editor não avisa mais de cor escura
+- [ ] Destaques com a capa horizontal quando houver, e com a vertical quando não houver; buscar a capa horizontal na Steam
+- [ ] Espaço entre "Todos os jogos" (e "Voltar a jogar") e os cartões
+
 ## 2026-12-14 · F7, assinatura retrô
 
-- [ ] Barra de título: três pontos (diga se parecem botões: o crítico achou que sim), "vee · <aba>.sh", o caminho com o ponto aceso e os botões da janela; arrastar pela barra (inclusive pelo texto), duplo clique para maximizar, minimizar, maximizar e fechar
+- [ ] ~~Barra de título: três pontos, "vee · <aba>.sh", o caminho com o ponto aceso e os botões da janela~~ trocada em "Editor e capa horizontal" (decisões #86 e #88); arrastar pela barra (inclusive pelo texto), duplo clique para maximizar, minimizar, maximizar e fechar
 - [ ] Abertura: logo maior, linhas com "ok" aceso, barra com a porcentagem, sem o orbe de brilho; entra sozinha quando os dados ficam prontos
 - [ ] Boas-vindas: lista com ícones e a linha "> ..." do perfil
 
 ## 2026-12-14 · F6, pacote do npm e pendências
 
-- [ ] Nota: escolher de novo a estrela atual volta a "sem nota", no editor, na tela do item e no filtro; o botão "Limpar nota" continua para o teclado
+- [ ] Nota: escolher de novo a estrela atual volta a "sem nota", no editor, na tela do item e no filtro; ~~o botão "Limpar nota" continua para o teclado~~ saiu em "Editor e capa horizontal" (decisão #88)
 - [ ] Destaques do painel com a capa de fundo e o texto legível sobre ela; o cartão inteiro abre o item, e só jogos que abrem pelo app têm o botão Jogar
 - [ ] Grade, destaques e pôster da tela do item com a cor do jogo na borda e no brilho; na lista, um ponto na cor do jogo antes do nome
 - [ ] Lista: clicar em qualquer lugar da linha abre o item; título longo cortado com reticências, inteiro ao parar o ponteiro
 - [ ] Pôster da tela do item sem capa: iniciais com brilho
 - [ ] Barra "em andamento" parada numa série sem total: diga se parece progresso (o crítico achou que sim); filme sem duração segue em texto
-- [ ] Tipo do cartão ("NATIVO") na cor do jogo quando ele tem cor: diga se incomoda (`docs/FROG-UI.md` #27); uma cor de jogo escura mostra o aviso de contraste no editor
+- [ ] ~~Tipo do cartão ("NATIVO") na cor do jogo quando ele tem cor~~ resolvido na 0.4.0 do frog-ui (decisão #88)
 - [ ] Gêneros sugeridos embaixo do campo; amostras de cor com nome (leitor de tela)
 - [ ] Ícone do jogo e avatar no recorte compacto, com Buscar (e Do programa) na barra do recorte; recortar de novo uma imagem já salva ou colada
 - [ ] Diálogos devolvem o foco a quem abriu e começam no primeiro campo
@@ -61,10 +72,10 @@ O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #6
 
 Crítico na janela: 6,8 de média, todos os achados corrigidos ou levados para `docs/FROG-UI.md`.
 
-- [ ] Editor de item: rótulos com cara de uma família só, nota com "Limpar nota" (desativado sem nota), Ano com setas, gêneros com até 4 sugestões, cor do jogo vazia mostrando "Sem cor"
+- [ ] Editor de item: rótulos com cara de uma família só, ~~nota com "Limpar nota" (desativado sem nota)~~ (saiu em "Editor e capa horizontal"), Ano com setas, gêneros com até 4 sugestões, cor do jogo vazia mostrando "Sem cor"
 - [ ] Detalhe de um item: nota, estado e gêneros
 - [ ] Barra da biblioteca: busca com botão de limpar, botões da mesma altura; filtros com "Qualquer nota"
-- [ ] Configurações > Tema: escolher uma cor escura mostra o aviso e "Padrão" volta à cor original sem o campo pular
+- [ ] Configurações > Tema: escolher uma cor escura mostra o aviso e ~~"Padrão"~~ o botão de voltar ao padrão, dentro do campo desde "Editor e capa horizontal", volta à cor original sem o campo pular
 - [ ] Configurações > MCP: copiar o endereço, a chave e a configuração (o aviso "Copiado" aparece)
 - [ ] Seletor Mídia e Jogos na lateral: agora um par de opções (rádios), acende na cor do domínio
 - [ ] ~~Regressões aceitas até o frog-ui resolver (`docs/FROG-UI.md` #5 e #8)~~ resolvidas na F6. Antes: estrelas vazias com pouco contraste nas notas editáveis, e as amostras de cor lidas pelo código ("#a06bff") e não pelo nome

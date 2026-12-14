@@ -17,7 +17,7 @@ Stack: Tauri 2 + Next 16 (export estático) + React 19, TypeScript strict, Tailw
 | Permissões, SQL, importação, MCP | `docs/SECURITY.md` |
 | Instalador, versão, local dos dados | `docs/DEPLOY.md` |
 | O que falta o dono conferir na tela | `docs/VALIDATE.md` |
-| O que o frog-ui precisa ganhar (o Vee não mexe nele) | `docs/FROG-UI.md` |
+| O que o frog-ui precisa ganhar (o Vee não mexe nele) | `docs/FROG-UI-NEXT.md` (abertas) e `docs/FROG-UI.md` (resolvidas) |
 | O que cada peça do frog-ui faz | `node_modules/@niloodev/frog-ui/HANDBOOK.md` e os `.d.ts` de `dist` |
 
 Leia a doc do assunto antes de mexer nele.

@@ -13,7 +13,12 @@ import type {
   CoverSourceInfo,
 } from "@/core/models/covers";
 import type { IItem } from "@/core/models/items";
-import { COVER_LIMITS, ICON_LIMITS, readImage } from "@/shared/utils";
+import {
+  BANNER_LIMITS,
+  COVER_LIMITS,
+  ICON_LIMITS,
+  readImage,
+} from "@/shared/utils";
 import type { ImageLimits } from "@/shared/utils";
 
 import { messages } from "./covers.messages";
@@ -31,14 +36,19 @@ const KIND_OF_TYPE: Partial<Record<string, CoverKind>> = {
 };
 
 const SEARCH_WORDS: Record<CoverKind, Record<CoverShape, string>> = {
-  film: { cover: "movie poster", icon: "icon" },
-  series: { cover: "tv series poster", icon: "icon" },
-  game: { cover: "game cover art", icon: "game icon" },
-  other: { cover: "cover", icon: "icon" },
+  film: { cover: "movie poster", banner: "movie backdrop", icon: "icon" },
+  series: {
+    cover: "tv series poster",
+    banner: "tv series backdrop",
+    icon: "icon",
+  },
+  game: { cover: "game cover art", banner: "game banner", icon: "game icon" },
+  other: { cover: "cover", banner: "banner", icon: "icon" },
 };
 
 export const IMAGE_LIMITS: Record<CoverShape, ImageLimits> = {
   cover: COVER_LIMITS,
+  banner: BANNER_LIMITS,
   icon: ICON_LIMITS,
 };
 

@@ -82,7 +82,9 @@ describe("tool definitions", () => {
       "update_game",
       "log_progress",
     ]);
-    expect(text).not.toMatch(/"(launcher|emulator|launcherArgs|cover|icon)"/);
+    expect(text).not.toMatch(
+      /"(launcher|emulator|launcherArgs|cover|banner|icon)"/,
+    );
   });
 
   it("describes every input as a closed object", () => {
