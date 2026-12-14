@@ -92,5 +92,12 @@ export function useBootScreen({
     (line) => `${t(line.label)}${line.dots ?? ""}${line.ok ? " ok" : ""}`,
   );
 
-  return { lines, pct, exiting, phase, caption };
+  return {
+    lines,
+    pct,
+    exiting,
+    phase,
+    caption,
+    announcement: complete ? messages.done : waiting ? messages.syncing : null,
+  };
 }

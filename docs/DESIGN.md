@@ -29,7 +29,7 @@ Camadas do Vee, em `styles/`:
 | Arquivo | Papel |
 |---|---|
 | `tokens/domains.css` | `--vee-media` (verde) e `--vee-games` (azul) e a troca por domínio |
-| `theme.css` | As animações próprias do Vee (abertura, cursor) como utilitários `animate-*` |
+| `theme.css` | As animações próprias do Vee (abertura, piscar da marca) como utilitários `animate-*` |
 | `base.css` | Anel de foco de todo controle (`--frog-focus-ring`, na cor do domínio) e movimento reduzido |
 | `animations.css` | Os quadros das animações de `theme.css` |
 

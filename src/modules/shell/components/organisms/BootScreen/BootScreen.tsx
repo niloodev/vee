@@ -8,6 +8,7 @@ import {
   ProgressBar,
   Scanlines,
   Text,
+  VisuallyHidden,
 } from "@niloodev/frog-ui";
 
 import { PlayMark } from "@/shared/components/atoms";
@@ -19,7 +20,7 @@ import type { BootScreenProps } from "./BootScreen.types";
 
 export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
   const t = useText();
-  const { lines, pct, exiting, phase, caption } = useBootScreen({
+  const { lines, pct, exiting, phase, caption, announcement } = useBootScreen({
     ready,
     onExit,
     onDone,
@@ -73,9 +74,12 @@ export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
           />
         </Card>
 
-        <Text as="p" size="xs" color="accent" role="status">
+        <Text as="p" size="xs" color="accent" aria-hidden>
           {t(caption)}
         </Text>
+        <VisuallyHidden role="status">
+          {announcement && t(announcement)}
+        </VisuallyHidden>
       </div>
     </div>
   );

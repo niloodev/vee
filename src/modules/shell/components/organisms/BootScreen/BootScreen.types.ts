@@ -6,7 +6,6 @@ export interface BootLine {
   label: Message;
   dots?: string;
   ok?: boolean;
-  ready?: boolean;
   domain: BootDomain;
 }
 

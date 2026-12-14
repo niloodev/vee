@@ -6,7 +6,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ### Changed
 
-- The title bar, the boot screen and the welcome come from frog-ui: window dots and a status dot in the title bar, which screen readers no longer read, a bigger logo and a percentage on the boot screen.
+- The title bar, the boot screen and the welcome come from frog-ui: window dots and a status dot in the title bar, which screen readers no longer read, a bigger logo and no glow orb on the boot screen.
 - frog-ui now comes from npm, so a fresh clone builds with `npm ci` alone.
 - A rating also goes back to none by picking the current star again.
 - Featured titles show their cover again under a veil that keeps the text readable, open from the whole card, and only games that launch from Vee keep a Launch button.
