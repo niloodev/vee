@@ -1,8 +1,8 @@
-import { message, untranslated } from "@/shared/i18n";
+import { commonMessages, message, untranslated } from "@/shared/i18n";
 import type { Message } from "@/shared/i18n";
 
 export const messages = {
-  settingsDialog: message("Settings", "Configurações"),
+  settingsDialog: commonMessages.settings,
   sections: message("Settings sections", "Seções das configurações"),
   discardDialog: message("Discard changes", "Descartar mudanças"),
   profile: message("Profile", "Perfil"),

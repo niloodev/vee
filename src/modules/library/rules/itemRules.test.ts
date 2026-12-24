@@ -9,6 +9,7 @@ import {
   createBlankItem,
   normalizeItem,
   restoreItem,
+  revertChange,
 } from "./itemRules";
 
 const media = {
@@ -93,6 +94,27 @@ describe("item rules", () => {
       status: "installed",
       launcher,
     });
+  });
+});
+
+describe("revertChange", () => {
+  const item = changeStatus(media, "archived");
+  const change = { previous: media, item };
+
+  it("takes the change back and keeps what else is there now", () => {
+    const current = { ...item, notes: "written since" };
+
+    expect(revertChange(current, change)).toEqual({
+      ...current,
+      status: media.status,
+      prevStatus: media.prevStatus,
+    });
+  });
+
+  it("does nothing when the same field changed again since", () => {
+    const current = changeStatus(item, "completed");
+
+    expect(revertChange(current, change)).toBe(current);
   });
 });
 

@@ -1,7 +1,7 @@
 import type { IMediaItem } from "@/core/models/items";
 import type {
+  ChangeItemResult,
   SaveItemProps,
-  SaveItemResult,
 } from "@/modules/library/services/items/items.types";
 
 export interface LoadProgressProps {
@@ -14,4 +14,4 @@ export interface TrackProgressProps
   step: (current: IMediaItem) => IMediaItem;
 }
 
-export type TrackProgressResult = SaveItemResult;
+export type TrackProgressResult = ChangeItemResult;

@@ -17,13 +17,19 @@ const card = (patch: Partial<CardModel>): CardModel => ({
 
 describe("ItemCard rating", () => {
   it("says in words that a game has no rating", () => {
-    render(<ItemCard model={card({ kind: "games" })} onOpen={() => {}} />);
+    render(
+      <ItemCard
+        model={card({ kind: "games" })}
+        onOpen={() => {}}
+        menu={() => null}
+      />,
+    );
 
     expect(screen.getByText("Unrated")).toBeInTheDocument();
   });
 
   it("leaves the rating out of a title with none", () => {
-    render(<ItemCard model={card({})} onOpen={() => {}} />);
+    render(<ItemCard model={card({})} onOpen={() => {}} menu={() => null} />);
 
     expect(screen.queryByText("Unrated")).toBeNull();
   });

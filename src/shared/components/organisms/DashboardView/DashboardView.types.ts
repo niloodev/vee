@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { DashboardFeatured, StatDef } from "@/shared/types";
+import type { DashboardFeatured, MenuOf, StatDef } from "@/shared/types";
 
 export interface DashboardViewProps {
   toolbar: ReactNode;
@@ -12,5 +12,6 @@ export interface DashboardViewProps {
   featured?: DashboardFeatured;
   onOpen: (id: number) => void;
   onAction: (id: number) => void;
+  menuOf: MenuOf;
   children: ReactNode;
 }

@@ -1,5 +1,6 @@
 export * from "./CoverButton";
 export * from "./CoverSearch";
+export * from "./DeleteDialog";
 export * from "./FilterPanel";
 export * from "./ImportDialog";
 export * from "./InstalledButton";

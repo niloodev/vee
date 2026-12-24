@@ -3,11 +3,14 @@
 import { Logo, SegmentedControl, Sidebar, UserMenu } from "@niloodev/frog-ui";
 
 import { PlayMark } from "@/shared/components/atoms";
+import { MenuArea } from "@/shared/components/molecules";
 
 import { useDashboardSide } from "./DashboardSide.hook";
 
 export function DashboardSide() {
   const {
+    areaLabel,
+    areaItems,
     moduleItems,
     domainsLabel,
     placesLabel,
@@ -22,7 +25,11 @@ export function DashboardSide() {
   } = useDashboardSide();
 
   return (
-    <div className="flex h-full min-h-0 flex-none border-r border-border-default">
+    <MenuArea
+      label={areaLabel}
+      items={areaItems}
+      className="flex h-full min-h-0 flex-none border-r border-border-default"
+    >
       <Sidebar
         label={placesLabel}
         sections={nav}
@@ -58,6 +65,6 @@ export function DashboardSide() {
           />
         }
       />
-    </div>
+    </MenuArea>
   );
 }

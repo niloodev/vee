@@ -1,4 +1,5 @@
 export type { LoadStatus } from "./load.types";
+export type { MenuContent, MenuOf } from "./menu.types";
 export type {
   DomainId,
   ModuleDescriptor,

@@ -5,7 +5,7 @@ O que o Vee pediu ao design system e já saiu numa versão do pacote no npm. Com
 | Pendências | Versão do pacote | Adotadas em |
 |---|---|---|
 | #1 a #25 | 0.1.0 a 0.3.0 | F6, Vee 1.2.0 (decisão #83) |
-| #26 a #34 | 0.4.0 | depois da 1.2.0, em `[Unreleased]` (decisão #88) |
+| #26 a #34 | 0.4.0 | Vee 1.3.0 (decisão #88) |
 
 | # | Peça | O que faltava |
 |---|---|---|

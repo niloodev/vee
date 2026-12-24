@@ -1,3 +1,4 @@
+import type { CoverShape } from "@/core/models/covers";
 import type { IGameItem, IMediaItem } from "@/core/models/items";
 import { message, untranslated } from "@/shared/i18n";
 import type { Message } from "@/shared/i18n";
@@ -37,6 +38,29 @@ export const fieldMessages = {
   platform: message("Platform", "Plataforma"),
   developer: message("Developer", "Desenvolvedora"),
   publisher: message("Publisher", "Distribuidora"),
+};
+
+export const itemMessages = {
+  open: message("Open", "Abrir"),
+  launch: message("Launch", "Jogar"),
+  edit: message("Edit", "Editar"),
+  archive: message("Archive", "Arquivar"),
+  restore: message("Restore", "Restaurar"),
+  delete: message("Delete", "Excluir"),
+  status: message("Status", "Estado"),
+  markWatched: message("Mark as watched", "Já assisti"),
+};
+
+export const searchMessages: Record<CoverShape, Message> = {
+  cover: message("Search cover", "Buscar capa"),
+  banner: message("Search wide cover", "Buscar capa horizontal"),
+  icon: message("Search icon", "Buscar ícone"),
+};
+
+export const browseMessages = {
+  view: message("View", "Visualização"),
+  sortBy: message("Sort by", "Ordenar por"),
+  clearSearch: message("Clear search and filters", "Limpar busca e filtros"),
 };
 
 export const domainMessages = {

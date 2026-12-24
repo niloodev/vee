@@ -18,6 +18,7 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Interface em inglês e pt-BR | pronto |
 | Recorte de imagens e cor por jogo | pronto |
 | Escolher jogo instalado e usar o ícone do programa | pronto |
+| Menus de contexto, também por um botão nos cartões e na lista (decisão #89) | pronto |
 
 **Fora de escopo** (só com decisão registrada em `docs/DECISIONS.md`): conta online, sincronização, servidor remoto, telemetria, mobile, importação automática de bibliotecas (Steam, Playnite), atualização automática, preenchimento por IA, tempo de jogo medido, instalador para Linux e macOS.
 

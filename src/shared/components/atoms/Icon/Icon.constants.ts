@@ -6,6 +6,7 @@ import {
   ClockIcon,
   CopyIcon,
   CropIcon,
+  EllipsisIcon,
   FolderIcon,
   ImageIcon,
   InfoIcon,
@@ -89,4 +90,5 @@ export const ICONS = {
   search: SearchIcon,
   sliders: SlidersHorizontal,
   user: UserIcon,
+  ellipsis: EllipsisIcon,
 } satisfies Record<string, IconGlyph>;

@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -31,5 +31,20 @@ describe("DetailPoster", () => {
     );
 
     expect(onPatch).toHaveBeenCalledWith({ cover: "" });
+  });
+
+  it("removes the cover from the menu, leaving the focus on a button that stays", async () => {
+    const onPatch = vi.fn();
+    renderPoster(onPatch);
+    const remove = screen.getByRole("button", { name: "Remove cover" });
+    remove.focus();
+
+    fireEvent.contextMenu(remove);
+    await userEvent.click(
+      screen.getByRole("menuitem", { name: "Remove cover" }),
+    );
+
+    expect(onPatch).toHaveBeenCalledWith({ cover: "" });
+    expect(screen.getByRole("button", { name: "Change cover" })).toHaveFocus();
   });
 });

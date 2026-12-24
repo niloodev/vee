@@ -114,7 +114,9 @@ describe("browsing the library", () => {
     await userEvent.click(screen.getByRole("radio", { name: "List view" }));
 
     const table = screen.getByRole("table", { name: "Titles" });
-    expect(within(table).getByRole("button", { name: /Alpha/ })).toBeVisible();
+    expect(
+      within(table).getByRole("button", { name: /^(?!Actions).*Alpha/ }),
+    ).toBeVisible();
   });
 
   it("opens a title from its row and gives the focus back to the row", async () => {
@@ -122,7 +124,7 @@ describe("browsing the library", () => {
     const row = () =>
       within(screen.getByRole("table", { name: "Titles" })).getByRole(
         "button",
-        { name: /Alpha/ },
+        { name: /^(?!Actions).*Alpha/ },
       );
 
     await userEvent.click(row());

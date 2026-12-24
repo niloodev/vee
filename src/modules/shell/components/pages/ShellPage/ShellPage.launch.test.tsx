@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -107,6 +107,24 @@ describe("launching a game", () => {
         lastPlayed: expect.stringMatching(/^\d{4}-/),
       }),
     );
+  });
+
+  it.each([
+    ["the library", async () => {}],
+    [
+      "the page of the item",
+      () =>
+        userEvent.click(screen.getAllByRole("button", { name: "Alpha" })[0]),
+    ],
+  ])("asks before running it from the menu of %s too", async (_place, go) => {
+    await openLibrary(game);
+    await go();
+
+    fireEvent.contextMenu(screen.getAllByText("Alpha")[0]);
+    await userEvent.click(screen.getByRole("menuitem", { name: "Launch" }));
+
+    expect(button("Trust and launch")).toBeInTheDocument();
+    expect(launchGame).not.toHaveBeenCalled();
   });
 
   it("runs nothing when the person cancels", async () => {
@@ -353,6 +371,19 @@ describe("choosing an installed game", () => {
     expect(updateItem).toHaveBeenCalledWith(
       expect.objectContaining({ launcherArgs: "" }),
     );
+  });
+
+  it("takes the icon of the program from the menu of the field", async () => {
+    vi.mocked(readProgramImages).mockResolvedValue(images(ICON));
+    await edit({ launcher: "D:\\Games\\alpha.exe", icon: "" });
+
+    fireEvent.contextMenu(screen.getByRole("group", { name: "Icon" }));
+    expect(screen.getByRole("menuitem", { name: "Search icon" })).toBeVisible();
+    await userEvent.click(
+      screen.getByRole("menuitem", { name: "Icon from program" }),
+    );
+
+    expect(await iconFilled()).toBeEnabled();
   });
 
   it("explains when the program has no icon", async () => {

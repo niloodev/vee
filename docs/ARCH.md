@@ -67,7 +67,7 @@ Cada módulo de biblioteca exporta um `LibraryModule` (`id`, `label`, `icon`, `d
 | Módulo | Papel |
 |---|---|
 | `shell` | Janela, boot, navegação, providers de itens, tema e idioma, store do app |
-| `library` | Telas da biblioteca e do item, iguais nos dois domínios. `browse/`: busca, filtros e páginas; `rules/`: regras do item, do progresso e de abrir jogos; `services/`: gravações, uma por vez e em ordem |
+| `library` | Telas da biblioteca e do item, iguais nos dois domínios. `browse/`: busca, filtros e páginas; `menu/`: entradas dos menus do item e da biblioteca; `rules/`: regras do item, do progresso e de abrir jogos; `services/`: gravações, uma por vez e em ordem |
 | `media` / `games` | `<x>.library.ts`: abas, tipos e textos do domínio; `dashboard/`: funções puras de `IItem[]` para view model |
 | `mcp` | Ferramentas do servidor MCP (`tools/`) e o provider que o liga e desliga |
 | `account` | Perfil, boas-vindas, modal de configurações |
@@ -77,6 +77,12 @@ Módulo novo: pasta, descriptor, registro no `shell/shell.config.tsx`, slice (se
 ### Gravar um item
 
 Sempre por `changeItem` (ou `trackProgress`), passando uma função do item atual para o novo. Nunca grave uma cópia que estava na tela: outra mudança pode ter chegado no meio. `inOrder` põe cada gravação na fila; não chame um service que usa `inOrder` de dentro de outro `inOrder`, porque trava.
+
+### Menu de contexto
+
+- Item: `itemMenu` (`library/menu`) monta as entradas, e as ações vêm de `useItemActions`. Quem liga os dois é `useItemMenus` na biblioteca (com os avisos e o foco; vale para o botão direito e para as reticências) e `ItemDetailPage.hook` na tela do item: ação nova entra nos dois.
+- Área nova: `MenuArea` com `label` e `items`; se o menu depende do alvo, `menuOf`. Um diálogo dentro da área já fica de fora.
+- O menu é atalho: a ação precisa existir também num botão à vista.
 
 ### Servidor MCP
 
@@ -96,7 +102,7 @@ Interface em inglês e pt-BR, sem biblioteca: tudo em `@/shared/i18n`.
 
 - O valor no banco não muda com o idioma: `status`, `type` e `unit` têm rótulo em `STATUS_LABELS`, `TYPE_LABELS` e `UNIT_LABELS`.
 - No MCP, use `error.en`.
-- Texto repetido entre unidades mora em um catálogo comum: `fieldMessages` e `domainMessages` (`library`), `profileMessages` (`account`), `cardMessages` e `colorNames` (`shared/components`: nomes das cores prontas), `frogMessages` (`shared/i18n`: textos fixos das peças do frog-ui, passados nos `*Label`), `imageMessages` (`shared/utils`: erros de imagem).
+- Texto repetido entre unidades mora em um catálogo comum: `fieldMessages`, `itemMessages`, `searchMessages`, `browseMessages` e `domainMessages` (`library`), `commonMessages` (`shared/i18n`), `profileMessages` (`account`), `cardMessages` e `colorNames` (`shared/components`: nomes das cores prontas), `frogMessages` (`shared/i18n`: textos fixos das peças do frog-ui, passados nos `*Label`), `imageMessages` (`shared/utils`: erros de imagem).
 - O ESLint recusa texto solto no JSX, mas não vê atributos (`label`, `aria-label`) nem ternários: isso é da revisão.
 - O `title` de um `Dialog` ou `AlertDialog` é o nome traduzido, lido pelo leitor de tela (decisão #74). O `Dialog` recebe `closeLabel={t(frogMessages.closeDialog)}`; o `AlertDialog`, `cancelLabel` e `confirmLabel` traduzidos.
 - Em pt-BR, prefira a versão curta: o texto costuma crescer uns 20%, e a janela mínima é de 1280 x 720.
@@ -106,7 +112,7 @@ Interface em inglês e pt-BR, sem biblioteca: tudo em `@/shared/i18n`.
 
 Uma store Zustand por montagem (`AppStoreProvider`), composta de slices de cada módulo em `shell/store/appSlice` e lida por `useApp()`, que lança erro fora do provider. Cada slice separa `State` de `Actions`. Dados assíncronos têm `status`: `loading`, `ready` ou `error`.
 
-Ordem de abertura: `GlobalProviders` (store > idioma > conta > tema > itens > MCP) > `BootGate` > `DomainScope` (cor do domínio ativo para tudo abaixo, diálogos inclusive) > `AccountGate` (erro se a conta não carrega, boas-vindas no primeiro uso) > `ShellPage` (erro se os itens não carregam).
+Ordem de abertura: `GlobalProviders` (store > idioma > conta > tema > itens > MCP) > `NativeMenuGuard` (tira o menu do navegador) > `BootGate` > `DomainScope` (cor do domínio ativo para tudo abaixo, diálogos inclusive) > `AccountGate` (erro se a conta não carrega, boas-vindas no primeiro uso) > `ShellPage` (erro se os itens não carregam).
 
 ## Definition of Done
 

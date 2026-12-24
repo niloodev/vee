@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 
+import type { CoverShape } from "@/core/models/covers";
 import type { IItem } from "@/core/models/items";
 import { genreKey } from "@/modules/library/browse";
 import {
@@ -10,13 +11,17 @@ import {
   createBlankItem,
   fillGame,
 } from "@/modules/library/rules";
+import { searchMessages } from "@/modules/library/library.messages";
+import { menuIcon } from "@/modules/library/menu";
 import type { FilledFields } from "@/modules/library/rules";
 import {
   addItem,
   changeItem,
+  coverKindOf,
   findProgramImages,
 } from "@/modules/library/services";
 import { useApp } from "@/modules/shell/store/appSlice";
+import { useText } from "@/shared/i18n";
 import type { Message } from "@/shared/i18n";
 import type { DomainId } from "@/shared/types";
 
@@ -41,7 +46,9 @@ const isTagged = (genre: Message, tags: string[]) =>
   );
 
 export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
+  const t = useText();
   const { upsertItem, openItem } = useApp();
+  const [searching, setSearching] = useState<CoverShape | null>(null);
   const [initial] = useState<IItem>(() => item ?? createBlankItem(domain));
   const [{ changes }, setEdited] = useState<EditorChanges>({
     changes: {},
@@ -144,6 +151,13 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
     if (!item) openItem(result.item.id ?? null);
   };
 
+  const hasProgram = canChooseInstalled && draft.launcher !== "";
+  const searchEntry = (shape: CoverShape) => ({
+    label: t(searchMessages[shape]),
+    icon: menuIcon("search"),
+    onSelect: () => setSearching(shape),
+  });
+
   return {
     draft,
     titleRef,
@@ -152,11 +166,32 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
       (genre) => !isTagged(genre, draft.genres),
     ),
     change,
+    searchEntry,
+    iconEntries: [
+      searchEntry("icon"),
+      ...(hasProgram
+        ? [
+            {
+              label: t(messages.programIcon),
+              icon: menuIcon("monitor"),
+              disabled: isReading,
+              onSelect: takeProgramIcon,
+            },
+          ]
+        : []),
+    ],
+    search: searching && {
+      kind: coverKindOf(draft),
+      shape: searching,
+      title: draft.title,
+      onPick: (image: string) => change({ [searching]: image }),
+      onClose: () => setSearching(null),
+    },
     pickProgram,
     takeProgramIcon,
     isReading,
     canChooseInstalled,
-    hasProgram: canChooseInstalled && draft.launcher !== "",
+    hasProgram,
     save,
     error,
     isLeaving,

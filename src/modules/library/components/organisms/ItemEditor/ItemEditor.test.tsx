@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -27,6 +27,22 @@ const add = () => userEvent.click(screen.getByRole("button", { name: "Add" }));
 beforeEach(() => {
   vi.mocked(addItem).mockReset();
   vi.mocked(changeItem).mockReset();
+});
+
+describe("ItemEditor images", () => {
+  it.each([
+    ["Cover", "Search cover", "Search covers"],
+    ["Wide cover", "Search wide cover", "Search wide covers"],
+  ])("searches the %s from its menu", async (field, entry, dialog) => {
+    renderEditor();
+
+    fireEvent.contextMenu(screen.getByRole("group", { name: field }));
+    await userEvent.click(screen.getByRole("menuitem", { name: entry }));
+
+    expect(
+      await screen.findByRole("dialog", { name: dialog }),
+    ).toBeInTheDocument();
+  });
 });
 
 describe("ItemEditor title", () => {

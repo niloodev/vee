@@ -3,7 +3,7 @@ import { IconButton } from "@niloodev/frog-ui";
 import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
-import { messages } from "./WindowControls.messages";
+import { messages } from "../../Titlebar.messages";
 import type { WindowControlsProps } from "./WindowControls.types";
 
 /** The window buttons, grouped so the flush `Topbar` takes them to the edge and turns the last one red. */

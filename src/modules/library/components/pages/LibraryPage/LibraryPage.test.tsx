@@ -43,6 +43,7 @@ const renderPage = () =>
       page: useLibraryPage({
         config,
         activeTabId: "library",
+        menuOf: () => null,
         onLaunch: vi.fn(),
       }),
       app: useApp(),

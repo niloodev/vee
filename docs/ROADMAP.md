@@ -40,6 +40,15 @@ Meta seguinte: **1.2.0**, com a interface no design system frog-ui (decisão #62
 | F6 | Pacote do npm e pendências | O frog-ui vem do npm e o CI volta a instalar com `npm ci`; só sobram os contornos das pendências #26 e #27 (decisões #82 e #83) | ✅ |
 | F7 | Assinatura retrô | Barra de título e prompt e lista das boas-vindas com peças do pacote (`Titlebar`, `List`...), a abertura com as peças dele por dentro (decisão #84), sem os brilhos com medida solta, e a moldura no `AppShell` se a barra dele puder ser a área de arrastar da janela (não pode: pendência #28, decisão #85) | ✅ |
 
+Meta seguinte: **1.4.0**, com menus de contexto, atualização pelo GitHub e abertura direta. Uma branch e um PR por etapa, com a validação do dono em cada uma.
+
+| # | Entrega | Critério de aceite | Estado |
+|---|---|---|---|
+| 14 | Menus de contexto | Botão direito, tecla de menu e reticências abrem o mesmo menu do item; o menu do navegador não aparece fora de texto | ✅ |
+| 15 | Atualização pelo GitHub | O app avisa da versão nova, mostra as novidades e, com um clique, instala e reabre com os dados | |
+| 16 | Abertura direta | Com conta criada, o app abre na biblioteca; a tela de abertura só no primeiro uso ou se a carga demorar | |
+| 17 | Release 1.4.0 | O `rc` instala por cima da 1.3.0 e se atualiza sozinho para a final | |
+
 ## Definido para cada etapa
 
 | Etapa | Ponto |
@@ -87,3 +96,4 @@ Meta seguinte: **1.2.0**, com a interface no design system frog-ui (decisão #62
 | 2026-12-14 | 1.2.0 | Versão 1.2.0 em `package.json`, `tauri.conf.json` e `Cargo.toml`, `CHANGELOG` fechado e tag `v1.2.0`: o `release.yml` gera a release em rascunho | Publicar o rascunho é do dono (`docs/DEPLOY.md`) |
 | 2026-12-14 | depois da 1.2 | editor e capa horizontal: crítico Impeccable na janela 7,3 > corrigido > 8,2, Nielsen 33/40, aprovado · frog-ui 0.4.0: crítico 8,2, Nielsen 33/40, corrigir > corrigido (zero da nota escrito, "Sem nota" nativo, nome do botão da cor, legenda da abertura); barra com o caminho no centro (`Topbar`) a pedido do dono, validada sem crítico · quality: corrigir > corrigido (`focusFirstInput` morto, testes da abertura com movimento e da busca horizontal) · security: aprovado, com teste da capa horizontal externa · ui: corrigir > corrigido (teclas que zeram a nota no leitor de tela, barra sem utilitário que briga com o pacote) · docs: corrigir > corrigido | Pendências #35 e #36 em `docs/FROG-UI-NEXT.md`; #26 a #34 resolvidas na 0.4.0. Achado aberto: grade da busca de capas e espaços do painel. Itens em `docs/VALIDATE.md` |
 | 2026-12-14 | 1.3.0 | Versão 1.3.0 em `package.json`, `tauri.conf.json` e `Cargo.toml`, `CHANGELOG` fechado e tag `v1.3.0`: o `release.yml` gera a release em rascunho | Publicar o rascunho é do dono (`docs/DEPLOY.md`); o rascunho da 1.2.0 continua lá |
+| 2026-12-23 | 14 | crítico do Impeccable na janela: média 7,9, achados do Vee corrigidos · quality, ui e docs: corrigir > corrigido (o rodapé do cartão não abria o item; concluir pelo menu sem Desfazer) · security: aprovado · pr-review: 2 sugestões, corrigidas | Pendências #37 a #43 do frog-ui: menu longo rola por dentro no meio de 720 px, e o Esc pode rolar a página. O menu do Windows em texto (`docs/VALIDATE.md`) só o dono vê |

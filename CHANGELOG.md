@@ -4,6 +4,15 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+
+- A menu on right click, long press, the menu key or Shift+F10: on titles in the grid, the list and the featured cards, on the item page and its cover, on the library itself, on the side bar, on the title bar and on image fields. Titles also have it behind a visible button.
+- From the menu of a title: finish an episode, mark a film as watched, change the status, launch a game, archive, or delete. In the library, a notice says what changed, with an Undo when the title leaves the screen.
+
+### Changed
+
+- The browser menu, with Reload and Print, no longer shows up, except on text fields and selected text, for copy, paste and spelling.
+
 ## [1.3.0] - 2026-12-14
 
 ### Added

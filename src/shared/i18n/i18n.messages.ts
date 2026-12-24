@@ -28,3 +28,8 @@ export const frogMessages = {
   stepInvalid: message("needs attention", "precisa de atenção"),
   cancel: message("Cancel", "Cancelar"),
 };
+
+/** Names of places that more than one module points to. */
+export const commonMessages = {
+  settings: message("Settings", "Configurações"),
+};

@@ -2,6 +2,7 @@
 
 import { ImageCropper } from "@niloodev/frog-ui";
 
+import { MenuArea } from "@/shared/components/molecules/MenuArea";
 import { frogMessages, useText } from "@/shared/i18n";
 import {
   IMAGE_TYPES,
@@ -25,48 +26,63 @@ export function ImagePicker({
   shape = "square",
   isCompact = false,
   actions,
+  menuItems,
 }: ImagePickerProps) {
   const t = useText();
-  const { error, fieldKey, take, handlePaste } = useImagePicker({
+  const {
+    menu,
+    menuOf,
+    inputRef,
+    fieldRef,
+    error,
+    fieldKey,
+    take,
+    handlePaste,
+  } = useImagePicker({
+    label,
     image,
     limits,
     onChange,
+    menuItems,
   });
 
   return (
-    <div onPaste={handlePaste}>
-      <ImageCropper
-        key={fieldKey}
-        label={label}
-        hint={hint}
-        error={error ? t(error) : undefined}
-        src={image || undefined}
-        aspect={aspect}
-        shape={shape}
-        size={isCompact ? "sm" : "md"}
-        actions={actions}
-        outputWidth={limits.maxWidth}
-        outputType="image/png"
-        accept={IMAGE_TYPES.join(",")}
-        maxSize={MAX_IMAGE_BYTES}
-        prompt={t(messages.prompt)}
-        details={t(messages.details)}
-        onFileChange={take}
-        labels={{
-          stage: t(messages.stage),
-          zoom: t(messages.zoom),
-          turn: t(messages.turn),
-          done: t(messages.done),
-          cancel: t(frogMessages.cancel),
-          adjust: t(messages.adjust),
-          change: t(messages.change),
-          remove: t(messages.remove),
-          result: t(messages.result),
-          wrongType: t(messages.wrongType),
-          tooLarge: t(messages.tooLarge(MAX_IMAGE_SIZE_LABEL)),
-          broken: t(imageMessages.broken),
-        }}
-      />
+    <div ref={fieldRef} onPaste={handlePaste}>
+      <MenuArea {...menu} menuOf={menuOf}>
+        <ImageCropper
+          ref={inputRef}
+          key={fieldKey}
+          label={label}
+          hint={hint}
+          error={error ? t(error) : undefined}
+          src={image || undefined}
+          aspect={aspect}
+          shape={shape}
+          size={isCompact ? "sm" : "md"}
+          actions={actions}
+          outputWidth={limits.maxWidth}
+          outputType="image/png"
+          accept={IMAGE_TYPES.join(",")}
+          maxSize={MAX_IMAGE_BYTES}
+          prompt={t(messages.prompt)}
+          details={t(messages.details)}
+          onFileChange={take}
+          labels={{
+            stage: t(messages.stage),
+            zoom: t(messages.zoom),
+            turn: t(messages.turn),
+            done: t(messages.done),
+            cancel: t(frogMessages.cancel),
+            adjust: t(messages.adjust),
+            change: t(messages.change),
+            remove: t(messages.remove),
+            result: t(messages.result),
+            wrongType: t(messages.wrongType),
+            tooLarge: t(messages.tooLarge(MAX_IMAGE_SIZE_LABEL)),
+            broken: t(imageMessages.broken),
+          }}
+        />
+      </MenuArea>
     </div>
   );
 }
