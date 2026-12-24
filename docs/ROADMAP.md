@@ -45,8 +45,8 @@ Meta seguinte: **1.4.0**, com menus de contexto, atualização pelo GitHub e abe
 | # | Entrega | Critério de aceite | Estado |
 |---|---|---|---|
 | 14 | Menus de contexto | Botão direito, tecla de menu e reticências abrem o mesmo menu do item; o menu do navegador não aparece fora de texto | ✅ |
-| 15 | Atualização pelo GitHub | O app avisa da versão nova, mostra as novidades e, com um clique, instala e reabre com os dados | ✅ (validar) |
-| 16 | Abertura direta | Com conta criada, o app abre na biblioteca; a tela de abertura só no primeiro uso ou se a carga demorar | |
+| 15 | Atualização pelo GitHub | O app avisa da versão nova, mostra as novidades e, com um clique, instala e reabre com os dados | ✅ |
+| 16 | Abertura direta | Com conta criada, o app abre na biblioteca; a tela de abertura só no primeiro uso ou se a carga demorar | ✅ |
 | 17 | Release 1.4.0 | Chave, ambiente `release` e regra de tags prontos (`docs/DEPLOY.md`); o `rc` instala por cima da 1.3.0 e se atualiza sozinho para a final | |
 
 ## Definido para cada etapa
@@ -63,7 +63,8 @@ Meta seguinte: **1.4.0**, com menus de contexto, atualização pelo GitHub e abe
 | F7 | Sem atalho para pular a barra de título e a lateral: desde a 0.4.0 o `AppShell` aceita a área de arrastar (`topbarProps`), falta adotá-lo no lugar da barra própria (`shell/Titlebar`, sobre o `Topbar`) e do `Sidebar` solto (decisão #88); abertura sem os botões da janela (suspeita) |
 | depois da 1.2 | A grade de miniaturas da busca de capas é feita à mão (`ul` com `grid-cols` e `img`): trocar por `Grid` e `Cover` do pacote; e os espaços entre os blocos do painel (`mb-[30px]`, `mb-[34px]`) por um `Stack` |
 | F7 | Com um diálogo aberto a 1280 x 720, ele cobre a barra de título e não dá para arrastar nem fechar a janela (suspeita, anterior à etapa) |
-| depois da 1.1 | A tela de abertura usa o idioma do Windows até a conta carregar e pode trocar no meio, se a conta usa outro |
+| depois da 1.1 | Quando a carga demora, a tela de abertura usa o idioma do Windows até a conta carregar e pode trocar no meio, se a conta usa outro (raro desde a #92) |
+| 16 | Uma carga que termina logo depois dos 500 ms mostra a tela de abertura por um instante, já saindo; e, na abertura direta, as fontes entram uns 20 ms depois da biblioteca |
 | 14 | Os atalhos do navegador (F5, Ctrl+R, Ctrl+P) seguem ativos: recarregar perde o que está em edição sem salvar (anterior à etapa) |
 | depois da 1.1 | O dono quer revisitar as telas novas (recorte, jogos instalados, busca de imagens) |
 
@@ -99,3 +100,4 @@ Meta seguinte: **1.4.0**, com menus de contexto, atualização pelo GitHub e abe
 | 2026-12-14 | 1.3.0 | Versão 1.3.0 em `package.json`, `tauri.conf.json` e `Cargo.toml`, `CHANGELOG` fechado e tag `v1.3.0`: o `release.yml` gera a release em rascunho | Publicar o rascunho é do dono (`docs/DEPLOY.md`); o rascunho da 1.2.0 continua lá |
 | 2026-12-23 | 14 | crítico do Impeccable na janela: média 7,9, achados do Vee corrigidos · quality, ui e docs: corrigir > corrigido (o rodapé do cartão não abria o item; concluir pelo menu sem Desfazer) · security: aprovado · pr-review: 2 sugestões, corrigidas | Pendências #37 a #43 do frog-ui: menu longo rola por dentro no meio de 720 px, e o Esc pode rolar a página. O menu do Windows em texto (`docs/VALIDATE.md`) só o dono vê |
 | 2026-12-24 | 15 | crítico do Impeccable na janela: média 8,2, Nielsen 29/40, corrigir > corrigido (aviso, progresso e erro fixos no rodapé) · quality: corrigir > corrigido (o Vee sumia da tela se o Windows recusasse o instalador, download trocado por uma consulta em curso, importação cortada no meio) · security: corrigir > corrigido (o manifesto aceitava uma chave que o app recusa, preparação do ambiente `release`) · ui e docs: corrigir > corrigido (foco na aba Sobre e na tela do item, texto de privacidade das Capas) | Atualização conferida com dois instaladores de teste e um servidor local; com o GitHub de verdade, só na etapa 17, junto da chave do dono |
+| 2026-12-24 | 16 | quality: corrigir > corrigido (a espera pelos itens não tinha teste) · security: aprovado · ui, só pelo código: corrigir > corrigido (clarão na carga perto de 500 ms, cor da conta antes da pintura, cliques durante a saída, anúncio da carga demorada) · docs: corrigir > corrigido | Tempos medidos no app compilado: biblioteca em cerca de 0,7 s com 1.000 itens, primeiro uso com a animação inteira e banco travado de propósito |

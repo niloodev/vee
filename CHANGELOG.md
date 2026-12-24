@@ -14,6 +14,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 ### Changed
 
 - The browser menu, with Reload and Print, no longer shows up, except on text fields and selected text, for copy, paste and spelling.
+- Vee opens straight into the library. The start up screen plays on the first use only, and otherwise shows up just when the data takes long to load.
 
 ## [1.3.0] - 2026-12-14
 

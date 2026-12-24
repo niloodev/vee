@@ -11,6 +11,8 @@ export interface BootLine {
 
 export interface BootScreenProps {
   ready?: boolean;
+  /** Plays every line before it leaves. Without it, the screen is only a loading one and leaves as soon as the data is ready. */
+  full?: boolean;
   onExit?: () => void;
   onDone?: () => void;
 }

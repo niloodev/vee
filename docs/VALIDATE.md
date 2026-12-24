@@ -2,7 +2,16 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-24 · Abertura direta
+
+O dono aprovou a etapa no app compilado em 2026-12-24, sem comentar item a item. Confira no app compilado: o `npm run dev` carrega devagar e mostra a tela de abertura à toa. A carga demorada e o primeiro uso foram medidos num app de teste; o erro ao abrir o banco só tem teste automático.
+
+- [ ] Abrir o Vee com a conta criada: vai direto à biblioteca, sem a animação e sem piscar
+- [ ] Primeiro uso (banco vazio: feche o app e tire o `vee.db` da pasta do banco de dev, `docs/DEPLOY.md`): a animação inteira e depois as boas-vindas
+
 ## 2026-12-23 · Atualização pelo GitHub
+
+O dono aprovou a etapa no app em 2026-12-24, com uma atualização simulada, sem comentar item a item.
 
 O app de dev não se atualiza: nele só dá para ver a aba Sobre sem a consulta. Os outros pontos valem no instalador de teste (`docs/DEPLOY.md`) ou da `v1.4.0-rc.1` para a final. Antes de a final ser publicada, "Procurar agora" no `rc` dá erro: a última release ainda é a 1.3.0, sem `latest.json`.
 
@@ -29,7 +38,7 @@ O dono aprovou a etapa no app em 2026-12-23, sem comentar item a item.
 - [ ] Cor: o botão de padrão (seta de voltar) ou limpar dentro do campo, antes do botão das cores, com o nome ao parar o ponteiro; a dica embaixo do campo (editor e Configurações > tema)
 - [ ] Nota: sem o botão "Limpar nota"; clicar na estrela marcada, Delete ou Backspace zeram (editor, tela do item e filtro, onde zero é "Qualquer nota"); o valor ou "Sem nota" escrito ao lado das estrelas
 - [ ] Barra de título: "vee · <aba>.sh" à esquerda, o caminho no centro, os botões da janela colados na borda direita e na altura da barra, o fechar vermelho ao passar o ponteiro; arrastar e maximizar continuam
-- [ ] Abertura: as linhas entram uma a uma sem a caixa mudar de altura, e a barra de progresso acompanha
+- [ ] Abertura: as linhas entram uma a uma sem a caixa mudar de altura, e a barra de progresso acompanha (desde "Abertura direta", só no primeiro uso ou em carga demorada)
 - [ ] Cartões de jogo com cor: o tipo ("NATIVO") volta à cor do tipo, a cor do jogo só na borda e na luz; o editor não avisa mais de cor escura
 - [ ] Destaques com a capa horizontal quando houver, e com a vertical quando não houver; buscar a capa horizontal na Steam
 - [ ] Espaço entre "Todos os jogos" (e "Voltar a jogar") e os cartões
@@ -37,7 +46,7 @@ O dono aprovou a etapa no app em 2026-12-23, sem comentar item a item.
 ## 2026-12-14 · F7, assinatura retrô
 
 - [ ] ~~Barra de título: três pontos, "vee · <aba>.sh", o caminho com o ponto aceso e os botões da janela~~ trocada em "Editor e capa horizontal" (decisões #86 e #88); arrastar pela barra (inclusive pelo texto), duplo clique para maximizar, minimizar, maximizar e fechar
-- [ ] Abertura: logo maior, linhas com "ok" aceso, barra com a porcentagem, sem o orbe de brilho; entra sozinha quando os dados ficam prontos
+- [ ] Abertura: logo maior, linhas com "ok" aceso, barra com a porcentagem, sem o orbe de brilho; entra sozinha quando os dados ficam prontos (desde "Abertura direta", só no primeiro uso ou em carga demorada)
 - [ ] Boas-vindas: lista com ícones e a linha "> ..." do perfil
 
 ## 2026-12-14 · F6, pacote do npm e pendências
@@ -75,7 +84,7 @@ O dono aprovou a etapa no app em 2026-12-23, sem comentar item a item.
 
 - [ ] Lateral: logo do Vee, Mídia e Jogos, lugares com contagem e ícones de tipo coloridos; teclado (setas ou Tab) e o lugar ativo marcado
 - [ ] Perfil no pé da lateral abre um menu com Configurações; Esc fecha o menu
-- [ ] Fundo de grade com brilho que segue o ponteiro e scanlines nas boas-vindas e na abertura
+- [ ] Fundo de grade com brilho que segue o ponteiro e scanlines nas boas-vindas e na abertura (desde "Abertura direta", só no primeiro uso ou em carga demorada)
 - [ ] Lista vazia, busca sem resultado e as listas vazias da busca de capa e dos jogos instalados
 - [ ] Erro de carga da conta e da biblioteca (difícil de provocar: confira se der)
 
