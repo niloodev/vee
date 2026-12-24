@@ -6,13 +6,29 @@ import { useBootGate } from "./BootGate.hook";
 import type { BootGateProps } from "./BootGate.types";
 
 export function BootGate({ children }: BootGateProps) {
-  const { phase, ready, startExit, finishBoot } = useBootGate();
+  const {
+    isWaiting,
+    isBooting,
+    isOpen,
+    isFirstUse,
+    ready,
+    startExit,
+    finishBoot,
+  } = useBootGate();
 
   return (
     <>
-      {phase !== "booting" && children}
-      {phase !== "done" && (
-        <BootScreen ready={ready} onExit={startExit} onDone={finishBoot} />
+      {isWaiting && (
+        <div data-tauri-drag-region className="fixed inset-0 bg-background" />
+      )}
+      {isOpen && children}
+      {isBooting && (
+        <BootScreen
+          ready={ready}
+          full={isFirstUse}
+          onExit={startExit}
+          onDone={finishBoot}
+        />
       )}
     </>
   );

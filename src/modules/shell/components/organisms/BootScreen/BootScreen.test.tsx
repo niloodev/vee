@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { BootScreen } from "./BootScreen";
 import {
+  BOOT_EXIT_MS,
   BOOT_HOLD_MS,
   BOOT_LINES,
   BOOT_REDUCED_EXIT_MS,
@@ -124,11 +125,38 @@ describe("BootScreen with motion", () => {
     vi.unstubAllGlobals();
   });
 
+  it("leaves in the middle of the lines when it was only loading", async () => {
+    const onExit = vi.fn();
+    const onDone = vi.fn();
+    const screenOf = (ready: boolean) => (
+      <BootScreen ready={ready} full={false} onExit={onExit} onDone={onDone} />
+    );
+    const { container, rerender } = render(screenOf(false));
+    const root = container.querySelector("[data-domain]");
+    expect(root).not.toHaveClass("motion-safe:animate-boot-power");
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    await advance(BOOT_START_DELAY_MS);
+    expect(screen.getByRole("status")).toHaveTextContent("Syncing local data");
+    expect(onExit).not.toHaveBeenCalled();
+
+    rerender(screenOf(true));
+    expect(root).toHaveClass("pointer-events-none");
+    expect(pendingLines(container)).toBeGreaterThan(0);
+    expect(progress()).toBe(100);
+    expect(screen.getByRole("status")).toHaveTextContent("Ready");
+    expect(onExit).toHaveBeenCalledTimes(1);
+
+    await advance(BOOT_EXIT_MS);
+    expect(onDone).toHaveBeenCalledTimes(1);
+  });
+
   it("reveals the lines one by one, with the bar and the phase following them", async () => {
     const onExit = vi.fn();
     const { container } = render(<BootScreen ready onExit={onExit} />);
     const root = () => container.querySelector("[data-domain]");
 
+    expect(root()).toHaveClass("motion-safe:animate-boot-power");
+    expect(root()).not.toHaveClass("pointer-events-none");
     expect(pendingLines(container)).toBe(BOOT_LINES.length);
     expect(progress()).toBe(0);
     expect(screen.getByText("Booting local library")).toBeInTheDocument();

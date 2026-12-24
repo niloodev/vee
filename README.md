@@ -18,7 +18,7 @@
 - A personal library and journal for two domains that share one space: **Media** (series, films, podcasts, video series) with progress tracking, and **Games**, a launcher-style collection where each title is **Native** or **Emulated**.
 - **Local first**: no login, no server, no telemetry. Vee goes online to search images, only when you ask, and to look for a new version on GitHub, when it opens and once a day, which you can turn off. An image search sends only the title; the version check sends nothing of yours. The Google search opens in your browser. It lives on your machine in a frameless, draggable desktop window.
 - Per-domain states: Media flows through Watching / Backlog / Completed / Dropped / Archived; Games are Installed / Archived.
-- Retro **terminal / CRT** aesthetic: blueprint grid, a phosphor glow that follows your cursor, pixel display type, and an animated boot splash on every launch.
+- Retro **terminal / CRT** aesthetic: blueprint grid, a phosphor glow that follows your cursor, pixel display type, and an animated boot splash on the first launch. After that Vee opens straight into the library.
 - **Per-domain theming**: the accent swaps phosphor green (Media) and azure (Games) through a single `data-domain` switch, and both colors can be changed in Settings.
 - Structured following the Atomic Design methodology over a strict, one-way layered architecture.
 

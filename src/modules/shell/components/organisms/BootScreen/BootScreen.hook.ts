@@ -16,6 +16,7 @@ import type { BootScreenProps } from "./BootScreen.types";
 
 export function useBootScreen({
   ready = true,
+  full = true,
   onExit,
   onDone,
 }: BootScreenProps) {
@@ -27,11 +28,12 @@ export function useBootScreen({
     [],
   );
 
+  const [powersOn] = useState(full);
   const [shown, setShown] = useState(0);
   const [logDone, setLogDone] = useState(false);
   const [animationDone, setAnimationDone] = useState(false);
 
-  const exiting = animationDone && ready;
+  const exiting = ready && (animationDone || !full);
 
   useEffect(() => {
     if (!logDone) return;
@@ -57,7 +59,8 @@ export function useBootScreen({
   const current = BOOT_LINES[Math.max(0, revealed - 1)];
   const phase = current?.domain ?? "media";
   const waiting = animationDone && !ready;
-  const complete = revealed >= BOOT_LINES.length && ready;
+  const loading = waiting || (!ready && !full && revealed > 0);
+  const complete = ready && (revealed >= BOOT_LINES.length || !full);
   const pct = complete
     ? 100
     : Math.min(Math.round((revealed / BOOT_LINES.length) * 100), 99);
@@ -76,10 +79,11 @@ export function useBootScreen({
   return {
     lines,
     pct,
+    powersOn,
     exiting,
     phase,
     caption,
-    announcement: complete ? messages.done : waiting ? messages.syncing : null,
+    announcement: complete ? messages.done : loading ? messages.syncing : null,
     onLine: setShown,
     onLogDone: () => setLogDone(true),
   };

@@ -19,11 +19,12 @@ import { useBootScreen } from "./BootScreen.hook";
 import { messages } from "./BootScreen.messages";
 import type { BootScreenProps } from "./BootScreen.types";
 
-export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
+export function BootScreen({ ready, full, onExit, onDone }: BootScreenProps) {
   const t = useText();
   const {
     lines,
     pct,
+    powersOn,
     exiting,
     phase,
     caption,
@@ -32,6 +33,7 @@ export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
     onLogDone,
   } = useBootScreen({
     ready,
+    full,
     onExit,
     onDone,
   });
@@ -42,8 +44,10 @@ export function BootScreen({ ready, onExit, onDone }: BootScreenProps) {
       data-accent="custom"
       className={`fixed inset-0 z-[200] grid place-items-center overflow-hidden bg-background font-mono transition-opacity duration-(--frog-dur-slow) ease-in-out ${
         exiting
-          ? "motion-safe:animate-boot-exit motion-reduce:opacity-0"
-          : "motion-safe:animate-boot-power"
+          ? "pointer-events-none motion-safe:animate-boot-exit motion-reduce:opacity-0"
+          : powersOn
+            ? "motion-safe:animate-boot-power"
+            : ""
       }`}
     >
       <GridBackground interactive fade />
