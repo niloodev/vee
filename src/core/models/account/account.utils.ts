@@ -14,4 +14,9 @@ export const toAccount = (row: AccountRow): IAccount => ({
   tmdbToken: row.tmdbToken,
   steamGridDbKey: row.steamGridDbKey,
   language: accountSchema.shape.language.catch("").parse(row.language),
+  checkUpdates: row.checkUpdates === 1,
 });
+
+/** SQLite has no booleans: they are kept as 0 and 1. */
+export const toStored = (value: string | boolean) =>
+  typeof value === "boolean" ? Number(value) : value;

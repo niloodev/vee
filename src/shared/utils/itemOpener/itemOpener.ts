@@ -42,6 +42,10 @@ export const itemsAround = (id: number) => {
     : [ids[place + 1], ids[place - 1]].filter((other) => other !== undefined);
 };
 
-/** Where the focus goes when no card is left to take it. */
-export const focusPageTitle = () =>
-  document.querySelector<HTMLElement>("[data-page-title]")?.focus();
+/** Where the focus goes when what had it is gone: the title of the page in use, not of the one behind it. */
+export const pageTitle = () =>
+  [...document.querySelectorAll<HTMLElement>("[data-page-title]")].find(
+    (title) => !title.closest("[inert]"),
+  ) ?? null;
+
+export const focusPageTitle = () => pageTitle()?.focus();

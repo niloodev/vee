@@ -1,6 +1,8 @@
 export {
   addItem,
   addSampleItems,
+  afterAllSaved,
+  asWhole,
   changeItem,
   clearLibrary,
   deleteLibraryItem,

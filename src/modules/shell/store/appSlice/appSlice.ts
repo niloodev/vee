@@ -8,6 +8,7 @@ import { createMediaSlice } from "@/modules/media/store/mediaSlice";
 import { createNavSlice } from "@/modules/shell/store/navSlice";
 import { createItemsSlice } from "@/modules/shell/store/itemsSlice";
 import { createUiSlice } from "@/modules/shell/store/uiSlice";
+import { createUpdatesSlice } from "@/modules/updates/store/updatesSlice";
 
 import type { AppStore } from "./appSlice.types";
 
@@ -21,4 +22,5 @@ export const createAppStore = () =>
     ...createNavSlice(...args),
     ...createItemsSlice(...args),
     ...createUiSlice(...args),
+    ...createUpdatesSlice(...args),
   }));

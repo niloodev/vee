@@ -12,6 +12,7 @@ export const ACCOUNT_TABS: AccountTabDef[] = [
   { id: "theme", label: messages.theme, icon: "layers" },
   { id: "mcp", label: messages.mcp, icon: "terminal" },
   { id: "data", label: messages.data, icon: "folder" },
+  { id: "about", label: messages.about, icon: "info" },
 ];
 
 export const MEDIA_PRESETS: ColorPreset[] = [
@@ -45,4 +46,5 @@ export const EMPTY_ACCOUNT: IAccount = {
   tmdbToken: "",
   steamGridDbKey: "",
   language: "",
+  checkUpdates: true,
 };

@@ -16,7 +16,7 @@
 ## About
 
 - A personal library and journal for two domains that share one space: **Media** (series, films, podcasts, video series) with progress tracking, and **Games**, a launcher-style collection where each title is **Native** or **Emulated**.
-- **Local first**: no login, no server, no telemetry. Vee goes online only to search images, and only when you ask. The Google search opens in your browser. It lives on your machine in a frameless, draggable desktop window.
+- **Local first**: no login, no server, no telemetry. Vee goes online to search images, only when you ask, and to look for a new version on GitHub, when it opens and once a day, which you can turn off. An image search sends only the title; the version check sends nothing of yours. The Google search opens in your browser. It lives on your machine in a frameless, draggable desktop window.
 - Per-domain states: Media flows through Watching / Backlog / Completed / Dropped / Archived; Games are Installed / Archived.
 - Retro **terminal / CRT** aesthetic: blueprint grid, a phosphor glow that follows your cursor, pixel display type, and an animated boot splash on every launch.
 - **Per-domain theming**: the accent swaps phosphor green (Media) and azure (Games) through a single `data-domain` switch, and both colors can be changed in Settings.
@@ -30,7 +30,7 @@
 
 1. Download `Vee_<version>_x64-setup.exe` from [Releases](https://github.com/niloodev/vee/releases). Windows 10 or 11, 64-bit.
 2. Run it. The installer has no code signing certificate, so Windows SmartScreen shows a warning: choose **More info**, then **Run anyway**. To be sure of the file, compare its SHA-256 with the one in the release (`Get-FileHash <file>` in PowerShell).
-3. To update, install the new version over the old one. Your library stays in `%APPDATA%\com.vee.app`, also after uninstalling, unless you choose to delete it.
+3. From 1.4.0 on, Vee tells you when there is a new version and, if you agree, downloads, installs and reopens by itself. To update an older one, install the new version over it. Your library stays in `%APPDATA%\com.vee.app`, also after uninstalling, unless you choose to delete it.
 
 Cover search is optional. Games (Steam) and series (TVmaze) work without a key; films and more results need your own free keys from [TMDB](https://www.themoviedb.org/settings/api) and [SteamGridDB](https://www.steamgriddb.com/profile/preferences/api), in Settings > Covers.
 
@@ -64,7 +64,7 @@ It is written to `src-tauri/target/release/bundle/nsis/`.
 Full guide in [`docs/ARCH.md`](./docs/ARCH.md) (docs for contributors and agents are in Portuguese).
 
 - **Entry** (`src/app`): a thin route layer (App Router, static export). A `(shell)` route group provides the window chrome to every screen.
-- **Features** (`src/modules/*`): vertical slices, `shell` (title bar, boot screen, navigation), `library` (library and item screens), `media`, `games`, `account` and `mcp` (local server tools).
+- **Features** (`src/modules/*`): vertical slices, `shell` (title bar, boot screen, navigation), `library` (library and item screens), `media`, `games`, `account`, `mcp` (local server tools) and `updates` (new versions from GitHub).
 - **Core** (`src/core`): domain layer (Zod schemas, SQLite models, controllers) and the styles that connect the app to the frog-ui design system (`core/assets`: domain colors, theme, animations).
 - **Shared** (`src/shared`): cross-feature primitives such as the `PlayMark` brand mark and the `ImagePicker`.
 - Components follow **Atomic Design** (atoms → molecules → organisms → pages) with co-located `.hook` / `.types` files, nested `subcomponents/`, and barrel exports, so dependencies flow one way (entry → features → core). ESLint enforces the layers.

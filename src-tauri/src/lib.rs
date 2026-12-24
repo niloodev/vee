@@ -6,8 +6,8 @@ mod launcher;
 mod mcp;
 mod shell;
 mod steam;
+mod updates;
 
-use tauri::Manager;
 use tauri_plugin_sql::{Migration, MigrationKind};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -119,19 +119,23 @@ pub fn run() {
             sql: include_str!("../migrations/0011_add_item_banner.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 12,
+            description: "add_check_updates",
+            sql: include_str!("../migrations/0012_add_check_updates.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
     let schema_version = migrations.last().map_or(0, |migration| migration.version);
 
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
-            if let Some(window) = app.get_webview_window("main") {
-                let _ = window.unminimize();
-                let _ = window.set_focus();
-            }
+            updates::show_window(app.clone());
         }))
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_http::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(mcp::Mcp::default())
         .manage(backup::SchemaVersion(schema_version))
         .plugin(
@@ -151,7 +155,10 @@ pub fn run() {
             launcher::launch_game,
             mcp::mcp_start,
             mcp::mcp_stop,
-            mcp::mcp_answer
+            mcp::mcp_answer,
+            updates::updates_supported,
+            updates::open_releases_page,
+            updates::show_window
         ])
         .setup(|app| {
             if cfg!(debug_assertions) {

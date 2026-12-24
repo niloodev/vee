@@ -4,7 +4,7 @@ import type { IconName } from "@/shared/components/atoms";
 import type { LanguagePreference, Message } from "@/shared/i18n";
 
 export type AccountTab =
-  "profile" | "games" | "covers" | "theme" | "mcp" | "data";
+  "profile" | "games" | "covers" | "theme" | "mcp" | "data" | "about";
 
 export interface AccountTabDef {
   id: AccountTab;

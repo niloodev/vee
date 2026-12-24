@@ -14,7 +14,29 @@ npm run check
 npm run tauri build
 ```
 
-Saída em `src-tauri/target/release/bundle/nsis/` (`Vee_<versão>_x64-setup.exe`), instalada por usuário. Sem assinatura de código: o SmartScreen avisa ao instalar. Sem atualização automática.
+Saída em `src-tauri/target/release/bundle/nsis/` (`Vee_<versão>_x64-setup.exe`), instalada por usuário. Sem assinatura de código: o SmartScreen avisa ao instalar. Esse build local não precisa da chave da atualização.
+
+## Atualização automática
+
+O app lê `releases/latest/download/latest.json` (decisões #90 e #91). Vale da 1.4.0 em diante: quem tem uma anterior instala por cima uma última vez.
+
+### Preparar a chave (uma vez, pelo dono)
+
+1. Gere o par, com senha, no PowerShell: `npx tauri signer generate -w "$env:USERPROFILE\.tauri\vee-updater.key"`.
+2. Guarde o arquivo da chave e a senha no gerenciador de senhas, com cópia fora do PC. O que acontece se ela se perder ou vazar: `docs/SECURITY.md`, Pontos abertos.
+3. **Antes da primeira tag**, crie no GitHub o ambiente `release` (Settings > Environments): só para tags `v*` e com você em "Required reviewers". Se o workflow rodar antes, o GitHub cria o ambiente sem proteção nenhuma.
+4. No ambiente, e nunca nos segredos do repositório, cadastre `TAURI_SIGNING_PRIVATE_KEY` (o conteúdo do arquivo) e `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
+5. Crie uma regra para tags `v*` (Settings > Rules) que só deixe você criar, mover e apagar.
+6. Ponha o conteúdo de `vee-updater.key.pub` em `plugins.updater.pubkey` do `tauri.conf.json`, sem quebra de linha no fim (o app recusaria toda atualização; o `manifest.mjs` barra). Enquanto estiver vazio, o app não procura atualização e o `release.yml` falha.
+
+### Testar sem tocar no Vee real
+
+Para testar um instalador qualquer, basta gerar por `--config` com outro `productName` e outro `identifier`. Para a atualização:
+
+1. Gere dois assim, versões 0.0.1 e 0.0.2, com uma chave de teste, `endpoints` em `http://127.0.0.1:<porta>/latest.json` e `dangerousInsecureTransportProtocol: true`.
+2. Assine o segundo: `npx tauri signer sign --private-key-path <chave de teste> --app-version 0.0.2 <instalador>`.
+3. Escreva o `latest.json` à mão (o `manifest.mjs` só serve para a release): `version`, `notes` e `platforms["windows-x86_64"]` com `url` e `signature` (o conteúdo do `.sig`).
+4. Sirva a pasta e instale o primeiro.
 
 ## Versão
 
@@ -23,11 +45,9 @@ O mesmo número em `package.json`, `src-tauri/tauri.conf.json` e `src-tauri/Carg
 ## Publicar
 
 1. Suba a versão (acima) na `main`, ou na branch da última etapa, e espere o CI da `main`.
-2. `git tag v<versão>` e `git push origin v<versão>`. O workflow `release.yml` confere se a tag bate com todas as versões, roda as checagens, gera o instalador e cria uma release em **rascunho** com o SHA-256. Versão com `-` (ex.: `1.0.0-rc.1`) sai como pre-release.
+2. `git tag v<versão>` e `git push origin v<versão>`. O workflow `release.yml` confere se a tag bate com todas as versões, roda as checagens e gera o instalador; outro job espera a sua aprovação, assina, confere a assinatura e cria uma release em **rascunho** com o instalador, o SHA-256 e o `latest.json`. Versão com `-` (ex.: `1.0.0-rc.1`) sai como pre-release.
 3. Baixe o instalador do rascunho, instale por cima da versão anterior e confira os dados.
-4. Publicar o rascunho é decisão do dono.
-
-Para testar um instalador sem tocar no app nem na biblioteca reais, gere com outro `productName` e outro `identifier` por `--config`.
+4. Publicar o rascunho é decisão do dono, e **oferece a versão a todos os Vee instalados**. Pre-release não é oferecida. Ao publicar um rascunho antigo, desmarque "Set as the latest release": sem `latest.json` ou com versão menor, ninguém recebe a atual.
 
 ## Dados do usuário
 

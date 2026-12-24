@@ -1,4 +1,9 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "identifier": "com.vee.app.dev"
+  "identifier": "com.vee.app.dev",
+  "plugins": {
+    "updater": {
+      "endpoints": []
+    }
+  }
 }

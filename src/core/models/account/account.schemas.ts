@@ -16,4 +16,5 @@ export const accountSchema = z.object({
   tmdbToken: z.string().trim().max(2000).default(""),
   steamGridDbKey: z.string().trim().max(200).default(""),
   language: z.enum(["", ...LOCALES]).default(""),
+  checkUpdates: z.boolean().default(true),
 });

@@ -15,6 +15,7 @@ import { messages } from "./AccountModal.messages";
 import { useAccountModal } from "./AccountModal.hook";
 import type { AccountTab } from "./AccountModal.types";
 import {
+  AboutTab,
   CoversTab,
   DataTab,
   GamesTab,
@@ -70,6 +71,7 @@ function AccountModalContent() {
         onReplay={replayWelcome}
       />
     ),
+    about: <AboutTab draft={draft} setField={setField} />,
   };
 
   return (

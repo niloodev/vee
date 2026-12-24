@@ -31,6 +31,7 @@ function OpenModal() {
       tmdbToken: "",
       steamGridDbKey: "",
       language: "",
+      checkUpdates: true,
     });
     openAccountModal();
   }, [setAccount, openAccountModal]);

@@ -1,7 +1,10 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { createMemoryDatabase } from "@/core/services/database/testing/memoryDatabase";
+import {
+  createMemoryDatabase,
+  readMigrations,
+} from "@/core/services/database/testing/memoryDatabase";
 
 import { getAccount, saveAccount } from "./account";
 import { accountSchema } from "./account.schemas";
@@ -17,6 +20,7 @@ const account = Object.fromEntries(
   Object.keys(accountSchema.shape).map((key) => [key, `a ${key}`]),
 ) as unknown as IAccount;
 account.mcpEnabled = true;
+account.checkUpdates = true;
 account.language = "pt-BR";
 account.mediaColor = "#ff8a4c";
 account.gamesColor = "#9b5de5";
@@ -35,9 +39,27 @@ describe("account model on the real schema", () => {
     await saveAccount(account);
     expect(await getAccount()).toEqual(account);
 
-    const changed = { ...account, displayName: "Other", mcpEnabled: false };
+    const changed = {
+      ...account,
+      displayName: "Other",
+      mcpEnabled: false,
+      checkUpdates: false,
+    };
     await saveAccount(changed);
     expect(await getAccount()).toEqual(changed);
+  });
+
+  it("looks for updates in an account from before the option", async () => {
+    const migrations = readMigrations();
+    const added = migrations.findIndex((sql) => sql.includes("checkUpdates"));
+    const database = createMemoryDatabase(migrations.slice(0, added));
+    database.sqlite.exec(
+      "INSERT INTO account (id, username, displayName) VALUES (1, 'ez', 'Ez')",
+    );
+    migrations.slice(added).forEach((sql) => database.sqlite.exec(sql));
+    state.database = database;
+
+    expect((await getAccount())?.checkUpdates).toBe(true);
   });
 
   it("follows the system when the stored language is unknown", async () => {

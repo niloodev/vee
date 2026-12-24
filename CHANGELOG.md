@@ -8,6 +8,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 - A menu on right click, long press, the menu key or Shift+F10: on titles in the grid, the list and the featured cards, on the item page and its cover, on the library itself, on the side bar, on the title bar and on image fields. Titles also have it behind a visible button.
 - From the menu of a title: finish an episode, mark a film as watched, change the status, launch a game, archive, or delete. In the library, a notice says what changed, with an Undo when the title leaves the screen.
+- Updates from GitHub: when it opens, and once a day, Vee looks for a new version, tells you, and shows what is new. Nothing is downloaded before you agree; then it installs and opens again by itself. Every installer is checked against the signature of Vee.
+- An About tab in Settings, with the version, a check on demand and the switch for the check on open. The menus of the profile and of the side bar can check too.
 
 ### Changed
 
