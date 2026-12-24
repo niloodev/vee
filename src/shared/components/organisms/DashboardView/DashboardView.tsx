@@ -18,6 +18,7 @@ export function DashboardView({
   featured,
   onOpen,
   onAction,
+  menuOf,
   children,
 }: DashboardViewProps) {
   const { scrollRef } = useDashboardView(scrollKey);
@@ -25,7 +26,8 @@ export function DashboardView({
   return (
     <main
       ref={scrollRef}
-      className="relative flex flex-1 flex-col overflow-y-auto [scrollbar-gutter:stable]"
+      tabIndex={-1}
+      className="relative flex flex-1 flex-col overflow-y-auto outline-none [scrollbar-gutter:stable]"
     >
       {toolbar}
       <Container size="lg" className="flex flex-col py-12">
@@ -34,7 +36,11 @@ export function DashboardView({
             <span aria-hidden className="h-1.5 w-1.5 bg-accent" />
             {eyebrow}
           </div>
-          <h1 className="font-pixel truncate text-[52px] leading-none text-text-strong">
+          <h1
+            data-page-title
+            tabIndex={-1}
+            className="font-pixel truncate text-[52px] leading-none text-text-strong outline-none"
+          >
             {heading}
           </h1>
           <p role="status" className="text-[12.5px] text-text-dim">
@@ -64,6 +70,7 @@ export function DashboardView({
             featured={featured}
             onOpen={onOpen}
             onAction={onAction}
+            menuOf={menuOf}
           />
         )}
 

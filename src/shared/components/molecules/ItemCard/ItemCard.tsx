@@ -8,12 +8,13 @@ import {
 } from "@niloodev/frog-ui";
 
 import { Icon, StatusBadge } from "@/shared/components/atoms";
+import { MoreButton } from "@/shared/components/molecules/MoreButton";
 import { frogMessages, useText } from "@/shared/i18n";
 
 import { messages } from "./ItemCard.messages";
 import type { ItemCardProps } from "./ItemCard.types";
 
-export function ItemCard({ model, onOpen, titleLevel }: ItemCardProps) {
+export function ItemCard({ model, onOpen, menu, titleLevel }: ItemCardProps) {
   const t = useText();
   const isGame = model.kind === "games";
 
@@ -80,17 +81,24 @@ export function ItemCard({ model, onOpen, titleLevel }: ItemCardProps) {
             </div>
           )}
 
-          {(model.rating > 0 || isGame) && (
-            <Rating
-              readOnly
-              label={t(messages.rating)}
-              size="sm"
-              emptyLabel={t(messages.unrated)}
-              scoreLabel={(score, max) => t(frogMessages.score(score, max))}
-              value={model.rating}
-              showValue={!isGame || model.rating === 0}
-            />
-          )}
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              {(model.rating > 0 || isGame) && (
+                <Rating
+                  readOnly
+                  label={t(messages.rating)}
+                  size="sm"
+                  emptyLabel={t(messages.unrated)}
+                  scoreLabel={(score, max) => t(frogMessages.score(score, max))}
+                  value={model.rating}
+                  showValue={!isGame || model.rating === 0}
+                />
+              )}
+            </div>
+            <div className="relative z-[1] flex-none">
+              <MoreButton title={model.title} menu={menu} />
+            </div>
+          </div>
         </div>
       }
     />

@@ -6,9 +6,15 @@ import { useText } from "@/shared/i18n";
 import type { CardModel } from "@/shared/types";
 
 import { messages } from "./ItemList.messages";
-import { DetailCell, RatingCell, TitleCell } from "./subcomponents";
+import type { ItemListProps } from "./ItemList.types";
+import {
+  ActionsCell,
+  DetailCell,
+  RatingCell,
+  TitleCell,
+} from "./subcomponents";
 
-export function useItemList() {
+export function useItemList({ menuOf }: Pick<ItemListProps, "menuOf">) {
   const t = useText();
 
   const columns = useMemo<DataColumn<CardModel>[]>(
@@ -38,8 +44,15 @@ export function useItemList() {
         width: "7rem",
         render: (card) => createElement(RatingCell, { card }),
       },
+      {
+        id: "actions",
+        label: t(messages.actions),
+        width: "4.5rem",
+        align: "end",
+        render: (card) => createElement(ActionsCell, { card, menuOf }),
+      },
     ],
-    [t],
+    [t, menuOf],
   );
 
   return { columns, caption: t(messages.caption) };

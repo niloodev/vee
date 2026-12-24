@@ -4,10 +4,12 @@ import { useMemo, useRef } from "react";
 
 import { browseItems, countFilters, genresOf } from "@/modules/library/browse";
 import { countOf } from "@/modules/library/library.utils";
+import { useBrowseMenu } from "@/modules/library/hooks";
 import { canLaunch } from "@/modules/library/rules";
 import { PAGE_SIZES } from "@/modules/library/store/librarySlice";
 import { useApp } from "@/modules/shell/store/appSlice";
 import { useText } from "@/shared/i18n";
+import { itemAt } from "@/shared/utils";
 
 import { RESULT_NOUN } from "./LibraryPage.constants";
 import { messages } from "./LibraryPage.messages";
@@ -17,6 +19,7 @@ export function useLibraryPage({
   config,
   activeTabId,
   onLaunch,
+  menuOf,
 }: LibraryPageProps) {
   const searchRef = useRef<HTMLInputElement>(null);
   const t = useText();
@@ -56,7 +59,26 @@ export function useLibraryPage({
     [config, isHome, pool, progress.monthMinutes, t],
   );
 
+  const add = () => openEditor(null);
+  const clearSearch = () => {
+    resetLibrarySearch();
+    searchRef.current?.focus();
+  };
+
+  const menu = useBrowseMenu({
+    config,
+    isSearching: searching,
+    onAdd: add,
+    onClear: clearSearch,
+  });
+
   return {
+    menu,
+    menuAt: (target: Element) => {
+      const found = itemAt(target);
+      const menu = found && menuOf(found.id);
+      return menu && { ...menu, opener: found.opener };
+    },
     genres,
     cards,
     view: library.view,
@@ -78,12 +100,9 @@ export function useLibraryPage({
       if (item?.domain === "games" && canLaunch(item)) onLaunch(item);
       else openItem(id);
     },
-    add: () => openEditor(null),
+    add,
     searchRef,
-    clearSearch: () => {
-      resetLibrarySearch();
-      searchRef.current?.focus();
-    },
+    clearSearch,
     pagination: {
       first: result.first,
       last: result.last,

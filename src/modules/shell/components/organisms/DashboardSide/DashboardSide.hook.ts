@@ -1,3 +1,4 @@
+import type { MenuEntry } from "@niloodev/frog-ui";
 import { createElement, useMemo } from "react";
 
 import { useActiveModule } from "@/modules/shell/hooks/useActiveModule";
@@ -21,6 +22,7 @@ export function useDashboardSide() {
     browseLibrary,
     resetLibrarySearch,
     openItem,
+    openEditor,
     openAccountModal,
   } = useApp();
   const { activeModule, activeTabId } = useActiveModule();
@@ -63,7 +65,37 @@ export function useDashboardSide() {
   const name = account.data?.displayName || t(messages.guest);
   const username = account.data?.username;
 
+  const settings: MenuEntry = {
+    label: t(messages.settings),
+    icon: icon("settings", 15),
+    onSelect: openAccountModal,
+  };
+
+  const areaItems: MenuEntry[] = [
+    { type: "heading", label: t(messages.domains), single: true },
+    ...moduleItems.map(({ value, label }) => ({
+      label,
+      checked: value === activeModule.id,
+      onSelect: () => {
+        if (value !== activeModule.id) selectModule(value);
+      },
+    })),
+    { type: "separator" },
+    ...(items.status === "ready"
+      ? [
+          {
+            label: t(activeModule.library.addLabel),
+            icon: icon("plus", 15),
+            onSelect: () => openEditor(null),
+          },
+        ]
+      : []),
+    settings,
+  ];
+
   return {
+    areaLabel: t(messages.side),
+    areaItems,
     moduleItems,
     domainsLabel: t(messages.domains),
     placesLabel: t(messages.places),
@@ -76,13 +108,7 @@ export function useDashboardSide() {
       avatar: account.data?.avatar || undefined,
     },
     menuLabel: t(messages.menu),
-    menuItems: [
-      {
-        label: t(messages.settings),
-        icon: icon("settings", 15),
-        onSelect: openAccountModal,
-      },
-    ],
+    menuItems: [settings],
     selectModule,
     selectTab,
   };

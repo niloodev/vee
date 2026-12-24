@@ -3,18 +3,9 @@
 import { useEffect, useRef } from "react";
 
 import { useApp } from "@/modules/shell/store/appSlice";
+import { focusItem, focusPageTitle } from "@/shared/utils";
 
 import type { LibraryScreenProps } from "./LibraryScreen.types";
-
-const focusOpener = (id: number | undefined) => {
-  const opener = document.querySelector<HTMLElement>(
-    `[data-open-item="${id}"]`,
-  );
-  const target =
-    opener?.closest<HTMLElement>("button") ??
-    opener?.querySelector<HTMLElement>("button");
-  target?.focus();
-};
 
 export function useLibraryScreen({ config }: LibraryScreenProps) {
   const { items, library, closeEditor } = useApp();
@@ -28,8 +19,14 @@ export function useLibraryScreen({ config }: LibraryScreenProps) {
   const lastOpenId = useRef<number>(undefined);
 
   useEffect(() => {
-    if (openId === undefined && document.activeElement === document.body)
-      focusOpener(lastOpenId.current);
+    const wasOpen = lastOpenId.current;
+    if (
+      openId === undefined &&
+      wasOpen !== undefined &&
+      document.activeElement === document.body &&
+      !focusItem(wasOpen)
+    )
+      focusPageTitle();
     lastOpenId.current = openId;
   }, [openId]);
 

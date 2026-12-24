@@ -2,98 +2,89 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import type { IItem, IMediaItem } from "@/core/models/items";
-import {
-  applyChanges,
-  changeStatus as withStatus,
-  finishFilm,
-  restoreItem,
-  stepEpisodes,
-  stepMinutes,
-} from "@/modules/library/rules";
-import {
-  changeItem,
-  deleteLibraryItem,
-  trackProgress,
-} from "@/modules/library/services";
+import { useItemActions } from "@/modules/library/hooks";
+import { itemMenu } from "@/modules/library/menu";
 import { useApp } from "@/modules/shell/store/appSlice";
+import { useOpenState } from "@/shared/hooks";
+import { useText } from "@/shared/i18n";
 import type { Message } from "@/shared/i18n";
 
 import type { ItemDetailPageProps } from "./ItemDetailPage.types";
+import { messages } from "./ItemDetailPage.messages";
 import { titleSizeOf } from "./ItemDetailPage.utils";
 
-export function useItemDetailPage({ item }: ItemDetailPageProps) {
-  const { upsertItem, removeItem, openItem, openEditor, setMonthMinutes } =
-    useApp();
+const LAYERS = "[role=dialog], [role=menu], dialog[open]";
+
+export function useItemDetailPage({
+  config,
+  item,
+  onLaunch,
+}: ItemDetailPageProps) {
+  const t = useText();
+  const { openItem, openEditor } = useApp();
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [error, setError] = useState<Message | null>(null);
-  const [isDeleting, setIsDeleting] = useState(false);
+  const deletion = useOpenState();
+  const actions = useItemActions(setError);
 
   useEffect(() => titleRef.current?.focus(), []);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
       const typing =
         event.target instanceof HTMLElement &&
         event.target.matches("input, textarea");
-      const covered =
-        document.querySelector("[role=dialog], dialog[open]") !== null;
-      if (event.key === "Escape" && !typing && !covered) openItem(null);
+      if (!typing && document.querySelector(LAYERS) === null) openItem(null);
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [openItem]);
 
-  const save = async (change: (current: IItem) => IItem) => {
-    if (!item.id) return;
-    setError(null);
-    const result = await changeItem({ id: item.id, change, upsertItem });
-    if (!result.ok) setError(result.error);
-  };
+  const onStored =
+    <Values extends unknown[]>(
+      act: (id: number, ...values: Values) => Promise<unknown>,
+    ) =>
+    async (...values: Values) => {
+      if (item.id !== undefined) await act(item.id, ...values);
+    };
 
-  const track = async (step: (current: IMediaItem) => IMediaItem) => {
-    if (!item.id) return;
-    setError(null);
-    const result = await trackProgress({
-      id: item.id,
-      step,
-      upsertItem,
-      setMonthMinutes,
-    });
-    if (!result.ok) setError(result.error);
-  };
-
-  const confirmDelete = async () => {
-    if (!item.id) return;
-    const result = await deleteLibraryItem({ id: item.id, removeItem });
-    if (result.ok) openItem(null);
-    else setError(result.error);
-  };
+  const back = () => openItem(null);
+  const edit = () => openEditor(item.id ?? null);
+  const stepEpisodes = onStored(actions.stepEpisodes);
+  const finish = onStored(actions.finish);
+  const changeStatus = onStored(actions.changeStatus);
+  const archive = onStored(actions.archive);
+  const restore = onStored(actions.restore);
 
   return {
     titleRef,
     titleSize: titleSizeOf(item.title),
     error,
-    isDeleting,
-    back: () => openItem(null),
-    edit: () => openEditor(item.id ?? null),
-    patch: (change: Partial<IItem>) =>
-      save((current) => applyChanges(current, change)),
-    trackEpisodes: (episodes: number) =>
-      track((current) => stepEpisodes(current, episodes)),
-    trackMinutes: (minutes: number) =>
-      track((current) => stepMinutes(current, minutes)),
-    finish: () => track(finishFilm),
-    changeStatus: (status: string) =>
-      save((current) => withStatus(current, status)),
-    toggleArchive: () =>
-      save((current) =>
-        current.status === "archived"
-          ? restoreItem(current)
-          : withStatus(current, "archived"),
-      ),
-    askToDelete: () => setIsDeleting(true),
-    cancelDelete: () => setIsDeleting(false),
-    confirmDelete,
+    back,
+    edit,
+    patch: onStored(actions.patch),
+    trackEpisodes: stepEpisodes,
+    trackMinutes: onStored(actions.stepMinutes),
+    finish,
+    changeStatus,
+    toggleArchive: item.status === "archived" ? restore : archive,
+    isDeleting: deletion.isOpen,
+    askToDelete: deletion.open,
+    cancelDelete: deletion.close,
+    confirmDelete: onStored(async (id) => {
+      if (await actions.remove(id)) openItem(null);
+    }),
+    menu: itemMenu(item, t, {
+      back: { label: t(messages.backTo(config.label)), onSelect: back },
+      launch: () => onLaunch(item),
+      edit,
+      stepEpisodes,
+      finish,
+      changeStatus,
+      archive,
+      restore,
+      askToDelete: deletion.open,
+    }),
   };
 }

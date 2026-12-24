@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -45,6 +45,21 @@ describe("Titlebar", () => {
 
     expect(appWindow.minimize).toHaveBeenCalled();
     expect(appWindow.toggleMaximize).toHaveBeenCalled();
+    expect(appWindow.close).toHaveBeenCalled();
+  });
+
+  it("has the window actions on a right click, away from the dragging area", async () => {
+    renderBar();
+    const bar = screen.getByRole("banner");
+
+    fireEvent.contextMenu(bar);
+    const menu = screen.getByRole("menu", { name: "Window" });
+    expect(bar).not.toContainElement(menu);
+    await userEvent.click(screen.getByRole("menuitem", { name: "Maximize" }));
+    expect(appWindow.toggleMaximize).toHaveBeenCalled();
+
+    fireEvent.contextMenu(bar);
+    await userEvent.click(screen.getByRole("menuitem", { name: /^Close/ }));
     expect(appWindow.close).toHaveBeenCalled();
   });
 });

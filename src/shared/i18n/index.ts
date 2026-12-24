@@ -5,6 +5,6 @@ export type {
   Message,
   Translate,
 } from "./i18n.types";
-export { frogMessages } from "./i18n.messages";
+export { commonMessages, frogMessages } from "./i18n.messages";
 export { message, perLocale, resolveLocale, untranslated } from "./i18n.utils";
 export { LocaleProvider, useText } from "./LocaleProvider";

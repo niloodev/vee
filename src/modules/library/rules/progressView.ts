@@ -2,7 +2,7 @@ import type { IMediaItem } from "@/core/models/items";
 import { UNIT_LABELS, unitLabel } from "@/modules/library/library.messages";
 import { perLocale } from "@/shared/i18n";
 
-import { EPISODE, messages, VIDEO } from "./ProgressPanel.messages";
+import { EPISODE, messages, VIDEO } from "./progressView.messages";
 
 export const describeProgress = (item: IMediaItem) => {
   const isFilm = item.type === "Film";

@@ -5,7 +5,12 @@ import { FeaturedCard } from "@/shared/components/molecules";
 
 import type { FeaturedRowProps } from "./FeaturedRow.types";
 
-export function FeaturedRow({ featured, onOpen, onAction }: FeaturedRowProps) {
+export function FeaturedRow({
+  featured,
+  onOpen,
+  onAction,
+  menuOf,
+}: FeaturedRowProps) {
   return (
     <Stack
       as="section"
@@ -26,6 +31,7 @@ export function FeaturedRow({ featured, onOpen, onAction }: FeaturedRowProps) {
             model={item}
             onOpen={() => onOpen(item.id)}
             onAction={() => onAction(item.id)}
+            menu={() => menuOf(item.id)}
           />
         ))}
       </div>

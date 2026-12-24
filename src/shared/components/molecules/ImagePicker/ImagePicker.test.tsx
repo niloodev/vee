@@ -7,6 +7,7 @@ import {
   waitFor,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { readImage } from "@/shared/utils";
@@ -40,6 +41,100 @@ const paste = (files: File[], text = "") =>
 
 beforeEach(() => {
   vi.mocked(readImage).mockReset();
+});
+
+function Holder({ start }: { start: string }) {
+  const [image, setImage] = useState(start);
+  return (
+    <>
+      <button
+        onClick={(event) => {
+          event.currentTarget.blur();
+          setImage(IMAGE);
+        }}
+      >
+        found
+      </button>
+      <ImagePicker
+        label="Icon"
+        image={image}
+        onChange={setImage}
+        limits={LIMITS}
+        aspect={1}
+      />
+    </>
+  );
+}
+
+describe("ImagePicker focus", () => {
+  it("does not take the focus when it first shows", () => {
+    renderPicker(IMAGE);
+
+    expect(document.body).toHaveFocus();
+  });
+
+  it("goes to a visible button when a picture comes from elsewhere", async () => {
+    render(<Holder start="" />);
+
+    await userEvent.click(screen.getByRole("button", { name: "found" }));
+
+    const field = screen.getByLabelText("Icon", { selector: "input" });
+    expect(field).not.toHaveFocus();
+    expect(document.activeElement?.tagName).toBe("BUTTON");
+    expect(document.activeElement).not.toHaveTextContent("found");
+  });
+});
+
+describe("ImagePicker menu", () => {
+  const openMenu = () =>
+    fireEvent.contextMenu(screen.getByRole("group", { name: "Icon" }));
+
+  it("chooses a picture from the computer", async () => {
+    const click = vi
+      .spyOn(HTMLInputElement.prototype, "click")
+      .mockImplementation(() => {});
+    renderPicker("");
+
+    openMenu();
+    expect(
+      screen.queryByRole("menuitem", { name: "Remove the picture" }),
+    ).toBeNull();
+    await userEvent.click(
+      screen.getByRole("menuitem", { name: "Choose a picture" }),
+    );
+
+    expect(click).toHaveBeenCalled();
+  });
+
+  it("has the other ways to get a picture, and gives the focus back to the field", async () => {
+    render(
+      <ImagePicker
+        label="Icon"
+        image=""
+        onChange={vi.fn()}
+        limits={LIMITS}
+        aspect={1}
+        menuItems={[{ label: "Search" }]}
+      />,
+    );
+
+    openMenu();
+    expect(screen.getByRole("menuitem", { name: "Search" })).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+
+    expect(document.querySelector("input[type=file]")).toHaveFocus();
+  });
+
+  it("removes the picture and gives the focus to the empty field", async () => {
+    render(<Holder start={IMAGE} />);
+
+    openMenu();
+    await userEvent.click(
+      screen.getByRole("menuitem", { name: "Remove the picture" }),
+    );
+
+    expect(document.querySelector("input[type=file]")).toHaveFocus();
+  });
 });
 
 describe("ImagePicker", () => {
@@ -121,7 +216,7 @@ describe("useImagePicker", () => {
     vi.mocked(readImage).mockResolvedValue(IMAGE);
     const onChange = vi.fn();
     const { result } = renderHook(() =>
-      useImagePicker({ image: "", limits: LIMITS, onChange }),
+      useImagePicker({ label: "Icon", image: "", limits: LIMITS, onChange }),
     );
 
     await act(() => result.current.take(new File(["x"], "a.png")));
@@ -132,7 +227,7 @@ describe("useImagePicker", () => {
   it("refuses a file over 20 MB before reading it", async () => {
     const onChange = vi.fn();
     const { result } = renderHook(() =>
-      useImagePicker({ image: "", limits: LIMITS, onChange }),
+      useImagePicker({ label: "Icon", image: "", limits: LIMITS, onChange }),
     );
     const huge = new File(["x"], "huge.png");
     Object.defineProperty(huge, "size", { value: 21 * 1024 * 1024 });
@@ -153,7 +248,7 @@ describe("useImagePicker", () => {
     );
     const onChange = vi.fn();
     const { result } = renderHook(() =>
-      useImagePicker({ image: "", limits: LIMITS, onChange }),
+      useImagePicker({ label: "Icon", image: "", limits: LIMITS, onChange }),
     );
 
     let reading: Promise<void> = Promise.resolve();

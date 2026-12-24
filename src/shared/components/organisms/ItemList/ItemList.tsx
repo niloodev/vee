@@ -3,8 +3,8 @@ import { DataTable } from "@niloodev/frog-ui";
 import { useItemList } from "./ItemList.hook";
 import type { ItemListProps } from "./ItemList.types";
 
-export function ItemList({ cards, onOpen }: ItemListProps) {
-  const { columns, caption } = useItemList();
+export function ItemList({ cards, onOpen, menuOf }: ItemListProps) {
+  const { columns, caption } = useItemList({ menuOf });
 
   return (
     <DataTable

@@ -1,6 +1,9 @@
 import { message } from "@/shared/i18n";
 
 export const messages = {
+  choosePicture: message("Choose a picture", "Escolher imagem"),
+  changePicture: message("Change the picture", "Trocar imagem"),
+  removePicture: message("Remove the picture", "Remover imagem"),
   prompt: message("Drop a picture here", "Solte uma imagem aqui"),
   details: message(
     "or press to choose, or paste with Ctrl+V",

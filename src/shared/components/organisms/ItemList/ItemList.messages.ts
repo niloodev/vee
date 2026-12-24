@@ -7,4 +7,5 @@ export const messages = {
   title: message("Title", "Título"),
   status: message("Status", "Estado"),
   detail: message("Progress or details", "Progresso ou detalhes"),
+  actions: message("Actions", "Ações"),
 };

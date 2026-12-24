@@ -1,11 +1,11 @@
 import { Button, ProgressBar, Text } from "@niloodev/frog-ui";
 
+import { describeProgress } from "@/modules/library/rules";
 import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./ProgressPanel.messages";
 import type { ProgressPanelProps } from "./ProgressPanel.types";
-import { describeProgress } from "./ProgressPanel.utils";
 
 const MINUTE_STEPS = [-5, 5, 10];
 
@@ -55,7 +55,7 @@ export function ProgressPanel({
       )}
 
       {view.isArchived && (
-        <p className="text-[12px] text-text-dim">{t(messages.restore)}</p>
+        <p className="text-[12px] text-text-dim">{t(messages.restoreFirst)}</p>
       )}
 
       {!view.isArchived && (

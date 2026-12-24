@@ -2,6 +2,17 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-23 · Menus de contexto
+
+O dono aprovou a etapa no app em 2026-12-23, sem comentar item a item.
+
+- [ ] Botão direito num campo de texto e num texto selecionado (a sinopse, por exemplo): o menu do Windows, com copiar e colar. Diga se ele traz coisa demais, como Imprimir ou buscar na web: dá para trocar por um menu próprio só com Copiar
+- [ ] Botão direito num cartão, numa linha da lista, num destaque e no botão de reticências: o mesmo menu; Shift+F10 também, com o cartão focado
+- [ ] Pelo menu: concluir episódio, mudar o estado, jogar, arquivar com Desfazer e excluir com a pergunta; o aviso diz o que mudou
+- [ ] Botão direito no fundo da biblioteca, na lateral, na barra de título, na capa da tela do item e num campo de imagem do editor
+- [ ] Esc com o menu aberto na tela do item fecha só o menu
+- [ ] As reticências nos cartões: tamanho e lugar
+
 ## 2026-12-14 · Editor e capa horizontal
 
 - [ ] Editor (novo e editar, nos dois domínios): capa numa coluna; na outra, a capa horizontal e, embaixo, ícone e cor (jogos) ou ano e nota (mídia); sem espaço vazio entre as imagens

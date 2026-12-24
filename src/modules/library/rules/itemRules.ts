@@ -89,6 +89,32 @@ export const restoreItem = (item: IItem): IItem =>
     item.prevStatus ?? (item.domain === "media" ? "backlog" : "installed"),
   );
 
+export interface ItemChange {
+  previous: IItem;
+  item: IItem;
+}
+
+const REVERTED_FIELDS = ["status", "prevStatus", "value", "epMinute"];
+
+/** Takes a change of status or progress back, unless something else touched the same fields since. */
+export const revertChange = <Item extends IItem>(
+  current: Item,
+  { previous, item }: ItemChange,
+): Item => {
+  const [now, before, after] = [current, previous, item].map(
+    (one) => new Map<string, unknown>(Object.entries(one)),
+  );
+  const changed = REVERTED_FIELDS.filter(
+    (field) => before.get(field) !== after.get(field),
+  );
+  if (changed.some((field) => now.get(field) !== after.get(field)))
+    return current;
+  return {
+    ...current,
+    ...Object.fromEntries(changed.map((field) => [field, before.get(field)])),
+  };
+};
+
 const LAUNCH_FIELDS = [
   "gameType",
   "launcher",

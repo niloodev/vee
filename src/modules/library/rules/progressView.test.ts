@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import type { IMediaItem } from "@/core/models/items";
-import { createBlankItem } from "@/modules/library/rules";
+import { createBlankItem } from "./itemRules";
 
-import { describeProgress } from "./ProgressPanel.utils";
+import { describeProgress } from "./progressView";
 
 const videos = {
   ...createBlankItem("media"),

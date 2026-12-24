@@ -13,6 +13,7 @@ import {
 
 import { InstalledButton } from "@/modules/library/components/organisms/InstalledButton";
 import { CoverButton } from "@/modules/library/components/organisms/CoverButton";
+import { CoverSearch } from "@/modules/library/components/organisms/CoverSearch";
 import { GenreInput } from "@/modules/library/components/molecules";
 import { Icon } from "@/shared/components/atoms";
 import { ColorField, ImagePicker } from "@/shared/components/molecules";
@@ -38,6 +39,9 @@ export function ItemEditor(props: ItemEditorProps) {
     dialogLabel,
     suggestions,
     change,
+    searchEntry,
+    iconEntries,
+    search,
     pickProgram,
     takeProgramIcon,
     isReading,
@@ -108,6 +112,7 @@ export function ItemEditor(props: ItemEditorProps) {
               image={draft.cover}
               limits={COVER_LIMITS}
               onChange={(cover) => change({ cover })}
+              menuItems={[searchEntry("cover")]}
               actions={
                 <CoverButton
                   item={draft}
@@ -124,6 +129,7 @@ export function ItemEditor(props: ItemEditorProps) {
                 image={draft.banner}
                 limits={BANNER_LIMITS}
                 onChange={(banner) => change({ banner })}
+                menuItems={[searchEntry("banner")]}
                 actions={
                   <CoverButton
                     item={draft}
@@ -142,6 +148,7 @@ export function ItemEditor(props: ItemEditorProps) {
                     image={draft.icon}
                     limits={ICON_LIMITS}
                     onChange={(icon) => change({ icon })}
+                    menuItems={iconEntries}
                     actions={
                       <>
                         <CoverButton
@@ -232,6 +239,7 @@ export function ItemEditor(props: ItemEditorProps) {
         </div>
       </Dialog>
 
+      {search && <CoverSearch {...search} />}
       <AlertDialog
         tone="danger"
         open={isLeaving}

@@ -35,15 +35,14 @@ export async function trackProgress({
   if (!saved.ok) return saved;
 
   const { item, previous } = saved;
-  if (!isMedia(item) || !isMedia(previous) || !item.uid)
-    return { ok: true, item };
+  if (!isMedia(item) || !isMedia(previous) || !item.uid) return saved;
 
   const minutes = minutesWatched(item) - minutesWatched(previous);
-  if (minutes === 0) return { ok: true, item };
+  if (minutes === 0) return saved;
 
   const logged = await addProgress({ itemUid: item.uid, minutes });
   if ("error" in logged) return { ok: false, error: logged.error };
 
   await loadMonthMinutes({ setMonthMinutes });
-  return { ok: true, item };
+  return saved;
 }

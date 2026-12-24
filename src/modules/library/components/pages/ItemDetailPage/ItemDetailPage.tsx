@@ -1,13 +1,13 @@
 "use client";
 
-import { AlertDialog, Container, GridBackground, Tag } from "@niloodev/frog-ui";
+import { Container, GridBackground, Tag } from "@niloodev/frog-ui";
 
+import { DeleteDialog } from "@/modules/library/components/organisms";
 import { typeOf } from "@/modules/library/library.utils";
 import { StatusBadge, Icon } from "@/shared/components/atoms";
-import { frogMessages, useText } from "@/shared/i18n";
-import { whenClosed } from "@/shared/utils";
+import { MenuArea } from "@/shared/components/molecules";
+import { useText } from "@/shared/i18n";
 
-import { messages } from "./ItemDetailPage.messages";
 import { useItemDetailPage } from "./ItemDetailPage.hook";
 import type { ItemDetailPageProps } from "./ItemDetailPage.types";
 import {
@@ -38,6 +38,7 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
     askToDelete,
     cancelDelete,
     confirmDelete,
+    menu,
   } = useItemDetailPage(props);
 
   const type =
@@ -46,7 +47,10 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
   const summary = item.domain === "media" ? item.synopsis : item.description;
 
   return (
-    <div className="relative flex flex-1 flex-col overflow-hidden font-mono">
+    <MenuArea
+      {...menu}
+      className="relative flex flex-1 flex-col overflow-hidden font-mono"
+    >
       <GridBackground interactive fade />
       <main className="relative flex flex-1 flex-col overflow-y-auto">
         <DetailToolbar
@@ -110,19 +114,13 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
         </Container>
       </main>
 
-      <AlertDialog
-        tone="danger"
-        cancelLabel={t(frogMessages.cancel)}
-        open={isDeleting}
-        title={t(messages.deleteDialog)}
-        confirmLabel={t(messages.delete)}
-        onConfirm={confirmDelete}
-        onOpenChange={whenClosed(cancelDelete)}
-      >
-        {t(messages.delete)}{" "}
-        <strong className="text-text-strong">{item.title}</strong>?{" "}
-        {t(messages.deleteWarning)}
-      </AlertDialog>
-    </div>
+      {isDeleting && (
+        <DeleteDialog
+          title={item.title}
+          onConfirm={confirmDelete}
+          onClose={cancelDelete}
+        />
+      )}
+    </MenuArea>
   );
 }

@@ -9,10 +9,13 @@ import {
 } from "@niloodev/frog-ui";
 
 import { FilterPanel } from "@/modules/library/components/organisms/FilterPanel";
+import {
+  SORT_OPTIONS,
+  VIEW_OPTIONS,
+} from "@/modules/library/library.constants";
 import { Icon } from "@/shared/components/atoms";
 import { frogMessages, useText } from "@/shared/i18n";
 
-import { SORT_OPTIONS } from "./LibraryToolbar.constants";
 import { useLibraryToolbar } from "./LibraryToolbar.hook";
 import { messages } from "./LibraryToolbar.messages";
 import type { LibraryToolbarProps } from "./LibraryToolbar.types";
@@ -64,20 +67,12 @@ export function LibraryToolbar({
           <SegmentedControl
             label={t(messages.view)}
             fill="soft"
-            items={[
-              {
-                value: "grid",
-                label: t(messages.grid),
-                icon: <Icon name="grid" size={15} />,
-                iconOnly: true,
-              },
-              {
-                value: "list",
-                label: t(messages.list),
-                icon: <Icon name="list" size={15} />,
-                iconOnly: true,
-              },
-            ]}
+            items={VIEW_OPTIONS.map(({ value, label, icon }) => ({
+              value,
+              label: t(label),
+              icon: <Icon name={icon} size={15} />,
+              iconOnly: true,
+            }))}
             value={view}
             onValueChange={pickView}
           />

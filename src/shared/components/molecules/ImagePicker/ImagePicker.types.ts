@@ -1,3 +1,4 @@
+import type { MenuEntry } from "@niloodev/frog-ui";
 import type { ReactNode } from "react";
 
 import type { ImageLimits } from "@/shared/utils";
@@ -16,4 +17,6 @@ export interface ImagePickerProps {
   isCompact?: boolean;
   /** One more way to get an image, such as a search, in the bar of the cropper. */
   actions?: ReactNode;
+  /** The same ways, in the menu of a right click. */
+  menuItems?: MenuEntry[];
 }

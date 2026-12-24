@@ -9,7 +9,7 @@ import {
 
 import { LibraryToolbar } from "@/modules/library/components/organisms";
 import { Icon } from "@/shared/components/atoms";
-import { Pagination } from "@/shared/components/molecules";
+import { MenuArea, Pagination } from "@/shared/components/molecules";
 import {
   DashboardView,
   ItemGrid,
@@ -23,8 +23,10 @@ import type { LibraryPageProps } from "./LibraryPage.types";
 
 export function LibraryPage(props: LibraryPageProps) {
   const t = useText();
-  const { config } = props;
+  const { config, menuOf } = props;
   const {
+    menu,
+    menuAt,
     genres,
     cards,
     view,
@@ -47,7 +49,11 @@ export function LibraryPage(props: LibraryPageProps) {
   } = useLibraryPage(props);
 
   return (
-    <div className="relative flex flex-1 flex-col overflow-hidden">
+    <MenuArea
+      {...menu}
+      menuOf={menuAt}
+      className="relative flex flex-1 flex-col overflow-hidden"
+    >
       <GridBackground interactive fade />
       <DashboardView
         toolbar={
@@ -66,6 +72,7 @@ export function LibraryPage(props: LibraryPageProps) {
         featured={featured}
         onOpen={openItem}
         onAction={runFeatured}
+        menuOf={menuOf}
       >
         {isHome && (
           <SectionHead
@@ -114,14 +121,15 @@ export function LibraryPage(props: LibraryPageProps) {
           <ItemGrid
             cards={cards}
             onOpen={openItem}
+            menuOf={menuOf}
             titleLevel={isHome ? 3 : 2}
           />
         )}
         {total > 0 && view === "list" && (
-          <ItemList cards={cards} onOpen={openItem} />
+          <ItemList cards={cards} onOpen={openItem} menuOf={menuOf} />
         )}
         {total > 0 && <Pagination {...pagination} />}
       </DashboardView>
-    </div>
+    </MenuArea>
   );
 }
