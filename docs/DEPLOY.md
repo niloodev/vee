@@ -25,7 +25,7 @@ O app lê `releases/latest/download/latest.json` (decisões #90 e #91). Vale da 
 1. Gere o par, com senha: `npx tauri signer generate -w "C:/Users/<você>/.tauri/vee-updater.key"`. O caminho inteiro vale em qualquer terminal; `$env:USERPROFILE` só existe no PowerShell.
 2. Guarde o arquivo da chave e a senha no gerenciador de senhas, com cópia fora do PC. O que acontece se ela se perder ou vazar: `docs/SECURITY.md`, Pontos abertos.
 3. **Antes da primeira tag**, crie no GitHub o ambiente `release` (Settings > Environments): só para tags `v*` e com você em "Required reviewers", sem marcar "Prevent self-review". Se o workflow rodar antes, o GitHub cria o ambiente sem proteção nenhuma.
-4. No ambiente, e nunca nos segredos do repositório, cadastre `TAURI_SIGNING_PRIVATE_KEY` (o conteúdo do arquivo) e `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
+4. No ambiente, e nunca nos segredos do repositório, cadastre `TAURI_SIGNING_PRIVATE_KEY` (o conteúdo do arquivo) e `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. Copie com `clip.exe < <arquivo>`: do terminal, o `%` que o zsh mostra no fim vem junto e a assinatura falha. Corrigido o segredo, `gh run rerun <id> --failed` refaz só o job que assina, sem mexer na tag.
 5. Crie uma regra para tags `v*` (Settings > Rules) que só deixe você criar, mover e apagar.
 6. Ponha o conteúdo de `vee-updater.key.pub` em `plugins.updater.pubkey` do `tauri.conf.json`, sem quebra de linha no fim (nem o `%` que o zsh mostra ali; o app recusaria toda atualização, e o `manifest.mjs` barra). Enquanto estiver vazio, o app não procura atualização e o `release.yml` falha.
 
