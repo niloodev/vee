@@ -22,12 +22,12 @@ O app lê `releases/latest/download/latest.json` (decisões #90 e #91). Vale da 
 
 ### Preparar a chave (uma vez, pelo dono)
 
-1. Gere o par, com senha, no PowerShell: `npx tauri signer generate -w "$env:USERPROFILE\.tauri\vee-updater.key"`.
+1. Gere o par, com senha: `npx tauri signer generate -w "C:/Users/<você>/.tauri/vee-updater.key"`. O caminho inteiro vale em qualquer terminal; `$env:USERPROFILE` só existe no PowerShell.
 2. Guarde o arquivo da chave e a senha no gerenciador de senhas, com cópia fora do PC. O que acontece se ela se perder ou vazar: `docs/SECURITY.md`, Pontos abertos.
-3. **Antes da primeira tag**, crie no GitHub o ambiente `release` (Settings > Environments): só para tags `v*` e com você em "Required reviewers". Se o workflow rodar antes, o GitHub cria o ambiente sem proteção nenhuma.
+3. **Antes da primeira tag**, crie no GitHub o ambiente `release` (Settings > Environments): só para tags `v*` e com você em "Required reviewers", sem marcar "Prevent self-review". Se o workflow rodar antes, o GitHub cria o ambiente sem proteção nenhuma.
 4. No ambiente, e nunca nos segredos do repositório, cadastre `TAURI_SIGNING_PRIVATE_KEY` (o conteúdo do arquivo) e `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
 5. Crie uma regra para tags `v*` (Settings > Rules) que só deixe você criar, mover e apagar.
-6. Ponha o conteúdo de `vee-updater.key.pub` em `plugins.updater.pubkey` do `tauri.conf.json`, sem quebra de linha no fim (o app recusaria toda atualização; o `manifest.mjs` barra). Enquanto estiver vazio, o app não procura atualização e o `release.yml` falha.
+6. Ponha o conteúdo de `vee-updater.key.pub` em `plugins.updater.pubkey` do `tauri.conf.json`, sem quebra de linha no fim (nem o `%` que o zsh mostra ali; o app recusaria toda atualização, e o `manifest.mjs` barra). Enquanto estiver vazio, o app não procura atualização e o `release.yml` falha.
 
 ### Testar sem tocar no Vee real
 

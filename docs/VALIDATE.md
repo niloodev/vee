@@ -13,7 +13,7 @@ O dono aprovou a etapa no app compilado em 2026-12-24, sem comentar item a item.
 
 O dono aprovou a etapa no app em 2026-12-24, com uma atualização simulada, sem comentar item a item.
 
-O app de dev não se atualiza: nele só dá para ver a aba Sobre sem a consulta. Os outros pontos valem no instalador de teste (`docs/DEPLOY.md`) ou da `v1.4.0-rc.1` para a final. Antes de a final ser publicada, "Procurar agora" no `rc` dá erro: a última release ainda é a 1.3.0, sem `latest.json`.
+O app de dev não se atualiza: nele só dá para ver a aba Sobre sem a consulta. Os outros pontos valem no instalador de teste (`docs/DEPLOY.md`) ou da 1.4.0 para a versão seguinte. Até a 1.4.0 ser publicada, "Procurar agora" nela dá erro: a última release ainda é a 1.3.0, sem `latest.json`.
 
 - [ ] Configurações > Sobre: versão, "Procurar agora" e a chave "Procurar ao abrir o Vee"; as sete abas cabem na janela nos dois idiomas
 - [ ] Aviso de versão nova ao abrir; "Ver novidades" abre o diálogo com as duas versões e as novidades

@@ -1,6 +1,6 @@
 [package]
 name = "vee"
-version = "1.3.0"
+version = "1.4.0"
 description = "Personal library and journal for media and games"
 authors = ["Ezequiel Nilo"]
 license = "MIT"
