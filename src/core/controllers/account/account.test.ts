@@ -25,6 +25,7 @@ const account: IAccount = {
   tmdbToken: "",
   steamGridDbKey: "",
   language: "",
+  checkUpdates: true,
 };
 const failure = new Error("database is locked");
 

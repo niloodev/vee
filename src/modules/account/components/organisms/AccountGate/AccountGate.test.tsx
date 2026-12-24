@@ -36,6 +36,7 @@ const account: IAccount = {
   tmdbToken: "",
   steamGridDbKey: "",
   language: "",
+  checkUpdates: true,
 };
 
 function LoadedGate({ run }: { run: (app: AppStore) => void }) {

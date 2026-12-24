@@ -83,6 +83,7 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
 
             <h1
               ref={titleRef}
+              data-page-title
               tabIndex={-1}
               className={`mb-4 break-words outline-none font-pixel leading-[0.95] text-text-strong ${titleSize}`}
             >

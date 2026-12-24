@@ -2,6 +2,16 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-23 · Atualização pelo GitHub
+
+O app de dev não se atualiza: nele só dá para ver a aba Sobre sem a consulta. Os outros pontos valem no instalador de teste (`docs/DEPLOY.md`) ou da `v1.4.0-rc.1` para a final. Antes de a final ser publicada, "Procurar agora" no `rc` dá erro: a última release ainda é a 1.3.0, sem `latest.json`.
+
+- [ ] Configurações > Sobre: versão, "Procurar agora" e a chave "Procurar ao abrir o Vee"; as sete abas cabem na janela nos dois idiomas
+- [ ] Aviso de versão nova ao abrir; "Ver novidades" abre o diálogo com as duas versões e as novidades
+- [ ] "Atualizar e reabrir": baixa com progresso, instala sem perguntas e reabre na versão nova com a biblioteca igual
+- [ ] Sem internet: silêncio ao abrir, erro claro ao clicar em "Procurar agora"
+- [ ] Menu do perfil e botão direito na lateral: "Procurar atualizações" ou "Atualizar para <versão>"
+
 ## 2026-12-23 · Menus de contexto
 
 O dono aprovou a etapa no app em 2026-12-23, sem comentar item a item.

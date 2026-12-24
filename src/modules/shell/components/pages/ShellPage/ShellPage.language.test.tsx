@@ -32,6 +32,7 @@ const account: IAccount = {
   emulatorArgs: "",
   tmdbToken: "",
   steamGridDbKey: "",
+  checkUpdates: true,
   language: "en",
 };
 

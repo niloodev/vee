@@ -9,6 +9,7 @@ import {
   NativeMenuGuard,
   Notices,
 } from "@/modules/shell/components/organisms";
+import { UpdateDialog } from "@/modules/updates/components/organisms";
 
 export default function ShellLayout({
   children,
@@ -23,6 +24,7 @@ export default function ShellLayout({
             <Titlebar />
             <div className="flex flex-1 flex-col overflow-auto">{children}</div>
             <AccountModal />
+            <UpdateDialog />
             <Notices />
           </AccountGate>
         </DomainScope>

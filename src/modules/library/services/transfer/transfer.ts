@@ -2,7 +2,11 @@ import { createBackup, getStorageInfo } from "@/core/controllers/backup";
 import { createItem, updateItem } from "@/core/controllers/items";
 import { addProgress, getProgress } from "@/core/controllers/progress";
 import type { IItem } from "@/core/models/items";
-import { inOrder, reloadItems } from "@/modules/library/services/items";
+import {
+  asWhole,
+  inOrder,
+  reloadItems,
+} from "@/modules/library/services/items";
 import { loadMonthMinutes } from "@/modules/library/services/progress";
 import { untranslated } from "@/shared/i18n";
 import type { Message } from "@/shared/i18n";
@@ -49,40 +53,41 @@ export async function readImport(
 }
 
 /** Backs up the database, then stores the plan item by item and reports what could not be stored. */
-export async function importLibrary({
+export const importLibrary = ({
   plan,
   setItems,
   setMonthMinutes,
-}: ImportLibraryProps): Promise<ImportResult> {
-  const backup = await inOrder(createBackup);
-  if ("error" in backup) return { ok: false, error: backup.error };
+}: ImportLibraryProps): Promise<ImportResult> =>
+  asWhole(async () => {
+    const backup = await inOrder(createBackup);
+    if ("error" in backup) return { ok: false, error: backup.error };
 
-  const failed: Message[] = [];
-  const store = async (item: IItem, save: typeof createItem) => {
-    const result = await inOrder(() => save(item));
-    if ("error" in result) failed.push(untranslated(item.title));
-    return !("error" in result);
-  };
+    const failed: Message[] = [];
+    const store = async (item: IItem, save: typeof createItem) => {
+      const result = await inOrder(() => save(item));
+      if ("error" in result) failed.push(untranslated(item.title));
+      return !("error" in result);
+    };
 
-  let created = 0;
-  for (const item of plan.created.toReversed())
-    if (await store(item, createItem)) created += 1;
-  let updated = 0;
-  for (const item of plan.updated)
-    if (await store(item, updateItem)) updated += 1;
+    let created = 0;
+    for (const item of plan.created.toReversed())
+      if (await store(item, createItem)) created += 1;
+    let updated = 0;
+    for (const item of plan.updated)
+      if (await store(item, updateItem)) updated += 1;
 
-  let history = true;
-  for (const entry of plan.progress) {
-    const result = await addProgress(entry);
-    if ("error" in result) history = false;
-  }
-  if (!history) failed.push(messages.history);
+    let history = true;
+    for (const entry of plan.progress) {
+      const result = await addProgress(entry);
+      if ("error" in result) history = false;
+    }
+    if (!history) failed.push(messages.history);
 
-  const reloaded = await reloadItems({ setItems });
-  if (!reloaded.ok) return reloaded;
-  await loadMonthMinutes({ setMonthMinutes });
+    const reloaded = await reloadItems({ setItems });
+    if (!reloaded.ok) return reloaded;
+    await loadMonthMinutes({ setMonthMinutes });
 
-  return { ok: true, report: { created, updated, failed } };
-}
+    return { ok: true, report: { created, updated, failed } };
+  });
 
 export const readStorage = () => getStorageInfo();

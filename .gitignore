@@ -72,3 +72,6 @@ $RECYCLE.BIN/
 .claude/settings.local.json
 
 /scripts/critic/library.json
+
+# signing keys
+*.key

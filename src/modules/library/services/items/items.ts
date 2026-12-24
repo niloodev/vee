@@ -30,6 +30,21 @@ export const inOrder = <T>(write: () => Promise<T>): Promise<T> => {
   return result;
 };
 
+let longWork: Promise<unknown> = Promise.resolve();
+
+/** For work made of many writes: what waits for `afterAllSaved` runs only after the last of them. */
+export const asWhole = <T>(work: () => Promise<T>): Promise<T> => {
+  const result = work();
+  longWork = Promise.allSettled([longWork, result]);
+  return result;
+};
+
+/** Runs what closes the app: after every write, and never in the middle of an import. */
+export const afterAllSaved = async <T>(last: () => Promise<T>): Promise<T> => {
+  await longWork;
+  return inOrder(last);
+};
+
 export async function addItem({
   item,
   upsertItem,
@@ -83,32 +98,34 @@ export async function reloadItems({
 }
 
 /** Backs up the database, then deletes every item and the watch history. */
-export async function clearLibrary({
+export const clearLibrary = ({
   setItems,
   setMonthMinutes,
-}: ClearLibraryProps): Promise<ItemsResult> {
-  const backup = await inOrder(createBackup);
-  if ("error" in backup) return { ok: false, error: backup.error };
+}: ClearLibraryProps): Promise<ItemsResult> =>
+  asWhole(async () => {
+    const backup = await inOrder(createBackup);
+    if ("error" in backup) return { ok: false, error: backup.error };
 
-  const result = await inOrder(clearItems);
-  if ("error" in result) return { ok: false, error: result.error };
-  setItems([]);
+    const result = await inOrder(clearItems);
+    if ("error" in result) return { ok: false, error: result.error };
+    setItems([]);
 
-  const history = await clearProgress();
-  if ("error" in history) return { ok: false, error: history.error };
-  setMonthMinutes(0);
-  return { ok: true };
-}
+    const history = await clearProgress();
+    if ("error" in history) return { ok: false, error: history.error };
+    setMonthMinutes(0);
+    return { ok: true };
+  });
 
-export async function addSampleItems({
+export const addSampleItems = ({
   setItems,
-}: ReplaceItemsProps): Promise<ItemsResult> {
-  for (const item of itemsSeed) {
-    const result = await inOrder(() => createItem(item));
-    if ("error" in result) {
-      await reloadItems({ setItems });
-      return { ok: false, error: result.error };
+}: ReplaceItemsProps): Promise<ItemsResult> =>
+  asWhole(async () => {
+    for (const item of itemsSeed) {
+      const result = await inOrder(() => createItem(item));
+      if ("error" in result) {
+        await reloadItems({ setItems });
+        return { ok: false, error: result.error };
+      }
     }
-  }
-  return reloadItems({ setItems });
-}
+    return reloadItems({ setItems });
+  });

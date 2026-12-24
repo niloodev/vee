@@ -8,6 +8,7 @@ import type { MediaSlice } from "@/modules/media/store/mediaSlice";
 import type { NavSlice } from "@/modules/shell/store/navSlice";
 import type { ItemsSlice } from "@/modules/shell/store/itemsSlice";
 import type { UiSlice } from "@/modules/shell/store/uiSlice";
+import type { UpdatesSlice } from "@/modules/updates/store/updatesSlice";
 
 import type { createAppStore } from "./appSlice";
 
@@ -18,7 +19,8 @@ export type AppStore = AccountSlice &
   MediaSlice &
   NavSlice &
   ItemsSlice &
-  UiSlice;
+  UiSlice &
+  UpdatesSlice;
 
 export type AppStoreApi = ReturnType<typeof createAppStore>;
 

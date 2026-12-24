@@ -17,6 +17,7 @@ export interface AccountRow {
   tmdbToken: string;
   steamGridDbKey: string;
   language: string;
+  checkUpdates: number;
 }
 
 export interface IAccountModels {

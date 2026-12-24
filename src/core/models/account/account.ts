@@ -1,7 +1,7 @@
 import { getDatabase } from "@/core/services/database";
 
 import { AccountRow, IAccountModels } from "./account.types";
-import { toAccount } from "./account.utils";
+import { toAccount, toStored } from "./account.utils";
 
 const COLUMNS = [
   "username",
@@ -16,6 +16,7 @@ const COLUMNS = [
   "tmdbToken",
   "steamGridDbKey",
   "language",
+  "checkUpdates",
 ] as const satisfies (keyof AccountRow)[];
 
 const getAccount: IAccountModels["getAccount"] = async () => {
@@ -34,9 +35,7 @@ const saveAccount: IAccountModels["saveAccount"] = async (account) => {
     `INSERT INTO account (id, ${COLUMNS.join(", ")})
      VALUES (1, ${placeholders.join(", ")})
      ON CONFLICT(id) DO UPDATE SET ${updates.join(", ")}`,
-    COLUMNS.map((column) =>
-      column === "mcpEnabled" ? Number(account.mcpEnabled) : account[column],
-    ),
+    COLUMNS.map((column) => toStored(account[column])),
   );
   return account;
 };

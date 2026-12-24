@@ -4,6 +4,7 @@ import { createElement, useMemo } from "react";
 import { useActiveModule } from "@/modules/shell/hooks/useActiveModule";
 import { shellModules } from "@/modules/shell/shell.config";
 import { useApp } from "@/modules/shell/store/appSlice";
+import { useUpdateMenu } from "@/modules/updates/hooks";
 import { Icon } from "@/shared/components/atoms";
 import type { IconName } from "@/shared/components/atoms/Icon";
 import { useText } from "@/shared/i18n";
@@ -26,6 +27,7 @@ export function useDashboardSide() {
     openAccountModal,
   } = useApp();
   const { activeModule, activeTabId } = useActiveModule();
+  const updateEntries = useUpdateMenu();
 
   const moduleItems = shellModules.map((module) => ({
     value: module.id,
@@ -91,6 +93,7 @@ export function useDashboardSide() {
         ]
       : []),
     settings,
+    ...updateEntries,
   ];
 
   return {
@@ -108,7 +111,7 @@ export function useDashboardSide() {
       avatar: account.data?.avatar || undefined,
     },
     menuLabel: t(messages.menu),
-    menuItems: [settings],
+    menuItems: [settings, ...updateEntries],
     selectModule,
     selectTab,
   };

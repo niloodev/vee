@@ -27,6 +27,7 @@ function Controls() {
             tmdbToken: "",
             steamGridDbKey: "",
             language: "",
+            checkUpdates: true,
           })
         }
       >

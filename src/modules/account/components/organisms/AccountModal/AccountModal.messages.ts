@@ -11,6 +11,7 @@ export const messages = {
   theme: message("Theme", "Tema"),
   mcp: untranslated("MCP"),
   data: message("Data", "Dados"),
+  about: message("About", "Sobre"),
   cancel: message("Cancel", "Cancelar"),
   close: message("Close", "Fechar"),
   save: message("Save", "Salvar"),
