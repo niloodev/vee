@@ -4,6 +4,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-24
+
 ### Added
 
 - A menu on right click, long press, the menu key or Shift+F10: on titles in the grid, the list and the featured cards, on the item page and its cover, on the library itself, on the side bar, on the title bar and on image fields. Titles also have it behind a visible button.
