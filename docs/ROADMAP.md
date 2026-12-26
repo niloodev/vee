@@ -40,7 +40,7 @@ Meta seguinte: **1.2.0**, com a interface no design system frog-ui (decisão #62
 | F6 | Pacote do npm e pendências | O frog-ui vem do npm e o CI volta a instalar com `npm ci`; só sobram os contornos das pendências #26 e #27 (decisões #82 e #83) | ✅ |
 | F7 | Assinatura retrô | Barra de título e prompt e lista das boas-vindas com peças do pacote (`Titlebar`, `List`...), a abertura com as peças dele por dentro (decisão #84), sem os brilhos com medida solta, e a moldura no `AppShell` se a barra dele puder ser a área de arrastar da janela (não pode: pendência #28, decisão #85) | ✅ |
 
-Meta seguinte: **1.4.0**, com menus de contexto, atualização pelo GitHub e abertura direta. Uma branch só para as quatro, com revisores em cada etapa e a validação do dono no fim.
+Meta seguinte: **1.4.0**, com menus de contexto, atualização pelo GitHub e abertura direta. Uma branch e um PR por etapa, com a validação do dono em cada uma.
 
 | # | Entrega | Critério de aceite | Estado |
 |---|---|---|---|
@@ -49,12 +49,12 @@ Meta seguinte: **1.4.0**, com menus de contexto, atualização pelo GitHub e abe
 | 16 | Abertura direta | Com conta criada, o app abre na biblioteca; a tela de abertura só no primeiro uso ou se a carga demorar | ✅ |
 | 17 | Release 1.4.0 | Chave, ambiente `release` e regra de tags prontos (`docs/DEPLOY.md`); o instalador do rascunho entra por cima da 1.3.0 com os dados | ✅ |
 
-Meta seguinte: integrações com Steam e Stremio (decisões #93 a #97). Uma branch e um PR por etapa, com a validação do dono em cada uma.
+Meta seguinte: integrações com Steam e Stremio (decisões #93 a #99). Uma branch só para as quatro, com revisores em cada etapa e a validação do dono no fim.
 
 | # | Entrega | Critério de aceite | Estado |
 |---|---|---|---|
-| 18 | Base das integrações: vínculos, motor de sincronização, aba Integrações, botão de atualizar e avisos | Com um serviço simulado: importar duas vezes não duplica, um ajuste feito no Vee não é desfeito, um item apagado não volta, e acesso expirado e dados velhos avisam uma vez | ✅ |
-| 19 | Stremio: conectar, addons, progresso, "Abrir no Stremio" e capas pelo Cinemeta | Conectar sem digitar nada no Vee; títulos com ficha no idioma dos addons da conta; ver um episódio lá muda o item aqui sem clique | |
+| 18 | Base das integrações: vínculos, motor de sincronização, aba Integrações, botão de atualizar e avisos | Com um serviço simulado: importar duas vezes não duplica, um ajuste feito no Vee não é desfeito, um item apagado não volta, e acesso expirado e dados velhos avisam uma vez | ✅ (validar) |
+| 19 | Stremio: conectar, addons, progresso, "Abrir no Stremio" e capas pelo Cinemeta | Conectar sem digitar nada no Vee; títulos com ficha no idioma dos addons da conta; ver um episódio lá muda o item aqui sem clique | ✅ (validar) |
 | 20 | Steam: horas e última sessão locais, login e biblioteca completa | Fechar um jogo atualiza as horas; depois do login, os jogos não instalados entram num estado próprio; sem login, as horas continuam | |
 | 21 | Conexão fácil para todos | Passo opcional nas boas-vindas; uma pessoa que nunca usou uma chave conecta os dois serviços sem ajuda; as chaves opcionais têm passo a passo com teste | |
 
@@ -114,3 +114,5 @@ Meta seguinte: integrações com Steam e Stremio (decisões #93 a #97). Uma bran
 | 2026-12-24 | 15 | crítico do Impeccable na janela: média 8,2, Nielsen 29/40, corrigir > corrigido (aviso, progresso e erro fixos no rodapé) · quality: corrigir > corrigido (o Vee sumia da tela se o Windows recusasse o instalador, download trocado por uma consulta em curso, importação cortada no meio) · security: corrigir > corrigido (o manifesto aceitava uma chave que o app recusa, preparação do ambiente `release`) · ui e docs: corrigir > corrigido (foco na aba Sobre e na tela do item, texto de privacidade das Capas) | Atualização conferida com dois instaladores de teste e um servidor local; com o GitHub de verdade, só na etapa 17, junto da chave do dono |
 | 2026-12-24 | 16 | quality: corrigir > corrigido (a espera pelos itens não tinha teste) · security: aprovado · ui, só pelo código: corrigir > corrigido (clarão na carga perto de 500 ms, cor da conta antes da pintura, cliques durante a saída, anúncio da carga demorada) · docs: corrigir > corrigido | Tempos medidos no app compilado: biblioteca em cerca de 0,7 s com 1.000 itens, primeiro uso com a animação inteira e banco travado de propósito |
 | 2026-12-24 | 1.4.0 | Versão 1.4.0 em `package.json`, `tauri.conf.json` e `Cargo.toml`, chave pública da atualização, ambiente `release` e regra de tags prontos, `CHANGELOG` fechado e tag `v1.4.0`: o `release.yml` gera a release em rascunho | Direto na final, sem `rc`, a pedido do dono: a primeira atualização pelo GitHub de verdade será a da 1.4.0 para a seguinte. Publicada e validada pelo dono em 2026-12-24, instalada por cima da 1.3.0 |
+| 2026-12-26 | 18 | quality, security, ui e docs: corrigir > corrigido (esvaziar ou desconectar no meio de uma importação, falha de gravação que parecia sucesso, vínculos sem dono, foco e avisos do cartão, caminho de volta para o que ficou de fora) | Validação do dono no fim da 21. O motor é testado sobre um SQLite real, com um serviço simulado |
+| 2026-12-26 | 19 | crítico do Impeccable na janela: média 7,6, Nielsen 29/40, corrigir > corrigido (Tab preso na prévia, foco perdido, resultado de "Atualizar agora", botão "Parar" na importação) · quality: corrigir > corrigido (série concluída que ganha episódios, especial que zerava a série, conexão nova apagada pela desconexão, prévia velha que duplicava, texto da fonte reserva que ficava) · security: corrigir > corrigido (cancelar com a confirmação a caminho ainda conectava, imagem pequena que abre enorme) · docs: corrigir > corrigido | Conferido no app de dev com uma conta real: conectar, prévia, importar, sincronizar e abrir no Stremio. Validação do dono no fim da 21. Pendências #44 e #45 do frog-ui |

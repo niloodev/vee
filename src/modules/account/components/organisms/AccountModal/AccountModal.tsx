@@ -59,9 +59,13 @@ function AccountModalContent() {
     profile: (
       <ProfileTab draft={draft} setField={setField} setLanguage={setLanguage} />
     ),
-    integrations: <IntegrationsPanel />,
+    integrations: (
+      <div className="flex flex-col gap-6">
+        <IntegrationsPanel />
+        <CoversTab draft={draft} setField={setField} />
+      </div>
+    ),
     games: <GamesTab draft={draft} setField={setField} />,
-    covers: <CoversTab draft={draft} setField={setField} />,
     theme: <ThemeTab draft={draft} setAccent={setAccent} />,
     mcp: <McpTab draft={draft} onToggle={toggleMcp} onRegen={regenKey} />,
     data: (

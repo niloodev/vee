@@ -23,6 +23,7 @@ export const createLibrarySlice: StateCreator<
         page: 1,
       },
     })),
+  setOutsideLinks: (outsideLinks) => set({ outsideLinks }),
   openItem: (openItemId) =>
     set((state) => ({ library: { ...state.library, openItemId } })),
   openEditor: (itemId) =>

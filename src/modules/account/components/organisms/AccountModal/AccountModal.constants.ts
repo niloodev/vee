@@ -14,7 +14,6 @@ export const ACCOUNT_TABS: AccountTabDef[] = [
     icon: "refresh",
   },
   { id: "games", label: messages.games, icon: "gamepad" },
-  { id: "covers", label: messages.covers, icon: "image" },
   { id: "theme", label: messages.theme, icon: "layers" },
   { id: "mcp", label: messages.mcp, icon: "terminal" },
   { id: "data", label: messages.data, icon: "folder" },

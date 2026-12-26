@@ -4,40 +4,29 @@ import {
   getIntegrations,
   saveIntegration,
 } from "@/core/controllers/integrations";
-import type { IIntegration, ServiceId } from "@/core/models/integrations";
+import { SERVICES } from "@/core/models/integrations";
+import type { ServiceId } from "@/core/models/integrations";
 import { connectorOf } from "@/modules/integrations/connectors";
+import type { ConnectResult } from "@/modules/integrations/integrations.types";
+import { clearLibrary } from "@/modules/library/services";
+import type { ItemsResult } from "@/modules/library/services";
 import type { AppStoreApi } from "@/modules/shell/store/appSlice";
+import type { Message } from "@/shared/i18n";
 
+import { refreshOutsideLinks } from "./outside";
 import { alone } from "./queue";
 import { messages } from "./services.messages";
-
-export const integrationOf = (store: AppStoreApi, service: ServiceId) =>
-  store.getState().integrations.services[service].integration;
-
-/** Stores a change of a service, unless it was disconnected in the meantime. */
-export async function changeIntegration(
-  store: AppStoreApi,
-  service: ServiceId,
-  change: Partial<IIntegration>,
-): Promise<boolean> {
-  const current = integrationOf(store, service);
-  if (!current) return false;
-  const { changeService } = store.getState();
-  const result = await saveIntegration({ ...current, ...change });
-  if ("error" in result) {
-    changeService(service, { error: result.error });
-    return false;
-  }
-  if (!integrationOf(store, service)) return false;
-  changeService(service, { integration: result.payload });
-  return true;
-}
+import { integrationOf, stopWork } from "./work";
 
 export async function loadIntegrations(store: AppStoreApi): Promise<void> {
   const result = await getIntegrations();
   const { setIntegrations, setIntegrationsFailed } = store.getState();
-  if ("error" in result) setIntegrationsFailed();
-  else setIntegrations(result.payload);
+  if ("error" in result) {
+    setIntegrationsFailed();
+    return;
+  }
+  setIntegrations(result.payload);
+  await refreshOutsideLinks(store);
 }
 
 const attempts = new Map<ServiceId, AbortController>();
@@ -45,7 +34,54 @@ const attempts = new Map<ServiceId, AbortController>();
 export const cancelConnection = (service: ServiceId) =>
   attempts.get(service)?.abort();
 
-/** Waits for the person to confirm in the service. Another account starts from scratch; the same one keeps its links. */
+const askToConnect = async (
+  service: ServiceId,
+  signal: AbortSignal,
+): Promise<ConnectResult> => {
+  try {
+    return await connectorOf(service).connect(signal);
+  } catch (error) {
+    console.error(`Connecting ${service} failed:`, error);
+    return { ok: false, error: messages.notConnected };
+  }
+};
+
+const forgetAccess = async (service: ServiceId) => {
+  try {
+    return await connectorOf(service).disconnect();
+  } catch (error) {
+    console.error(`Disconnecting ${service} failed:`, error);
+    return false;
+  }
+};
+
+/** Keeps the links of the same account. Any other starts from scratch. */
+const saveConnection = async (
+  store: AppStoreApi,
+  service: ServiceId,
+  account: Extract<ConnectResult, { ok: true }>["account"],
+): Promise<Message | null> => {
+  const previous = integrationOf(store, service);
+  const kept = previous?.accountId === account.accountId ? previous : null;
+  if (!kept) {
+    const forgotten = await deleteIntegration(service);
+    if ("error" in forgotten) return forgotten.error;
+  }
+  const saved = await saveIntegration({
+    service,
+    autoSync: previous?.autoSync ?? true,
+    imported: kept?.imported ?? false,
+    lastSyncAt: kept?.lastSyncAt ?? null,
+    ...account,
+    needsReconnect: false,
+    staleNotified: false,
+  });
+  if ("error" in saved) return saved.error;
+  store.getState().changeService(service, { integration: saved.payload });
+  return null;
+};
+
+/** Waits for the person to confirm in the service. A sync in progress stops: it still has the old access. So does a disconnection, which would delete the new one. */
 export async function connectService(
   store: AppStoreApi,
   service: ServiceId,
@@ -53,43 +89,52 @@ export async function connectService(
   cancelConnection(service);
   const attempt = new AbortController();
   attempts.set(service, attempt);
+  const isLatest = () => attempts.get(service) === attempt;
   const { changeService } = store.getState();
+  stopWork(service);
   changeService(service, { activity: { status: "connecting" }, error: null });
 
-  const stop = (error: (typeof messages)["notConnected"] | null) => {
-    if (attempts.get(service) === attempt) {
+  const stop = (error: Message | null) => {
+    if (isLatest()) {
       attempts.delete(service);
       changeService(service, { activity: { status: "idle" }, error });
     }
     return false;
   };
 
-  const result = await connectorOf(service).connect(attempt.signal);
+  await alone(service, async () => {});
   if (attempt.signal.aborted) return stop(null);
+  const result = await askToConnect(service, attempt.signal);
+  if (!isLatest()) return false;
   if (!result.ok) return stop(result.error);
-
-  const previous = integrationOf(store, service);
-  const isSameAccount = previous?.accountId === result.account.accountId;
-  if (previous && !isSameAccount) {
-    changeService(service, { integration: null });
-    const forgotten = await alone(service, () => deleteIntegration(service));
-    if ("error" in forgotten) return stop(forgotten.error);
+  if (attempt.signal.aborted) {
+    await forgetAccess(service);
+    return stop(null);
   }
-  const saved = await saveIntegration({
-    service,
-    autoSync: previous?.autoSync ?? true,
-    imported: isSameAccount && (previous?.imported ?? false),
-    lastSyncAt: isSameAccount ? (previous?.lastSyncAt ?? null) : null,
-    ...result.account,
-    needsReconnect: false,
-    staleNotified: false,
-  });
-  if ("error" in saved) return stop(saved.error);
 
-  changeService(service, { integration: saved.payload });
+  const error = await alone(service, () =>
+    saveConnection(store, service, result.account),
+  );
+  if (error) {
+    // Without a record of the connection, nobody could delete this access later.
+    await forgetAccess(service);
+    return stop(error);
+  }
   stop(null);
   return true;
 }
+
+const closePreview = (store: AppStoreApi, service: ServiceId) => {
+  const { integrations, setImportPreview } = store.getState();
+  if (integrations.preview?.service === service) setImportPreview(null);
+};
+
+/** What already came in stays, and the rest can be chosen again. */
+export const stopImport = (store: AppStoreApi, service: ServiceId) => {
+  stopWork(service);
+  store.getState().changeService(service, { activity: { status: "idle" } });
+  return refreshOutsideLinks(store);
+};
 
 /** Stops what is running, deletes the access and forgets the links. The items stay in the library. */
 export async function disconnectService(
@@ -97,30 +142,61 @@ export async function disconnectService(
   service: ServiceId,
 ): Promise<boolean> {
   cancelConnection(service);
+  attempts.delete(service);
+  stopWork(service);
+  closePreview(store, service);
   const { changeService } = store.getState();
   const integration = integrationOf(store, service);
-  changeService(service, { integration: null, error: null });
-
-  return alone(service, async () => {
-    if (!(await connectorOf(service).disconnect())) {
-      changeService(service, { integration, error: messages.notDisconnected });
-      return false;
-    }
-    const forgotten = await deleteIntegration(service);
-    if ("error" in forgotten)
-      changeService(service, { integration, error: forgotten.error });
-    return !("error" in forgotten);
+  changeService(service, {
+    integration: null,
+    activity: { status: "idle" },
+    error: null,
   });
+
+  const error = await alone(service, async () => {
+    if (!(await forgetAccess(service))) return messages.notDisconnected;
+    const forgotten = await deleteIntegration(service);
+    return "error" in forgotten ? forgotten.error : null;
+  });
+  if (error) changeService(service, { integration, error });
+  await refreshOutsideLinks(store);
+  return error === null;
 }
 
-/** Forgets what came from where, for when the library is emptied. */
-export async function forgetLinks(store: AppStoreApi): Promise<void> {
-  const result = await clearLinks();
-  if ("error" in result) return;
-  const { integrations, changeService } = store.getState();
-  for (const { integration } of Object.values(integrations.services))
-    if (integration)
-      changeService(integration.service, {
-        integration: { ...integration, imported: false },
-      });
+const aloneInAll = <T>(work: () => Promise<T>): Promise<T> =>
+  SERVICES.reduce<() => Promise<T>>(
+    (next, service) => () => alone(service, next),
+    work,
+  )();
+
+/**
+ * Empties the library and forgets what came from where, so the person can choose again. An import in
+ * progress stops first: otherwise the rest of it would land in the empty library.
+ */
+export function emptyLibrary(store: AppStoreApi): Promise<ItemsResult> {
+  SERVICES.forEach((service) => {
+    if (attempts.has(service)) return;
+    stopWork(service);
+    closePreview(store, service);
+    store.getState().changeService(service, { activity: { status: "idle" } });
+  });
+
+  return aloneInAll(async () => {
+    const { setItems, setMonthMinutes, changeService } = store.getState();
+    const cleared = await clearLibrary({ setItems, setMonthMinutes });
+    // The history can fail after the items are gone, and then the links have to go too.
+    if (!cleared.ok && store.getState().items.data.length > 0) return cleared;
+
+    const forgotten = await clearLinks();
+    if ("error" in forgotten) return { ok: false, error: forgotten.error };
+    for (const service of SERVICES) {
+      const integration = integrationOf(store, service);
+      if (integration)
+        changeService(service, {
+          integration: { ...integration, imported: false },
+        });
+    }
+    await refreshOutsideLinks(store);
+    return cleared;
+  });
 }

@@ -61,3 +61,16 @@ export const tvmazeSearchSchema = z.array(
     }),
   }),
 );
+
+export const cinemetaSearchSchema = z.object({
+  metas: z.array(
+    z.object({
+      id: z.string().regex(/^tt\d+$/),
+      name: z.string(),
+      releaseInfo: z
+        .union([z.string(), z.number().transform(String)])
+        .nullish()
+        .catch(null),
+    }),
+  ),
+});

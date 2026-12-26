@@ -9,6 +9,7 @@ import {
   SearchSource,
 } from "./covers.types";
 import {
+  searchCinemeta,
   searchSteam,
   searchSteamGridDb,
   searchTmdb,
@@ -21,6 +22,7 @@ const SEARCHES: Record<CoverSourceId, SearchSource> = {
   steam: searchSteam,
   steamGridDb: searchSteamGridDb,
   tmdb: searchTmdb,
+  cinemeta: searchCinemeta,
   tvmaze: searchTvmaze,
 };
 

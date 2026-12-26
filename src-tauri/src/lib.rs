@@ -4,9 +4,12 @@ mod files;
 mod installed;
 mod launcher;
 mod mcp;
+mod remote;
 mod shell;
 mod steam;
+mod stremio;
 mod updates;
+mod vault;
 
 use tauri_plugin_sql::{Migration, MigrationKind};
 
@@ -143,6 +146,7 @@ pub fn run() {
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(mcp::Mcp::default())
+        .manage(stremio::Stremio::default())
         .manage(backup::SchemaVersion(schema_version))
         .plugin(
             tauri_plugin_sql::Builder::default()
@@ -162,6 +166,15 @@ pub fn run() {
             mcp::mcp_start,
             mcp::mcp_stop,
             mcp::mcp_answer,
+            stremio::stremio_start,
+            stremio::stremio_open_link,
+            stremio::stremio_check,
+            stremio::stremio_cancel,
+            stremio::stremio_library,
+            stremio::stremio_details,
+            stremio::stremio_image,
+            stremio::stremio_open,
+            stremio::stremio_disconnect,
             updates::updates_supported,
             updates::open_releases_page,
             updates::show_window

@@ -42,7 +42,7 @@ export function CoversTab({ draft, setField }: AccountTabProps) {
       </Heading>
       <div className="flex items-center gap-4">
         <img src="/tmdb.svg" alt="TMDB" className="h-[14px] flex-none" />
-        <p className="text-[11px] leading-relaxed text-text-dim">
+        <p className="text-[12px] leading-relaxed text-text-dim">
           <span lang="en">{TMDB_NOTICE}</span> {t(messages.sources)}
         </p>
       </div>

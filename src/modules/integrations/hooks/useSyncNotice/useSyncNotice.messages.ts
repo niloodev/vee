@@ -2,6 +2,11 @@ import { formatMoment } from "@/modules/integrations/integrations.utils";
 import { message } from "@/shared/i18n";
 
 export const messages = {
+  offline: (service: string) =>
+    message(
+      `Could not reach ${service}. Check your connection and try again`,
+      `Sem resposta: ${service}. Confira a conexão e tente de novo`,
+    ),
   stale: (service: string) =>
     message(
       `${service} has not answered for more than a day`,

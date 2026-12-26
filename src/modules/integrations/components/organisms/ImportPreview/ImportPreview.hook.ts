@@ -12,10 +12,15 @@ import type { ImportPreviewProps } from "./ImportPreview.types";
 
 export const idOf = ({ title }: NewTitle) => title.externalId;
 
-export function useImportPreview({ preview, onImport }: ImportPreviewProps) {
+export function useImportPreview({
+  preview,
+  integration,
+  onImport,
+  onClose,
+}: ImportPreviewProps) {
   const t = useText();
   const [chosen, setChosen] = useState(() =>
-    preview.titles.filter(({ title }) => title.isSuggested).map(idOf),
+    preview.titles.filter(({ isChosen }) => isChosen).map(idOf),
   );
 
   const rows = useMemo(() => preview.titles.toReversed(), [preview.titles]);
@@ -37,13 +42,33 @@ export function useImportPreview({ preview, onImport }: ImportPreviewProps) {
       {
         id: "place",
         label: t(messages.place),
-        value: ({ match }) => t(match ? messages.linked : messages.fresh),
-        width: "8rem",
+        value: ({ match, isLeftOut }) => {
+          if (match) return t(messages.linked);
+          return t(isLeftOut ? messages.leftOut : messages.fresh);
+        },
+        width: "9rem",
         sortable: true,
       },
     ],
     [t],
   );
+
+  const isFirst = !integration?.imported;
+  const start = () => onImport(new Set(chosen));
+  const primary = () => {
+    if (rows.length === 0)
+      return isFirst
+        ? { label: messages.finish, icon: "check" as const, onClick: start }
+        : { label: messages.close, onClick: onClose };
+    if (isFirst && chosen.length === 0)
+      return { label: messages.none, onClick: start };
+    return {
+      label: messages.import(chosen.length),
+      icon: "download" as const,
+      isDisabled: chosen.length === 0,
+      onClick: start,
+    };
+  };
 
   return {
     name: connectorOf(preview.service).name,
@@ -51,9 +76,12 @@ export function useImportPreview({ preview, onImport }: ImportPreviewProps) {
     columns,
     chosen,
     setChosen,
-    start: () => onImport(new Set(chosen)),
+    primary: primary(),
+    cancelLabel: isFirst ? messages.cancel : messages.close,
+    newOnes: messages.newOnes(integration?.autoSync ?? true),
     labels: {
       selectAll: t(messages.selectAll),
+      pagination: t(messages.pagination),
       selectRow: (name: string) => t(messages.selectRow(name)),
       selected: (count: number) => t(messages.selected(count)),
       clear: t(messages.clear),

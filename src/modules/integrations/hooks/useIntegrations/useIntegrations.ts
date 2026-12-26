@@ -4,14 +4,19 @@ import { toast } from "@niloodev/frog-ui";
 import { useCallback } from "react";
 
 import type { ServiceId } from "@/core/models/integrations";
-import { useSyncNotice } from "@/modules/integrations/hooks/useSyncNotice";
+import {
+  dismissNotice,
+  useSyncNotice,
+} from "@/modules/integrations/hooks/useSyncNotice";
 import {
   cancelConnection,
   changeIntegration,
   connectService,
   disconnectService,
   importChosen,
+  loadIntegrations,
   previewImport,
+  stopImport,
   syncService,
 } from "@/modules/integrations/services";
 import { useApp, useAppStore } from "@/modules/shell/store/appSlice";
@@ -34,23 +39,38 @@ export function useIntegrations() {
     [store, tellOutcome],
   );
 
-  const sync = useCallback(
-    async (service: ServiceId) => {
-      const outcome = await syncService(store, service);
-      tellOutcome(service, outcome, { isAsked: true });
-      return outcome;
+  /** One notice for all of them, with what changed. */
+  const syncAll = useCallback(
+    async (list: ServiceId[]) => {
+      const outcomes = await Promise.all(
+        list.map(async (service) => {
+          const outcome = await syncService(store, service);
+          tellOutcome(service, outcome, { isAsked: true });
+          return outcome;
+        }),
+      );
+      const counts = outcomes.map((outcome) =>
+        outcome.ok ? outcome.added + outcome.changed : null,
+      );
+      if (counts.includes(null)) return;
+      const total = counts.reduce<number>(
+        (sum, count) => sum + (count ?? 0),
+        0,
+      );
+      toast({ title: t(messages.updated(total)), tone: "success" });
     },
-    [store, tellOutcome],
+    [store, t, tellOutcome],
   );
 
   const connect = useCallback(
     async (service: ServiceId) => {
       if (!(await connectService(store, service))) return;
+      dismissNotice(service);
       const { integration } = store.getState().integrations.services[service];
-      if (integration?.imported) await sync(service);
+      if (integration?.imported) await syncAll([service]);
       else await openPreview(service);
     },
-    [store, openPreview, sync],
+    [store, openPreview, syncAll],
   );
 
   const importTitles = useCallback(
@@ -65,6 +85,7 @@ export function useIntegrations() {
         chosen,
       );
       if (!result.ok) {
+        if (!result.error) return;
         toast({ title: t(result.error), tone: "danger" });
         return;
       }
@@ -80,8 +101,12 @@ export function useIntegrations() {
     ...integrations,
     connect,
     cancel: cancelConnection,
+    stopImport: (service: ServiceId) => void stopImport(store, service),
     disconnect: useCallback(
-      (service: ServiceId) => disconnectService(store, service),
+      (service: ServiceId) => {
+        dismissNotice(service);
+        return disconnectService(store, service);
+      },
       [store],
     ),
     setAutoSync: useCallback(
@@ -92,6 +117,7 @@ export function useIntegrations() {
     openPreview,
     closePreview: () => setImportPreview(null),
     importTitles,
-    sync,
+    syncAll,
+    retry: () => void loadIntegrations(store),
   };
 }

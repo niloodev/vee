@@ -3,18 +3,37 @@ import { z } from "zod";
 import type { IItem } from "@/core/models/items";
 import type { TitleDetails } from "@/modules/integrations/integrations.types";
 
+/** Null is a field the person wrote: nothing replaces it. */
 const writtenSchema = z.object({
-  title: z.string(),
-  summary: z.string(),
-  genres: z.string(),
-  cover: z.number(),
-  banner: z.number(),
+  title: z.string().nullable(),
+  summary: z.string().nullable(),
+  genres: z.string().nullable(),
+  cover: z.number().nullable(),
+  banner: z.number().nullable(),
 });
+
+type Written = z.infer<typeof writtenSchema>;
+
+const NOTHING: Written = {
+  title: null,
+  summary: null,
+  genres: null,
+  cover: null,
+  banner: null,
+};
+const EMPTY: Written = {
+  title: "",
+  summary: "",
+  genres: "[]",
+  cover: 0,
+  banner: 0,
+};
+const FIELDS = Object.keys(NOTHING) as (keyof Written)[];
 
 const summaryOf = (item: IItem) =>
   item.domain === "media" ? item.synopsis : item.description;
 
-const snapshotOf = (item: IItem): z.infer<typeof writtenSchema> => ({
+const snapshotOf = (item: IItem): Written => ({
   title: item.title,
   summary: summaryOf(item),
   genres: JSON.stringify(item.genres),
@@ -22,16 +41,31 @@ const snapshotOf = (item: IItem): z.infer<typeof writtenSchema> => ({
   banner: item.banner.length,
 });
 
-/** Remembers what Vee wrote from a fallback, to tell it from what the person changes later. */
-export const writtenIn = (item: IItem, isComplete: boolean) =>
-  isComplete ? "" : JSON.stringify(snapshotOf(item));
-
 const readWritten = (text: string) => {
   try {
     return writtenSchema.parse(JSON.parse(text));
   } catch {
     return null;
   }
+};
+
+/** Remembers what Vee wrote from a fallback in a new item, to tell it from what the person changes later. */
+export const writtenIn = (item: IItem) => JSON.stringify(snapshotOf(item));
+
+/** The same for an item that was already there: only what Vee filled in, or what is still empty, waits for better details. */
+export const writtenOver = (before: IItem, after: IItem, known = "") => {
+  const [was, is] = [snapshotOf(before), snapshotOf(after)];
+  const already = readWritten(known) ?? NOTHING;
+  const isOurs = (field: keyof Written) =>
+    was[field] !== is[field] ||
+    is[field] === EMPTY[field] ||
+    is[field] === already[field];
+  return JSON.stringify({
+    ...is,
+    ...Object.fromEntries(
+      FIELDS.filter((field) => !isOurs(field)).map((field) => [field, null]),
+    ),
+  });
 };
 
 /** Replaces what came from a fallback with the right details, field by field, leaving alone what the person changed. */
@@ -43,8 +77,7 @@ export const completeItem = (
   const before = readWritten(written);
   if (!before) return item;
   const now = snapshotOf(item);
-  const isUntouched = (field: keyof typeof before) =>
-    before[field] === now[field];
+  const isUntouched = (field: keyof Written) => before[field] === now[field];
   const { title, summary, genres, cover, banner } = details;
 
   const completed = {

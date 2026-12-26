@@ -1,28 +1,29 @@
+import type { ServiceActivity } from "@/modules/integrations/store/integrationsSlice";
 import { message, perLocale } from "@/shared/i18n";
 import type { Message } from "@/shared/i18n";
 
-const MINUTE = 60_000;
+import { integrationMessages } from "./integrations.messages";
 
-const isSameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
+/** What a service is doing now, when there is something to say. */
+export const activityLabel = ({ status }: ServiceActivity): Message | null =>
+  status === "reading" || status === "syncing" || status === "importing"
+    ? integrationMessages[status]
+    : null;
 
-/** A moment as people say it: how long ago when it is recent, the hour when it was today, the date before that. */
+/** A moment as people say it: the hour when it was today, the date before that. */
 export const formatMoment = (moment: string, now = new Date()): Message => {
   const date = new Date(moment);
-  const minutes = Math.floor((now.getTime() - date.getTime()) / MINUTE);
-  if (minutes < 1) return message("just now", "agora mesmo");
-  if (minutes < 60) return message(`${minutes} min ago`, `há ${minutes} min`);
-
   const time = perLocale((locale) =>
     date.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" }),
   );
-  if (isSameDay(date, now))
+  if (date.toDateString() === now.toDateString())
     return message(`today at ${time.en}`, `hoje às ${time["pt-BR"]}`);
-  return perLocale((locale) =>
-    date.toLocaleString(locale, {
-      day: "numeric",
-      month: "short",
-      hour: "2-digit",
-      minute: "2-digit",
-    }),
+
+  const day = perLocale((locale) =>
+    date.toLocaleDateString(locale, { day: "numeric", month: "short" }),
+  );
+  return message(
+    `on ${day.en} at ${time.en}`,
+    `em ${day["pt-BR"]} às ${time["pt-BR"]}`,
   );
 };

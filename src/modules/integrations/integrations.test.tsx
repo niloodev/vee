@@ -1,8 +1,10 @@
+import { toast } from "@niloodev/frog-ui";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as controllers from "@/core/controllers/integrations";
+import { stremioErrors } from "@/core/controllers/stremio";
 import { accountSchema } from "@/core/models/account";
 import type { IIntegration, ILink } from "@/core/models/integrations";
 import type { IItem } from "@/core/models/items";
@@ -115,6 +117,7 @@ const press = (name: string | RegExp) =>
   userEvent.click(panel().getByRole("button", { name }));
 
 beforeEach(() => {
+  toast.dismiss();
   state.integrations.clear();
   state.links.clear();
   fake = createFakeConnector();
@@ -131,7 +134,7 @@ describe("Integrations tab", () => {
     await press("Connect");
 
     const preview = within(
-      await screen.findByRole("dialog", { name: /Bring in from Stremio/ }),
+      await screen.findByRole("dialog", { name: /Bring in titles: Stremio/ }),
     );
     expect(
       preview.getByRole("checkbox", { name: "Choose Dark" }),
@@ -139,17 +142,19 @@ describe("Integrations tab", () => {
     expect(
       preview.getByRole("checkbox", { name: "Choose Trailer" }),
     ).not.toBeChecked();
-    await userEvent.click(preview.getByRole("button", { name: "Bring in 1" }));
+    await userEvent.click(
+      preview.getByRole("button", { name: "Bring in 1 title" }),
+    );
 
-    expect(
-      await screen.findAllByText("1 title is in your library"),
-    ).not.toHaveLength(0);
+    expect(await screen.findAllByText("1 title brought in")).not.toHaveLength(
+      0,
+    );
     expect(state.links.has("1")).toBe(true);
     expect(state.integrations.get("stremio")).toMatchObject({ imported: true });
   });
 
   it("lets the person open the page again or give up while it waits", async () => {
-    const openAgain = vi.fn(async () => {});
+    const openAgain = vi.fn(async () => stremioErrors.offline);
     fake.connector.openAgain = openAgain;
     fake.connector.connect = ((signal) =>
       new Promise((resolve) =>
@@ -160,9 +165,12 @@ describe("Integrations tab", () => {
     await open();
 
     await press("Connect");
-    expect(panel().getByText("Waiting for you")).toBeInTheDocument();
+    expect(panel().getAllByText("Waiting for you")).not.toHaveLength(0);
     await press("Open again");
     expect(openAgain).toHaveBeenCalledTimes(1);
+    expect(
+      await screen.findAllByText(stremioErrors.offline.en),
+    ).not.toHaveLength(0);
     await press("Cancel");
 
     expect(
@@ -176,7 +184,7 @@ describe("Integrations tab", () => {
     await press("Disconnect");
 
     const question = within(
-      await screen.findByRole("alertdialog", { name: "Disconnect Stremio" }),
+      await screen.findByRole("alertdialog", { name: "Disconnect: Stremio" }),
     );
     await userEvent.click(question.getByRole("button", { name: "Disconnect" }));
 
@@ -188,7 +196,7 @@ describe("Integrations tab", () => {
     state.integrations.set("stremio", connected);
     await open();
     await userEvent.click(
-      panel().getByRole("switch", { name: "Keep up to date by itself" }),
+      panel().getByRole("switch", { name: "Update automatically" }),
     );
 
     await waitFor(() =>
@@ -207,6 +215,89 @@ describe("Integrations tab", () => {
     expect(
       panel().getByText(controllers.integrationErrors.notLoaded.en),
     ).toBeInTheDocument();
+    await press("Try again");
+    expect(await panel().findByText("Not connected")).toBeInTheDocument();
+  });
+
+  it("offers the choice again after the first import, with what was left out unmarked", async () => {
+    await open();
+    await press("Connect");
+    const first = within(
+      await screen.findByRole("dialog", { name: /Bring in titles/ }),
+    );
+    await userEvent.click(
+      first.getByRole("button", { name: "Bring in 1 title" }),
+    );
+    await press("Choose what comes in");
+
+    const again = within(
+      await screen.findByRole("dialog", { name: /Bring in titles/ }),
+    );
+    expect(again.queryByRole("checkbox", { name: "Choose Dark" })).toBeNull();
+    expect(
+      again.getByRole("checkbox", { name: "Choose Trailer" }),
+    ).not.toBeChecked();
+    expect(again.getByRole("button", { name: "Bring in" })).toBeDisabled();
+  });
+
+  it("says how the update went and lets the person stop an import", async () => {
+    state.integrations.set("stremio", { ...connected, autoSync: false });
+    await open();
+    await press("Update now");
+    expect(await screen.findAllByText("1 title updated")).not.toHaveLength(0);
+
+    let release = () => {};
+    fake.connector.details = () =>
+      new Promise((resolve) => (release = () => resolve(null)));
+    await press("Choose what comes in");
+    const preview = within(
+      await screen.findByRole("dialog", { name: /Bring in titles/ }),
+    );
+    await userEvent.click(
+      preview.getByRole("checkbox", { name: "Choose Trailer" }),
+    );
+    await userEvent.click(
+      preview.getByRole("button", { name: "Bring in 1 title" }),
+    );
+    await press("Stop");
+    release();
+
+    expect(
+      await panel().findByRole("button", { name: "Update now" }),
+    ).toBeInTheDocument();
+    expect(state.links.has("2")).toBe(false);
+  });
+
+  it("shows only what helps when the access is lost", async () => {
+    state.integrations.set("stremio", { ...connected, needsReconnect: true });
+    fake.service.problem = "expired";
+    await open();
+
+    expect(await panel().findByText("Access lost")).toBeInTheDocument();
+    expect(
+      panel().queryByRole("button", { name: "Update now" }),
+    ).not.toBeInTheDocument();
+    fake.service.problem = undefined;
+    await press("Reconnect");
+    expect(
+      await panel().findByRole("button", { name: "Update now" }),
+    ).toBeInTheDocument();
+  });
+
+  it("says there is nothing yet when the account is empty", async () => {
+    fake.service.titles = [];
+    await open();
+    await press("Connect");
+    const preview = within(
+      await screen.findByRole("dialog", { name: /Bring in titles/ }),
+    );
+    await userEvent.click(preview.getByRole("button", { name: "Done" }));
+
+    await waitFor(() =>
+      expect(state.integrations.get("stremio")).toMatchObject({
+        imported: true,
+      }),
+    );
   });
 });
 

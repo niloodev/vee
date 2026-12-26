@@ -29,7 +29,7 @@ import {
 /** The menus of the items in the library. Errors show up as notices, and the focus moves to a neighbor when the item leaves the screen. */
 export function useItemMenus({ onLaunch }: UseItemMenusProps) {
   const t = useText();
-  const { items, openItem, openEditor } = useApp();
+  const { items, outsideLinks, openItem, openEditor } = useApp();
   const [deleting, setDeleting] = useState<IItem | null>(null);
   const leaving = useRef<LeavingItem | null>(null);
 
@@ -88,9 +88,14 @@ export function useItemMenus({ onLaunch }: UseItemMenusProps) {
     (id) => {
       const item = items.data.find((current) => current.id === id);
       if (!item) return null;
+      const outside = outsideLinks[item.uid ?? ""];
       return itemMenu(item, t, {
         open: () => openItem(id),
         launch: () => onLaunch(item),
+        outside: outside && {
+          label: t(outside.label),
+          onSelect: () => void outside.open().then(notifyError),
+        },
         edit: () => openEditor(id),
         stepEpisodes: (episodes) =>
           void announce(id, () => actions.stepEpisodes(id, episodes)),
@@ -102,7 +107,17 @@ export function useItemMenus({ onLaunch }: UseItemMenusProps) {
         askToDelete: () => setDeleting(item),
       });
     },
-    [actions, announce, items.data, onLaunch, openEditor, openItem, t],
+    [
+      actions,
+      announce,
+      items.data,
+      notifyError,
+      onLaunch,
+      openEditor,
+      openItem,
+      outsideLinks,
+      t,
+    ],
   );
 
   return {

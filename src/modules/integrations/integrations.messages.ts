@@ -2,6 +2,9 @@ import { message } from "@/shared/i18n";
 
 export const integrationMessages = {
   integrations: message("Integrations", "Integrações"),
+  reading: message("Reading your account…", "Lendo sua conta…"),
+  syncing: message("Updating…", "Atualizando…"),
+  importing: message("Bringing your titles in", "Trazendo seus títulos"),
   reconnect: message("Reconnect", "Reconectar"),
   choose: message("Choose what comes in", "Escolher o que entra"),
   expired: (service: string) =>
@@ -13,9 +16,4 @@ export const integrationMessages = {
     "Connect again to keep your library up to date.",
     "Conecte de novo para manter a biblioteca em dia.",
   ),
-  offline: (service: string) =>
-    message(
-      `Could not reach ${service}. Check your connection and try again`,
-      `Sem resposta: ${service}. Confira a conexão e tente de novo`,
-    ),
 };

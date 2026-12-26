@@ -20,7 +20,8 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Escolher jogo instalado e usar o ícone do programa | pronto |
 | Menus de contexto, também por um botão nos cartões e na lista (decisão #89) | pronto |
 | Atualização pelo GitHub, com aviso e só depois do sim (decisão #90) | pronto |
-| Integrações com Steam e Stremio, só leitura e desligadas por padrão (decisões #93 a #97) | a fazer (etapas 18 a 21) |
+| Integração com o Stremio, só leitura e desligada por padrão (decisões #93 a #99) | pronto |
+| Integração com a Steam e chaves com passo a passo (decisões #93 a #95) | a fazer (etapas 20 e 21) |
 
 **Fora de escopo** (só com decisão registrada em `docs/DECISIONS.md`): conta online do Vee, sincronização entre máquinas, escrita em serviços de fora, servidor remoto, telemetria, mobile, importação automática de outras bibliotecas (como a do Playnite), preenchimento por IA, tempo de jogo medido pelo Vee, instalador para Linux e macOS.
 
@@ -56,6 +57,7 @@ Tipos: Series, Film, Podcast, Video series. Estados: `watching`, `backlog`, `com
 - Os demais contam episódios. `epMinute` e `epDuration` guardam a posição dentro do episódio atual.
 - Posição em minutos é contínua: passar da duração vai para o próximo episódio, e voltar do zero vai para o anterior. Chegar ao `total` marca `completed`.
 - Cada passo dado nos controles ou pelo `log_progress` do MCP grava minutos em `progress_log`, inclusive negativos ao voltar. Sem `epDuration`, nada é contado.
+- A sincronização de um serviço também grava, sem negativos e só até o que cabe entre duas leituras. O que já estava visto antes de conectar não conta (decisão #94).
 - Voltar ao zero um título `completed` o leva para `backlog`.
 - "Hours this month" soma os minutos desde o dia 1, no fuso da máquina.
 
@@ -68,6 +70,23 @@ Tipos: Native (executável) e Emulated (ROM por emulador). Estados: `installed`,
 - `color` é a cor escolhida para o jogo, em `#rrggbb`; vazia, vale a borda comum.
 - Escolher um programa preenche ícone e capa (e o título, se veio da lista), só onde está vazio ou onde o Vee preencheu nesta mesma edição. Os argumentos acompanham o programa (decisão #61).
 - Abrir grava `lastPlayed`. O tempo de jogo não é medido.
+
+## Integrações
+
+O que vale para todo serviço está nas decisões #93 a #99.
+
+| Do Stremio | No Vee |
+|---|---|
+| Título salvo ou assistido | Entra: Series ou Film. O que só foi aberto por uns instantes aparece na prévia, desmarcado |
+| Último vídeo aberto e o minuto | `value` são os episódios antes dele (ou até ele, se já foi visto), sem contar os especiais; um episódio marcado como visto mais adiante vale mais. `epMinute` é o minuto |
+| Filme | `value` é o minuto; visto por inteiro é `completed` |
+| Só salvo, sem progresso | `backlog` |
+
+- **Quem manda no progresso:** enquanto a pessoa não mexe no Vee, o item vai aonde o Stremio for, até para trás. Se ela mexeu, o Stremio só o leva adiante.
+- Rever um título concluído não o reabre, e um arquivado continua arquivado. Uma série concluída só volta para `watching`, com o total novo, quando a pessoa vê um episódio que não existia.
+- Abrir um especial, ou um vídeo que a ficha não conhece, nunca leva o item para trás.
+- Ao ligar com um item que já existe (mesmo tipo, mesmo nome, sem contar acento, caixa e pontuação, e ano com até 1 de diferença), só os campos vazios são preenchidos, e o progresso só muda se o Stremio estiver adiante.
+- "Abrir no Stremio" aparece no menu e na tela de todo item ligado: abre o programa ou, sem ele, o site.
 
 ## Regras comuns
 

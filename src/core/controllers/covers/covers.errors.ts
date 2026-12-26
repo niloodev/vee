@@ -2,12 +2,12 @@ import { message } from "@/shared/i18n";
 
 export const coverErrors = {
   missingKey: message(
-    "Add your key in Settings, Covers, to search",
-    "Coloque sua chave em Configurações, Capas, para buscar",
+    "Add your key in Settings, Integrations, to search",
+    "Coloque sua chave em Configurações, Integrações, para buscar",
   ),
   invalidKey: message(
-    "The key was refused. Check it in Settings, Covers",
-    "A chave foi recusada. Confira em Configurações, Capas",
+    "The key was refused. Check it in Settings, Integrations",
+    "A chave foi recusada. Confira em Configurações, Integrações",
   ),
   tooMany: message(
     "Too many searches in a short time. Wait a minute and try again",

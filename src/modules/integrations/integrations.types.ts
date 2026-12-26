@@ -11,6 +11,8 @@ export interface RemoteTitle {
   name: string;
   /** A few words for the person to recognize it. */
   about: Message;
+  /** What the service calls this sort of title, when it matters. */
+  kind?: string;
   /** Progress or hours in the service, as text: any difference from the last one seen is a change. */
   seen: string;
   /** Whether it comes in without being chosen one by one. */
@@ -34,6 +36,10 @@ export interface TitleDetails {
   value: number;
   epMinute: number;
   isWatched: boolean;
+  /** The service does not say where the person is, only that they got at least this far: the item never goes back to it. */
+  isAtLeast?: boolean;
+  /** Where the person was in the state seen before, to tell whether the item was changed in Vee since. */
+  previous?: { value: number; epMinute: number };
   /** False when it came from a fallback and is worth asking again. */
   isComplete: boolean;
 }
@@ -52,6 +58,12 @@ export interface ReadOptions {
   known: ReadonlyMap<string, string>;
   /** Only what is on this computer, for when a file of the service changes. */
   isQuick: boolean;
+}
+
+export interface DetailsOptions {
+  withImages: boolean;
+  /** The state seen before, or null when there is none. */
+  before: string | null;
 }
 
 export interface ChangeOptions {
@@ -79,14 +91,14 @@ export interface Connector {
   /** Waits for the person to confirm outside of Vee. Aborting gives up without an error. */
   connect: (signal: AbortSignal) => Promise<ConnectResult>;
   /** Opens again the page where the connection is confirmed. */
-  openAgain: () => Promise<void>;
+  openAgain: () => Promise<Message | null>;
   /** Deletes the saved access. */
   disconnect: () => Promise<boolean>;
   read: (options: ReadOptions) => Promise<Reading>;
   /** Null when nobody could say where the person is in the title. */
   details: (
     title: RemoteTitle,
-    withImages: boolean,
+    options: DetailsOptions,
   ) => Promise<TitleDetails | null>;
   /** Names a title goes by, the surest first, to find it in the library. */
   titleKeys: (title: RemoteTitle, details?: TitleDetails) => string[];
@@ -95,6 +107,11 @@ export interface Connector {
   change: (item: IItem, options: ChangeOptions) => IItem;
   /** The most minutes that fit between two states: a jump ahead is not time watched. */
   minutesBetween: (before: string, after: string) => number;
+  /** Opens the title of an item in the service. */
+  outside?: {
+    label: Message;
+    open: (externalId: string, item: IItem) => Promise<Message | null>;
+  };
   /** Tells when the service writes its files on this computer. Gives back how to stop. */
   watch?: (integration: IIntegration, onChange: () => void) => () => void;
 }

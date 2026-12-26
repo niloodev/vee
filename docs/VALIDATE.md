@@ -2,6 +2,21 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-26 · Integrações: Stremio
+
+Use a sua conta: nada é escrito no Stremio. O app de dev tem banco e acesso próprios, separados do Vee instalado.
+
+- [ ] Configurações > Integrações > "Conectar o Stremio": o navegador abre, você confirma e volta; o Vee mostra a sua conta sem digitar nada
+- [ ] A prévia lista seus títulos; importar mostra o andamento, e dá para fechar as Configurações no meio
+- [ ] Fichas no idioma dos addons da conta, com capa, episódios e o ponto certo (confira uma série pela metade, uma terminada e um filme)
+- [ ] Assistir a um episódio no Stremio e voltar ao Vee: o item anda sozinho, sem clique, e as horas do mês somam
+- [ ] Mudar o progresso, a nota ou o título no Vee e atualizar: o que você mudou fica
+- [ ] Apagar no Vee um título que veio de lá: não volta sozinho; em "Escolher o que entra" dá para trazer de novo
+- [ ] Botão de atualizar na barra de título, e a dica com a hora da última vez
+- [ ] "Abrir no Stremio" no menu do botão direito e na tela do item
+- [ ] Desconectar: os títulos ficam; conectar de novo na mesma conta pergunta outra vez o que entra
+- [ ] Buscar capa de um filme sem ter chave nenhuma; as chaves do TMDB e do SteamGridDB agora ficam nesta aba
+
 ## 2026-12-24 · Abertura direta
 
 O dono aprovou a etapa no app compilado em 2026-12-24, sem comentar item a item. Confira no app compilado: o `npm run dev` carrega devagar e mostra a tela de abertura à toa. A carga demorada e o primeiro uso foram medidos num app de teste; o erro ao abrir o banco só tem teste automático.

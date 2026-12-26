@@ -4,23 +4,11 @@ import { message } from "@/shared/i18n";
 
 export const messages = {
   ...integrationMessages,
-  updating: message("Updating…", "Atualizando…"),
-  update: (lastSyncAt: string | null) => {
-    if (!lastSyncAt)
-      return message("Update from your accounts", "Atualizar das suas contas");
+  reconnectTo: (service: string) =>
+    message(`Reconnect: ${service}`, `Reconectar: ${service}`),
+  update: message("Update from your accounts", "Atualizar das suas contas"),
+  updated: (lastSyncAt: string) => {
     const at = formatMoment(lastSyncAt);
-    return message(
-      `Update from your accounts (last: ${at.en})`,
-      `Atualizar das suas contas (última: ${at["pt-BR"]})`,
-    );
+    return message(`Updated ${at.en}`, `Atualizado ${at["pt-BR"]}`);
   },
-  done: (updated: number) =>
-    updated === 0
-      ? message("Everything is up to date", "Tudo em dia")
-      : updated === 1
-        ? message("1 title updated", "1 título atualizado")
-        : message(
-            `${updated} titles updated`,
-            `${updated} títulos atualizados`,
-          ),
 };

@@ -4,6 +4,18 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+
+- Integrations, in Settings: connect your Stremio account by confirming it in the browser, with no password or key typed in Vee. Choose which titles come in, with their progress, and from there Vee keeps them up to date by itself. What you change in Vee stays, and nothing is ever written to Stremio.
+- The name, synopsis, genres and images of what comes from Stremio follow the addons of your account, so they show up in the language you use there.
+- A button on the title bar updates everything at once, and a notice tells when the access was lost or when the data is more than a day old.
+- "Open in Stremio" in the menu and on the page of a title that came from there.
+- Covers and wide covers of films and series without a key, from Cinemeta.
+
+### Changed
+
+- The cover keys moved from the Covers tab to the Integrations tab.
+
 ## [1.4.0] - 2026-12-24
 
 ### Added

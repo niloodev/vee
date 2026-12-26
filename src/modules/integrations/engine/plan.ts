@@ -16,6 +16,10 @@ export interface TitleChange {
 
 export interface NewTitle {
   title: RemoteTitle;
+  /** Whether it comes chosen in the preview. */
+  isChosen: boolean;
+  /** Whether the person already said no to it, or deleted it from Vee. */
+  isLeftOut: boolean;
   /** The item of the library that seems to be this same title. */
   match?: IItem;
 }
@@ -24,6 +28,8 @@ export interface SyncPlan {
   changed: TitleChange[];
   incomplete: TitleChange[];
   created: NewTitle[];
+  /** Not in the library by choice of the person: left out before, or deleted from Vee. */
+  leftOut: NewTitle[];
 }
 
 export type Finder = (
@@ -36,19 +42,19 @@ const isSameYear = (item: IItem, year?: number) =>
   year === undefined ||
   Math.abs(item.year - year) <= MAX_YEAR_GAP;
 
-/** Finds the item a title already has in the library. Each item is given only once. */
+/** Finds the item a title already has in the library, among the ones without a link. */
 export const createFinder = (
   { titleKeys, itemKeys }: Pick<Connector, "titleKeys" | "itemKeys">,
   items: IItem[],
   links: ILink[],
-) => {
+): Finder => {
   const taken = new Set(links.map((link) => link.itemUid));
   const byKey = new Map<string, IItem[]>();
   for (const item of items)
     for (const key of itemKeys(item))
       byKey.set(key, [...(byKey.get(key) ?? []), item]);
 
-  const find: Finder = (title, details) =>
+  return (title, details) =>
     titleKeys(title, details)
       .flatMap((key) => byKey.get(key) ?? [])
       .find(
@@ -57,11 +63,9 @@ export const createFinder = (
           !taken.has(item.uid) &&
           isSameYear(item, details?.year),
       );
-
-  return { find, take: (item: IItem) => void taken.add(item.uid ?? null) };
 };
 
-/** Compares what a service shows with what was seen before. A title deleted from Vee, or left out by the person, is not touched. */
+/** Compares what a service shows with what was seen before. A title deleted from Vee, or left out by the person, only comes back if they choose it. */
 export const planSync = (
   titles: RemoteTitle[],
   links: ILink[],
@@ -70,16 +74,34 @@ export const planSync = (
 ): SyncPlan => {
   const linkOf = new Map(links.map((link) => [link.externalId, link]));
   const itemOf = new Map(items.map((item) => [item.uid, item]));
-  const plan: SyncPlan = { changed: [], incomplete: [], created: [] };
+  const plan: SyncPlan = {
+    changed: [],
+    incomplete: [],
+    created: [],
+    leftOut: [],
+  };
 
   for (const title of titles) {
     const link = linkOf.get(title.externalId);
     if (!link) {
-      plan.created.push({ title, match: find(title) });
+      plan.created.push({
+        title,
+        isChosen: title.isSuggested,
+        isLeftOut: false,
+        match: find(title),
+      });
       continue;
     }
     const item = link.itemUid === null ? undefined : itemOf.get(link.itemUid);
-    if (!item) continue;
+    if (!item) {
+      plan.leftOut.push({
+        title,
+        isChosen: false,
+        isLeftOut: true,
+        match: find(title),
+      });
+      continue;
+    }
     if (link.seen !== title.seen) plan.changed.push({ title, link, item });
     if (link.written !== "") plan.incomplete.push({ title, link, item });
   }

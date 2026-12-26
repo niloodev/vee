@@ -1,10 +1,11 @@
 export {
   cancelConnection,
-  changeIntegration,
   connectService,
   disconnectService,
-  forgetLinks,
+  emptyLibrary,
   loadIntegrations,
+  stopImport,
 } from "./session";
 export { importChosen, previewImport, syncService } from "./sync";
 export type { ImportOutcome, SyncOutcome } from "./sync";
+export { changeIntegration } from "./work";

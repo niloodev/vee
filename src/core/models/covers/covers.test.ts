@@ -205,6 +205,51 @@ describe("sources without a key", () => {
   });
 });
 
+describe("Cinemeta covers", () => {
+  it("finds films and series without a key, with images made from the id", async () => {
+    const images = "https://images.metahub.space";
+    vi.mocked(fetch).mockImplementation(async () =>
+      answer({
+        metas: [
+          { id: "tt0078748", name: "Alien", releaseInfo: "1979" },
+          { id: "tt0090605", name: "Aliens" },
+        ],
+      }),
+    );
+
+    expect(await candidates(query("film", ["cinemeta"]))).toEqual([
+      {
+        id: "cinemeta-tt0078748",
+        title: "Alien",
+        year: 1979,
+        thumb: `${images}/poster/small/tt0078748/img`,
+        image: `${images}/poster/medium/tt0078748/img`,
+      },
+      expect.objectContaining({ title: "Aliens", year: undefined }),
+    ]);
+    expect(calls()[0]).toBe(
+      "https://v3-cinemeta.strem.io/catalog/movie/top/search=Alien%20%26%20Co.json",
+    );
+
+    const [wide] = await candidates({
+      ...query("series", ["cinemeta"]),
+      shape: "banner",
+    });
+    expect(calls()[1]).toContain("/catalog/series/");
+    expect(wide.image).toBe(`${images}/background/medium/tt0078748/img`);
+  });
+
+  it("refuses an id that could change the address of the image", async () => {
+    vi.mocked(fetch).mockResolvedValue(
+      answer({ metas: [{ id: "../../evil", name: "Alien" }] }),
+    );
+
+    await expect(
+      searchCovers(query("film", ["cinemeta"])),
+    ).rejects.toMatchObject({ message: "failed" });
+  });
+});
+
 describe("several sources", () => {
   const steam = { items: [{ type: "app", id: 1, name: "Celeste" }] };
   const both = query("game", ["steam", "steamGridDb"]);

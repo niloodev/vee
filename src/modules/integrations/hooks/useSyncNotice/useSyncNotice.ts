@@ -16,6 +16,12 @@ import { messages } from "./useSyncNotice.messages";
 
 const shown = new Map<ServiceId, number>();
 
+export const dismissNotice = (service: ServiceId) => {
+  const notice = shown.get(service);
+  if (notice !== undefined) toast.dismiss(notice);
+  shown.delete(service);
+};
+
 /** Says what went wrong in a sync. Nobody hears twice about the same trouble, except who asked for the sync. */
 export function useSyncNotice() {
   const t = useText();
@@ -27,14 +33,13 @@ export function useSyncNotice() {
       outcome: SyncOutcome,
       { isAsked = false }: { isAsked?: boolean } = {},
     ) => {
-      const previous = shown.get(service);
       if (outcome.ok) {
-        if (previous !== undefined) toast.dismiss(previous);
-        shown.delete(service);
+        dismissNotice(service);
         return;
       }
+      if (outcome.problem === "cancelled") return;
       if (!isAsked && !outcome.isNews) return;
-      if (previous !== undefined) toast.dismiss(previous);
+      dismissNotice(service);
 
       const { name } = connectorOf(service);
       const { integrations, openAccountTab } = store.getState();
@@ -52,9 +57,11 @@ export function useSyncNotice() {
               label: t(integrationMessages.reconnect),
               onClick: () => {
                 openAccountTab(INTEGRATIONS_TAB);
-                void connectService(store, service).then((isConnected) =>
-                  isConnected ? syncService(store, service) : undefined,
-                );
+                void connectService(store, service).then((isConnected) => {
+                  if (!isConnected) return;
+                  dismissNotice(service);
+                  void syncService(store, service);
+                });
               },
             },
           }),
@@ -70,10 +77,13 @@ export function useSyncNotice() {
           }),
         );
       else
-        toast({
-          title: t(outcome.error ?? integrationMessages.offline(name)),
-          tone: "danger",
-        });
+        shown.set(
+          service,
+          toast({
+            title: t(outcome.error ?? messages.offline(name)),
+            tone: "danger",
+          }),
+        );
     },
     [store, t],
   );

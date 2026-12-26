@@ -6,8 +6,8 @@ import { useCallback, useState } from "react";
 import type { IAccount } from "@/core/models/account";
 import { generateMcpKey } from "@/modules/account/account.utils";
 import { updateAccount } from "@/modules/account/services";
-import { forgetLinks } from "@/modules/integrations/services";
-import { clearLibrary, exportLibrary } from "@/modules/library/services";
+import { emptyLibrary } from "@/modules/integrations/services";
+import { exportLibrary } from "@/modules/library/services";
 import { useApp, useAppStore } from "@/modules/shell/store/appSlice";
 import { useText } from "@/shared/i18n";
 import type { LanguagePreference, Message } from "@/shared/i18n";
@@ -22,10 +22,9 @@ export function useAccountModal() {
     account,
     items,
     setAccount,
-    setItems,
-    setMonthMinutes,
     openItem,
     ui,
+    openAccountTab,
     closeAccountModal,
     setReplayWelcome,
     setPreviewLanguage,
@@ -34,9 +33,8 @@ export function useAccountModal() {
 
   const saved = account.data;
   const [draft, setDraft] = useState<IAccount>(saved ?? EMPTY_ACCOUNT);
-  const [tab, setTab] = useState<AccountTab>(
-    () => ACCOUNT_TABS.find(({ id }) => id === ui.accountTab)?.id ?? "profile",
-  );
+  const tab: AccountTab =
+    ACCOUNT_TABS.find(({ id }) => id === ui.accountTab)?.id ?? "profile";
   const [leaving, setLeaving] = useState<(() => void) | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [importFile, setImportFile] = useState<File | null>(null);
@@ -126,15 +124,14 @@ export function useAccountModal() {
   }, [items.data, notify, notifyError]);
 
   const clearItems = useCallback(async () => {
-    const result = await clearLibrary({ setItems, setMonthMinutes });
+    const result = await emptyLibrary(store);
     if (!result.ok) {
       notifyError(result.error);
       return;
     }
-    await forgetLinks(store);
     openItem(null);
     notify(messages.cleared);
-  }, [store, setItems, setMonthMinutes, openItem, notify, notifyError]);
+  }, [store, openItem, notify, notifyError]);
 
   const hasChanges = (Object.keys(draft) as (keyof IAccount)[]).some(
     (key) => draft[key] !== (saved ?? EMPTY_ACCOUNT)[key],
@@ -156,7 +153,7 @@ export function useAccountModal() {
     tab,
     selectTab: (value: string) => {
       const picked = ACCOUNT_TABS.find((item) => item.id === value);
-      if (picked) setTab(picked.id);
+      if (picked) openAccountTab(picked.id);
     },
     isSaving,
     setField,

@@ -1,24 +1,27 @@
 import { createBackup } from "@/core/controllers/backup";
 import { getLinks, saveLink } from "@/core/controllers/integrations";
+import { linkSchema } from "@/core/models/integrations";
 import type {
   IIntegration,
   ILink,
   ServiceId,
 } from "@/core/models/integrations";
 import type { IItem } from "@/core/models/items";
-import { connectorOf } from "@/modules/integrations/connectors";
 import {
   completeItem,
   createFinder,
   planSync,
   writtenIn,
+  writtenOver,
 } from "@/modules/integrations/engine";
 import type { NewTitle, TitleChange } from "@/modules/integrations/engine";
 import type {
-  Connector,
+  DetailsOptions,
   Problem,
+  RemoteTitle,
   TitleDetails,
 } from "@/modules/integrations/integrations.types";
+import { normalizeItem } from "@/modules/library/rules";
 import {
   addItem,
   asWhole,
@@ -29,257 +32,424 @@ import {
 import type { AppStoreApi } from "@/modules/shell/store/appSlice";
 import type { Message } from "@/shared/i18n";
 
+import { refreshOutsideLinks } from "./outside";
 import { alone } from "./queue";
-import { changeIntegration, integrationOf } from "./session";
+import { messages } from "./services.messages";
+import {
+  changeIntegration,
+  integrationOf,
+  NotStored,
+  roundOf,
+  startWork,
+} from "./work";
+import type { Work } from "./work";
 
 /** After this long without an answer the person is told, once. */
 export const STALE_AFTER = 24 * 60 * 60_000;
 const DETAILS_AT_ONCE = 4;
 const RETRIES_PER_SYNC = 10;
+/** Titles that came in when nobody could describe them. */
+const FIRST_LOOKS_PER_SYNC = 40;
+const MAX_TITLES = 20_000;
 
 export type SyncOutcome =
   | { ok: true; added: number; changed: number }
   | {
       ok: false;
-      problem: Problem | "failed";
+      /** `cancelled` is the person changing their mind: nothing to say about it. */
+      problem: Problem | "failed" | "cancelled";
       /** Whether this is the first time the person hears about it. */
       isNews: boolean;
       error?: Message;
     };
 
-const FAILED: SyncOutcome = { ok: false, problem: "failed", isNews: false };
+const CANCELLED: SyncOutcome = {
+  ok: false,
+  problem: "cancelled",
+  isNews: false,
+};
 
-interface Work {
-  store: AppStoreApi;
-  connector: Connector;
-}
+const stored = <T>(result: { payload: T } | { error: Message }): T => {
+  if ("error" in result) throw new NotStored(result.error);
+  return result.payload;
+};
+
+const done = <T extends { ok: true }>(
+  result: T | { ok: false; error: Message },
+): T => {
+  if (!result.ok) throw new NotStored(result.error);
+  return result;
+};
+
+const reasonOf = (error: unknown, what: string): Message => {
+  if (error instanceof NotStored) return error.reason;
+  console.error(`${what} failed:`, error);
+  return messages.unexpected;
+};
 
 const chunksOf = <T>(list: T[], size: number) =>
   Array.from({ length: Math.ceil(list.length / size) }, (_, index) =>
     list.slice(index * size, (index + 1) * size),
   );
 
-const linkTo = (
+/** One title that cannot be described does not stop the others. */
+const describe = async (
+  { connector }: Work,
+  title: RemoteTitle,
+  options: DetailsOptions,
+): Promise<TitleDetails | null> => {
+  try {
+    return await connector.details(title, options);
+  } catch (error) {
+    console.error(`Details from ${connector.id} failed:`, error);
+    return null;
+  }
+};
+
+const linkTo = async (
   { connector }: Work,
   { title }: NewTitle,
   itemUid: string | null,
   rest: Partial<ILink> = {},
 ) =>
-  saveLink({
-    service: connector.id,
-    externalId: title.externalId,
-    itemUid,
-    seen: title.seen,
-    written: "",
-    ...rest,
-  });
+  stored(
+    await saveLink({
+      service: connector.id,
+      externalId: title.externalId,
+      itemUid,
+      seen: title.seen,
+      written: "",
+      ...rest,
+    }),
+  );
 
+/** Counts what worked and keeps the first reason of what did not, title by title. */
+const createTally = () => {
+  let count = 0;
+  let error: Message | undefined;
+  return {
+    of: async (work: () => Promise<boolean>) => {
+      try {
+        if (await work()) count += 1;
+      } catch (reason) {
+        error ??= reasonOf(reason, "A title");
+      }
+    },
+    count: () => count,
+    error: () => error,
+  };
+};
+
+/** True when something changed in the item, and not just in what the service keeps about it. */
 const applyChange = async (
-  { store, connector }: Work,
+  work: Work,
   { title, link, item }: TitleChange,
-) => {
-  if (!integrationOf(store, connector.id)) return false;
-  const details = await connector.details(title, false);
-  if (!details || item.id === undefined) return false;
-
-  const { upsertItem, setMonthMinutes } = store.getState();
+): Promise<boolean> => {
+  const { store, connector, isCurrent } = work;
   const before = link.seen === "" ? null : link.seen;
-  const change = <Item extends IItem>(current: Item) =>
-    connector.change(current, { title, details, before }) as Item;
+  const details = await describe(work, title, { withImages: false, before });
+  const { items, upsertItem, setMonthMinutes } = store.getState();
+  const isThere = items.data.some(({ uid }) => uid === item.uid);
+  if (!details || item.id === undefined || !isThere || !isCurrent())
+    return false;
+
+  let isDifferent = false;
+  let { written } = link;
+  const change = <Item extends IItem>(current: Item) => {
+    const next = normalizeItem(
+      connector.change(current, { title, details, before }),
+    ) as Item;
+    isDifferent = JSON.stringify(next) !== JSON.stringify(current);
+    if (written !== "") written = writtenOver(current, next, link.written);
+    return next;
+  };
   const limit =
     before === null ? 0 : connector.minutesBetween(before, title.seen);
 
-  const saved =
+  done(
     item.domain === "media"
       ? await trackProgress({
           id: item.id,
           step: change,
-          countMinutes: (minutes) => Math.min(limit, Math.max(0, minutes)),
+          countMinutes: (minutes) => Math.max(0, Math.min(limit, minutes)),
           upsertItem,
           setMonthMinutes,
         })
-      : await changeItem({ id: item.id, change, upsertItem });
-  if (!saved.ok) return false;
-  return !("error" in (await saveLink({ ...link, seen: title.seen })));
+      : await changeItem({ id: item.id, change, upsertItem }),
+  );
+  stored(await saveLink({ ...link, seen: title.seen, written }));
+  return isDifferent;
 };
 
 /** Asks again for the details that came from a fallback. */
 const complete = async (
-  { store, connector }: Work,
-  { title, link, item }: TitleChange,
-) => {
-  if (!integrationOf(store, connector.id)) return;
-  const details = await connector.details(title, true);
-  if (!details?.isComplete || item.id === undefined) return;
-  const saved = await changeItem({
-    id: item.id,
-    change: (current) => completeItem(current, link.written, details),
-    upsertItem: store.getState().upsertItem,
+  work: Work,
+  { title, link: { service, externalId }, item }: TitleChange,
+): Promise<boolean> => {
+  const { store, isCurrent } = work;
+  const details = await describe(work, title, {
+    withImages: true,
+    before: null,
   });
-  if (!saved.ok) return;
-  const stored = await getLinks(link.service);
-  const current =
-    "error" in stored
-      ? undefined
-      : stored.payload.find(({ externalId }) => externalId === link.externalId);
-  if (current) await saveLink({ ...current, written: "" });
+  if (!details?.isComplete || item.id === undefined || !isCurrent())
+    return false;
+  // The change that came just before may have written more.
+  const link = stored(await getLinks(service)).find(
+    (one) => one.externalId === externalId,
+  );
+  if (!link) return false;
+  done(
+    await changeItem({
+      id: item.id,
+      change: (current) => completeItem(current, link.written, details),
+      upsertItem: store.getState().upsertItem,
+    }),
+  );
+  stored(await saveLink({ ...link, written: "" }));
+  return true;
 };
 
-/** Brings titles in, a few questions at a time and one write after the other. Gives how many got in. */
-const bringIn = async (
+const linkExisting = async (
   work: Work,
-  chosen: NewTitle[],
-  links: ILink[],
-  onProgress?: (done: number) => void,
+  entry: NewTitle,
+  item: IItem,
+  details: TitleDetails | null,
 ) => {
-  const { store, connector } = work;
-  const { items, upsertItem } = store.getState();
-  const finder = createFinder(connector, items.data, links);
-
-  const linkExisting = async (
-    entry: NewTitle,
-    item: IItem,
-    details: TitleDetails | null,
-  ) => {
-    finder.take(item);
-    if (item.id === undefined || !item.uid) return false;
-    if (details) {
-      const saved = await changeItem({
+  if (item.id === undefined || !item.uid) return null;
+  let written = writtenOver(item, item);
+  if (details)
+    done(
+      await changeItem({
         id: item.id,
-        change: (current) =>
-          connector.change(current, {
+        change: (current) => {
+          const next = work.connector.change(current, {
             title: entry.title,
             details,
             before: null,
-          }),
-        upsertItem,
-      });
-      if (!saved.ok) return false;
-    }
-    const seen = details ? entry.title.seen : "";
-    return !("error" in (await linkTo(work, entry, item.uid, { seen })));
-  };
+          });
+          written = details.isComplete ? "" : writtenOver(current, next);
+          return next;
+        },
+        upsertItem: work.store.getState().upsertItem,
+      }),
+    );
+  return linkTo(work, entry, item.uid, {
+    seen: details ? entry.title.seen : "",
+    written,
+  });
+};
 
-  const bring = async (entry: NewTitle, details: TitleDetails | null) => {
-    if (!integrationOf(store, connector.id)) return false;
-    const existing = finder.find(entry.title, details ?? undefined);
-    if (existing) return linkExisting(entry, existing, details);
+const createLinked = async (
+  work: Work,
+  entry: NewTitle,
+  details: TitleDetails | null,
+) => {
+  const { item } = done(
+    await addItem({
+      item: work.connector.create(entry.title, details),
+      upsertItem: work.store.getState().upsertItem,
+    }),
+  );
+  return linkTo(work, entry, item.uid ?? null, {
+    seen: details ? entry.title.seen : "",
+    written: details?.isComplete ? "" : writtenIn(item),
+  });
+};
 
-    const added = await addItem({
-      item: connector.create(entry.title, details),
-      upsertItem,
-    });
-    if (!added.ok || !added.item.uid) return false;
-    const linked = await linkTo(work, entry, added.item.uid, {
-      seen: details ? entry.title.seen : "",
-      written: writtenIn(added.item, details?.isComplete ?? false),
-    });
-    return !("error" in linked);
-  };
+/** Brings titles in, a few questions at a time and one write after the other. */
+const bringIn = async (
+  work: Work,
+  chosen: NewTitle[],
+  known: ILink[],
+  onProgress?: (count: number) => void,
+) => {
+  const { store, connector, isCurrent } = work;
+  const tally = createTally();
+  const links = [...known];
+  let passed = 0;
 
-  let brought = 0;
-  let done = 0;
   for (const chunk of chunksOf(chosen, DETAILS_AT_ONCE)) {
-    if (!integrationOf(store, connector.id)) break;
     const details = await Promise.all(
-      chunk.map(({ title }) => connector.details(title, true)),
+      chunk.map(({ title }) =>
+        describe(work, title, { withImages: true, before: null }),
+      ),
     );
     for (const [index, entry] of chunk.entries()) {
-      if (await bring(entry, details[index])) brought += 1;
-      done += 1;
-      onProgress?.(done);
+      if (!isCurrent()) return tally;
+      await tally.of(async () => {
+        const found = details[index];
+        const { data } = store.getState().items;
+        const item = createFinder(
+          connector,
+          data,
+          links,
+        )(entry.title, found ?? undefined);
+        const link = item
+          ? await linkExisting(work, entry, item, found)
+          : await createLinked(work, entry, found);
+        if (link) links.push(link);
+        return link !== null;
+      });
+      passed += 1;
+      onProgress?.(passed);
     }
   }
-  return brought;
+  return tally;
 };
+
+const isUsable = ({ externalId, seen, name }: RemoteTitle) =>
+  name.trim() !== "" &&
+  linkSchema.pick({ externalId: true, seen: true }).safeParse({
+    externalId,
+    seen,
+  }).success;
 
 const readService = async (
   { store, connector }: Work,
   integration: IIntegration,
   isQuick: boolean,
 ) => {
-  const stored = await getLinks(connector.id);
-  if ("error" in stored) return { ok: false as const, error: stored.error };
-  const links = stored.payload;
+  const links = stored(await getLinks(connector.id));
   const reading = await connector.read({
     integration,
     known: new Map(links.map((link) => [link.externalId, link.seen])),
     isQuick,
   });
-  const { items } = store.getState();
-  const { find } = createFinder(connector, items.data, links);
+  const { data } = store.getState().items;
   return {
-    ok: true as const,
     links,
     problem: reading.problem,
-    plan: planSync(reading.titles, links, items.data, find),
+    plan: planSync(
+      reading.titles.filter(isUsable).slice(0, MAX_TITLES),
+      links,
+      data,
+      createFinder(connector, data, links),
+    ),
   };
 };
 
-const reportProblem = async (
-  store: AppStoreApi,
-  service: ServiceId,
-  problem: Problem,
+/** Expired access is told on the first time. Any other trouble, only when it lasts for more than a day. */
+const report = async (
+  { store, connector, isCurrent }: Work,
+  problem: Problem | "failed",
+  error?: Message,
 ): Promise<SyncOutcome> => {
-  const integration = integrationOf(store, service);
-  if (!integration) return { ok: false, problem, isNews: false };
+  const integration = integrationOf(store, connector.id);
+  if (!integration || !isCurrent()) return CANCELLED;
 
   if (problem === "expired") {
     const isNews = !integration.needsReconnect;
     if (isNews)
-      await changeIntegration(store, service, { needsReconnect: true });
+      await changeIntegration(store, connector.id, { needsReconnect: true });
     return { ok: false, problem, isNews };
   }
   const { lastSyncAt, staleNotified } = integration;
   const isStale =
     lastSyncAt !== null && Date.now() - Date.parse(lastSyncAt) > STALE_AFTER;
   const isNews = isStale && !staleNotified;
-  if (isNews) await changeIntegration(store, service, { staleNotified: true });
-  return { ok: false, problem, isNews };
+  if (isNews)
+    await changeIntegration(store, connector.id, { staleNotified: true });
+  return { ok: false, problem, isNews, error };
 };
 
+const nextTurn = new Map<string, number>();
+
+/** Takes turns, so the ones that never complete do not hold the others. */
+const pickSome = (turn: string, waiting: TitleChange[], limit: number) => {
+  const start = (nextTurn.get(turn) ?? 0) % Math.max(1, waiting.length);
+  nextTurn.set(turn, start + limit);
+  return [...waiting.slice(start), ...waiting.slice(0, start)].slice(0, limit);
+};
+
+const isFirstLook = ({ link }: TitleChange) => link.seen === "";
+
 const runSync = async (
+  work: Work,
+  integration: IIntegration,
+  isQuick: boolean,
+): Promise<SyncOutcome> => {
+  const { store, connector, isCurrent } = work;
+  const { plan, links, problem } = await readService(
+    work,
+    integration,
+    isQuick,
+  );
+
+  const changes = createTally();
+  const followed = [
+    ...plan.changed.filter((change) => !isFirstLook(change)),
+    ...pickSome(
+      `${connector.id}:first`,
+      plan.changed.filter(isFirstLook),
+      FIRST_LOOKS_PER_SYNC,
+    ),
+  ];
+  for (const change of followed)
+    if (isCurrent()) await changes.of(() => applyChange(work, change));
+  if (!isQuick)
+    for (const entry of pickSome(
+      `${connector.id}:better`,
+      plan.incomplete,
+      RETRIES_PER_SYNC,
+    ))
+      if (isCurrent()) await changes.of(() => complete(work, entry));
+
+  const arrivals = await bringIn(
+    work,
+    integration.imported
+      ? plan.created.filter(({ title }) => title.isSuggested)
+      : [],
+    links,
+  );
+  if (arrivals.count() > 0) await refreshOutsideLinks(store);
+
+  if (!isCurrent()) return CANCELLED;
+  const error = changes.error() ?? arrivals.error();
+  if (isQuick) return { ok: true, added: 0, changed: changes.count() };
+  if (problem) return report(work, problem);
+  if (error) return report(work, "failed", error);
+  await changeIntegration(store, connector.id, {
+    needsReconnect: false,
+    staleNotified: false,
+    ...(integration.imported && { lastSyncAt: new Date().toISOString() }),
+  });
+  return { ok: true, added: arrivals.count(), changed: changes.count() };
+};
+
+interface RunningSync {
+  isQuick: boolean;
+  round: number;
+  /** Something changed after this one had already looked. */
+  isLate: boolean;
+  outcome: Promise<SyncOutcome>;
+}
+
+const synchronizing = new Map<ServiceId, RunningSync>();
+
+const syncNow = async (
   store: AppStoreApi,
   service: ServiceId,
   isQuick: boolean,
 ): Promise<SyncOutcome> => {
   const integration = integrationOf(store, service);
-  if (!integration || store.getState().items.status !== "ready") return FAILED;
+  const { integrations, items, changeService } = store.getState();
+  const { status } = integrations.services[service].activity;
+  if (!integration || status === "connecting" || items.status !== "ready")
+    return CANCELLED;
 
-  const work = { store, connector: connectorOf(service) };
-  const reading = await readService(work, integration, isQuick);
-  if (!reading.ok) return { ...FAILED, error: reading.error };
-
-  const { plan, links, problem } = reading;
-  let changed = 0;
-  for (const change of plan.changed)
-    if (await applyChange(work, change)) changed += 1;
+  const work = startWork(store, service);
   if (!isQuick)
-    for (const entry of plan.incomplete.slice(0, RETRIES_PER_SYNC))
-      await complete(work, entry);
-
-  const added = integration.imported
-    ? await bringIn(
-        work,
-        plan.created.filter(({ title }) => title.isSuggested),
-        links,
-      )
-    : 0;
-
-  if (problem) return reportProblem(store, service, problem);
-  if (!isQuick)
-    await changeIntegration(store, service, {
-      lastSyncAt: new Date().toISOString(),
-      needsReconnect: false,
-      staleNotified: false,
-    });
-  return { ok: true, added, changed };
+    changeService(service, { activity: { status: "syncing" }, error: null });
+  try {
+    return await runSync(work, integration, isQuick);
+  } catch (error) {
+    const reason = reasonOf(error, `Sync of ${service}`);
+    return isQuick ? CANCELLED : await report(work, "failed", reason);
+  } finally {
+    if (!isQuick && work.isCurrent())
+      changeService(service, { activity: { status: "idle" } });
+  }
 };
-
-const synchronizing = new Map<
-  ServiceId,
-  { isQuick: boolean; outcome: Promise<SyncOutcome> }
->();
 
 /** Brings what changed in a service. Whoever asks while it runs gets the answer of that one, unless it is only a quick look. */
 export function syncService(
@@ -288,61 +458,108 @@ export function syncService(
   { isQuick = false } = {},
 ): Promise<SyncOutcome> {
   const current = synchronizing.get(service);
-  if (current && (isQuick || !current.isQuick)) return current.outcome;
+  if (current?.round === roundOf(service)) {
+    if (isQuick) {
+      current.isLate = true;
+      return current.outcome;
+    }
+    if (!current.isQuick) return current.outcome;
+  }
 
-  const { changeService } = store.getState();
-  const outcome = alone(service, () =>
-    asWhole(async () => {
-      if (!isQuick)
-        changeService(service, {
-          activity: { status: "syncing" },
-          error: null,
-        });
-      try {
-        return await runSync(store, service, isQuick);
-      } catch (error) {
-        console.error(`Sync of ${service} failed:`, error);
-        return FAILED;
-      } finally {
-        if (!isQuick) changeService(service, { activity: { status: "idle" } });
-      }
-    }),
-  ).finally(() => {
-    if (synchronizing.get(service)?.outcome === outcome)
+  const entry: RunningSync = {
+    isQuick,
+    round: roundOf(service),
+    isLate: false,
+    outcome: asWhole(() =>
+      alone(service, () => syncNow(store, service, isQuick)),
+    ).finally(() => {
+      if (synchronizing.get(service) !== entry) return;
       synchronizing.delete(service);
-  });
-  synchronizing.set(service, { isQuick, outcome });
-  return outcome;
+      if (entry.isLate) void syncService(store, service, { isQuick: true });
+    }),
+  };
+  synchronizing.set(service, entry);
+  return entry.outcome;
 }
 
-/** Reads the service and shows what would come in, for the person to choose. Changes nothing. */
+/** Reads the service and shows what could come in, for the person to choose. Changes nothing. */
 export const previewImport = (
   store: AppStoreApi,
   service: ServiceId,
 ): Promise<SyncOutcome> =>
   alone(service, async () => {
     const integration = integrationOf(store, service);
-    if (!integration) return FAILED;
-    const { changeService, setImportPreview } = store.getState();
+    const { items, changeService, setImportPreview } = store.getState();
+    if (!integration || items.status !== "ready") return CANCELLED;
+
+    const work = startWork(store, service);
     changeService(service, { activity: { status: "reading" }, error: null });
     try {
-      const work = { store, connector: connectorOf(service) };
-      const reading = await readService(work, integration, false);
-      if (!reading.ok) return { ...FAILED, error: reading.error };
-      if (reading.problem)
-        return await reportProblem(store, service, reading.problem);
-      setImportPreview({ service, titles: reading.plan.created });
+      const { plan, problem } = await readService(work, integration, false);
+      if (!work.isCurrent()) return CANCELLED;
+      if (problem) return await report(work, problem);
+      setImportPreview({ service, titles: [...plan.created, ...plan.leftOut] });
       return { ok: true, added: 0, changed: 0 };
     } catch (error) {
-      console.error(`Preview of ${service} failed:`, error);
-      return FAILED;
+      const reason = reasonOf(error, `Preview of ${service}`);
+      return await report(work, "failed", reason);
     } finally {
-      changeService(service, { activity: { status: "idle" } });
+      if (work.isCurrent())
+        changeService(service, { activity: { status: "idle" } });
     }
   });
 
 export type ImportOutcome =
-  { ok: true; added: number; failed: number } | { ok: false; error: Message };
+  | { ok: true; added: number; failed: number }
+  /** Without an error, the person gave up. */
+  | { ok: false; error: Message | null };
+
+const runImport = async (
+  work: Work,
+  titles: NewTitle[],
+  chosenIds: ReadonlySet<string>,
+): Promise<ImportOutcome> => {
+  const { store, connector, isCurrent } = work;
+  const isChosen = ({ title }: NewTitle) => chosenIds.has(title.externalId);
+  const links = stored(await getLinks(connector.id));
+  // A sync may have brought some of them in while the person was choosing.
+  const uids = new Set(store.getState().items.data.map(({ uid }) => uid));
+  const present = new Set(
+    links
+      .filter(({ itemUid }) => itemUid !== null && uids.has(itemUid))
+      .map(({ externalId }) => externalId),
+  );
+  const chosen = titles.filter(
+    (entry) => isChosen(entry) && !present.has(entry.title.externalId),
+  );
+  const total = chosen.length;
+  const show = (count: number) => {
+    if (isCurrent())
+      store.getState().changeService(connector.id, {
+        activity: { status: "importing", done: count, total },
+        error: null,
+      });
+  };
+
+  show(0);
+  stored(await inOrder(createBackup));
+  const linked = new Set(links.map(({ externalId }) => externalId));
+  for (const entry of titles) {
+    if (!isCurrent()) return { ok: false, error: null };
+    const { externalId, isSuggested } = entry.title;
+    if (!isChosen(entry) && isSuggested && !linked.has(externalId))
+      await linkTo(work, entry, null);
+  }
+
+  const tally = await bringIn(work, chosen, links, show);
+  if (!isCurrent()) return { ok: false, error: null };
+  await changeIntegration(store, connector.id, {
+    imported: true,
+    lastSyncAt: new Date().toISOString(),
+  });
+  await refreshOutsideLinks(store);
+  return { ok: true, added: tally.count(), failed: total - tally.count() };
+};
 
 /** Backs up, brings in the chosen titles and remembers the suggested ones left out. From here on, the rest is automatic. */
 export const importChosen = (
@@ -351,36 +568,19 @@ export const importChosen = (
   titles: NewTitle[],
   chosenIds: ReadonlySet<string>,
 ): Promise<ImportOutcome> =>
-  alone(service, () =>
-    asWhole(async () => {
-      const work = { store, connector: connectorOf(service) };
-      const { changeService } = store.getState();
-      const isChosen = ({ title }: NewTitle) => chosenIds.has(title.externalId);
-      const chosen = titles.filter(isChosen);
-      const total = chosen.length;
-      const show = (done: number) =>
-        changeService(service, {
-          activity: { status: "importing", done, total },
-          error: null,
-        });
-      show(0);
+  asWhole(() =>
+    alone(service, async () => {
+      if (!integrationOf(store, service)) return { ok: false, error: null };
+      const work = startWork(store, service);
       try {
-        const backup = await inOrder(createBackup);
-        if ("error" in backup) return { ok: false, error: backup.error };
-        const stored = await getLinks(service);
-        if ("error" in stored) return { ok: false, error: stored.error };
-
-        for (const entry of titles)
-          if (!isChosen(entry) && entry.title.isSuggested)
-            await linkTo(work, entry, null);
-        const added = await bringIn(work, chosen, stored.payload, show);
-        await changeIntegration(store, service, {
-          imported: true,
-          lastSyncAt: new Date().toISOString(),
-        });
-        return { ok: true, added, failed: total - added };
+        return await runImport(work, titles, chosenIds);
+      } catch (error) {
+        return { ok: false, error: reasonOf(error, `Import of ${service}`) };
       } finally {
-        changeService(service, { activity: { status: "idle" } });
+        if (work.isCurrent())
+          store
+            .getState()
+            .changeService(service, { activity: { status: "idle" } });
       }
     }),
   );

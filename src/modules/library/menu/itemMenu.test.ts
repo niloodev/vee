@@ -65,6 +65,14 @@ describe("itemMenu", () => {
     ]);
   });
 
+  it("opens the title in the service it came from, and only then", () => {
+    const outside = { label: "Open in Stremio", onSelect: vi.fn() };
+    choose(menu(series, { outside }), "Open in Stremio");
+
+    expect(outside.onSelect).toHaveBeenCalled();
+    expect(labels(menu(series))).not.toContain("Open in Stremio");
+  });
+
   it("leaves out the steps that lead nowhere", () => {
     expect(labels(menu({ ...series, value: 0 }))).not.toContain(
       "Back one episode",

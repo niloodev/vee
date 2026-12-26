@@ -38,7 +38,7 @@ export const createFakeConnector = () => {
     connectLabel: untranslated("Connect"),
     waitingLabel: untranslated("Waiting for you"),
     connect: async () => ({ ok: true, account: service.account }),
-    openAgain: async () => {},
+    openAgain: async () => null,
     disconnect: async () => true,
     read: async () => ({
       problem: service.problem,

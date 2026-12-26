@@ -1,58 +1,68 @@
 "use client";
 
-import { toast } from "@niloodev/frog-ui";
-
 import { CONNECTORS } from "@/modules/integrations/connectors";
 import { useIntegrations } from "@/modules/integrations/hooks";
 import { INTEGRATIONS_TAB } from "@/modules/integrations/integrations.constants";
+import { activityLabel } from "@/modules/integrations/integrations.utils";
 import { useApp } from "@/modules/shell/store/appSlice";
-import { useText } from "@/shared/i18n";
 
 import { messages } from "./SyncButton.messages";
 
+/** What needs the person first: an access that was lost, or a choice that was never made. */
 export function useSyncButton() {
-  const t = useText();
   const { openAccountTab } = useApp();
-  const { services, sync } = useIntegrations();
+  const { services, syncAll, connect, openPreview } = useIntegrations();
 
   const connected = CONNECTORS.filter(({ id }) => services[id].integration);
-  const isBusy = connected.some(
-    ({ id }) => services[id].activity.status !== "idle",
-  );
-  const trouble = connected.find(
+  const working = connected.filter(({ id }) => {
+    const { integration } = services[id];
+    return integration?.imported && !integration.needsReconnect;
+  });
+  const news = connected
+    .map(({ id }) => activityLabel(services[id].activity))
+    .find((label) => label !== null);
+  const isBusy = news !== undefined;
+  const expired = connected.find(
     ({ id }) => services[id].integration?.needsReconnect,
   );
   const undecided = connected.find(
     ({ id }) => !services[id].integration?.imported,
   );
-  const oldest = connected
-    .map(({ id }) => services[id].integration?.lastSyncAt ?? null)
-    .sort((a, b) => (a ?? "").localeCompare(b ?? ""))
+  const oldest = working
+    .map(({ id }) => services[id].integration?.lastSyncAt ?? "")
+    .toSorted()
     .at(0);
 
-  const syncAll = async () => {
-    if (isBusy) return;
-    const outcomes = await Promise.all(connected.map(({ id }) => sync(id)));
-    if (!outcomes.every((outcome) => outcome.ok)) return;
-    const updated = outcomes.reduce(
-      (total, outcome) =>
-        outcome.ok ? total + outcome.added + outcome.changed : total,
-      0,
-    );
-    toast({ title: t(messages.done(updated)), tone: "success" });
+  const callFor = () => {
+    if (isBusy) return null;
+    if (expired)
+      return {
+        tone: "warning" as const,
+        label: messages.reconnectTo(expired.name),
+        onClick: () => {
+          openAccountTab(INTEGRATIONS_TAB);
+          void connect(expired.id);
+        },
+      };
+    if (undecided)
+      return {
+        tone: "info" as const,
+        label: messages.choose,
+        onClick: () => {
+          openAccountTab(INTEGRATIONS_TAB);
+          void openPreview(undecided.id);
+        },
+      };
+    return null;
   };
 
   return {
-    isShown: connected.length > 0,
+    call: callFor(),
+    canSync: working.length > 0 || isBusy,
     isBusy,
-    call: trouble
-      ? messages.reconnect
-      : undecided && !isBusy
-        ? messages.choose
-        : null,
-    tone: trouble ? ("warning" as const) : ("info" as const),
-    hint: isBusy ? messages.updating : messages.update(oldest ?? null),
-    openSettings: () => openAccountTab(INTEGRATIONS_TAB),
-    syncAll,
+    hint: news ?? (oldest ? messages.updated(oldest) : messages.update),
+    syncAll: () => {
+      if (!isBusy) void syncAll(working.map(({ id }) => id));
+    },
   };
 }
