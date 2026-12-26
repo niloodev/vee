@@ -40,7 +40,7 @@ Meta seguinte: **1.2.0**, com a interface no design system frog-ui (decisão #62
 | F6 | Pacote do npm e pendências | O frog-ui vem do npm e o CI volta a instalar com `npm ci`; só sobram os contornos das pendências #26 e #27 (decisões #82 e #83) | ✅ |
 | F7 | Assinatura retrô | Barra de título e prompt e lista das boas-vindas com peças do pacote (`Titlebar`, `List`...), a abertura com as peças dele por dentro (decisão #84), sem os brilhos com medida solta, e a moldura no `AppShell` se a barra dele puder ser a área de arrastar da janela (não pode: pendência #28, decisão #85) | ✅ |
 
-Meta seguinte: **1.4.0**, com menus de contexto, atualização pelo GitHub e abertura direta. Uma branch e um PR por etapa, com a validação do dono em cada uma.
+Meta seguinte: **1.4.0**, com menus de contexto, atualização pelo GitHub e abertura direta. Uma branch só para as quatro, com revisores em cada etapa e a validação do dono no fim.
 
 | # | Entrega | Critério de aceite | Estado |
 |---|---|---|---|
@@ -53,7 +53,7 @@ Meta seguinte: integrações com Steam e Stremio (decisões #93 a #97). Uma bran
 
 | # | Entrega | Critério de aceite | Estado |
 |---|---|---|---|
-| 18 | Base das integrações: vínculos, motor de sincronização, aba Integrações, botão de atualizar e avisos | Com um serviço simulado: importar duas vezes não duplica, um ajuste feito no Vee não é desfeito, um item apagado não volta, e acesso expirado e dados velhos avisam uma vez | |
+| 18 | Base das integrações: vínculos, motor de sincronização, aba Integrações, botão de atualizar e avisos | Com um serviço simulado: importar duas vezes não duplica, um ajuste feito no Vee não é desfeito, um item apagado não volta, e acesso expirado e dados velhos avisam uma vez | ✅ |
 | 19 | Stremio: conectar, addons, progresso, "Abrir no Stremio" e capas pelo Cinemeta | Conectar sem digitar nada no Vee; títulos com ficha no idioma dos addons da conta; ver um episódio lá muda o item aqui sem clique | |
 | 20 | Steam: horas e última sessão locais, login e biblioteca completa | Fechar um jogo atualiza as horas; depois do login, os jogos não instalados entram num estado próprio; sem login, as horas continuam | |
 | 21 | Conexão fácil para todos | Passo opcional nas boas-vindas; uma pessoa que nunca usou uma chave conecta os dois serviços sem ajuda; as chaves opcionais têm passo a passo com teste | |
@@ -63,7 +63,7 @@ Meta seguinte: integrações com Steam e Stremio (decisões #93 a #97). Uma bran
 | Etapa | Ponto |
 |---|---|
 | 9 | Só NSIS. Tag `v*` gera release em rascunho; Actions por SHA. Antes da final, `v1.0.0-rc.1` |
-| 18 | O acesso salvo usa o recurso de credenciais do crate `windows`, que já está no projeto |
+| 19 | O acesso salvo usa o recurso de credenciais do crate `windows`, que já está no projeto |
 | 19 | Conexão, addons, posição e episódios vistos conferidos numa conta real em 2026-12-26. Falta medir quanto o Stremio demora para enviar o progresso durante a reprodução |
 | 20 | Começar por um teste da janela de login: isolamento do resto do app e duração da sessão. Definir o nome do estado de jogo não instalado e como escolher a conta num PC com várias |
 

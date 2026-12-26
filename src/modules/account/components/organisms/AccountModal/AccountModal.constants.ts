@@ -1,4 +1,5 @@
 import type { IAccount } from "@/core/models/account";
+import { integrationMessages } from "@/modules/integrations/integrations.messages";
 import { colorNames } from "@/shared/components/molecules";
 import type { ColorPreset } from "@/shared/components/molecules";
 
@@ -7,6 +8,11 @@ import type { AccountTabDef } from "./AccountModal.types";
 
 export const ACCOUNT_TABS: AccountTabDef[] = [
   { id: "profile", label: messages.profile, icon: "user" },
+  {
+    id: "integrations",
+    label: integrationMessages.integrations,
+    icon: "refresh",
+  },
   { id: "games", label: messages.games, icon: "gamepad" },
   { id: "covers", label: messages.covers, icon: "image" },
   { id: "theme", label: messages.theme, icon: "layers" },

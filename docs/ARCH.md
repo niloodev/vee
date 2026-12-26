@@ -6,7 +6,7 @@ Adaptação do guia agnóstico de stack do [bootstrap-architecture-atomic](https
 
 ```text
 ENTRADA    src/app        rotas do App Router, finas: só compõem páginas e gates
-FEATURES   src/modules    shell, library, media, games, account, mcp, updates
+FEATURES   src/modules    shell, library, media, games, account, integrations, mcp, updates
 DOMÍNIO    src/core       controllers > models > services, providers, tokens CSS
 FOLHA      src/shared     componentes, tipos e idiomas (i18n), sem conhecer o domínio
 NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, programas instalados, servidor MCP, atualização, instância única, permissões
@@ -71,6 +71,7 @@ Cada módulo de biblioteca exporta um `LibraryModule` (`id`, `label`, `icon`, `d
 | `media` / `games` | `<x>.library.ts`: abas, tipos e textos do domínio; `dashboard/`: funções puras de `IItem[]` para view model |
 | `mcp` | Ferramentas do servidor MCP (`tools/`) e o provider que o liga e desliga |
 | `account` | Perfil, boas-vindas, modal de configurações |
+| `integrations` | Serviços de fora, só leitura: `connectors/` (o que é de cada serviço), `engine/` (compara o que o serviço mostra com o último visto; funções puras), `services/` (conectar, prévia, importar e sincronizar), a aba de Configurações e o `SyncButton` da barra de título |
 | `updates` | Atualização pelo GitHub: o provider consulta ao abrir e a cada 24 h; `useUpdates` e `useUpdateMenu` servem a aba Sobre e os menus; `UpdateDialog` mostra as novidades, baixa e instala |
 
 Módulo novo: pasta, descriptor, registro no `shell/shell.config.tsx`, slice (se precisar) em `shell/store/appSlice/appSlice.ts` e `appSlice.types.ts`, e uma linha aqui.
@@ -84,6 +85,14 @@ Sempre por `changeItem` (ou `trackProgress`), passando uma função do item atua
 - Item: `itemMenu` (`library/menu`) monta as entradas, e as ações vêm de `useItemActions`. Quem liga os dois é `useItemMenus` na biblioteca (com os avisos e o foco; vale para o botão direito e para as reticências) e `ItemDetailPage.hook` na tela do item: ação nova entra nos dois.
 - Área nova: `MenuArea` com `label` e `items`; se o menu depende do alvo, `menuOf`. Um diálogo dentro da área já fica de fora.
 - O menu é atalho: a ação precisa existir também num botão à vista.
+
+### Integrações
+
+- Cada serviço é um `Connector` (`integrations.types.ts`) em `CONNECTORS`; motor, telas e avisos não conhecem nenhum pelo nome. Serviço novo: `SERVICES` no model, o conector e o registro.
+- `integrations` guarda a conexão, e `integration_links`, um vínculo por título: `seen` é o último estado visto no serviço, e só uma diferença nele muda o item. `itemUid` nulo é um título que a pessoa deixou de fora; o de um item que não existe mais foi apagado no Vee. `written` guarda o que veio de uma fonte reserva, até a certa responder.
+- Um trabalho por vez em cada serviço (`services/queue.ts`). O `inOrder` fica nas gravações; o trabalho inteiro vai em `asWhole`.
+- Trabalho que continua depois do render lê a store por `useAppStore()`; para mostrar, sempre `useApp()`.
+- O motor é testado com um conector falso (`testing/fakeConnector.ts`) sobre um SQLite real, em `core/providers/integrations.test.ts`: é a camada que pode juntar módulo e banco.
 
 ### Servidor MCP
 
@@ -113,7 +122,7 @@ Interface em inglês e pt-BR, sem biblioteca: tudo em `@/shared/i18n`.
 
 Uma store Zustand por montagem (`AppStoreProvider`), composta de slices de cada módulo em `shell/store/appSlice` e lida por `useApp()`, que lança erro fora do provider. Cada slice separa `State` de `Actions`. Dados assíncronos têm `status`: `loading`, `ready` ou `error`; `updates` tem os próprios estados (`updatesSlice.types.ts`).
 
-Ordem de abertura: `GlobalProviders` (store > idioma > conta > tema > itens > MCP > atualização) > `NativeMenuGuard` (tira o menu do navegador) > `BootGate` (abre direto; a tela de abertura só no primeiro uso ou em carga demorada, decisão #92) > `DomainScope` (cor do domínio ativo para tudo abaixo, diálogos inclusive) > `AccountGate` (erro se a conta não carrega, boas-vindas no primeiro uso) > `ShellPage` (erro se os itens não carregam).
+Ordem de abertura: `GlobalProviders` (store > idioma > conta > tema > itens > MCP > atualização > integrações) > `NativeMenuGuard` (tira o menu do navegador) > `BootGate` (abre direto; a tela de abertura só no primeiro uso ou em carga demorada, decisão #92) > `DomainScope` (cor do domínio ativo para tudo abaixo, diálogos inclusive) > `AccountGate` (erro se a conta não carrega, boas-vindas no primeiro uso) > `ShellPage` (erro se os itens não carregam).
 
 ## Definition of Done
 
@@ -127,6 +136,6 @@ Ordem de abertura: `GlobalProviders` (store > idioma > conta > tema > itens > MC
 
 ## Alvo (dívida conhecida)
 
-- **Ciclo entre módulos:** o `shell` importa os outros módulos para registrá-los, e todos importam `useApp` ou `AppStore` do `shell`. Alvo: store e acessor em um ponto neutro. Não aumente o ciclo: do `shell`, só `useApp` e `AppStore`.
-- **Exceções entre módulos:** `library` é a base: `media`, `games`, `account`, `mcp` e `updates` usam seus services, regras e componentes, e ela não conhece nenhum deles. `account` lê `mcp.constants` e os hooks e textos de `updates`; o `shell`, o `useUpdateMenu` e o slice dele.
+- **Ciclo entre módulos:** o `shell` importa os outros módulos para registrá-los, e todos importam `useApp` ou `AppStore` do `shell`. Alvo: store e acessor em um ponto neutro. Não aumente o ciclo: do `shell`, só `useApp`, `useAppStore` e `AppStore`.
+- **Exceções entre módulos:** `library` é a base: `media`, `games`, `account`, `integrations`, `mcp` e `updates` usam seus services, regras e componentes, e ela não conhece nenhum deles. `account` lê `mcp.constants`, os hooks e textos de `updates` e o painel, os textos e o `forgetLinks` de `integrations`; o `shell`, o `useUpdateMenu`, o `SyncButton` e os slices dos dois.
 - **Controllers fora dos services:** `AccountProvider.hook`, `ItemsProvider.hook`, `McpProvider.hook` e `mcp/tools` chamam controllers direto. Código novo usa um service do módulo.

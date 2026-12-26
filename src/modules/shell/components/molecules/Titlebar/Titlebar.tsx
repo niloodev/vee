@@ -2,6 +2,7 @@
 
 import { StatusDot, Text, Topbar } from "@niloodev/frog-ui";
 
+import { SyncButton } from "@/modules/integrations/components/molecules";
 import { MenuArea } from "@/shared/components/molecules";
 
 import { useTitlebar } from "./Titlebar.hook";
@@ -42,6 +43,7 @@ export function Titlebar() {
           </StatusDot>
         }
       >
+        <SyncButton />
         <WindowControls
           isMaximized={isMaximized}
           onMinimize={minimize}

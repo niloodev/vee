@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import type { AccountSlice } from "@/modules/account/store/accountSlice";
 import type { GamesSlice } from "@/modules/games/store/gamesSlice";
+import type { IntegrationsSlice } from "@/modules/integrations/store/integrationsSlice";
 import type { LibrarySlice } from "@/modules/library/store/librarySlice";
 import type { McpSlice } from "@/modules/mcp/store/mcpSlice";
 import type { MediaSlice } from "@/modules/media/store/mediaSlice";
@@ -14,6 +15,7 @@ import type { createAppStore } from "./appSlice";
 
 export type AppStore = AccountSlice &
   GamesSlice &
+  IntegrationsSlice &
   LibrarySlice &
   McpSlice &
   MediaSlice &

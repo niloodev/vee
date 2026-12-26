@@ -125,6 +125,12 @@ pub fn run() {
             sql: include_str!("../migrations/0012_add_check_updates.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 13,
+            description: "create_integrations",
+            sql: include_str!("../migrations/0013_create_integrations.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
     let schema_version = migrations.last().map_or(0, |migration| migration.version);

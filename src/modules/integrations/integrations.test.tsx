@@ -1,0 +1,294 @@
+import { act, render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import * as controllers from "@/core/controllers/integrations";
+import { accountSchema } from "@/core/models/account";
+import type { IIntegration, ILink } from "@/core/models/integrations";
+import type { IItem } from "@/core/models/items";
+import { AccountModal } from "@/modules/account/components/organisms";
+import { SyncButton } from "@/modules/integrations/components/molecules";
+import type { Connector } from "@/modules/integrations/integrations.types";
+import { IntegrationsProvider } from "@/modules/integrations/providers";
+import { createFakeConnector } from "@/modules/integrations/testing/fakeConnector";
+import { Notices } from "@/modules/shell/components/organisms";
+import { AppStoreProvider, useApp } from "@/modules/shell/store/appSlice";
+
+const state = vi.hoisted(() => ({
+  connectors: [] as unknown[],
+  integrations: new Map<string, unknown>(),
+  links: new Map<string, unknown>(),
+}));
+
+vi.mock("@/modules/integrations/connectors", () => ({
+  CONNECTORS: state.connectors,
+  connectorOf: () => state.connectors[0],
+}));
+vi.mock("@/core/controllers/backup", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  createBackup: async () => ({ message: "", payload: "path" }),
+}));
+vi.mock("@/core/controllers/items", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  createItem: async (item: IItem) => ({
+    message: "",
+    payload: { ...item, id: state.links.size + 1, uid: `uid-${item.title}` },
+  }),
+}));
+vi.mock("@/core/controllers/integrations", async (importOriginal) => {
+  const store =
+    <T,>(map: Map<string, unknown>, keyOf: (value: T) => string) =>
+    async (value: T) => {
+      map.set(keyOf(value), value);
+      return { message: "", payload: value };
+    };
+  const list = (map: Map<string, unknown>) => async () => ({
+    message: "",
+    payload: [...map.values()],
+  });
+  return {
+    ...(await importOriginal<object>()),
+    getIntegrations: vi.fn(list(state.integrations)),
+    saveIntegration: store<IIntegration>(state.integrations, (v) => v.service),
+    deleteIntegration: async () => {
+      state.integrations.clear();
+      state.links.clear();
+      return { message: "", payload: null };
+    },
+    getLinks: list(state.links),
+    saveLink: store<ILink>(state.links, (v) => v.externalId),
+  };
+});
+
+let fake: ReturnType<typeof createFakeConnector>;
+
+const connected: IIntegration = {
+  service: "stremio",
+  accountId: "a1",
+  accountName: "Ana",
+  access: "",
+  autoSync: true,
+  imported: true,
+  lastSyncAt: new Date().toISOString(),
+  needsReconnect: false,
+  staleNotified: false,
+};
+
+function Controls() {
+  const { setAccount, setItems, openAccountTab } = useApp();
+  return (
+    <button
+      onClick={() => {
+        setAccount(
+          accountSchema.parse({
+            username: "ez",
+            displayName: "Ez",
+            avatar: "",
+            mediaColor: "",
+            gamesColor: "",
+          }),
+        );
+        setItems([]);
+        openAccountTab("integrations");
+      }}
+    >
+      start
+    </button>
+  );
+}
+
+const open = async () => {
+  render(
+    <AppStoreProvider>
+      <IntegrationsProvider>
+        <Controls />
+        <SyncButton />
+        <AccountModal />
+        <Notices />
+      </IntegrationsProvider>
+    </AppStoreProvider>,
+  );
+  await userEvent.click(screen.getByRole("button", { name: "start" }));
+};
+const panel = () => within(screen.getByRole("dialog", { name: "Settings" }));
+const press = (name: string | RegExp) =>
+  userEvent.click(panel().getByRole("button", { name }));
+
+beforeEach(() => {
+  state.integrations.clear();
+  state.links.clear();
+  fake = createFakeConnector();
+  state.connectors.splice(0, state.connectors.length, fake.connector);
+  fake.service.titles = [
+    { id: "1", name: "Dark", value: 3 },
+    { id: "2", name: "Trailer", value: 0, isSuggested: false },
+  ];
+});
+
+describe("Integrations tab", () => {
+  it("connects, shows what would come in with the suggested ones chosen, and imports", async () => {
+    await open();
+    await press("Connect");
+
+    const preview = within(
+      await screen.findByRole("dialog", { name: /Bring in from Stremio/ }),
+    );
+    expect(
+      preview.getByRole("checkbox", { name: "Choose Dark" }),
+    ).toBeChecked();
+    expect(
+      preview.getByRole("checkbox", { name: "Choose Trailer" }),
+    ).not.toBeChecked();
+    await userEvent.click(preview.getByRole("button", { name: "Bring in 1" }));
+
+    expect(
+      await screen.findAllByText("1 title is in your library"),
+    ).not.toHaveLength(0);
+    expect(state.links.has("1")).toBe(true);
+    expect(state.integrations.get("stremio")).toMatchObject({ imported: true });
+  });
+
+  it("lets the person open the page again or give up while it waits", async () => {
+    const openAgain = vi.fn(async () => {});
+    fake.connector.openAgain = openAgain;
+    fake.connector.connect = ((signal) =>
+      new Promise((resolve) =>
+        signal.addEventListener("abort", () =>
+          resolve({ ok: false, error: null }),
+        ),
+      )) satisfies Connector["connect"];
+    await open();
+
+    await press("Connect");
+    expect(panel().getByText("Waiting for you")).toBeInTheDocument();
+    await press("Open again");
+    expect(openAgain).toHaveBeenCalledTimes(1);
+    await press("Cancel");
+
+    expect(
+      await panel().findByRole("button", { name: "Connect" }),
+    ).toBeInTheDocument();
+  });
+
+  it("asks before disconnecting", async () => {
+    state.integrations.set("stremio", connected);
+    await open();
+    await press("Disconnect");
+
+    const question = within(
+      await screen.findByRole("alertdialog", { name: "Disconnect Stremio" }),
+    );
+    await userEvent.click(question.getByRole("button", { name: "Disconnect" }));
+
+    expect(await panel().findByText("Not connected")).toBeInTheDocument();
+    expect(state.integrations.size).toBe(0);
+  });
+
+  it("turns the automatic sync off", async () => {
+    state.integrations.set("stremio", connected);
+    await open();
+    await userEvent.click(
+      panel().getByRole("switch", { name: "Keep up to date by itself" }),
+    );
+
+    await waitFor(() =>
+      expect(state.integrations.get("stremio")).toMatchObject({
+        autoSync: false,
+      }),
+    );
+  });
+
+  it("says when the services could not be loaded", async () => {
+    vi.mocked(controllers.getIntegrations).mockResolvedValueOnce({
+      error: controllers.integrationErrors.notLoaded,
+    });
+    await open();
+
+    expect(
+      panel().getByText(controllers.integrationErrors.notLoaded.en),
+    ).toBeInTheDocument();
+  });
+});
+
+describe("automatic sync", () => {
+  it("runs when the app opens and tells once that the access expired", async () => {
+    state.integrations.set("stremio", connected);
+    fake.service.problem = "expired";
+    await open();
+
+    expect(
+      await screen.findAllByText("Vee lost access to Stremio"),
+    ).not.toHaveLength(0);
+    expect(state.integrations.get("stremio")).toMatchObject({
+      needsReconnect: true,
+    });
+  });
+
+  it("does not run for a service that is not automatic", async () => {
+    state.integrations.set("stremio", { ...connected, autoSync: false });
+    const read = vi.spyOn(fake.connector, "read");
+    await open();
+    await act(async () => {});
+
+    expect(read).not.toHaveBeenCalled();
+  });
+
+  it("looks again when the person comes back, but not every time", async () => {
+    state.integrations.set("stremio", connected);
+    const read = vi.spyOn(fake.connector, "read");
+    await open();
+    await waitFor(() => expect(read).toHaveBeenCalledTimes(1));
+
+    act(() => void window.dispatchEvent(new Event("focus")));
+    expect(read).toHaveBeenCalledTimes(1);
+
+    const later = Date.now() + 2 * 60_000;
+    vi.spyOn(Date, "now").mockReturnValue(later);
+    act(() => void window.dispatchEvent(new Event("focus")));
+    await waitFor(() => expect(read).toHaveBeenCalledTimes(2));
+    vi.mocked(Date.now).mockRestore();
+  });
+});
+
+describe("SyncButton", () => {
+  const syncButton = () =>
+    screen.findByRole("button", {
+      name: /Update from your accounts/,
+      hidden: true,
+    });
+
+  it("is not there without a connected service", async () => {
+    await open();
+
+    expect(
+      screen.queryByRole("button", {
+        name: /Update from your accounts/,
+        hidden: true,
+      }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("updates and says how it went", async () => {
+    state.integrations.set("stremio", { ...connected, autoSync: false });
+    await open();
+    (await syncButton()).click();
+
+    expect(await screen.findAllByText("1 title updated")).not.toHaveLength(0);
+  });
+
+  it("leads to the choice when nothing came in yet", async () => {
+    state.integrations.set("stremio", {
+      ...connected,
+      autoSync: false,
+      imported: false,
+    });
+    await open();
+
+    expect(
+      await screen.findAllByRole("button", {
+        name: "Choose what comes in",
+        hidden: true,
+      }),
+    ).toHaveLength(2);
+  });
+});

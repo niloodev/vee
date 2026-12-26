@@ -24,6 +24,7 @@ export async function loadMonthMinutes({
 export async function trackProgress({
   id,
   step,
+  countMinutes = (minutes) => minutes,
   upsertItem,
   setMonthMinutes,
 }: TrackProgressProps): Promise<TrackProgressResult> {
@@ -37,7 +38,7 @@ export async function trackProgress({
   const { item, previous } = saved;
   if (!isMedia(item) || !isMedia(previous) || !item.uid) return saved;
 
-  const minutes = minutesWatched(item) - minutesWatched(previous);
+  const minutes = countMinutes(minutesWatched(item) - minutesWatched(previous));
   if (minutes === 0) return saved;
 
   const logged = await addProgress({ itemUid: item.uid, minutes });

@@ -22,8 +22,13 @@ export function AppStoreProvider({ children }: AppStoreProviderProps) {
   );
 }
 
-export function useApp(): AppStore {
+/** The store itself, for work that goes on after the render and needs the state of each moment. To show something, use `useApp`. */
+export function useAppStore(): AppStoreApi {
   const store = useContext(AppStoreContext);
   if (!store) throw new Error("useApp must be used within an AppStoreProvider");
-  return useStore(store);
+  return store;
+}
+
+export function useApp(): AppStore {
+  return useStore(useAppStore());
 }

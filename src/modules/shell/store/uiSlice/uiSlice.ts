@@ -9,11 +9,18 @@ export const createUiSlice: StateCreator<AppStore, [], [], UiSlice> = (
 ) => ({
   ui: {
     accountModalOpen: false,
+    accountTab: null,
     replayWelcome: false,
     previewLanguage: null,
   },
   openAccountModal: () =>
-    set((state) => ({ ui: { ...state.ui, accountModalOpen: true } })),
+    set((state) => ({
+      ui: { ...state.ui, accountModalOpen: true, accountTab: null },
+    })),
+  openAccountTab: (accountTab) =>
+    set((state) => ({
+      ui: { ...state.ui, accountModalOpen: true, accountTab },
+    })),
   closeAccountModal: () =>
     set((state) => ({ ui: { ...state.ui, accountModalOpen: false } })),
   setPreviewLanguage: (previewLanguage) =>

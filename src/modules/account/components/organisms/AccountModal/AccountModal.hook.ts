@@ -6,8 +6,9 @@ import { useCallback, useState } from "react";
 import type { IAccount } from "@/core/models/account";
 import { generateMcpKey } from "@/modules/account/account.utils";
 import { updateAccount } from "@/modules/account/services";
+import { forgetLinks } from "@/modules/integrations/services";
 import { clearLibrary, exportLibrary } from "@/modules/library/services";
-import { useApp } from "@/modules/shell/store/appSlice";
+import { useApp, useAppStore } from "@/modules/shell/store/appSlice";
 import { useText } from "@/shared/i18n";
 import type { LanguagePreference, Message } from "@/shared/i18n";
 import { applyAccent, downloadText } from "@/shared/utils";
@@ -24,14 +25,18 @@ export function useAccountModal() {
     setItems,
     setMonthMinutes,
     openItem,
+    ui,
     closeAccountModal,
     setReplayWelcome,
     setPreviewLanguage,
   } = useApp();
+  const store = useAppStore();
 
   const saved = account.data;
   const [draft, setDraft] = useState<IAccount>(saved ?? EMPTY_ACCOUNT);
-  const [tab, setTab] = useState<AccountTab>("profile");
+  const [tab, setTab] = useState<AccountTab>(
+    () => ACCOUNT_TABS.find(({ id }) => id === ui.accountTab)?.id ?? "profile",
+  );
   const [leaving, setLeaving] = useState<(() => void) | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [importFile, setImportFile] = useState<File | null>(null);
@@ -126,9 +131,10 @@ export function useAccountModal() {
       notifyError(result.error);
       return;
     }
+    await forgetLinks(store);
     openItem(null);
     notify(messages.cleared);
-  }, [setItems, setMonthMinutes, openItem, notify, notifyError]);
+  }, [store, setItems, setMonthMinutes, openItem, notify, notifyError]);
 
   const hasChanges = (Object.keys(draft) as (keyof IAccount)[]).some(
     (key) => draft[key] !== (saved ?? EMPTY_ACCOUNT)[key],

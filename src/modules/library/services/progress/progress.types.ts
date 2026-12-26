@@ -12,6 +12,8 @@ export interface TrackProgressProps
   extends Pick<SaveItemProps, "upsertItem">, LoadProgressProps {
   id: number;
   step: (current: IMediaItem) => IMediaItem;
+  /** Turns the minutes of the step into the ones to record. All of them by default. */
+  countMinutes?: (minutes: number) => number;
 }
 
 export type TrackProgressResult = ChangeItemResult;
