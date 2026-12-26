@@ -20,8 +20,9 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Escolher jogo instalado e usar o ícone do programa | pronto |
 | Menus de contexto, também por um botão nos cartões e na lista (decisão #89) | pronto |
 | Atualização pelo GitHub, com aviso e só depois do sim (decisão #90) | pronto |
+| Integrações com Steam e Stremio, só leitura e desligadas por padrão (decisões #93 a #97) | a fazer (etapas 18 a 21) |
 
-**Fora de escopo** (só com decisão registrada em `docs/DECISIONS.md`): conta online, sincronização, servidor remoto, telemetria, mobile, importação automática de bibliotecas (Steam, Playnite), preenchimento por IA, tempo de jogo medido, instalador para Linux e macOS.
+**Fora de escopo** (só com decisão registrada em `docs/DECISIONS.md`): conta online do Vee, sincronização entre máquinas, escrita em serviços de fora, servidor remoto, telemetria, mobile, importação automática de outras bibliotecas (como a do Playnite), preenchimento por IA, tempo de jogo medido pelo Vee, instalador para Linux e macOS.
 
 ## Glossário
 
