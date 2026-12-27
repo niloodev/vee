@@ -4,6 +4,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-27
+
 ### Added
 
 - Integrations, in Settings: connect your Stremio account by confirming it in the browser, with no password or key typed in Vee. Choose which titles come in, with their progress, and from there Vee keeps them up to date by itself. What you put or change in Vee stays: covers, icons and words are only filled in where there are none. Nothing is ever written to your accounts.
