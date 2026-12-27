@@ -8,7 +8,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ### Added
 
-- RecompLauncher, in Settings > Integrations: with one click and no login, Vee brings in the games you installed or played there, with their covers, the hours and the last time you played, and keeps them up to date. "Play" opens the game through RecompLauncher, and "Open in RecompLauncher" shows its page. Vee only reads: the library and the catalog of RecompLauncher on this computer, never the file with the access to your account, and it downloads the images from the site of RecompLauncher.
+- RecompLauncher, in Settings > Integrations: with one click and no login, Vee brings in the games you installed or played there, with their covers, the hours and the last time you played, and keeps them up to date. "Launch" opens the game through RecompLauncher, and "Open in RecompLauncher" shows its page. Vee only reads: the library and the catalog of RecompLauncher on this computer, never the file with the access to your account, and it downloads the images from the site of RecompLauncher.
 
 ### Changed
 
