@@ -89,7 +89,7 @@ O dono aprovou a etapa no app compilado em 2026-12-24, sem comentar item a item.
 
 O dono aprovou a etapa no app em 2026-12-24, com uma atualização simulada, e depois instalou e validou a 1.4.0 publicada, sem comentar item a item.
 
-O app de dev não se atualiza: nele só dá para ver a aba Sobre sem a consulta. Os outros pontos valem no instalador de teste (`docs/DEPLOY.md`) ou da 1.4.0 para a versão seguinte. A 1.5.0 foi instalada por cima da 1.4.0 em 2026-12-27: a 1.6.0 também já está instalada, sem registro de ter vindo pelo próprio app. Se não veio, a primeira atualização de verdade se confere na próxima release.
+O app de dev não se atualiza: nele só dá para ver a aba Sobre sem a consulta. Os outros pontos valem no instalador de teste (`docs/DEPLOY.md`) ou da 1.4.0 para a versão seguinte. A 1.5.0 foi instalada por cima da 1.4.0 em 2026-12-27: a primeira atualização de verdade pelo próprio app foi a da 1.5.0 para a 1.6.0, feita pelo dono no mesmo dia, sem comentar item a item.
 
 - [ ] Configurações > Sobre: versão, "Procurar agora" e a chave "Procurar ao abrir o Vee"; as seis abas cabem na janela nos dois idiomas
 - [ ] Aviso de versão nova ao abrir; "Ver novidades" abre o diálogo com as duas versões e as novidades
