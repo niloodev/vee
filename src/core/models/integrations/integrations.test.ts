@@ -39,6 +39,7 @@ const link = linkSchema.parse({
   externalId: "tt1",
   itemUid: "item-1",
   seen: "{}",
+  total: 10,
 });
 
 describe("integrations model on the real schema", () => {

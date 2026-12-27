@@ -2,6 +2,22 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-26 · Integrações: Steam
+
+Nada é escrito na Steam. O login numa conta real só o dono pode conferir: os testes param na página de login.
+
+- [ ] Configurações > Integrações > "Conectar a Steam": com várias contas neste computador, dá para escolher; conecta na hora, sem login
+- [ ] A prévia lista os jogos instalados; os que já estavam no Vee aparecem como "Já está lá" e não duplicam
+- [ ] Horas e última vez na tela do jogo iguais às da Steam
+- [ ] Trocar capa, capa horizontal e ícone de um jogo da Steam (e de um título do Stremio), atualizar algumas vezes: os seus ficam
+- [ ] Jogar algo pela Steam e fechar: em um minuto ou dois, as horas mudam no Vee sem clique
+- [ ] "Entrar na Steam": a janela é a página da Steam (senha, QR ou o aviso no celular); depois do login ela fecha sozinha e a prévia mostra também os não instalados
+- [ ] Um jogo não instalado: aba "Não instalados", sem "Jogar"; instalar pela Steam o leva para "Instalados"
+- [ ] Desconectar o disco dos jogos com o Vee aberto: eles continuam "Instalados"
+- [ ] Fechar a janela do login no meio: volta ao que era, sem erro
+- [ ] No dia seguinte ao login, atualizar funciona sem pedir login de novo
+- [ ] Desconectar, conectar de novo e clicar em "Entrar na Steam": pede o login outra vez
+
 ## 2026-12-26 · Integrações: Stremio
 
 Use a sua conta: nada é escrito no Stremio. O app de dev tem banco e acesso próprios, separados do Vee instalado.

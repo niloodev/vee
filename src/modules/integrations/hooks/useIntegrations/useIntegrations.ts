@@ -19,6 +19,7 @@ import {
   stopImport,
   syncService,
 } from "@/modules/integrations/services";
+import type { ConnectOptions } from "@/modules/integrations/integrations.types";
 import { useApp, useAppStore } from "@/modules/shell/store/appSlice";
 import { useText } from "@/shared/i18n";
 
@@ -63,8 +64,8 @@ export function useIntegrations() {
   );
 
   const connect = useCallback(
-    async (service: ServiceId) => {
-      if (!(await connectService(store, service))) return;
+    async (service: ServiceId, options?: ConnectOptions) => {
+      if (!(await connectService(store, service, options))) return;
       dismissNotice(service);
       const { integration } = store.getState().integrations.services[service];
       if (integration?.imported) await syncAll([service]);

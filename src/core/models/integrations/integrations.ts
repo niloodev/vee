@@ -73,7 +73,7 @@ const deleteIntegration: IIntegrationModels["deleteIntegration"] = async (
 const getLinks: IIntegrationModels["getLinks"] = async (service) => {
   const database = await getDatabase();
   const rows = await database.select<unknown[]>(
-    `SELECT service, externalId, itemUid, seen, written
+    `SELECT service, externalId, itemUid, seen, written, total
      FROM integration_links WHERE service = $1`,
     [service],
   );
@@ -83,13 +83,21 @@ const getLinks: IIntegrationModels["getLinks"] = async (service) => {
 const saveLink: IIntegrationModels["saveLink"] = async (link) => {
   const database = await getDatabase();
   await database.execute(
-    `INSERT INTO integration_links (service, externalId, itemUid, seen, written)
-     VALUES ($1, $2, $3, $4, $5)
+    `INSERT INTO integration_links (service, externalId, itemUid, seen, written, total)
+     VALUES ($1, $2, $3, $4, $5, $6)
      ON CONFLICT(service, externalId) DO UPDATE SET
        itemUid = excluded.itemUid,
        seen = excluded.seen,
-       written = excluded.written`,
-    [link.service, link.externalId, link.itemUid, link.seen, link.written],
+       written = excluded.written,
+       total = excluded.total`,
+    [
+      link.service,
+      link.externalId,
+      link.itemUid,
+      link.seen,
+      link.written,
+      link.total,
+    ],
   );
   return link;
 };

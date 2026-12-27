@@ -30,4 +30,6 @@ export const linkSchema = z.object({
   seen: z.string().max(MAX_STATE).default(""),
   /** What Vee wrote from a fallback, to be replaced when the right source answers. Empty when complete. */
   written: z.string().max(MAX_STATE).default(""),
+  /** The last total the service told, to tell it from one the person typed. Zero when it never told. */
+  total: z.int().min(0).default(0),
 });

@@ -7,8 +7,8 @@ export const TMDB_NOTICE =
 export const messages = {
   search: message("Cover search", "Busca de capas"),
   about: message(
-    "Vee searches for images only when you ask. It works without a key. A free key of your own, stored only on this machine, adds more results.",
-    "O Vee só busca imagens quando você pede. Funciona sem chave. Uma chave gratuita sua, guardada só aqui, traz mais resultados.",
+    "The search only runs when you ask. It works without a key. A free key of your own, stored only on this machine, adds more results.",
+    "A busca só roda quando você pede. Funciona sem chave. Uma chave gratuita sua, guardada só aqui, traz mais resultados.",
   ),
   tmdb: message(
     "TMDB read access token, for films and series",

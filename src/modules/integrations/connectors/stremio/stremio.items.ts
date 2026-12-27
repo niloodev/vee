@@ -81,18 +81,32 @@ const follows = (item: IMediaItem, details: TitleDetails) => {
     : isAhead(item, details);
 };
 
+/** A total the person typed stays, until there is no room in it for where they are. */
+const totalOf = (
+  item: IMediaItem,
+  { total, value, epMinute }: TitleDetails,
+  { lastTotal, isMoved }: { lastTotal: number; isMoved: boolean },
+) => {
+  // A finished series only grows when the person goes on with it: until then, nothing is missing.
+  if (item.status === "completed" && item.total > 0 && !isMoved)
+    return item.total;
+  const isTyped = item.total > 0 && item.total !== lastTotal;
+  const needed = isMoved ? value + (epMinute > 0 ? 1 : 0) : 0;
+  return isTyped && needed <= item.total
+    ? item.total
+    : Math.max(item.total, total);
+};
+
 export const changeItem = (
   item: IItem,
-  { details, before }: ChangeOptions,
+  { details, before, lastTotal }: ChangeOptions,
 ): IItem => {
   if (item.domain !== "media") return item;
   const isMoved =
     before === null ? isAhead(item, details) : follows(item, details);
-  // A finished series only grows when the person goes on with it: until then, nothing is missing.
-  const isKept = item.status === "completed" && item.total > 0 && !isMoved;
   const known: IMediaItem = {
     ...item,
-    total: isKept ? item.total : Math.max(item.total, details.total),
+    total: totalOf(item, details, { lastTotal, isMoved }),
     epDuration: item.epDuration || details.epDuration,
   };
   const filled = before === null ? fill(known, details) : known;

@@ -76,6 +76,11 @@ export const formatLastPlayed = (lastPlayed: string, now = new Date()) => {
   );
 };
 
+export const formatMinutes = (minutes: number) => {
+  const hours = Math.floor(minutes / 60);
+  return hours > 0 ? `${hours}h ${minutes % 60}m` : `${minutes}m`;
+};
+
 export const ITEM_NOUN: LibraryNoun = {
   one: untranslated("item"),
   many: message("items", "itens"),

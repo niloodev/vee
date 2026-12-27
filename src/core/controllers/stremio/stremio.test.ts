@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { RemoteError } from "@/core/models/remote";
 import * as models from "@/core/models/stremio";
 
 import { getLibrary, openTitle, startLink } from "./stremio";
@@ -11,8 +12,6 @@ vi.mock("@/core/models/stremio", async (importOriginal) => ({
   readLibrary: vi.fn(),
   openTitle: vi.fn(),
 }));
-
-const { StremioError } = models;
 
 beforeEach(() => void vi.spyOn(console, "error").mockImplementation(() => {}));
 
@@ -27,7 +26,7 @@ describe("stremio controller", () => {
 
   it("tells each failure apart, and takes nonsense as no answer", async () => {
     for (const reason of ["expired", "offline", "missing"] as const) {
-      vi.mocked(models.readLibrary).mockRejectedValue(new StremioError(reason));
+      vi.mocked(models.readLibrary).mockRejectedValue(new RemoteError(reason));
       expect(await getLibrary()).toEqual({ error: stremioErrors[reason] });
     }
     vi.mocked(models.readLibrary).mockRejectedValue(new Error("bad answer"));
@@ -35,7 +34,7 @@ describe("stremio controller", () => {
   });
 
   it("says it could not open, whatever the reason", async () => {
-    vi.mocked(models.openTitle).mockRejectedValue(new StremioError("offline"));
+    vi.mocked(models.openTitle).mockRejectedValue(new RemoteError("offline"));
     expect(await openTitle("movie", "tt1")).toEqual({
       error: stremioErrors.notOpened,
     });

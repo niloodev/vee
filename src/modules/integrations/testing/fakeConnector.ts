@@ -1,3 +1,4 @@
+import type { IIntegration } from "@/core/models/integrations";
 import type {
   Connector,
   Reading,
@@ -25,7 +26,11 @@ export const createFakeConnector = () => {
   const service = {
     titles: [] as FakeTitle[],
     problem: undefined as Reading["problem"],
-    account: { accountId: "a1", accountName: "Ana", access: "" as const },
+    account: {
+      accountId: "a1",
+      accountName: "Ana",
+      access: "" as IIntegration["access"],
+    },
   };
   const findTitle = ({ externalId }: RemoteTitle) =>
     service.titles.find(({ id }) => id === externalId);

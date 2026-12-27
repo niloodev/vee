@@ -1,34 +1,13 @@
-import { invoke } from "@tauri-apps/api/core";
 import { z } from "zod";
+
+import { ask } from "@/core/models/remote";
 
 import {
   stremioAccountSchema,
   stremioDetailsSchema,
   stremioTitleSchema,
 } from "./stremio.schemas";
-import type {
-  IStremioModels,
-  StremioFailure,
-  StremioTitle,
-} from "./stremio.types";
-
-export class StremioError extends Error {
-  constructor(readonly reason: StremioFailure) {
-    super(reason);
-  }
-}
-
-const isFailure = (value: unknown): value is StremioFailure =>
-  value === "expired" || value === "offline" || value === "missing";
-
-/** The native side answers a failure with its reason and nothing else. */
-const ask = async <T>(command: string, args?: Record<string, unknown>) => {
-  try {
-    return await invoke<T>(command, args);
-  } catch (error) {
-    throw isFailure(error) ? new StremioError(error) : error;
-  }
-};
+import type { IStremioModels, StremioTitle } from "./stremio.types";
 
 const startLink: IStremioModels["startLink"] = () => ask("stremio_start");
 

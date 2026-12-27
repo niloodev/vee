@@ -8,8 +8,8 @@ const writtenSchema = z.object({
   title: z.string().nullable(),
   summary: z.string().nullable(),
   genres: z.string().nullable(),
-  cover: z.number().nullable(),
-  banner: z.number().nullable(),
+  cover: z.string().nullable(),
+  banner: z.string().nullable(),
 });
 
 type Written = z.infer<typeof writtenSchema>;
@@ -25,20 +25,29 @@ const EMPTY: Written = {
   title: "",
   summary: "",
   genres: "[]",
-  cover: 0,
-  banner: 0,
+  cover: "",
+  banner: "",
 };
 const FIELDS = Object.keys(NOTHING) as (keyof Written)[];
 
 const summaryOf = (item: IItem) =>
   item.domain === "media" ? item.synopsis : item.description;
 
+/** Tells an image from another without keeping it: two different ones may have the same size. */
+const markOf = (image: string) => {
+  if (image === "") return "";
+  let mark = 0;
+  for (let index = 0; index < image.length; index += 1)
+    mark = (Math.imul(mark, 31) + image.charCodeAt(index)) | 0;
+  return `${image.length}:${mark}`;
+};
+
 const snapshotOf = (item: IItem): Written => ({
   title: item.title,
   summary: summaryOf(item),
   genres: JSON.stringify(item.genres),
-  cover: item.cover.length,
-  banner: item.banner.length,
+  cover: markOf(item.cover),
+  banner: markOf(item.banner),
 });
 
 const readWritten = (text: string) => {
@@ -68,7 +77,7 @@ export const writtenOver = (before: IItem, after: IItem, known = "") => {
   });
 };
 
-/** Replaces what came from a fallback with the right details, field by field, leaving alone what the person changed. */
+/** Replaces what came from a fallback with the right details, field by field, leaving alone what the person changed. The rest only fills what is empty. */
 export const completeItem = (
   item: IItem,
   written: string,
@@ -82,13 +91,21 @@ export const completeItem = (
 
   const completed = {
     ...item,
+    year: item.year ?? details.year,
     title: isUntouched("title") && title ? title : item.title,
     genres: isUntouched("genres") && genres.length > 0 ? genres : item.genres,
     cover: isUntouched("cover") && cover ? cover : item.cover,
     banner: isUntouched("banner") && banner ? banner : item.banner,
   };
-  if (!isUntouched("summary") || !summary) return completed;
+  const words =
+    isUntouched("summary") && summary ? summary : summaryOf(completed);
   return completed.domain === "media"
-    ? { ...completed, synopsis: summary }
-    : { ...completed, description: summary };
+    ? { ...completed, synopsis: words }
+    : {
+        ...completed,
+        description: words,
+        icon: completed.icon || details.icon,
+        developer: completed.developer || details.developer,
+        publisher: completed.publisher || details.publisher,
+      };
 };

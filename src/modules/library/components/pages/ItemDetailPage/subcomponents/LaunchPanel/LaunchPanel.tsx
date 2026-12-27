@@ -1,6 +1,9 @@
 import { Button } from "@niloodev/frog-ui";
 
-import { formatLastPlayed } from "@/modules/library/library.utils";
+import {
+  formatLastPlayed,
+  formatMinutes,
+} from "@/modules/library/library.utils";
 import { canLaunch } from "@/modules/library/rules";
 import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
@@ -11,6 +14,13 @@ import type { LaunchPanelProps } from "./LaunchPanel.types";
 export function LaunchPanel({ game, onLaunch }: LaunchPanelProps) {
   const t = useText();
   const isReady = canLaunch(game);
+  const reason =
+    game.status === "installed" ? messages.noLauncher : messages[game.status];
+  const history = [
+    game.lastPlayed &&
+      `${t(messages.lastPlayed)} ${t(formatLastPlayed(game.lastPlayed))}`,
+    game.playtime > 0 && t(messages.played(formatMinutes(game.playtime))),
+  ].filter(Boolean);
 
   return (
     <section
@@ -27,16 +37,10 @@ export function LaunchPanel({ game, onLaunch }: LaunchPanelProps) {
       </Button>
       <div className="min-w-0 text-[12px]">
         <div className="truncate text-text-body" title={game.launcher}>
-          {isReady
-            ? game.launcher
-            : game.status === "archived"
-              ? t(messages.archived)
-              : t(messages.noLauncher)}
+          {isReady ? game.launcher : t(reason)}
         </div>
-        {game.lastPlayed && (
-          <div className="mt-1 text-text-dim">
-            {t(messages.lastPlayed)} {t(formatLastPlayed(game.lastPlayed))}
-          </div>
+        {history.length > 0 && (
+          <div className="mt-1 text-text-dim">{history.join(" · ")}</div>
         )}
       </div>
     </section>

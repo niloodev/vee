@@ -11,6 +11,7 @@ export const STATUS_LABELS: Record<BadgeStatus, Message> = {
   completed: message("Completed", "Concluído"),
   dropped: message("Dropped", "Abandonado"),
   installed: message("Installed", "Instalado"),
+  uninstalled: message("Not installed", "Não instalado"),
   archived: message("Archived", "Arquivado"),
 };
 
@@ -20,5 +21,6 @@ export const STATUS_TONES: Record<BadgeStatus, Tone> = {
   completed: "info",
   dropped: "danger",
   installed: "accent",
+  uninstalled: "neutral",
   archived: "neutral",
 };

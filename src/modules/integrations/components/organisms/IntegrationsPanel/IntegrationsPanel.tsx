@@ -71,7 +71,7 @@ export function IntegrationsPanel() {
             key={connector.id}
             connector={connector}
             state={services[connector.id]}
-            onConnect={() => void connect(connector.id)}
+            onConnect={(options) => void connect(connector.id, options)}
             onCancel={() => cancel(connector.id)}
             onDisconnect={() => void disconnect(connector.id)}
             onAutoSync={(isOn) => void setAutoSync(connector.id, isOn)}

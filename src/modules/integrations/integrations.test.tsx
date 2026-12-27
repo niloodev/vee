@@ -15,6 +15,7 @@ import { IntegrationsProvider } from "@/modules/integrations/providers";
 import { createFakeConnector } from "@/modules/integrations/testing/fakeConnector";
 import { Notices } from "@/modules/shell/components/organisms";
 import { AppStoreProvider, useApp } from "@/modules/shell/store/appSlice";
+import { untranslated } from "@/shared/i18n";
 
 const state = vi.hoisted(() => ({
   connectors: [] as unknown[],
@@ -153,6 +154,25 @@ describe("Integrations tab", () => {
     expect(state.integrations.get("stremio")).toMatchObject({ imported: true });
   });
 
+  it("does not lose the focus after an import that was opened from it", async () => {
+    await open();
+    await press("Connect");
+    const inPreview = async (name: string) =>
+      userEvent.click(
+        within(
+          await screen.findByRole("dialog", { name: /Bring in titles/ }),
+        ).getByRole("button", { name }),
+      );
+    await inPreview("Not now");
+    await press("Choose what comes in");
+    await inPreview("Bring in 1 title");
+
+    await screen.findAllByText("1 title brought in");
+    expect(screen.getByRole("dialog", { name: "Settings" })).toContainElement(
+      document.activeElement as HTMLElement,
+    );
+  });
+
   it("lets the person open the page again or give up while it waits", async () => {
     const openAgain = vi.fn(async () => stremioErrors.offline);
     fake.connector.openAgain = openAgain;
@@ -176,6 +196,35 @@ describe("Integrations tab", () => {
     expect(
       await panel().findByRole("button", { name: "Connect" }),
     ).toBeInTheDocument();
+  });
+
+  it("lets the person pick an account of this computer, and then reach the rest", async () => {
+    const connect = vi.spyOn(fake.connector, "connect");
+    fake.connector.accounts = async () => [
+      { accountId: "a1", accountName: "Ana" },
+      { accountId: "b2", accountName: "Bia" },
+    ];
+    fake.connector.full = {
+      label: untranslated("Log in"),
+      about: untranslated("Only this computer"),
+    };
+    fake.service.titles = [];
+    await open();
+    await userEvent.selectOptions(
+      await panel().findByRole("combobox", { name: "Account" }),
+      "Bia",
+    );
+    await press("Connect");
+    expect(connect.mock.calls[0][1]).toMatchObject({ accountId: "b2" });
+
+    const preview = within(
+      await screen.findByRole("dialog", { name: /Bring in titles/ }),
+    );
+    await userEvent.click(preview.getByRole("button", { name: "Done" }));
+    await userEvent.click(
+      await panel().findByRole("button", { name: "Log in" }),
+    );
+    expect(connect.mock.calls[1][1]).toMatchObject({ isFull: true });
   });
 
   it("asks before disconnecting", async () => {

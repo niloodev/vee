@@ -7,6 +7,8 @@ import type {
 } from "@/modules/integrations/integrations.types";
 
 const MAX_YEAR_GAP = 1;
+/** Starts a key that says for sure which title it is, whatever its name or year. */
+export const EXACT = "id:";
 
 export interface TitleChange {
   title: RemoteTitle;
@@ -56,13 +58,12 @@ export const createFinder = (
 
   return (title, details) =>
     titleKeys(title, details)
-      .flatMap((key) => byKey.get(key) ?? [])
-      .find(
-        (item) =>
-          item.uid !== undefined &&
-          !taken.has(item.uid) &&
-          isSameYear(item, details?.year),
-      );
+      .flatMap((key) =>
+        (byKey.get(key) ?? []).filter(
+          (item) => key.startsWith(EXACT) || isSameYear(item, details?.year),
+        ),
+      )
+      .find(({ uid }) => uid !== undefined && !taken.has(uid));
 };
 
 /** Compares what a service shows with what was seen before. A title deleted from Vee, or left out by the person, only comes back if they choose it. */

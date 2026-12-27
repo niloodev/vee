@@ -87,6 +87,7 @@ const follow = async (
   item: Partial<IMediaItem>,
   now: StremioTitle,
   before: StremioTitle | null,
+  lastTotal = 7,
 ) => {
   library(...(before ? [before] : []));
   const seen = before ? (await read()).titles[0].seen : null;
@@ -101,6 +102,7 @@ const follow = async (
     title,
     details: details!,
     before: seen,
+    lastTotal,
   }) as IMediaItem;
 };
 
@@ -295,6 +297,29 @@ describe("following the progress", () => {
     });
   });
 
+  it("keeps the total the person typed, until there is no room in it", async () => {
+    const typed = { value: 3, total: 6, epDuration: 50 };
+
+    expect(await follow(typed, at("tt1:2:3"), at("tt1:2:1"))).toMatchObject({
+      value: 5,
+      total: 6,
+    });
+    expect(await follow(typed, at("tt1:2:4", 9), at("tt1:2:1"))).toMatchObject({
+      value: 6,
+      epMinute: 9,
+      total: 7,
+    });
+    expect(await follow(typed, at("tt1:2:1"), null, 0)).toMatchObject({
+      total: 6,
+    });
+  });
+
+  it("grows the total nobody typed", async () => {
+    expect(
+      await follow({ value: 3, total: 5 }, at("tt1:2:2"), at("tt1:2:1"), 5),
+    ).toMatchObject({ value: 4, total: 7 });
+  });
+
   it("keeps an archived title archived", async () => {
     expect(
       await follow({ status: "archived", value: 0 }, at("tt1:1:2"), titleOf()),
@@ -304,13 +329,15 @@ describe("following the progress", () => {
   it("fills only what is empty when it finds the title in the library", async () => {
     expect(
       await follow(
-        { value: 6, total: 7, synopsis: "Mine" },
+        { value: 6, total: 7, synopsis: "Mine", cover: "a", banner: "b" },
         at("tt1:1:2"),
         null,
       ),
     ).toMatchObject({
       value: 6,
       synopsis: "Mine",
+      cover: "a",
+      banner: "b",
       genres: ["Drama"],
       year: 2017,
     });

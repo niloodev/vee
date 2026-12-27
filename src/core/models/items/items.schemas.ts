@@ -13,7 +13,7 @@ export const MEDIA_STATUSES = [
   "dropped",
   "archived",
 ] as const;
-export const GAME_STATUSES = ["installed", "archived"] as const;
+export const GAME_STATUSES = ["installed", "uninstalled", "archived"] as const;
 export const MEDIA_TYPES = [
   "Series",
   "Film",

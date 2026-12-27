@@ -39,6 +39,7 @@ export function LibraryPage(props: LibraryPageProps) {
     total,
     isHome,
     isEmpty,
+    emptyHint,
     searching,
     openItem,
     runFeatured,
@@ -114,7 +115,7 @@ export function LibraryPage(props: LibraryPageProps) {
               )
             }
           >
-            {t(config.emptyHint)}
+            {t(emptyHint)}
           </EmptyState>
         )}
         {total > 0 && view === "grid" && (

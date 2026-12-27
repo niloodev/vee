@@ -7,7 +7,10 @@ import {
 import { SERVICES } from "@/core/models/integrations";
 import type { ServiceId } from "@/core/models/integrations";
 import { connectorOf } from "@/modules/integrations/connectors";
-import type { ConnectResult } from "@/modules/integrations/integrations.types";
+import type {
+  ConnectOptions,
+  ConnectResult,
+} from "@/modules/integrations/integrations.types";
 import { clearLibrary } from "@/modules/library/services";
 import type { ItemsResult } from "@/modules/library/services";
 import type { AppStoreApi } from "@/modules/shell/store/appSlice";
@@ -37,9 +40,10 @@ export const cancelConnection = (service: ServiceId) =>
 const askToConnect = async (
   service: ServiceId,
   signal: AbortSignal,
+  options: ConnectOptions,
 ): Promise<ConnectResult> => {
   try {
-    return await connectorOf(service).connect(signal);
+    return await connectorOf(service).connect(signal, options);
   } catch (error) {
     console.error(`Connecting ${service} failed:`, error);
     return { ok: false, error: messages.notConnected };
@@ -55,7 +59,7 @@ const forgetAccess = async (service: ServiceId) => {
   }
 };
 
-/** Keeps the links of the same account. Any other starts from scratch. */
+/** Keeps the links of the same account. Any other starts from scratch, and one that shows more titles than before asks again what comes in. */
 const saveConnection = async (
   store: AppStoreApi,
   service: ServiceId,
@@ -70,7 +74,7 @@ const saveConnection = async (
   const saved = await saveIntegration({
     service,
     autoSync: previous?.autoSync ?? true,
-    imported: kept?.imported ?? false,
+    imported: kept?.access === account.access && kept.imported,
     lastSyncAt: kept?.lastSyncAt ?? null,
     ...account,
     needsReconnect: false,
@@ -85,8 +89,10 @@ const saveConnection = async (
 export async function connectService(
   store: AppStoreApi,
   service: ServiceId,
+  options: ConnectOptions = {},
 ): Promise<boolean> {
   cancelConnection(service);
+  const isFull = Boolean(integrationOf(store, service)?.access);
   const attempt = new AbortController();
   attempts.set(service, attempt);
   const isLatest = () => attempts.get(service) === attempt;
@@ -104,7 +110,10 @@ export async function connectService(
 
   await alone(service, async () => {});
   if (attempt.signal.aborted) return stop(null);
-  const result = await askToConnect(service, attempt.signal);
+  const result = await askToConnect(service, attempt.signal, {
+    isFull,
+    ...options,
+  });
   if (!isLatest()) return false;
   if (!result.ok) return stop(result.error);
   if (attempt.signal.aborted) {

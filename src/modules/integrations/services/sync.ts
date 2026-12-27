@@ -120,6 +120,7 @@ const linkTo = async (
       seen: title.seen,
       written: "",
       ...rest,
+      total: rest.total ?? 0,
     }),
   );
 
@@ -157,7 +158,12 @@ const applyChange = async (
   let { written } = link;
   const change = <Item extends IItem>(current: Item) => {
     const next = normalizeItem(
-      connector.change(current, { title, details, before }),
+      connector.change(current, {
+        title,
+        details,
+        before,
+        lastTotal: link.total,
+      }),
     ) as Item;
     isDifferent = JSON.stringify(next) !== JSON.stringify(current);
     if (written !== "") written = writtenOver(current, next, link.written);
@@ -177,7 +183,9 @@ const applyChange = async (
         })
       : await changeItem({ id: item.id, change, upsertItem }),
   );
-  stored(await saveLink({ ...link, seen: title.seen, written }));
+  // It never goes down, or a total that Vee wrote would look typed.
+  const total = Math.max(details.total, link.total);
+  stored(await saveLink({ ...link, seen: title.seen, written, total }));
   return isDifferent;
 };
 
@@ -226,6 +234,7 @@ const linkExisting = async (
             title: entry.title,
             details,
             before: null,
+            lastTotal: 0,
           });
           written = details.isComplete ? "" : writtenOver(current, next);
           return next;
@@ -236,6 +245,7 @@ const linkExisting = async (
   return linkTo(work, entry, item.uid, {
     seen: details ? entry.title.seen : "",
     written,
+    total: details?.total,
   });
 };
 
@@ -253,6 +263,7 @@ const createLinked = async (
   return linkTo(work, entry, item.uid ?? null, {
     seen: details ? entry.title.seen : "",
     written: details?.isComplete ? "" : writtenIn(item),
+    total: details?.total,
   });
 };
 
@@ -498,7 +509,11 @@ export const previewImport = (
       const { plan, problem } = await readService(work, integration, false);
       if (!work.isCurrent()) return CANCELLED;
       if (problem) return await report(work, problem);
-      setImportPreview({ service, titles: [...plan.created, ...plan.leftOut] });
+      const titles = [...plan.created, ...plan.leftOut];
+      setImportPreview({
+        service,
+        titles: titles.filter(({ title }) => !title.isNameless),
+      });
       return { ok: true, added: 0, changed: 0 };
     } catch (error) {
       const reason = reasonOf(error, `Preview of ${service}`);

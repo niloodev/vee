@@ -26,6 +26,12 @@ export const gamesLibrary: LibraryConfig = {
       subtitle: messages.installedSubtitle,
       matches: (item) => item.status === "installed",
     },
+    uninstalled: {
+      heading: messages.uninstalled,
+      subtitle: messages.uninstalledSubtitle,
+      matches: (item) => item.status === "uninstalled",
+      emptyHint: messages.uninstalledHint,
+    },
     archived: {
       heading: messages.archived,
       subtitle: messages.archivedSubtitle,

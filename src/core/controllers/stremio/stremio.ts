@@ -1,29 +1,10 @@
+import { createAnswer, nothing } from "@/core/controllers/remote";
 import * as models from "@/core/models/stremio";
-import { StremioError } from "@/core/models/stremio";
 
 import { stremioErrors } from "./stremio.errors";
-import type { IStremioController, StremioErrorMessage } from "./stremio.types";
+import type { IStremioController } from "./stremio.types";
 
-/** An answer that does not make sense counts as Stremio not answering: the next sync tries again. */
-const answer = async <T>(
-  name: string,
-  ask: () => Promise<T>,
-  fallback: StremioErrorMessage = stremioErrors.offline,
-) => {
-  try {
-    return { message: `${name} done`, payload: await ask() };
-  } catch (error) {
-    if (error instanceof StremioError)
-      return { error: stremioErrors[error.reason] };
-    console.error(`${name} failed:`, error);
-    return { error: fallback };
-  }
-};
-
-const nothing = async (work: Promise<void>) => {
-  await work;
-  return null;
-};
+const answer = createAnswer(stremioErrors);
 
 export const startLink: IStremioController["startLink"] = () =>
   answer("startLink", () => nothing(models.startLink()));

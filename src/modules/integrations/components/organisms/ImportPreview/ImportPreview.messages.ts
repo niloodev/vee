@@ -23,7 +23,7 @@ export const messages = {
   ),
   caption: message("Titles found", "Títulos encontrados"),
   title: message("Title", "Título"),
-  kind: message("What it is", "O que é"),
+  kind: message("Detail", "Detalhe"),
   place: message("In Vee", "No Vee"),
   linked: message("Already there", "Já está lá"),
   leftOut: message("Left out", "Deixado de fora"),
@@ -38,7 +38,7 @@ export const messages = {
         ? message("Bring in 1 title", "Trazer 1 título")
         : message(`Bring in ${count} titles`, `Trazer ${count} títulos`),
   finish: message("Done", "Concluir"),
-  nothing: message("Nothing to bring in yet", "Nada para trazer ainda"),
+  nothing: message("Nothing new to bring in", "Nada novo para trazer"),
   selectAll: message("Choose this page", "Marcar esta página"),
   pagination: message("Pages of titles", "Páginas de títulos"),
   selectRow: (name: string) => message(`Choose ${name}`, `Marcar ${name}`),

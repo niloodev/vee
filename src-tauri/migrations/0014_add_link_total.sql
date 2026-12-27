@@ -1,0 +1,1 @@
+ALTER TABLE integration_links ADD COLUMN total INTEGER NOT NULL DEFAULT 0;

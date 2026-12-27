@@ -6,10 +6,13 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ### Added
 
-- Integrations, in Settings: connect your Stremio account by confirming it in the browser, with no password or key typed in Vee. Choose which titles come in, with their progress, and from there Vee keeps them up to date by itself. What you change in Vee stays, and nothing is ever written to Stremio.
+- Integrations, in Settings: connect your Stremio account by confirming it in the browser, with no password or key typed in Vee. Choose which titles come in, with their progress, and from there Vee keeps them up to date by itself. What you put or change in Vee stays: covers, icons and words are only filled in where there are none. Nothing is ever written to your accounts.
+- Steam too: with one click and no login, Vee brings in the games installed on this computer with the hours played and the last time you played, and keeps them up to date. Log in on the page of Steam to bring the games that are not installed as well. Vee never sees your password.
+- A "Not installed" status for games, with a tab of its own. Installing or removing a game on Steam moves it.
+- The time played, on the page of a game.
 - The name, synopsis, genres and images of what comes from Stremio follow the addons of your account, so they show up in the language you use there.
 - A button on the title bar updates everything at once, and a notice tells when the access was lost or when the data is more than a day old.
-- "Open in Stremio" in the menu and on the page of a title that came from there.
+- "Open in Stremio" and "Open in Steam" in the menu and on the page of a title that came from there.
 - Covers and wide covers of films and series without a key, from Cinemeta.
 
 ### Changed

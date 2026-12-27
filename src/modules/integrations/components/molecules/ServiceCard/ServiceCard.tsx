@@ -17,12 +17,13 @@ import { whenClosed } from "@/shared/utils";
 import { useServiceCard } from "./ServiceCard.hook";
 import { messages } from "./ServiceCard.messages";
 import type { ServiceCardProps } from "./ServiceCard.types";
-import { SyncPanel, WaitingRow } from "./subcomponents";
+import { ConnectRow, FullAccess, SyncPanel, WaitingRow } from "./subcomponents";
 
 /** One service, from the first connection to the everyday sync. */
 export function ServiceCard(props: ServiceCardProps) {
   const t = useText();
-  const { connector, state, onAutoSync, onChoose, onSync } = props;
+  const { connector, state, onAutoSync, onCancel, onChoose, onStop, onSync } =
+    props;
   const { integration, error } = state;
   const {
     cardRef,
@@ -32,14 +33,20 @@ export function ServiceCard(props: ServiceCardProps) {
     news,
     isReading,
     importing,
+    accounts,
+    isOutside,
+    accountId,
+    setAccountId,
     connect,
-    cancel,
-    stop,
+    reconnect,
+    connectAll,
+    canConnectAll,
     openAgain,
     isAskingToDisconnect,
     askToDisconnect,
     cancelDisconnect,
     disconnect,
+    disconnectQuestion,
   } = useServiceCard(props);
   const announced = stage === "connecting" ? connector.waitingLabel : news;
 
@@ -59,7 +66,7 @@ export function ServiceCard(props: ServiceCardProps) {
         action={<StatusDot tone={dot}>{t(identity)}</StatusDot>}
         footer={
           integration && stage !== "connecting" ? (
-            <div className="flex justify-end">
+            <div className="flex w-full justify-end">
               <Button variant="ghost" size="sm" onClick={askToDisconnect}>
                 {t(messages.disconnect)}
               </Button>
@@ -74,21 +81,22 @@ export function ServiceCard(props: ServiceCardProps) {
           {error && <Alert tone="danger">{t(error)}</Alert>}
 
           {stage === "disconnected" && (
-            <Button
-              variant="primary"
-              className="self-start"
-              icon={<Icon name="externalLink" size={15} />}
-              onClick={connect}
-            >
-              {t(connector.connectLabel)}
-            </Button>
+            <ConnectRow
+              label={connector.connectLabel}
+              accounts={accounts}
+              accountId={accountId}
+              onAccount={setAccountId}
+              isOutside={isOutside}
+              onConnect={connect}
+            />
           )}
 
           {stage === "connecting" && (
             <WaitingRow
               label={connector.waitingLabel}
+              openAgainLabel={connector.openAgainLabel ?? messages.openAgain}
               onOpenAgain={openAgain}
-              onCancel={cancel}
+              onCancel={onCancel}
             />
           )}
 
@@ -97,7 +105,7 @@ export function ServiceCard(props: ServiceCardProps) {
               tone="warning"
               title={t(messages.expired(connector.name))}
               action={
-                <Button variant="primary" size="sm" onClick={connect}>
+                <Button variant="primary" size="sm" onClick={reconnect}>
                   {t(messages.reconnect)}
                 </Button>
               }
@@ -129,7 +137,7 @@ export function ServiceCard(props: ServiceCardProps) {
             <div className="flex flex-col gap-2">
               <ProgressBar
                 label={t(messages.importing)}
-                value={importing.done}
+                value={importing.done || undefined}
                 max={Math.max(1, importing.total)}
                 valueText={t(
                   messages.progress(importing.done, importing.total),
@@ -139,7 +147,7 @@ export function ServiceCard(props: ServiceCardProps) {
                 <p className="min-w-0 flex-1 text-[12px] text-text-dim">
                   {t(messages.keepUsing)} {t(messages.stopHint)}
                 </p>
-                <Button variant="ghost" size="sm" onClick={stop}>
+                <Button variant="ghost" size="sm" onClick={onStop}>
                   {t(messages.stop)}
                 </Button>
               </div>
@@ -155,6 +163,10 @@ export function ServiceCard(props: ServiceCardProps) {
               onSync={onSync}
             />
           )}
+
+          {canConnectAll && connector.full && (
+            <FullAccess {...connector.full} onConnect={connectAll} />
+          )}
         </div>
       </Card>
 
@@ -167,7 +179,7 @@ export function ServiceCard(props: ServiceCardProps) {
         onOpenChange={whenClosed(cancelDisconnect)}
         finalFocus={() => cardRef.current}
       >
-        {t(messages.disconnectQuestion)}
+        {t(disconnectQuestion)}
       </AlertDialog>
     </div>
   );

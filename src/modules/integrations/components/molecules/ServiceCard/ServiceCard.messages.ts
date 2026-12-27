@@ -9,6 +9,7 @@ export const messages = {
   connected: message("Connected", "Conectado"),
   notConnected: message("Not connected", "Não conectado"),
   lost: message("Access lost", "Acesso perdido"),
+  waiting: message("Waiting for you", "Esperando você"),
   never: message("Not updated yet", "Ainda não atualizou"),
   updated: (moment: string) => {
     const at = formatMoment(moment);
@@ -25,6 +26,7 @@ export const messages = {
     "What already came in stays, and you can choose the rest later.",
     "O que já entrou fica, e dá para escolher o resto depois.",
   ),
+  account: message("Account", "Conta"),
   openAgain: message("Open again", "Abrir de novo"),
   cancel: message("Cancel", "Cancelar"),
   update: message("Update now", "Atualizar agora"),
@@ -44,8 +46,14 @@ export const messages = {
   ),
   disconnectDialog: (name: string) =>
     message(`Disconnect: ${name}`, `Desconectar: ${name}`),
-  disconnectQuestion: message(
-    "Your titles stay in Vee, but stop being updated. The saved access is deleted.",
-    "Seus títulos continuam no Vee, mas param de atualizar. O acesso salvo é apagado.",
-  ),
+  disconnectQuestion: (hasAccess: boolean) =>
+    hasAccess
+      ? message(
+          "Your titles stay in Vee, but stop being updated. The saved access is deleted.",
+          "Seus títulos continuam no Vee, mas param de atualizar. O acesso salvo é apagado.",
+        )
+      : message(
+          "Your titles stay in Vee, but stop being updated.",
+          "Seus títulos continuam no Vee, mas param de atualizar.",
+        ),
 };

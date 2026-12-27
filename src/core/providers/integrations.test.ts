@@ -234,6 +234,25 @@ describe("sync after the first import", () => {
     expect(titled("Dark (2017)")).toMatchObject({ value: 8, rating: 5 });
   });
 
+  it("leaves what the person put alone, sync after sync", async () => {
+    const mine = {
+      cover: "data:image/webp;base64,AAAA",
+      banner: "data:image/webp;base64,BBBB",
+      synopsis: "Mine",
+      genres: ["Mine"],
+    };
+    await edit("Dark", mine);
+    const service = { cover: "data:image/webp;base64,CCCC", summary: "Other" };
+
+    for (const value of [4, 5]) {
+      show({ id: "1", name: "Dark", value, details: service });
+      await sync();
+    }
+
+    expect(titled("Dark")).toMatchObject({ ...mine, value: 5 });
+    expect((await storedLinks())[0].total).toBe(10);
+  });
+
   it("does not bring back an item deleted from Vee", async () => {
     await deleteLibraryItem({
       id: titled("Dark").id!,
@@ -516,6 +535,38 @@ describe("connection", () => {
     await connectService(store, "stremio");
     expect(integration()).toMatchObject({ accountId: "b2", imported: false });
     expect(await storedLinks()).toEqual([]);
+  });
+
+  it("asks again what comes in when the account starts to show more", async () => {
+    await bringAll();
+    fake.service.account = { ...fake.service.account, access: "login" };
+    await connectService(store, "stremio", { isFull: true });
+
+    expect(integration()).toMatchObject({ access: "login", imported: false });
+    expect(await storedLinks()).toHaveLength(2);
+  });
+
+  it("asks for the same kind of access when connecting again", async () => {
+    fake.service.account = { ...fake.service.account, access: "login" };
+    await connectService(store, "stremio");
+    const connect = vi.spyOn(fake.connector, "connect");
+    await connectService(store, "stremio");
+
+    expect(connect.mock.calls[0][1]).toMatchObject({ isFull: true });
+  });
+
+  it("does not show in the preview what has no name", async () => {
+    const titles = await preview();
+    await importChosen(store, "stremio", titles, new Set(["1"]));
+    const { read } = fake.connector;
+    fake.connector.read = async (options) => {
+      const reading = await read(options);
+      return {
+        titles: reading.titles.map((title) => ({ ...title, isNameless: true })),
+      };
+    };
+
+    expect(await preview()).toEqual([]);
   });
 
   it("forgets the service and its links when disconnected, and keeps the items", async () => {

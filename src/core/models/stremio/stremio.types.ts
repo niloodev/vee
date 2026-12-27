@@ -15,9 +15,6 @@ export type StremioMeta = z.infer<typeof stremioMetaSchema>;
 export type StremioVideo = StremioMeta["videos"][number];
 export type StremioDetails = z.infer<typeof stremioDetailsSchema>;
 
-/** `expired`: the access is not valid anymore. `missing`: nobody knows about it. */
-export type StremioFailure = "expired" | "offline" | "missing";
-
 export interface IStremioModels {
   startLink: () => Promise<void>;
   openLink: () => Promise<void>;

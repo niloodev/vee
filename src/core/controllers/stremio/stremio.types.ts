@@ -5,13 +5,9 @@ import type {
   StremioKind,
   StremioTitle,
 } from "@/core/models/stremio";
+import type { Message } from "@/shared/i18n";
 
-import type { stremioErrors } from "./stremio.errors";
-
-export type StremioErrorMessage =
-  (typeof stremioErrors)[keyof typeof stremioErrors];
-
-type Answer<T> = Promise<ControllerResult<T, StremioErrorMessage>>;
+type Answer<T> = Promise<ControllerResult<T, Message>>;
 
 export interface IStremioController {
   startLink: () => Answer<null>;

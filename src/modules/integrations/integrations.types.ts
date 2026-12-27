@@ -17,6 +17,8 @@ export interface RemoteTitle {
   seen: string;
   /** Whether it comes in without being chosen one by one. */
   isSuggested: boolean;
+  /** The service does not say its name now: enough to update the item, not to show it to the person. */
+  isNameless?: boolean;
 }
 
 /** What a service, or an addon of it, tells about one title. */
@@ -71,13 +73,21 @@ export interface ChangeOptions {
   details: TitleDetails;
   /** The state seen before, or null when the item was not linked yet. */
   before: string | null;
+  /** The total the service told before. Another one in the item was typed by the person. */
+  lastTotal: number;
+}
+
+export type Account = Pick<IIntegration, "accountId" | "accountName">;
+
+export interface ConnectOptions {
+  /** One of the accounts of this computer. Without it, the one in use. */
+  accountId?: string;
+  /** Asks for the login that reaches the whole library, even when this computer already tells a part. */
+  isFull?: boolean;
 }
 
 export type ConnectResult =
-  | {
-      ok: true;
-      account: Pick<IIntegration, "accountId" | "accountName" | "access">;
-    }
+  | { ok: true; account: Account & Pick<IIntegration, "access"> }
   | { ok: false; error: Message | null };
 
 /** All that is particular to a service. Nothing in here writes to it. */
@@ -88,8 +98,17 @@ export interface Connector {
   about: Message;
   connectLabel: Message;
   waitingLabel: Message;
+  /** What `openAgain` does, when it is not opening a page again. */
+  openAgainLabel?: Message;
+  /** For a service that already works with what this computer has: how to reach the rest. */
+  full?: { label: Message; about: Message };
+  /** Accounts that can be read without a login, the one in use first. */
+  accounts?: () => Promise<Account[]>;
   /** Waits for the person to confirm outside of Vee. Aborting gives up without an error. */
-  connect: (signal: AbortSignal) => Promise<ConnectResult>;
+  connect: (
+    signal: AbortSignal,
+    options?: ConnectOptions,
+  ) => Promise<ConnectResult>;
   /** Opens again the page where the connection is confirmed. */
   openAgain: () => Promise<Message | null>;
   /** Deletes the saved access. */

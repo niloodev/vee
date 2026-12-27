@@ -7,7 +7,12 @@ import { messages } from "../../ServiceCard.messages";
 import type { WaitingRowProps } from "./WaitingRow.types";
 
 /** While the person confirms outside of Vee. */
-export function WaitingRow({ label, onOpenAgain, onCancel }: WaitingRowProps) {
+export function WaitingRow({
+  label,
+  openAgainLabel,
+  onOpenAgain,
+  onCancel,
+}: WaitingRowProps) {
   const t = useText();
 
   return (
@@ -20,7 +25,7 @@ export function WaitingRow({ label, onOpenAgain, onCancel }: WaitingRowProps) {
         icon={<Icon name="externalLink" size={14} />}
         onClick={onOpenAgain}
       >
-        {t(messages.openAgain)}
+        {t(openAgainLabel)}
       </Button>
       <Button variant="ghost" size="sm" onClick={onCancel}>
         {t(messages.cancel)}

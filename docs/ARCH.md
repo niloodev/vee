@@ -25,7 +25,7 @@ NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, pr
 | Conversão | `core/models/<x>/<x>.utils.ts` | Linha do SQLite <> item do domínio |
 | Controller | `core/controllers/<x>/<x>.ts` | Valida com o schema, chama o model, traduz exceção e devolve o envelope |
 | Erros | `core/controllers/<x>/<x>.errors.ts` | Catálogo de `Message`, referenciado por nome |
-| Nativo | `core/models/backup`, `launcher`, `installed`, `covers`, `stremio`, `mcp`, `updates` | Comando do Rust (`invoke`), plugin nativo e rede também só se usam em um model |
+| Nativo | `core/models/backup`, `launcher`, `installed`, `covers`, `stremio`, `steam`, `mcp`, `updates` | Comando do Rust (`invoke`), plugin nativo e rede também só se usam em um model |
 | Fontes de imagem | `core/models/covers` | `COVER_SOURCES` diz o que cada uma oferece; a busca fica em `sources/<fonte>.ts`. Fonte nova: os dois, o schema em `covers.schemas.ts`, o registro em `SEARCHES`, o endereço em `capabilities/default.json` e uma decisão |
 | Conexão | `core/services/database` | Conexão única e preguiçosa com `sqlite:vee.db` |
 | Caso de uso | `modules/<x>/services` | Chama controllers e atualiza a store. Do model, só schema, tipos, constantes e o seed; nunca funções |
@@ -89,11 +89,13 @@ Sempre por `changeItem` (ou `trackProgress`), passando uma função do item atua
 ### Integrações
 
 - Cada serviço é um `Connector` (`integrations.types.ts`) em `CONNECTORS`; motor, telas e avisos não conhecem nenhum pelo nome. Serviço novo: `SERVICES` no model, o conector, o registro e o estado inicial em `integrationsSlice`.
-- `integrations` guarda a conexão, e `integration_links`, um vínculo por título: `seen` é o último estado visto no serviço, e só uma diferença nele muda o item. `itemUid` nulo é um título que a pessoa deixou de fora; o de um item que não existe mais foi apagado no Vee. `written` guarda o que veio de uma fonte reserva, até a certa responder.
+- `integrations` guarda a conexão, e `integration_links`, um vínculo por título: `seen` é o último estado visto no serviço, e só uma diferença nele muda o item. `itemUid` nulo é um título que a pessoa deixou de fora; o de um item que não existe mais foi apagado no Vee. `written` guarda o que veio de uma fonte reserva, até a certa responder; `total`, o último total que o serviço disse, para separar do que a pessoa digitou.
 - Um trabalho por vez em cada serviço (`services/queue.ts`). O `inOrder` fica nas gravações; o trabalho inteiro vai em `asWhole`.
 - O motor é testado com um conector falso (`testing/fakeConnector.ts`) sobre um SQLite real, em `core/providers/integrations.test.ts`: é a camada que pode juntar módulo e banco.
 - "Abrir em...": `services/outside.ts` entrega os links à `library` (`outsideLinks`), que não conhece o serviço.
-- Stremio: `src-tauri/src/stremio.rs` fala com o serviço e entrega só o que o Vee usa; o conector (`connectors/stremio`) converte isso em item: `watched` lê os episódios vistos, `position` acha o lugar e `stremio.items` decide o que muda. Outro serviço reaproveita `remote.rs` (rede com limites) e `vault.rs` (acesso salvo).
+- Stremio: `src-tauri/src/stremio.rs` fala com o serviço e entrega só o que o Vee usa; o conector (`connectors/stremio`) converte isso em item: `watched` lê os episódios vistos, `position` acha o lugar e `stremio.items` decide o que muda. Outro serviço reaproveita `remote.rs` (rede com limites), `vault.rs` (acesso salvo) e, na janela, `core/models/remote` e `core/controllers/remote` (motivo da falha).
+- Steam: `steam.rs` lê os arquivos deste computador, e `steam_web.rs`, a conta, a loja e a janela do login. O conector junta os dois. `accounts` e `full` do `Connector` são para um serviço assim, que já funciona só com o computador; `watch` avisa quando os arquivos mudam.
+- Janela nova que abre página de fora: rótulo próprio, fora de `capabilities`. `only_from_vee` (`lib.rs`) recusa os comandos dela.
 
 ### Servidor MCP
 

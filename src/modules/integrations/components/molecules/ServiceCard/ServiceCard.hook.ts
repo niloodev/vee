@@ -1,8 +1,9 @@
 "use client";
 
 import { toast } from "@niloodev/frog-ui";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
+import type { Account } from "@/modules/integrations/integrations.types";
 import { useOpenState } from "@/shared/hooks";
 import { useText } from "@/shared/i18n";
 
@@ -23,7 +24,7 @@ const stageOf = ({
 
 const DOTS = {
   disconnected: "neutral",
-  connecting: "neutral",
+  connecting: "info",
   expired: "warning",
   importing: "success",
   choosing: "success",
@@ -34,30 +35,60 @@ export function useServiceCard({
   connector,
   state,
   onConnect,
-  onCancel,
-  onStop,
   onDisconnect,
 }: ServiceCardProps) {
   const t = useText();
   const disconnection = useOpenState();
   const cardRef = useRef<HTMLDivElement>(null);
-  const hasActed = useRef(false);
+  const hasFocus = useRef(false);
   const { integration, activity } = state;
   const stage = stageOf(state);
+  const [accounts, setAccounts] = useState<Account[]>([]);
+  const [accountId, setAccountId] = useState<string>();
+  const isLocal = connector.full !== undefined && integration?.access === "";
+  const canPick = stage === "disconnected";
 
-  /** Each stage has its own buttons: the one just pressed is gone, and the focus would go with it. Waiting ends by itself, so it still counts. */
+  useEffect(() => {
+    if (!canPick || !connector.accounts) return;
+    let isOld = false;
+    void connector.accounts().then((found) => {
+      if (!isOld) setAccounts(found);
+    });
+    return () => {
+      isOld = true;
+    };
+  }, [canPick, connector]);
+
+  /**
+   * Native listeners: a dialog gives the focus back in the middle of a React update, when `onFocus` does not fire.
+   * Leaving without a destination is the button going away, or the window: the card still has the focus.
+   */
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+    const enter = () => {
+      hasFocus.current = true;
+    };
+    const leave = ({ relatedTarget }: FocusEvent) => {
+      if (relatedTarget)
+        hasFocus.current = card.contains(relatedTarget as Node);
+    };
+    card.addEventListener("focusin", enter);
+    card.addEventListener("focusout", leave);
+    return () => {
+      card.removeEventListener("focusin", enter);
+      card.removeEventListener("focusout", leave);
+    };
+  }, []);
+
+  /** Each stage has its own buttons: when the focused one goes away, the card keeps the focus. */
   useEffect(() => {
     const isLost = document.activeElement === document.body;
-    if (hasActed.current && isLost) cardRef.current?.focus();
-    if (stage !== "connecting") hasActed.current = false;
+    if (hasFocus.current && isLost) cardRef.current?.focus();
   }, [stage]);
 
-  const acting = (act: () => void) => () => {
-    hasActed.current = true;
-    act();
-  };
-
   const identity = () => {
+    if (stage === "connecting") return messages.waiting;
     if (!integration) return messages.notConnected;
     if (integration.needsReconnect) return messages.lost;
     return integration.accountName
@@ -73,9 +104,15 @@ export function useServiceCard({
     news: activityLabel(activity),
     isReading: activity.status === "reading",
     importing: activity.status === "importing" ? activity : null,
-    connect: acting(onConnect),
-    cancel: acting(onCancel),
-    stop: acting(onStop),
+    accounts: canPick && accounts.length > 1 ? accounts : [],
+    isOutside: accounts.length === 0,
+    accountId,
+    setAccountId,
+    connect: () => onConnect({ accountId }),
+    reconnect: () => onConnect(),
+    connectAll: () => onConnect({ isFull: true }),
+    canConnectAll: isLocal && (stage === "ready" || stage === "choosing"),
+    disconnectQuestion: messages.disconnectQuestion(!isLocal),
     openAgain: async () => {
       const error = await connector.openAgain();
       if (error) toast({ title: t(error), tone: "danger" });
@@ -83,9 +120,9 @@ export function useServiceCard({
     isAskingToDisconnect: disconnection.isOpen,
     askToDisconnect: disconnection.open,
     cancelDisconnect: disconnection.close,
-    disconnect: acting(() => {
+    disconnect: () => {
       disconnection.close();
       onDisconnect();
-    }),
+    },
   };
 }
