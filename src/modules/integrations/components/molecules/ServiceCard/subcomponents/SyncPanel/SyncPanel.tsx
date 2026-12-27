@@ -14,6 +14,7 @@ export function SyncPanel({
   onAutoSync,
   onChoose,
   onSync,
+  onDisconnect,
 }: SyncPanelProps) {
   const t = useText();
   const news = activityLabel(activity);
@@ -32,6 +33,9 @@ export function SyncPanel({
         <p className="min-w-0 flex-1 text-[12px] text-text-dim">
           {t(news ?? lastSync)}
         </p>
+        <Button variant="ghost" size="sm" onClick={onDisconnect}>
+          {t(messages.disconnect)}
+        </Button>
         <Button
           variant="ghost"
           size="sm"

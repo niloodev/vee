@@ -4,6 +4,16 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+
+- RecompLauncher, in Settings > Integrations: with one click and no login, Vee brings in the games you installed or played there, with their covers, the hours and the last time you played, and keeps them up to date. "Play" opens the game through RecompLauncher, and "Open in RecompLauncher" shows its page. Vee only reads: the library and the catalog of RecompLauncher on this computer, never the file with the access to your account, and it downloads the images from the site of RecompLauncher.
+
+### Changed
+
+- The card of a connected service is shorter: "Disconnect" is next to the other actions.
+- A game that is not installed says the whole reason it cannot be played, and one that comes from a connected service no longer asks you to change its status yourself.
+- With the keyboard, the focus stays visible after you connect, bring titles in or disconnect a service.
+
 ## [1.5.0] - 2026-12-27
 
 ### Added

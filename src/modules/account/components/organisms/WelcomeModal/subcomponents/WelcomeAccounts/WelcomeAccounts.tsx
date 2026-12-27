@@ -18,7 +18,7 @@ export function WelcomeAccounts() {
           {t(messages.later)}
         </p>
       </div>
-      <div className="-mr-2 max-h-[calc(100vh-19.6rem)] overflow-y-auto pr-2">
+      <div className="-mx-2 -my-1 max-h-[calc(100vh-19.1rem)] overflow-y-auto px-2 py-1">
         <IntegrationsPanel />
       </div>
     </div>

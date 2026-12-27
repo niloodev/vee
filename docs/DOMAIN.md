@@ -22,9 +22,10 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Atualização pelo GitHub, com aviso e só depois do sim (decisão #90) | pronto |
 | Integração com o Stremio, só leitura e desligada por padrão (decisões #93 a #99) | pronto |
 | Integração com a Steam, só leitura e desligada por padrão (decisões #93 a #103) | pronto |
+| Integração com o RecompLauncher, só leitura e desligada por padrão (decisões #106 e #107) | pronto |
 | Chaves com passo a passo e conexão nas boas-vindas (decisões #95, #104 e #105) | pronto |
 
-**Fora de escopo** (só com decisão registrada em `docs/DECISIONS.md`): conta online do Vee, sincronização entre máquinas, escrita em serviços de fora, servidor remoto, telemetria, mobile, importação automática de outras bibliotecas (como a do Playnite), preenchimento por IA, tempo de jogo medido pelo Vee, instalador para Linux e macOS.
+**Fora de escopo** (só com decisão registrada em `docs/DECISIONS.md`): conta online do Vee, sincronização entre máquinas, escrita em serviços de fora, servidor remoto, telemetria, mobile, importação automática de outras bibliotecas, como a do Playnite (menos as integrações abaixo), preenchimento por IA, tempo de jogo medido pelo Vee, instalador para Linux e macOS.
 
 ## Glossário
 
@@ -70,7 +71,7 @@ Tipos: Native (executável) e Emulated (ROM por emulador). Estados: `installed`,
 - Emulated usa o `emulator` e os argumentos do jogo; vazios, usa os de Settings. Se os argumentos não citam `{rom}`, ela entra no fim.
 - `color` é a cor escolhida para o jogo, em `#rrggbb`; vazia, vale a borda comum.
 - Escolher um programa preenche ícone e capa (e o título, se veio da lista), só onde está vazio ou onde o Vee preencheu nesta mesma edição. Os argumentos acompanham o programa (decisão #61).
-- Abrir grava `lastPlayed`. O Vee não mede o tempo de jogo: `playtime`, em minutos, vem da Steam.
+- Abrir grava `lastPlayed`. O Vee não mede o tempo de jogo: `playtime`, em minutos, vem da Steam ou do RecompLauncher.
 
 ## Integrações
 
@@ -101,9 +102,21 @@ O que vale para todo serviço está nas decisões #93 a #105.
 - **Sem login nem chave**, o Vee lê a Steam deste computador: a conta em uso, ou outra que já entrou aqui. Um jogo que entrou e foi desinstalado continua recebendo as horas.
 - Com o disco dos jogos desconectado, ou um arquivo da Steam que não pôde ser lido, o estado fica como estava: só uma leitura certa diz que um jogo saiu.
 - Instalar ou desinstalar na Steam troca o estado, e um arquivado continua arquivado (muda o `prevStatus`). Um jogo que a pessoa abre por outro launcher não muda de estado.
-- A ligação com um item que já existe é pelo id no launcher, qualquer que seja o ano, ou, num jogo sem link da Steam, pelo nome, com até 1 ano de diferença. Só com jogos Native. Só os campos vazios são preenchidos, inclusive o launcher.
+- A ligação com um item que já existe é pelo id no launcher, qualquer que seja o ano, ou, num jogo que nem a Steam nem o RecompLauncher abrem, pelo nome, com até 1 ano de diferença. Só com jogos Native. Só os campos vazios são preenchidos, inclusive o launcher.
 - Entrar na conta, ou pôr uma chave, depois de já ter importado pergunta de novo o que entra: a lista cresce.
-- As horas da Steam não entram em "Hours this month", que é só de mídia.
+- As horas de jogo, de qualquer serviço, não entram em "Hours this month", que é só de mídia.
+
+| Do RecompLauncher | No Vee |
+|---|---|
+| Jogo instalado | Entra como `installed` e abre por `recomplauncher.exe --play <id>` |
+| Jogo removido que foi jogado | Entra como `uninstalled`, com as horas. Sem tempo jogado, aparece na prévia, desmarcado |
+| Horas e última vez | As regras da Steam: vale o maior, e nunca diminui. Só conta o que foi aberto pelo RecompLauncher |
+| Ficha | Nome do jogo (não o do projeto), descrição, gêneros, desenvolvedora, publicadora e ano do catálogo dele, em inglês; ícone e capas do site. Sem ficha, entra com o nome do jogo (ou, se o catálogo não o diz, o do projeto) e o resumo do projeto; um jogo que não está no catálogo, só com o nome e as horas |
+
+- Sem o programa neste computador, ou com a biblioteca dele ilegível, nada muda no Vee. Sem o catálogo, as horas e o estado continuam, e a ficha é pedida de novo depois.
+- O programa que mudou de pasta é trocado nos jogos ligados na sincronização seguinte.
+- Instalar ou remover troca o estado só do jogo que abre por ele. A ligação com um item que já existe é pelo id no comando ou, num jogo que nem ele nem a Steam abrem, pelo nome, com até 1 ano de diferença (decisão #107). Só com jogos Native.
+- Um projeto que traz vários jogos entra como um item só.
 
 ## Regras comuns
 

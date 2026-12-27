@@ -2,7 +2,7 @@ import { message } from "@/shared/i18n";
 
 export const integrationMessages = {
   integrations: message("Integrations", "Integrações"),
-  reading: message("Reading your account…", "Lendo sua conta…"),
+  reading: message("Reading your titles…", "Lendo seus títulos…"),
   syncing: message("Updating…", "Atualizando…"),
   importing: message("Bringing your titles in", "Trazendo seus títulos"),
   reconnect: message("Reconnect", "Reconectar"),

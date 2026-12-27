@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const SERVICES = ["stremio", "steam"] as const;
+export const SERVICES = ["stremio", "steam", "recomp"] as const;
 /** How the whole library of a service is reached. Empty when there is nothing beyond what this computer has. */
 export const ACCESS_KINDS = ["", "login", "key"] as const;
 

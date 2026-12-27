@@ -23,5 +23,6 @@ export {
   describeCommand,
   launchCommandOf,
   ROM_TOKEN,
+  splitArgs,
   trustAfterImport,
 } from "./launchRules";

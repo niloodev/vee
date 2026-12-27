@@ -39,7 +39,7 @@ export const messages = {
   ),
   replay: message("Replay", "Repetir"),
   privacy: message(
-    "Your library stays on this device. Cover search sends only the title you search for, and the check for updates sends nothing of yours. Connected accounts are only read: the addons of your Stremio get asked about your titles, and the Steam store about your games.",
-    "Sua biblioteca fica neste computador. A busca de capas envia só o título, e a procura por atualização não envia nada seu. As contas conectadas são só lidas: os addons do seu Stremio recebem a consulta dos seus títulos, e a loja da Steam, a dos seus jogos.",
+    "Your library stays on this device. Cover search sends only the title you search for, and the check for updates sends nothing of yours. Connected services are only read. The addons of your Stremio get asked about your titles, and the Steam store about your games. From RecompLauncher, Vee reads the files on this computer and only downloads the images from its site.",
+    "Sua biblioteca fica neste computador. A busca de capas envia só o título, e a procura por atualização não envia nada seu. Os serviços conectados são só lidos. Os addons do seu Stremio recebem a consulta dos seus títulos, e a loja da Steam, a dos seus jogos. Do RecompLauncher, o Vee lê os arquivos deste computador e só baixa as imagens do site dele.",
   ),
 };

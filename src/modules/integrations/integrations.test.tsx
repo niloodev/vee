@@ -200,6 +200,37 @@ describe("Integrations tab", () => {
     );
   });
 
+  it("says why a service of this computer could not be read, and not to check the connection", async () => {
+    state.integrations.set("stremio", connected);
+    fake.connector.read = async () => ({
+      titles: [],
+      problem: "offline",
+      error: untranslated("Not on this computer"),
+    });
+    await open();
+
+    await press("Update now");
+
+    expect(await screen.findAllByText("Not on this computer")).not.toHaveLength(
+      0,
+    );
+    expect(screen.queryByText(/Check your connection/)).toBeNull();
+  });
+
+  it("does not offer a page to a service that has none", async () => {
+    fake.connector.openAgain = undefined;
+    fake.connector.connect = () => new Promise(() => {});
+    await open();
+
+    await press("Connect");
+
+    expect(panel().getByText("Looking")).toBeVisible();
+    expect(
+      panel().queryByRole("button", { name: "Open again" }),
+    ).not.toBeInTheDocument();
+    expect(panel().getByRole("button", { name: "Cancel" })).toBeVisible();
+  });
+
   it("lets the person open the page again or give up while it waits", async () => {
     const openAgain = vi.fn(async () => stremioErrors.offline);
     fake.connector.openAgain = openAgain;
@@ -342,6 +373,23 @@ describe("Integrations tab", () => {
     expect(
       await panel().findByRole("button", { name: "Update now" }),
     ).toBeVisible();
+  });
+
+  it.each([
+    ["promises to delete the saved access", undefined, true],
+    [
+      "does not talk about an access a local service never had",
+      async () => [{ accountId: "", accountName: "" }],
+      false,
+    ],
+  ])("%s when disconnecting", async (_, accounts, isPromised) => {
+    state.integrations.set("stremio", connected);
+    fake.connector.accounts = accounts;
+    await open();
+    await press("Disconnect");
+
+    const question = await screen.findByRole("alertdialog");
+    expect(question.textContent?.includes("saved access")).toBe(isPromised);
   });
 
   it("asks before disconnecting", async () => {
@@ -547,7 +595,7 @@ describe("automatic sync", () => {
 describe("SyncButton", () => {
   const syncButton = () =>
     screen.findByRole("button", {
-      name: /Update from your accounts/,
+      name: /Update your connected services/,
       hidden: true,
     });
 
@@ -556,7 +604,7 @@ describe("SyncButton", () => {
 
     expect(
       screen.queryByRole("button", {
-        name: /Update from your accounts/,
+        name: /Update your connected services/,
         hidden: true,
       }),
     ).not.toBeInTheDocument();

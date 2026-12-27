@@ -2,6 +2,23 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-27 · Integrações: RecompLauncher
+
+Nada é escrito no RecompLauncher. O dono validou a etapa em 2026-12-27, sem comentar item a item. Os quatro últimos itens são das correções que vieram depois.
+
+- [ ] Configurações > Integrações > "Conectar o RecompLauncher": conecta na hora, sem login
+- [ ] A prévia: Paper Mario e Pokopia marcados, Super Paper Mario (sem tempo jogado) desmarcado
+- [ ] Capa, capa horizontal, ícone, ficha e horas na tela do jogo
+- [ ] "Jogar" abre o jogo sem perguntar nada, com o RecompLauncher aberto e com ele fechado
+- [ ] Fechar o jogo: em um minuto ou dois, as horas mudam no Vee sem clique
+- [ ] "Abrir no RecompLauncher", no menu do botão direito e na tela do item, abre a página do jogo
+- [ ] Remover um jogo no RecompLauncher: vai para "Não instalados" com as horas; instalar de novo o traz de volta
+- [ ] Desconectar: os jogos ficam e continuam abrindo
+- [ ] Um jogo não instalado explica o que fazer, com a frase inteira
+- [ ] Só com o teclado: fechar a prévia devolve o foco ao cartão do serviço
+- [ ] Boas-vindas > Contas, só com o teclado: o anel de foco do cartão aparece inteiro
+- [ ] A dica do botão de atualizar, na barra de título: "Atualizar os serviços conectados"
+
 ## 2026-12-26 · Conexão fácil
 
 O dono aprovou as etapas 18 a 21 em 2026-12-26, sem comentar item a item: vale para esta seção e para as duas seguintes. Em 2026-12-27, disse que testou o login real na Steam e as chaves, e depois publicou e testou a 1.5.0.

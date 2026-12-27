@@ -106,7 +106,11 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
               />
             )}
             {item.domain === "games" && (
-              <LaunchPanel game={item} onLaunch={() => onLaunch(item)} />
+              <LaunchPanel
+                game={item}
+                isFollowed={outside !== undefined}
+                onLaunch={() => onLaunch(item)}
+              />
             )}
             <DetailPanel item={item} onPatch={patch} onStatus={changeStatus} />
             <InlineNotes

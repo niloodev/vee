@@ -6,6 +6,9 @@ export const messages = {
   ...integrationMessages,
   reconnectTo: (service: string) =>
     message(`Reconnect: ${service}`, `Reconectar: ${service}`),
-  update: message("Update from your accounts", "Atualizar das suas contas"),
+  update: message(
+    "Update your connected services",
+    "Atualizar os serviços conectados",
+  ),
   updated: updatedLabel,
 };

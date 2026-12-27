@@ -3,11 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as controllers from "@/core/controllers/steam";
 import type { IGameItem } from "@/core/models/items";
 import type { SteamLocalGame } from "@/core/models/steam";
+import { readState, writeState } from "@/modules/integrations/connectors/games";
 import { createFinder } from "@/modules/integrations/engine";
 import type { TitleDetails } from "@/modules/integrations/integrations.types";
 import { changeStatus, createBlankItem } from "@/modules/library/rules";
 
-import { readState, writeState } from "./state";
 import { steam } from "./steam";
 
 vi.mock("@/core/controllers/steam", async (importOriginal) => ({
@@ -474,6 +474,15 @@ describe("creating and following a game", () => {
 
     expect(find({ externalId: "3970", name: "Prey" } as never)).toBeUndefined();
     expect(find({ externalId: "620", name: "Prey" } as never)).toBe(prey);
+  });
+
+  it("does not take a port that RecompLauncher opens for the game of the store", () => {
+    const port = game({
+      launcher: "C:\\Apps\\RecompLauncher\\recomplauncher.exe",
+      launcherArgs: "--play portal2-recomp",
+    });
+
+    expect(steam.itemKeys(port)).toEqual([]);
   });
 
   it("finds the game by its link first, and never an emulated one", () => {

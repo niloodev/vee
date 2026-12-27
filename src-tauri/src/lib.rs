@@ -4,6 +4,7 @@ mod files;
 mod installed;
 mod launcher;
 mod mcp;
+mod recomp;
 mod remote;
 mod shell;
 mod steam;
@@ -172,6 +173,7 @@ pub fn run() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(mcp::Mcp::default())
         .manage(stremio::Stremio::default())
+        .manage(recomp::Recomp::default())
         .manage(steam_web::SteamWeb::default())
         .manage(backup::SchemaVersion(schema_version))
         .plugin(
@@ -198,6 +200,11 @@ pub fn run() {
             mcp::mcp_start,
             mcp::mcp_stop,
             mcp::mcp_answer,
+            recomp::recomp_library,
+            recomp::recomp_stamp,
+            recomp::recomp_details,
+            recomp::recomp_image,
+            recomp::recomp_open,
             steam::steam_accounts,
             steam::steam_local_games,
             steam::steam_stamp,

@@ -15,6 +15,7 @@ import { Icon } from "@/shared/components/atoms";
 import { frogMessages, useText } from "@/shared/i18n";
 import { whenClosed } from "@/shared/utils";
 
+import { serviceCardId } from "./ServiceCard.constants";
 import { useServiceCard } from "./ServiceCard.hook";
 import { messages } from "./ServiceCard.messages";
 import type { ServiceCardProps } from "./ServiceCard.types";
@@ -59,10 +60,11 @@ export function ServiceCard(props: ServiceCardProps) {
   return (
     <div
       ref={cardRef}
+      id={serviceCardId(connector.id)}
       role="group"
       aria-label={connector.name}
       tabIndex={-1}
-      className="outline-none"
+      className="rounded-md"
     >
       <Card
         title={connector.name}
@@ -71,7 +73,7 @@ export function ServiceCard(props: ServiceCardProps) {
         description={t(connector.about)}
         action={<StatusDot tone={dot}>{t(identity)}</StatusDot>}
         footer={
-          integration && stage !== "connecting" ? (
+          integration && stage !== "connecting" && stage !== "ready" ? (
             <div className="flex w-full justify-end">
               <Button variant="ghost" size="sm" onClick={askToDisconnect}>
                 {t(messages.disconnect)}
@@ -182,6 +184,7 @@ export function ServiceCard(props: ServiceCardProps) {
               onAutoSync={onAutoSync}
               onChoose={onChoose}
               onSync={onSync}
+              onDisconnect={askToDisconnect}
             />
           )}
 

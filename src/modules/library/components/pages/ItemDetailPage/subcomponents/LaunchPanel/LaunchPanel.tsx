@@ -11,11 +11,14 @@ import { useText } from "@/shared/i18n";
 import { messages } from "./LaunchPanel.messages";
 import type { LaunchPanelProps } from "./LaunchPanel.types";
 
-export function LaunchPanel({ game, onLaunch }: LaunchPanelProps) {
+export function LaunchPanel({ game, isFollowed, onLaunch }: LaunchPanelProps) {
   const t = useText();
   const isReady = canLaunch(game);
-  const reason =
-    game.status === "installed" ? messages.noLauncher : messages[game.status];
+  const reasons = {
+    installed: messages.noLauncher,
+    uninstalled: isFollowed ? messages.followed : messages.uninstalled,
+    archived: messages.archived,
+  };
   const history = [
     game.lastPlayed &&
       `${t(messages.lastPlayed)} ${t(formatLastPlayed(game.lastPlayed))}`,
@@ -36,9 +39,13 @@ export function LaunchPanel({ game, onLaunch }: LaunchPanelProps) {
         {t(messages.launch)}
       </Button>
       <div className="min-w-0 text-[12px]">
-        <div className="truncate text-text-body" title={game.launcher}>
-          {isReady ? game.launcher : t(reason)}
-        </div>
+        {isReady ? (
+          <div className="truncate text-text-body" title={game.launcher}>
+            {game.launcher}
+          </div>
+        ) : (
+          <p className="text-text-body">{t(reasons[game.status])}</p>
+        )}
         {history.length > 0 && (
           <div className="mt-1 text-text-dim">{history.join(" · ")}</div>
         )}

@@ -6,7 +6,7 @@ import { createBlankItem } from "@/modules/library/rules";
 
 import { LaunchPanel } from "./LaunchPanel";
 
-const show = (change: Partial<IGameItem>) =>
+const show = (change: Partial<IGameItem>, isFollowed = false) =>
   render(
     <LaunchPanel
       game={
@@ -17,6 +17,7 @@ const show = (change: Partial<IGameItem>) =>
           ...change,
         } as IGameItem
       }
+      isFollowed={isFollowed}
       onLaunch={() => {}}
     />,
   );
@@ -28,6 +29,13 @@ describe("LaunchPanel", () => {
     expect(screen.getByRole("button")).toBeDisabled();
     expect(screen.getByText(/^Not installed on this computer/)).toBeVisible();
     expect(screen.getByText("12h 13m played")).toBeVisible();
+  });
+
+  it("does not ask for a change that a connected service makes by itself", () => {
+    show({ status: "uninstalled" }, true);
+
+    expect(screen.getByText(/Vee changes the status/)).toBeVisible();
+    expect(screen.queryByText(/change the status to play/)).toBeNull();
   });
 
   it("does not show time that was never counted", () => {

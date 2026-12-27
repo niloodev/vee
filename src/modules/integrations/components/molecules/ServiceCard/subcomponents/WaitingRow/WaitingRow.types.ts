@@ -3,6 +3,7 @@ import type { Message } from "@/shared/i18n";
 export interface WaitingRowProps {
   label: Message;
   openAgainLabel: Message;
-  onOpenAgain: () => void;
+  /** Missing when there is no page to open. */
+  onOpenAgain?: () => void;
   onCancel: () => void;
 }
