@@ -5,9 +5,13 @@ import { useCallback } from "react";
 
 import type { ServiceId } from "@/core/models/integrations";
 import { connectorOf } from "@/modules/integrations/connectors";
-import { INTEGRATIONS_TAB } from "@/modules/integrations/integrations.constants";
 import { integrationMessages } from "@/modules/integrations/integrations.messages";
-import { connectService, syncService } from "@/modules/integrations/services";
+import {
+  connectService,
+  openReconnection,
+  previewImport,
+  syncService,
+} from "@/modules/integrations/services";
 import type { SyncOutcome } from "@/modules/integrations/services";
 import { useAppStore } from "@/modules/shell/store/appSlice";
 import { useText } from "@/shared/i18n";
@@ -28,11 +32,11 @@ export function useSyncNotice() {
   const store = useAppStore();
 
   return useCallback(
-    (
+    function tell(
       service: ServiceId,
       outcome: SyncOutcome,
       { isAsked = false }: { isAsked?: boolean } = {},
-    ) => {
+    ) {
       if (outcome.ok) {
         dismissNotice(service);
         return;
@@ -42,9 +46,20 @@ export function useSyncNotice() {
       dismissNotice(service);
 
       const { name } = connectorOf(service);
-      const { integrations, openAccountTab } = store.getState();
-      const { integration } = integrations.services[service];
-      const lastSyncAt = integration?.lastSyncAt ?? null;
+      const integrationNow = () =>
+        store.getState().integrations.services[service].integration;
+      const lastSyncAt = integrationNow()?.lastSyncAt ?? null;
+
+      const reconnect = async () => {
+        if (!openReconnection(store, service)) return;
+        if (!(await connectService(store, service))) return;
+        dismissNotice(service);
+        // Another account starts over: the person chooses what comes in.
+        const next = integrationNow()?.imported
+          ? await syncService(store, service)
+          : await previewImport(store, service);
+        tell(service, next, { isAsked: true });
+      };
 
       if (outcome.problem === "expired")
         shown.set(
@@ -55,16 +70,7 @@ export function useSyncNotice() {
             tone: "warning",
             action: {
               label: t(integrationMessages.reconnect),
-              onClick: () => {
-                openAccountTab(INTEGRATIONS_TAB);
-                // A lost key is changed in the card. Reconnecting would open the login the person did not choose.
-                if (integration?.access === "key") return;
-                void connectService(store, service).then((isConnected) => {
-                  if (!isConnected) return;
-                  dismissNotice(service);
-                  void syncService(store, service);
-                });
-              },
+              onClick: () => void reconnect(),
             },
           }),
         );

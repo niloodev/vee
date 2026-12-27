@@ -7,6 +7,7 @@ import {
 import { SERVICES } from "@/core/models/integrations";
 import type { IIntegration, ServiceId } from "@/core/models/integrations";
 import { connectorOf } from "@/modules/integrations/connectors";
+import { INTEGRATIONS_TAB } from "@/modules/integrations/integrations.constants";
 import type {
   ConnectOptions,
   ConnectResult,
@@ -139,6 +140,12 @@ export async function connectService(
   stop(null);
   return true;
 }
+
+/** Shows where to connect again. False for a lost key, which is changed in the card: connecting would open the login the person did not choose. */
+export const openReconnection = (store: AppStoreApi, service: ServiceId) => {
+  store.getState().openAccountTab(INTEGRATIONS_TAB);
+  return integrationOf(store, service)?.access !== "key";
+};
 
 const closePreview = (store: AppStoreApi, service: ServiceId) => {
   const { integrations, setImportPreview } = store.getState();

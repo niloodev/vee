@@ -4,6 +4,7 @@ export {
   disconnectService,
   emptyLibrary,
   loadIntegrations,
+  openReconnection,
   stopImport,
 } from "./session";
 export { importChosen, previewImport, syncService } from "./sync";

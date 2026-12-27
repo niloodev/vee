@@ -481,6 +481,43 @@ describe("automatic sync", () => {
     });
   });
 
+  const reconnectInNotice = async () => {
+    await screen.findAllByText(
+      "Connect again to keep your library up to date.",
+    );
+    const card = panel().getByRole("group", { name: "Stremio" });
+    const button = (
+      await screen.findAllByRole("button", { name: "Reconnect", hidden: true })
+    ).find((found) => !card.contains(found));
+    act(() => button?.click());
+  };
+
+  it("does not open the login from the notice when a key was lost", async () => {
+    const connect = vi.spyOn(fake.connector, "connect");
+    fake.connector.full = withGuide(async () => null);
+    fake.service.problem = "expired";
+    state.integrations.set("stremio", { ...connected, access: "key" });
+    await open();
+    await panel().findByRole("button", { name: "Use another key" });
+    await reconnectInNotice();
+
+    expect(connect).not.toHaveBeenCalled();
+  });
+
+  it("asks what comes in when the notice leads to another account", async () => {
+    fake.service.problem = "expired";
+    state.integrations.set("stremio", connected);
+    await open();
+    await panel().findByText("Access lost");
+    fake.service.problem = undefined;
+    fake.service.account = { ...fake.service.account, accountId: "b2" };
+    await reconnectInNotice();
+
+    expect(
+      await screen.findByRole("dialog", { name: /Bring in titles/ }),
+    ).toBeInTheDocument();
+  });
+
   it("does not run for a service that is not automatic", async () => {
     state.integrations.set("stremio", { ...connected, autoSync: false });
     const read = vi.spyOn(fake.connector, "read");
@@ -547,5 +584,46 @@ describe("SyncButton", () => {
         hidden: true,
       }),
     ).toHaveLength(2);
+  });
+
+  const reconnect = async () => {
+    const button = await screen.findByRole("button", {
+      name: "Reconnect: Stremio",
+      hidden: true,
+    });
+    act(() => button.click());
+  };
+
+  it("connects again when the access was lost", async () => {
+    state.integrations.set("stremio", {
+      ...connected,
+      autoSync: false,
+      needsReconnect: true,
+    });
+    await open();
+    await reconnect();
+
+    expect(
+      await panel().findByRole("button", { name: "Update now" }),
+    ).toBeVisible();
+  });
+
+  it("leads to the card, and not to the login, when a key was lost", async () => {
+    const connect = vi.spyOn(fake.connector, "connect");
+    fake.connector.full = withGuide(async () => null);
+    state.integrations.set("stremio", {
+      ...connected,
+      access: "key",
+      autoSync: false,
+      needsReconnect: true,
+    });
+    await open();
+    await userEvent.click(panel().getByRole("tab", { name: "Theme" }));
+    await reconnect();
+
+    expect(
+      await panel().findByRole("button", { name: "Use another key" }),
+    ).toBeVisible();
+    expect(connect).not.toHaveBeenCalled();
   });
 });

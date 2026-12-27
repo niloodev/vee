@@ -4,12 +4,14 @@ import { CONNECTORS } from "@/modules/integrations/connectors";
 import { useIntegrations } from "@/modules/integrations/hooks";
 import { INTEGRATIONS_TAB } from "@/modules/integrations/integrations.constants";
 import { activityLabel } from "@/modules/integrations/integrations.utils";
-import { useApp } from "@/modules/shell/store/appSlice";
+import { openReconnection } from "@/modules/integrations/services";
+import { useApp, useAppStore } from "@/modules/shell/store/appSlice";
 
 import { messages } from "./SyncButton.messages";
 
 /** What needs the person first: an access that was lost, or a choice that was never made. */
 export function useSyncButton() {
+  const store = useAppStore();
   const { openAccountTab } = useApp();
   const { services, syncAll, connect, openPreview } = useIntegrations();
 
@@ -40,8 +42,7 @@ export function useSyncButton() {
         tone: "warning" as const,
         label: messages.reconnectTo(expired.name),
         onClick: () => {
-          openAccountTab(INTEGRATIONS_TAB);
-          void connect(expired.id);
+          if (openReconnection(store, expired.id)) void connect(expired.id);
         },
       };
     if (undecided)
