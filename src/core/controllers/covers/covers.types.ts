@@ -1,5 +1,5 @@
 import { ControllerResult } from "@/core/controllers/controllers.types";
-import { CoverCandidate, CoverQuery } from "@/core/models/covers";
+import { CoverCandidate, CoverQuery, KeyedSource } from "@/core/models/covers";
 
 import { coverErrors } from "./covers.errors";
 
@@ -20,5 +20,12 @@ export interface ICoverController {
   ) => Promise<ControllerResult<Blob, CoverErrorMessage>>;
   openImageSearch: (
     query: string,
+  ) => Promise<ControllerResult<null, CoverErrorMessage>>;
+  checkKey: (
+    source: KeyedSource,
+    key: string,
+  ) => Promise<ControllerResult<null, CoverErrorMessage>>;
+  openKeyPage: (
+    source: KeyedSource,
   ) => Promise<ControllerResult<null, CoverErrorMessage>>;
 }

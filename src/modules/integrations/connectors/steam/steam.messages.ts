@@ -18,6 +18,19 @@ export const messages = {
     "Vee is reading the Steam of this computer: the installed games and their hours. Log in to bring the ones that are not installed too.",
     "O Vee está lendo a Steam deste computador: os jogos instalados e as horas. Entre na conta para trazer também os que não estão instalados.",
   ),
+  keyLogIn: (account: string) =>
+    message(
+      `Open the page and log in with this account: ${account}.`,
+      `Abra a página e entre com esta conta: ${account}.`,
+    ),
+  keyDomain: message(
+    "If it asks for a domain name, write localhost, and accept the terms. Steam may ask you to confirm on your phone.",
+    "Se pedir um nome de domínio, escreva localhost, e aceite os termos. A Steam pode pedir para confirmar no celular.",
+  ),
+  keyCopy: message(
+    "Copy the key, with 32 letters and numbers, and paste it below.",
+    "Copie a chave, de 32 letras e números, e cole abaixo.",
+  ),
   open: message("Open in Steam", "Abrir na Steam"),
   state: (isInstalled: boolean, minutes: number) => {
     const state = STATUS_LABELS[isInstalled ? "installed" : "uninstalled"];

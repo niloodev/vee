@@ -22,7 +22,7 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Atualização pelo GitHub, com aviso e só depois do sim (decisão #90) | pronto |
 | Integração com o Stremio, só leitura e desligada por padrão (decisões #93 a #99) | pronto |
 | Integração com a Steam, só leitura e desligada por padrão (decisões #93 a #103) | pronto |
-| Chaves com passo a passo e conexão nas boas-vindas (decisão #95) | a fazer (etapa 21) |
+| Chaves com passo a passo e conexão nas boas-vindas (decisões #95, #104 e #105) | pronto |
 
 **Fora de escopo** (só com decisão registrada em `docs/DECISIONS.md`): conta online do Vee, sincronização entre máquinas, escrita em serviços de fora, servidor remoto, telemetria, mobile, importação automática de outras bibliotecas (como a do Playnite), preenchimento por IA, tempo de jogo medido pelo Vee, instalador para Linux e macOS.
 
@@ -74,7 +74,7 @@ Tipos: Native (executável) e Emulated (ROM por emulador). Estados: `installed`,
 
 ## Integrações
 
-O que vale para todo serviço está nas decisões #93 a #103.
+O que vale para todo serviço está nas decisões #93 a #105.
 
 **O que a pessoa pôs é dela.** Uma sincronização nunca troca capa, capa horizontal, ícone, cor, título, texto, gêneros, ano, nota, anotações nem outro campo escrito ou mudado no Vee: ela só preenche o que está vazio, ou melhora o que o próprio Vee pôs de uma fonte reserva e ninguém mexeu (decisão #103). O que muda sozinho é o progresso (ou as horas e a última vez) e o estado, pelas regras abaixo. O total de episódios que a pessoa digitou também fica, até ela passar dele.
 
@@ -94,15 +94,15 @@ O que vale para todo serviço está nas decisões #93 a #103.
 | Da Steam | No Vee |
 |---|---|
 | Jogo instalado neste computador | Entra como `installed`, com `steam://rungameid/<id>` |
-| Jogo da conta que não está instalado | Só depois do login: entra como `uninstalled` |
+| Jogo da conta que não está instalado | Só com o login ou com uma chave da pessoa (decisão #104): entra como `uninstalled` |
 | Horas e última vez | `playtime` e `lastPlayed`: vale o maior entre o Vee, os arquivos locais e a conta, e nunca diminui |
 | Ficha | Nome, descrição, gêneros (as 5 marcações mais usadas), desenvolvedora, publicadora, ano, ícone e capas da loja, no idioma do Vee |
 
-- **Sem login**, o Vee lê a Steam deste computador: a conta em uso, ou outra que já entrou aqui. Um jogo que entrou e foi desinstalado continua recebendo as horas.
+- **Sem login nem chave**, o Vee lê a Steam deste computador: a conta em uso, ou outra que já entrou aqui. Um jogo que entrou e foi desinstalado continua recebendo as horas.
 - Com o disco dos jogos desconectado, ou um arquivo da Steam que não pôde ser lido, o estado fica como estava: só uma leitura certa diz que um jogo saiu.
 - Instalar ou desinstalar na Steam troca o estado, e um arquivado continua arquivado (muda o `prevStatus`). Um jogo que a pessoa abre por outro launcher não muda de estado.
 - A ligação com um item que já existe é pelo id no launcher, qualquer que seja o ano, ou, num jogo sem link da Steam, pelo nome, com até 1 ano de diferença. Só com jogos Native. Só os campos vazios são preenchidos, inclusive o launcher.
-- Entrar na conta depois de já ter importado pergunta de novo o que entra: a lista cresce.
+- Entrar na conta, ou pôr uma chave, depois de já ter importado pergunta de novo o que entra: a lista cresce.
 - As horas da Steam não entram em "Hours this month", que é só de mídia.
 
 ## Regras comuns

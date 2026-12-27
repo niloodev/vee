@@ -10,18 +10,31 @@ export const messages = {
     "The search only runs when you ask. It works without a key. A free key of your own, stored only on this machine, adds more results.",
     "A busca só roda quando você pede. Funciona sem chave. Uma chave gratuita sua, guardada só aqui, traz mais resultados.",
   ),
-  tmdb: message(
-    "TMDB read access token, for films and series",
-    "Token do TMDB (filmes e séries)",
+  tmdb: message("Films and series", "Filmes e séries"),
+  tmdbLogIn: message(
+    "Open the page and log in to TMDB. Creating an account is free.",
+    "Abra a página e entre no TMDB. Criar uma conta é grátis.",
   ),
-  tmdbHint: message(
-    "Get it at themoviedb.org/settings/api, under API Read Access Token",
-    "Pegue em themoviedb.org/settings/api, em API Read Access Token",
+  tmdbAsk: message(
+    "The first time, the site asks what the key is for: say it is personal, and that the app is called Vee.",
+    "Na primeira vez, o site pergunta para que é a chave: diga que é pessoal, e que o app se chama Vee.",
   ),
-  grid: message("SteamGridDB key, for games", "Chave do SteamGridDB (jogos)"),
-  gridHint: message(
-    "Get it at steamgriddb.com/profile/preferences/api",
-    "Pegue em steamgriddb.com/profile/preferences/api",
+  tmdbCopy: message(
+    "Copy the long text, API Read Access Token, and paste it below.",
+    "Copie o texto longo, API Read Access Token, e cole abaixo.",
+  ),
+  grid: message("Games", "Jogos"),
+  gridLogIn: message(
+    "Open the page and log in to SteamGridDB with your Steam account.",
+    "Abra a página e entre no SteamGridDB com a sua conta da Steam.",
+  ),
+  gridCreate: message(
+    "Create a key on that page, if there is none yet.",
+    "Crie uma chave nessa página, se ainda não houver uma.",
+  ),
+  gridCopy: message(
+    "Copy the key and paste it below.",
+    "Copie a chave e cole abaixo.",
   ),
   credits: message("Credits", "Créditos"),
   sources: message(

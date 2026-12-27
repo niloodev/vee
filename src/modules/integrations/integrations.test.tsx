@@ -1,5 +1,12 @@
 import { toast } from "@niloodev/frog-ui";
-import { act, render, screen, waitFor, within } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -16,6 +23,7 @@ import { createFakeConnector } from "@/modules/integrations/testing/fakeConnecto
 import { Notices } from "@/modules/shell/components/organisms";
 import { AppStoreProvider, useApp } from "@/modules/shell/store/appSlice";
 import { untranslated } from "@/shared/i18n";
+import type { Message } from "@/shared/i18n";
 
 const state = vi.hoisted(() => ({
   connectors: [] as unknown[],
@@ -129,6 +137,25 @@ beforeEach(() => {
   ];
 });
 
+const withGuide = (
+  check: (key: string) => Promise<Message | null>,
+): Connector["full"] => ({
+  label: untranslated("Log in"),
+  about: untranslated("Only this computer"),
+  guideOf: () => ({
+    name: "Stremio",
+    steps: [untranslated("Open the page"), untranslated("Copy it")],
+    maxLength: 32,
+    pattern: /right|first/,
+    openPage: async () => untranslated("No browser"),
+    check,
+  }),
+});
+const pasteKey = async (text: string) =>
+  fireEvent.paste(await screen.findByLabelText("Key"), {
+    clipboardData: { getData: () => text },
+  });
+
 describe("Integrations tab", () => {
   it("connects, shows what would come in with the suggested ones chosen, and imports", async () => {
     await open();
@@ -225,6 +252,96 @@ describe("Integrations tab", () => {
       await panel().findByRole("button", { name: "Log in" }),
     );
     expect(connect.mock.calls[1][1]).toMatchObject({ isFull: true });
+  });
+
+  it("takes a key, tests it when it is pasted, and connects only with one that works", async () => {
+    const connect = vi.spyOn(fake.connector, "connect");
+    const check = vi
+      .fn()
+      .mockResolvedValueOnce(untranslated("Refused"))
+      .mockResolvedValueOnce(null);
+    fake.connector.full = withGuide(check);
+    state.integrations.set("stremio", connected);
+    await open();
+    await press("Use a key");
+    const guide = within(
+      await screen.findByRole("dialog", { name: "Your key: Stremio" }),
+    );
+    expect(guide.getByRole("button", { name: "Test and save" })).toBeDisabled();
+    await userEvent.click(guide.getByRole("button", { name: "Open the page" }));
+    expect(await guide.findByText("No browser")).toBeVisible();
+
+    fireEvent.paste(guide.getByLabelText("Key"), {
+      clipboardData: { getData: () => "  wrong " },
+    });
+    expect(await guide.findByText("Refused")).toBeVisible();
+    expect(connect).not.toHaveBeenCalled();
+
+    await userEvent.clear(guide.getByLabelText("Key"));
+    await userEvent.type(guide.getByLabelText("Key"), "right{Enter}");
+    await waitFor(() =>
+      expect(connect.mock.calls[0]?.[1]).toMatchObject({
+        accountId: "a1",
+        key: "right",
+      }),
+    );
+    expect(check.mock.calls).toEqual([["wrong"], ["right"]]);
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("dialog", { name: "Your key: Stremio" }),
+      ).toBeNull(),
+    );
+  });
+
+  it("holds to the key being tested, and to none when the guide is closed first", async () => {
+    const connect = vi.spyOn(fake.connector, "connect");
+    let answer: (error: Message | null) => void = () => {};
+    const check = vi.fn(
+      () => new Promise<Message | null>((resolve) => (answer = resolve)),
+    );
+    fake.connector.full = withGuide(check);
+    state.integrations.set("stremio", connected);
+    await open();
+    await press("Use a key");
+
+    await pasteKey("x".repeat(33));
+    expect(screen.getByText(/longer than the key/)).toBeVisible();
+    expect(check).not.toHaveBeenCalled();
+
+    await pasteKey("first");
+    await pasteKey("second");
+    expect(screen.getByLabelText("Key")).toHaveValue("first");
+    expect(check).toHaveBeenCalledTimes(1);
+
+    const guide = within(
+      screen.getByRole("dialog", { name: "Your key: Stremio" }),
+    );
+    await userEvent.click(guide.getByRole("button", { name: "Cancel" }));
+    await act(async () => answer(null));
+    expect(connect).not.toHaveBeenCalled();
+  });
+
+  it("lets a lost key be changed, without the login", async () => {
+    const connect = vi.spyOn(fake.connector, "connect");
+    fake.connector.full = withGuide(async () => null);
+    fake.service.account = { ...fake.service.account, access: "key" };
+    state.integrations.set("stremio", {
+      ...connected,
+      access: "key",
+      autoSync: false,
+      needsReconnect: true,
+    });
+    await open();
+    expect(panel().getByRole("button", { name: "Log in" })).toBeVisible();
+    await press("Use another key");
+    await pasteKey("Key: right (copied\nwith the line)");
+
+    await waitFor(() =>
+      expect(connect.mock.calls[0]?.[1]).toMatchObject({ key: "right" }),
+    );
+    expect(
+      await panel().findByRole("button", { name: "Update now" }),
+    ).toBeVisible();
   });
 
   it("asks before disconnecting", async () => {

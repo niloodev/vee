@@ -537,6 +537,16 @@ describe("connection", () => {
     expect(await storedLinks()).toEqual([]);
   });
 
+  it("does not ask again when only the way in changes", async () => {
+    fake.service.account = { ...fake.service.account, access: "key" };
+    await connectService(store, "stremio");
+    await bringAll();
+    fake.service.account = { ...fake.service.account, access: "login" };
+    await connectService(store, "stremio", { isFull: true });
+
+    expect(integration()).toMatchObject({ access: "login", imported: true });
+  });
+
   it("asks again what comes in when the account starts to show more", async () => {
     await bringAll();
     fake.service.account = { ...fake.service.account, access: "login" };

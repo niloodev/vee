@@ -14,6 +14,10 @@ const PATHS: Record<CoverShape, (gameId: number) => string> = {
   icon: (gameId) => `icons/game/${gameId}?${SAFE}&mimes=image/png`,
 };
 
+export const checkSteamGridDbKey = async (key: string) => {
+  await requestWithKey(`${API}/search/autocomplete/vee`, key, gameSearchSchema);
+};
+
 export const searchSteamGridDb: SearchSource = async ({
   shape,
   title,

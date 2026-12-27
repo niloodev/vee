@@ -77,6 +77,18 @@ export interface ChangeOptions {
   lastTotal: number;
 }
 
+/** How to get a key, for who never did it. */
+export interface KeyGuide {
+  name: string;
+  steps: Message[];
+  maxLength: number;
+  /** Finds the key in the middle of what was pasted, such as a whole line of the page. */
+  pattern?: RegExp;
+  openPage: () => Promise<Message | null>;
+  /** What is wrong with the key, or null when it works. */
+  check: (key: string) => Promise<Message | null>;
+}
+
 export type Account = Pick<IIntegration, "accountId" | "accountName">;
 
 export interface ConnectOptions {
@@ -84,6 +96,8 @@ export interface ConnectOptions {
   accountId?: string;
   /** Asks for the login that reaches the whole library, even when this computer already tells a part. */
   isFull?: boolean;
+  /** A key of the person, already checked, that reaches the whole library without the login. */
+  key?: string;
 }
 
 export type ConnectResult =
@@ -101,7 +115,12 @@ export interface Connector {
   /** What `openAgain` does, when it is not opening a page again. */
   openAgainLabel?: Message;
   /** For a service that already works with what this computer has: how to reach the rest. */
-  full?: { label: Message; about: Message };
+  full?: {
+    label: Message;
+    about: Message;
+    /** Another way there, for when the login does not work. */
+    guideOf?: (account: Account) => KeyGuide;
+  };
   /** Accounts that can be read without a login, the one in use first. */
   accounts?: () => Promise<Account[]>;
   /** Waits for the person to confirm outside of Vee. Aborting gives up without an error. */

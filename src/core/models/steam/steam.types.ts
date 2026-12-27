@@ -27,7 +27,12 @@ export interface ISteamModels {
   logIn: () => Promise<SteamAccount | null>;
   focusLogin: () => Promise<void>;
   cancelLogin: () => Promise<void>;
-  /** Every game of the account. Needs the login. */
+  /** Fails when a key of the person does not reach the games of the account. */
+  checkKey: (account: string, key: string) => Promise<void>;
+  /** Keeps a key in the place of the login. */
+  saveKey: (key: string) => Promise<void>;
+  openKeyPage: () => Promise<void>;
+  /** Every game of the account. Needs the login or a key. */
   readLibrary: (account: string) => Promise<SteamGame[]>;
   readDetails: (id: string, language: SteamLanguage) => Promise<SteamDetails>;
   /** Only for a game whose details were already read. */

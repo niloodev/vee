@@ -24,6 +24,25 @@ export const focusLogin: ISteamController["focusLogin"] = () =>
 export const cancelLogin: ISteamController["cancelLogin"] = () =>
   answer("cancelLogin", () => nothing(models.cancelLogin()));
 
+const answerOfKey = createAnswer({
+  expired: steamErrors.keyRefused,
+  offline: steamErrors.offline,
+  missing: steamErrors.keyOfOther,
+});
+
+export const checkKey: ISteamController["checkKey"] = (account, key) =>
+  answerOfKey("checkKey", () => nothing(models.checkKey(account, key)));
+
+export const saveKey: ISteamController["saveKey"] = (key) =>
+  answer("saveKey", () => nothing(models.saveKey(key)));
+
+export const openKeyPage: ISteamController["openKeyPage"] = async () => {
+  const result = await answer("openKeyPage", () =>
+    nothing(models.openKeyPage()),
+  );
+  return "error" in result ? { error: steamErrors.browserNotOpened } : result;
+};
+
 export const getLibrary: ISteamController["getLibrary"] = (account) =>
   answer("getLibrary", () => models.readLibrary(account));
 

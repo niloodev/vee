@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -49,7 +49,10 @@ function LoadedGate({ run }: { run: (app: AppStore) => void }) {
   };
 
   return loaded ? (
-    <AccountGate>the app</AccountGate>
+    <AccountGate>
+      <p>the app</p>
+      {app.ui.accountModalOpen && <p>settings: {app.ui.accountTab}</p>}
+    </AccountGate>
   ) : (
     <button onClick={load}>load</button>
   );
@@ -70,6 +73,12 @@ const renderGate = async (run: (app: AppStore) => void) => {
 const replay = (app: AppStore) => {
   app.setAccount(account);
   app.setReplayWelcome(true);
+};
+
+/** Nothing is connected here, so the last step offers to leave it for later. */
+const enter = async () => {
+  if (screen.queryByRole("button", { name: "Next" })) await click("Next");
+  await click("Not now, enter Vee");
 };
 
 beforeEach(() => {
@@ -108,7 +117,7 @@ describe("AccountGate", () => {
     await click("Get started");
     await userEvent.type(screen.getByLabelText("Display name"), "New");
     await userEvent.type(screen.getByLabelText("Username"), "new");
-    await click("Enter Vee");
+    await enter();
 
     expect(saveAccount).toHaveBeenCalledWith(
       expect.objectContaining({ username: "new", displayName: "New" }),
@@ -129,7 +138,7 @@ describe("AccountGate", () => {
     await userEvent.click(
       screen.getByRole("switch", { name: "Add sample titles" }),
     );
-    await click("Enter Vee");
+    await enter();
 
     expect(await screen.findByText("the app")).toBeInTheDocument();
     expect(createItem).toHaveBeenCalledTimes(itemsSeed.length);
@@ -147,13 +156,13 @@ describe("AccountGate", () => {
       screen.getByRole("switch", { name: "Add sample titles" }),
     );
 
-    await click("Enter Vee");
+    await enter();
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Could not save the item",
     );
     expect(saveAccount).not.toHaveBeenCalled();
 
-    await click("Enter Vee");
+    await enter();
     expect(await screen.findByText("the app")).toBeInTheDocument();
     expect(createItem).toHaveBeenCalledTimes(1);
   });
@@ -167,7 +176,7 @@ describe("AccountGate", () => {
     expect(name).toHaveValue("Ez");
     await userEvent.clear(name);
     await userEvent.type(name, "Renamed");
-    await click("Enter Vee");
+    await enter();
 
     expect(saveAccount).toHaveBeenCalledWith({
       ...account,
@@ -182,5 +191,29 @@ describe("AccountGate", () => {
 
     expect(screen.getByText("the app")).toBeInTheDocument();
     expect(saveAccount).not.toHaveBeenCalled();
+  });
+
+  it("offers to connect the accounts before entering, and goes on where the person was", async () => {
+    let app: AppStore | undefined;
+    await renderGate((store) => {
+      app = store;
+      store.setAccount(null);
+      store.setIntegrations([]);
+    });
+    await click("Get started");
+    await userEvent.type(screen.getByLabelText("Display name"), "New");
+    await userEvent.type(screen.getByLabelText("Username"), "new");
+    await click("Next");
+    expect(screen.getByRole("group", { name: "Accounts" })).toHaveFocus();
+    expect(screen.getByRole("group", { name: "Stremio" })).toBeVisible();
+    expect(screen.getByRole("group", { name: "Steam" })).toBeVisible();
+
+    act(() => {
+      app?.changeService("stremio", { activity: { status: "connecting" } });
+    });
+    await click("Enter Vee");
+
+    expect(await screen.findByText("the app")).toBeInTheDocument();
+    expect(screen.getByText("settings: integrations")).toBeInTheDocument();
   });
 });

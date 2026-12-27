@@ -49,14 +49,14 @@ Meta seguinte: **1.4.0**, com menus de contexto, atualização pelo GitHub e abe
 | 16 | Abertura direta | Com conta criada, o app abre na biblioteca; a tela de abertura só no primeiro uso ou se a carga demorar | ✅ |
 | 17 | Release 1.4.0 | Chave, ambiente `release` e regra de tags prontos (`docs/DEPLOY.md`); o instalador do rascunho entra por cima da 1.3.0 com os dados | ✅ |
 
-Meta seguinte: integrações com Steam e Stremio (decisões #93 a #103). Uma branch só para as quatro, com revisores em cada etapa e a validação do dono no fim.
+Meta seguinte: integrações com Steam e Stremio (decisões #93 a #105). Uma branch só para as quatro, com revisores em cada etapa e a validação do dono no fim.
 
 | # | Entrega | Critério de aceite | Estado |
 |---|---|---|---|
 | 18 | Base das integrações: vínculos, motor de sincronização, aba Integrações, botão de atualizar e avisos | Com um serviço simulado: importar duas vezes não duplica, um ajuste feito no Vee não é desfeito, um item apagado não volta, e acesso expirado e dados velhos avisam uma vez | ✅ (validar) |
 | 19 | Stremio: conectar, addons, progresso, "Abrir no Stremio" e capas pelo Cinemeta | Conectar sem digitar nada no Vee; títulos com ficha no idioma dos addons da conta; ver um episódio lá muda o item aqui sem clique | ✅ (validar) |
 | 20 | Steam: horas e última sessão locais, login e biblioteca completa | Fechar um jogo atualiza as horas; depois do login, os jogos não instalados entram num estado próprio; sem login, as horas continuam | ✅ (validar) |
-| 21 | Conexão fácil para todos | Passo opcional nas boas-vindas; uma pessoa que nunca usou uma chave conecta os dois serviços sem ajuda; as chaves opcionais têm passo a passo com teste | |
+| 21 | Conexão fácil para todos | Passo opcional nas boas-vindas; uma pessoa que nunca usou uma chave conecta os dois serviços sem ajuda; as chaves opcionais têm passo a passo com teste | ✅ (validar) |
 
 ## Definido para cada etapa
 
@@ -66,6 +66,7 @@ Meta seguinte: integrações com Steam e Stremio (decisões #93 a #103). Uma bra
 | 19 | O acesso salvo usa o recurso de credenciais do crate `windows`, que já está no projeto |
 | 19 | Conexão, addons, posição e episódios vistos conferidos numa conta real em 2026-12-26. Falta medir quanto o Stremio demora para enviar o progresso durante a reprodução |
 | 20 | Isolamento da janela de login conferido na janela real; estado e escolha da conta nas decisões #100 e #101. O login de uma conta e quanto dura a sessão, só o dono confere (`docs/VALIDATE.md`) |
+| 21 | Os passos de cada chave, só o dono confere (`docs/VALIDATE.md`). Chave recusada conferida contra os três serviços |
 
 ## Achados abertos
 
@@ -117,3 +118,4 @@ Meta seguinte: integrações com Steam e Stremio (decisões #93 a #103). Uma bra
 | 2026-12-26 | 18 | quality, security, ui e docs: corrigir > corrigido (esvaziar ou desconectar no meio de uma importação, falha de gravação que parecia sucesso, vínculos sem dono, foco e avisos do cartão, caminho de volta para o que ficou de fora) | Validação do dono no fim da 21. O motor é testado sobre um SQLite real, com um serviço simulado |
 | 2026-12-26 | 19 | crítico do Impeccable na janela: média 7,6, Nielsen 29/40, corrigir > corrigido (Tab preso na prévia, foco perdido, resultado de "Atualizar agora", botão "Parar" na importação) · quality: corrigir > corrigido (série concluída que ganha episódios, especial que zerava a série, conexão nova apagada pela desconexão, prévia velha que duplicava, texto da fonte reserva que ficava) · security: corrigir > corrigido (cancelar com a confirmação a caminho ainda conectava, imagem pequena que abre enorme) · docs: corrigir > corrigido | Conferido no app de dev com uma conta real: conectar, prévia, importar, sincronizar e abrir no Stremio. Validação do dono no fim da 21. Pendências #44 e #45 do frog-ui |
 | 2026-12-26 | 20 | crítico do Impeccable na janela: média 8,3, Nielsen 31/40, corrigir > corrigido (foco perdido ao importar, estado contraditório durante o login, lista espremida, textos que não serviam à Steam) · quality: corrigir > corrigido (disco desconectado virava "Não instalado", jogo de mesmo nome trocado por outro, título que virava número, imagens perdidas em bibliotecas grandes) · security: corrigir > corrigido (cancelar deixava a sessão no disco, janela do login que segurava o app aberto, confiança dada a argumentos importados, limites dos arquivos locais) · docs: corrigir > corrigido | Conferido no app de dev com a Steam deste computador: conectar, importar, horas, isolamento e cancelamento da janela, e imagens e textos trocados à mão que ficam depois da sincronização. **O login numa conta não foi testado: só o dono pode.** Validação do dono no fim da 21 |
+| 2026-12-26 | 21 | crítico do Impeccable na janela: média 7,8, Nielsen 28/40, corrigir > corrigido (chave colada com texto em volta falhava calada, erro fora do campo, conta certa não dita, passo Contas sem título e com rolagem, "Desfazer" ao remover uma chave) · quality: corrigir > corrigido (avisos que não apareciam nas boas-vindas, chave perdida que só se trocava pelo login, exemplos repetidos depois de importar, duas chaves misturadas ao colar) · security: corrigir > corrigido (texto que não tem cara de chave saía do Vee, chave antiga que podia vencer o login novo) · docs: corrigir > corrigido | Chaves falsas recusadas pelos três serviços na janela real. **Chaves de verdade e os passos de cada página, só o dono pode conferir.** Pendência #46 do frog-ui |

@@ -39,6 +39,7 @@ export function useServiceCard({
 }: ServiceCardProps) {
   const t = useText();
   const disconnection = useOpenState();
+  const keyDialog = useOpenState();
   const cardRef = useRef<HTMLDivElement>(null);
   const hasFocus = useRef(false);
   const { integration, activity } = state;
@@ -112,7 +113,20 @@ export function useServiceCard({
     reconnect: () => onConnect(),
     connectAll: () => onConnect({ isFull: true }),
     canConnectAll: isLocal && (stage === "ready" || stage === "choosing"),
-    disconnectQuestion: messages.disconnectQuestion(!isLocal),
+    keyGuide:
+      keyDialog.isOpen && integration
+        ? connector.full?.guideOf?.(integration)
+        : undefined,
+    askForKey: connector.full?.guideOf && keyDialog.open,
+    lostKey: stage === "expired" && integration?.access === "key",
+    closeKey: keyDialog.close,
+    connectWithKey: async (key: string) => {
+      onConnect({ accountId: integration?.accountId, key });
+      return null;
+    },
+    disconnectQuestion: messages.disconnectQuestion(
+      isLocal ? "local" : (integration?.access ?? ""),
+    ),
     openAgain: async () => {
       const error = await connector.openAgain();
       if (error) toast({ title: t(error), tone: "danger" });

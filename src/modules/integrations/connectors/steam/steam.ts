@@ -1,5 +1,6 @@
 import {
   cancelLogin,
+  checkKey,
   focusLogin,
   forgetAccess,
   getAccounts,
@@ -10,12 +11,16 @@ import {
   getStamp,
   logIn,
   openGame,
+  openKeyPage,
+  saveKey,
   steamErrors,
 } from "@/core/controllers/steam";
 import { MAX_GENRE_LENGTH, MAX_GENRES } from "@/core/models/items";
 import type { SteamGame, SteamLocalGame } from "@/core/models/steam";
 import type {
+  Account,
   Connector,
+  KeyGuide,
   Problem,
   RemoteTitle,
   TitleDetails,
@@ -28,6 +33,8 @@ import { changeItem, createItem, itemKeys, keysOf } from "./steam.items";
 import { messages } from "./steam.messages";
 
 const LOOK_EVERY = 60_000;
+const KEY_LENGTH = 32;
+const KEY = /\b[0-9a-f]{32}\b/i;
 const MAX_LABEL = 300;
 const MAX_SUMMARY = 10_000;
 
@@ -47,11 +54,40 @@ const connectHere = async (accountId?: string) => {
     : accounts.at(0);
 };
 
+const connectWithKey = async (accountId: string | undefined, key: string) => {
+  const here = await connectHere(accountId);
+  if (!here) return { ok: false as const, error: steamErrors.missing };
+  const saved = await saveKey(key);
+  return "error" in saved
+    ? { ok: false as const, error: saved.error }
+    : { ok: true as const, account: { ...here, access: "key" as const } };
+};
+
+const guideOf = ({ accountId, accountName }: Account): KeyGuide => ({
+  name: "Steam",
+  steps: [
+    messages.keyLogIn(accountName || accountId),
+    messages.keyDomain,
+    messages.keyCopy,
+  ],
+  maxLength: KEY_LENGTH,
+  pattern: KEY,
+  openPage: async () => {
+    const result = await openKeyPage();
+    return "error" in result ? result.error : null;
+  },
+  check: async (key) => {
+    const result = await checkKey(accountId, key);
+    return "error" in result ? result.error : null;
+  },
+});
+
 /** Reads the account of this computer right away. The login is for the rest of the library, or for when there is none here. */
 const connect: Connector["connect"] = async (
   signal,
-  { accountId, isFull } = {},
+  { accountId, isFull, key } = {},
 ) => {
+  if (key) return connectWithKey(accountId, key);
   const here = isFull ? undefined : await connectHere(accountId);
   if (signal.aborted) return { ok: false, error: null };
   if (here) return { ok: true, account: { ...here, access: "" } };
@@ -231,7 +267,7 @@ export const steam: Connector = {
   connectLabel: messages.connect,
   waitingLabel: messages.waiting,
   openAgainLabel: messages.showWindow,
-  full: { label: messages.full, about: messages.fullAbout },
+  full: { label: messages.full, about: messages.fullAbout, guideOf },
   accounts: readAccounts,
   connect,
   openAgain: async () => {

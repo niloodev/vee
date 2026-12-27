@@ -31,6 +31,8 @@ const ICONS: &str = "https://shared.steamstatic.com/community_assets/images/apps
 const IMAGES_HOST: &str = "shared.steamstatic.com";
 const LANGUAGES: [&str; 2] = ["english", "brazilian"];
 const TOKEN: &str = "steam";
+const KEY: &str = "steam-key";
+const KEY_LENGTH: usize = 32;
 const FOLDER: &str = "steam-login";
 const LOGIN_LASTS: Duration = Duration::from_secs(15 * 60);
 const REFRESH_LASTS: Duration = Duration::from_secs(30);
@@ -285,6 +287,25 @@ fn owned_games(answer: &Value) -> Option<Vec<OwnedGame>> {
     )
 }
 
+/// The credential is the token of a login or a key of the person. Nothing when Steam hides the games from who asks.
+async fn ask_library(
+    account: &str,
+    credential: (&str, &str),
+) -> Result<Option<Vec<OwnedGame>>, Trouble> {
+    let query = [
+        credential,
+        ("steamid", account),
+        ("include_appinfo", "true"),
+        ("include_played_free_games", "true"),
+    ];
+    let answer = call("IPlayerService/GetOwnedGames/v1/", &query, MAX_LIBRARY).await?;
+    Ok(owned_games(&answer))
+}
+
+fn is_key(key: &str) -> bool {
+    key.len() == KEY_LENGTH && key.chars().all(|char| char.is_ascii_hexdigit())
+}
+
 async fn log_in(app: &AppHandle, state: &SteamWeb) -> Result<Option<Account>, Trouble> {
     let window = open_window(app, LOGIN, true)?;
     let session = wait_for_login(app, &window).await;
@@ -297,6 +318,11 @@ async fn log_in(app: &AppHandle, state: &SteamWeb) -> Result<Option<Account>, Tr
         return Ok(None);
     }
     if !Secret::of(app, TOKEN).save(&session.token) {
+        return Err(Trouble::Missing);
+    }
+    // One way in at a time, and a key that stays would be used in the place of this login.
+    if !Secret::of(app, KEY).delete() {
+        Secret::of(app, TOKEN).delete();
         return Err(Trouble::Missing);
     }
     Ok(Some(Account {
@@ -325,7 +351,7 @@ pub fn close_window(app: &AppHandle) {
 }
 
 /// Deletes the token and everything the login window kept. False when something stayed.
-async fn clear(app: &AppHandle) -> bool {
+async fn clear_login(app: &AppHandle) -> bool {
     let is_deleted = Secret::of(app, TOKEN).delete();
     let Some(folder) = folder(app) else {
         return false;
@@ -348,11 +374,11 @@ pub async fn steam_login(
 ) -> Result<Option<Account>, Trouble> {
     let _only = state.window.try_lock().map_err(|_| Trouble::Missing)?;
     state.is_cancelled.store(false, Ordering::SeqCst);
-    let had_access = Secret::of(&app, TOKEN).read().is_some();
+    let had_login = Secret::of(&app, TOKEN).read().is_some();
     let result = log_in(&app, &state).await;
     // The page may have logged in without Vee: nobody would have a button to delete that.
-    if !had_access && !matches!(result, Ok(Some(_))) {
-        clear(&app).await;
+    if !had_login && !matches!(result, Ok(Some(_))) {
+        clear_login(&app).await;
     }
     result
 }
@@ -371,6 +397,34 @@ pub async fn steam_cancel_login(app: AppHandle, state: State<'_, SteamWeb>) -> R
     Ok(())
 }
 
+/// Whether a key of the person reaches the games of the account. Missing when it works and Steam does not show them.
+#[tauri::command]
+pub async fn steam_check_key(account: String, key: String) -> Result<(), Trouble> {
+    if !is_account(&account) {
+        return Err(Trouble::Missing);
+    }
+    if !is_key(&key) {
+        return Err(Trouble::Expired);
+    }
+    let games = ask_library(&account, ("key", &key)).await?;
+    games.map(|_| ()).ok_or(Trouble::Missing)
+}
+
+/// Keeps a key already checked, in the place of the login.
+#[tauri::command]
+pub async fn steam_save_key(
+    app: AppHandle,
+    state: State<'_, SteamWeb>,
+    key: String,
+) -> Result<(), Trouble> {
+    let _only = state.window.try_lock().map_err(|_| Trouble::Missing)?;
+    if is_key(&key) && clear_login(&app).await && Secret::of(&app, KEY).save(&key) {
+        Ok(())
+    } else {
+        Err(Trouble::Missing)
+    }
+}
+
 /// Every game of the account, installed or not.
 #[tauri::command]
 pub async fn steam_library(
@@ -381,23 +435,23 @@ pub async fn steam_library(
     if !is_account(&account) {
         return Err(Trouble::Missing);
     }
-    let ask = async |token: &str| {
-        let query = [
-            ("access_token", token),
-            ("steamid", account.as_str()),
-            ("include_appinfo", "true"),
-            ("include_played_free_games", "true"),
-        ];
-        let answer = call("IPlayerService/GetOwnedGames/v1/", &query, MAX_LIBRARY).await?;
-        owned_games(&answer).ok_or(Trouble::Offline)
+    let ask = async |name: &str, value: &str| {
+        let games = ask_library(&account, (name, value)).await?;
+        games.ok_or(Trouble::Offline)
     };
+    if let Some(key) = Secret::of(&app, KEY).read() {
+        return ask("key", &key).await;
+    }
     let saved = Secret::of(&app, TOKEN).read();
     let answer = match saved {
-        Some(token) => ask(&token).await,
+        Some(token) => ask("access_token", &token).await,
         None => Err(Trouble::Expired),
     };
     match answer {
-        Err(Trouble::Expired) => ask(&refresh(&app, &state, &account).await?).await,
+        Err(Trouble::Expired) => {
+            let token = refresh(&app, &state, &account).await?;
+            ask("access_token", &token).await
+        }
         answer => answer,
     }
 }
@@ -557,7 +611,8 @@ pub async fn steam_forget(app: AppHandle, state: State<'_, SteamWeb>) -> Result<
     close_window(&app);
     let _only = state.window.lock().await;
     state.images.lock().await.clear();
-    Ok(clear(&app).await)
+    let is_key_deleted = Secret::of(&app, KEY).delete();
+    Ok(clear_login(&app).await && is_key_deleted)
 }
 
 #[cfg(test)]
@@ -601,6 +656,19 @@ mod tests {
         assert!(!is_usable(&session(false, "76561197960265729", "t")));
         assert!(!is_usable(&session(true, "", "t")));
         assert!(!is_usable(&session(true, "76561197960265729", "")));
+    }
+
+    #[test]
+    fn refuses_what_is_not_a_key_before_sending_it() {
+        assert!(is_key("0123456789abcdef0123456789ABCDEF"));
+        for text in [
+            "",
+            "0123",
+            "0123456789abcdef0123456789abcdeg",
+            "é123456789abcdef0123456789abcde",
+        ] {
+            assert!(!is_key(text), "{text}");
+        }
     }
 
     #[test]

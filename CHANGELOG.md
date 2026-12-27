@@ -13,6 +13,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - The name, synopsis, genres and images of what comes from Stremio follow the addons of your account, so they show up in the language you use there.
 - A button on the title bar updates everything at once, and a notice tells when the access was lost or when the data is more than a day old.
 - "Open in Stremio" and "Open in Steam" in the menu and on the page of a title that came from there.
+- A last step in the welcome setup to connect your accounts. It is optional, and the same is always in Settings.
+- A guide for the optional keys (TMDB, SteamGridDB and Steam): it opens the right page, shows the steps and tests the key as you paste it. A key that works is saved right away.
 - Covers and wide covers of films and series without a key, from Cinemeta.
 
 ### Changed

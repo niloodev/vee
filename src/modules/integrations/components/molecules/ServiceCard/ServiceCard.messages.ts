@@ -1,3 +1,4 @@
+import type { IIntegration } from "@/core/models/integrations";
 import { integrationMessages } from "@/modules/integrations/integrations.messages";
 import { formatMoment } from "@/modules/integrations/integrations.utils";
 import { message } from "@/shared/i18n";
@@ -27,6 +28,8 @@ export const messages = {
     "O que já entrou fica, e dá para escolher o resto depois.",
   ),
   account: message("Account", "Conta"),
+  useKey: message("Use a key", "Usar uma chave"),
+  changeKey: message("Use another key", "Usar outra chave"),
   openAgain: message("Open again", "Abrir de novo"),
   cancel: message("Cancel", "Cancelar"),
   update: message("Update now", "Atualizar agora"),
@@ -46,14 +49,19 @@ export const messages = {
   ),
   disconnectDialog: (name: string) =>
     message(`Disconnect: ${name}`, `Desconectar: ${name}`),
-  disconnectQuestion: (hasAccess: boolean) =>
-    hasAccess
+  disconnectQuestion: (access: IIntegration["access"] | "local") =>
+    access === "key"
       ? message(
-          "Your titles stay in Vee, but stop being updated. The saved access is deleted.",
-          "Seus títulos continuam no Vee, mas param de atualizar. O acesso salvo é apagado.",
+          "Your titles stay in Vee, but stop being updated. The saved key is deleted from here, and keeps working until you revoke it on its page.",
+          "Seus títulos continuam no Vee, mas param de atualizar. A chave é apagada daqui, e continua valendo até você revogar na página dela.",
         )
-      : message(
-          "Your titles stay in Vee, but stop being updated.",
-          "Seus títulos continuam no Vee, mas param de atualizar.",
-        ),
+      : access !== "local"
+        ? message(
+            "Your titles stay in Vee, but stop being updated. The saved access is deleted.",
+            "Seus títulos continuam no Vee, mas param de atualizar. O acesso salvo é apagado.",
+          )
+        : message(
+            "Your titles stay in Vee, but stop being updated.",
+            "Seus títulos continuam no Vee, mas param de atualizar.",
+          ),
 };

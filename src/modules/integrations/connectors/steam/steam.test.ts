@@ -16,6 +16,8 @@ vi.mock("@/core/controllers/steam", async (importOriginal) => ({
   getLocalGames: vi.fn(),
   getStamp: vi.fn(),
   logIn: vi.fn(),
+  checkKey: vi.fn(),
+  saveKey: vi.fn(),
   cancelLogin: vi.fn(),
   getLibrary: vi.fn(),
   getDetails: vi.fn(),
@@ -145,6 +147,63 @@ describe("connecting", () => {
     expect(controllers.cancelLogin).toHaveBeenCalled();
     finish();
     expect(await connection).toMatchObject({ ok: true });
+  });
+});
+
+describe("connecting with a key", () => {
+  const signal = new AbortController().signal;
+
+  it("keeps the account of this computer and reaches the whole library", async () => {
+    vi.mocked(controllers.getAccounts).mockResolvedValue(ok([ANA, BIA]));
+    vi.mocked(controllers.saveKey).mockResolvedValue(ok(null));
+
+    expect(
+      await steam.connect(signal, { accountId: BIA.id, key: "k" }),
+    ).toEqual({
+      ok: true,
+      account: { accountId: BIA.id, accountName: "Bia", access: "key" },
+    });
+    expect(controllers.saveKey).toHaveBeenCalledWith("k");
+  });
+
+  it("does not connect when the key could not be kept, or the account is gone", async () => {
+    vi.mocked(controllers.getAccounts).mockResolvedValue(ok([ANA]));
+    vi.mocked(controllers.saveKey).mockResolvedValue({
+      error: steamErrors.missing,
+    });
+    const failure = { ok: false, error: steamErrors.missing };
+
+    expect(
+      await steam.connect(signal, { accountId: ANA.id, key: "k" }),
+    ).toEqual(failure);
+    expect(
+      await steam.connect(signal, { accountId: BIA.id, key: "k" }),
+    ).toEqual(failure);
+  });
+
+  it("finds the key in the line of the page, and names the account", () => {
+    const guide = steam.full?.guideOf?.({
+      accountId: BIA.id,
+      accountName: "Bia",
+    });
+    const key = "0123456789ABCDEF0123456789ABCDEF";
+
+    expect(guide?.pattern?.exec(`Key: ${key} Domain`)?.[0]).toBe(key);
+    expect(guide?.pattern?.exec(`${key}0`)).toBeNull();
+    expect(guide?.steps[0].en).toContain("Bia");
+  });
+
+  it("tests the key against the connected account", async () => {
+    vi.mocked(controllers.checkKey).mockResolvedValue({
+      error: steamErrors.keyRefused,
+    });
+
+    expect(
+      await steam.full
+        ?.guideOf?.({ accountId: ANA.id, accountName: "" })
+        .check("k"),
+    ).toBe(steamErrors.keyRefused);
+    expect(controllers.checkKey).toHaveBeenCalledWith(ANA.id, "k");
   });
 });
 

@@ -43,8 +43,8 @@ export function useSyncNotice() {
 
       const { name } = connectorOf(service);
       const { integrations, openAccountTab } = store.getState();
-      const lastSyncAt =
-        integrations.services[service].integration?.lastSyncAt ?? null;
+      const { integration } = integrations.services[service];
+      const lastSyncAt = integration?.lastSyncAt ?? null;
 
       if (outcome.problem === "expired")
         shown.set(
@@ -57,6 +57,8 @@ export function useSyncNotice() {
               label: t(integrationMessages.reconnect),
               onClick: () => {
                 openAccountTab(INTEGRATIONS_TAB);
+                // A lost key is changed in the card. Reconnecting would open the login the person did not choose.
+                if (integration?.access === "key") return;
                 void connectService(store, service).then((isConnected) => {
                   if (!isConnected) return;
                   dismissNotice(service);

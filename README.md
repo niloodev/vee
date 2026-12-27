@@ -16,7 +16,7 @@
 ## About
 
 - A personal library and journal for two domains that share one space: **Media** (series, films, podcasts, video series) with progress tracking, and **Games**, a launcher-style collection where each title is **Native** or **Emulated**.
-- **Local first**: no login, no server, no telemetry. Vee goes online to search images, only when you ask; to look for a new version on GitHub, when it opens and once a day, which you can turn off; and, only if you connect them, to read your Stremio account, with its addons, and your Steam games. Nothing is ever written to those accounts. An image search sends only the title; the version check sends nothing of yours. The Google search opens in your browser. It lives on your machine in a frameless, draggable desktop window.
+- **Local first**: no login, no server, no telemetry. Vee goes online to search images, only when you ask, and to test a cover key you add; to look for a new version on GitHub, when it opens and once a day, which you can turn off; and, only if you connect them, to read your Stremio account, with its addons, and your Steam games. Nothing is ever written to those accounts. An image search sends only the title; the version check sends nothing of yours. The Google search opens in your browser. It lives on your machine in a frameless, draggable desktop window.
 - Per-domain states: Media flows through Watching / Backlog / Completed / Dropped / Archived; Games are Installed / Not installed / Archived.
 - Retro **terminal / CRT** aesthetic: blueprint grid, a phosphor glow that follows your cursor, pixel display type, and an animated boot splash on the first launch. After that Vee opens straight into the library.
 - **Per-domain theming**: the accent swaps phosphor green (Media) and azure (Games) through a single `data-domain` switch, and both colors can be changed in Settings.
@@ -32,7 +32,7 @@
 2. Run it. The installer has no code signing certificate, so Windows SmartScreen shows a warning: choose **More info**, then **Run anyway**. To be sure of the file, compare its SHA-256 with the one in the release (`Get-FileHash <file>` in PowerShell).
 3. From 1.4.0 on, Vee tells you when there is a new version and, if you agree, downloads, installs and reopens by itself. To update an older one, install the new version over it. Your library stays in `%APPDATA%\com.vee.app`, also after uninstalling, unless you choose to delete it.
 
-Cover search is optional. It works without a key, with Steam, Cinemeta and TVmaze; for more results, add your own free keys from [TMDB](https://www.themoviedb.org/settings/api) and [SteamGridDB](https://www.steamgriddb.com/profile/preferences/api), in Settings > Integrations.
+Cover search is optional. It works without a key, with Steam, Cinemeta and TVmaze; for more results, add your own free keys from [TMDB](https://www.themoviedb.org/settings/api) and [SteamGridDB](https://www.steamgriddb.com/profile/preferences/api), in Settings > Integrations: Vee opens the right page, shows the steps and tests the key.
 
 This product uses the TMDB API but is not endorsed or certified by TMDB. Series images from [TVmaze](https://www.tvmaze.com), under CC BY-SA.
 

@@ -67,6 +67,7 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | Contornos das pendências #26 a #34: botão "Limpar nota", botões próprios da janela, tempo das linhas da abertura, classe no `Logo`, botão da cor fora do campo | `Rating clearable` com `emptyLabel`, `Topbar flush` com `IconButton`, `BootLog onLine`, `Logo mark`, `ColorPicker suffix` e `hint` (decisão #88, frog-ui 0.4.0) | depois da 1.2 | feito |
 | `MenuArea`, `MoreButton`; menus de item, biblioteca, lateral, barra de título, capa e campos de imagem | `ContextMenu` e `DropdownMenu` com `IconButton` (decisão #89; pendências #37 a #43) | 14 | feito |
 | `integrations` `ServiceCard`, `SyncButton`, `ImportPreview` | `Card` com `StatusDot`, `Switch` e `ProgressBar`; `IconButton` com `Spinner` e `Tooltip`; `Dialog` com `DataTable` (pendências #44 e #45) | 18 | feito |
+| `integrations` `KeyDialog`; `account` `KeyRow`, `WelcomeAccounts` | `Dialog` com `List`, `PasswordInput` e `Alert`; `StatusDot` com `Button`; o `IntegrationsPanel` no passo Contas (pendência #46) | 21 | feito |
 
 ## Crítico visual
 

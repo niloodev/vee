@@ -10,6 +10,10 @@ const SIZES = {
   backdrop: { thumb: "w300", image: "w780" },
 };
 
+export const checkTmdbKey = async (key: string) => {
+  await requestWithKey(`${API}/movie?query=vee`, key, tmdbSearchSchema);
+};
+
 export const searchTmdb: SearchSource = async ({
   kind,
   shape,

@@ -1,11 +1,13 @@
-import { Heading, PasswordInput } from "@niloodev/frog-ui";
+import { Heading } from "@niloodev/frog-ui";
 
-import { frogMessages, useText } from "@/shared/i18n";
+import { useText } from "@/shared/i18n";
 
 import { messages, TMDB_NOTICE } from "./CoversTab.messages";
-import type { AccountTabProps } from "../../AccountModal.types";
+import { COVER_KEYS } from "./CoversTab.constants";
+import type { CoversTabProps } from "./CoversTab.types";
+import { KeyRow } from "./subcomponents";
 
-export function CoversTab({ draft, setField }: AccountTabProps) {
+export function CoversTab({ setField }: CoversTabProps) {
   const t = useText();
 
   return (
@@ -16,26 +18,9 @@ export function CoversTab({ draft, setField }: AccountTabProps) {
       <p className="text-[12px] leading-relaxed text-text-dim">
         {t(messages.about)}
       </p>
-      <PasswordInput
-        label={t(messages.tmdb)}
-        revealLabel={t(frogMessages.reveal)}
-        capsLockLabel={t(frogMessages.capsLock)}
-        autoComplete="off"
-        maxLength={2000}
-        value={draft.tmdbToken}
-        onChange={(event) => setField("tmdbToken", event.target.value)}
-        hint={t(messages.tmdbHint)}
-      />
-      <PasswordInput
-        label={t(messages.grid)}
-        revealLabel={t(frogMessages.reveal)}
-        capsLockLabel={t(frogMessages.capsLock)}
-        autoComplete="off"
-        maxLength={200}
-        value={draft.steamGridDbKey}
-        onChange={(event) => setField("steamGridDbKey", event.target.value)}
-        hint={t(messages.gridHint)}
-      />
+      {COVER_KEYS.map((info) => (
+        <KeyRow key={info.source} info={info} onSaved={setField} />
+      ))}
 
       <Heading level={3} size="sm">
         {t(messages.credits)}

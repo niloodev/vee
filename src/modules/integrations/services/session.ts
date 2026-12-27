@@ -5,7 +5,7 @@ import {
   saveIntegration,
 } from "@/core/controllers/integrations";
 import { SERVICES } from "@/core/models/integrations";
-import type { ServiceId } from "@/core/models/integrations";
+import type { IIntegration, ServiceId } from "@/core/models/integrations";
 import { connectorOf } from "@/modules/integrations/connectors";
 import type {
   ConnectOptions,
@@ -59,6 +59,11 @@ const forgetAccess = async (service: ServiceId) => {
   }
 };
 
+const isLarger = (
+  before: Pick<IIntegration, "access">,
+  now: Pick<IIntegration, "access">,
+) => before.access === "" && now.access !== "";
+
 /** Keeps the links of the same account. Any other starts from scratch, and one that shows more titles than before asks again what comes in. */
 const saveConnection = async (
   store: AppStoreApi,
@@ -74,7 +79,7 @@ const saveConnection = async (
   const saved = await saveIntegration({
     service,
     autoSync: previous?.autoSync ?? true,
-    imported: kept?.access === account.access && kept.imported,
+    imported: kept !== null && !isLarger(kept, account) && kept.imported,
     lastSyncAt: kept?.lastSyncAt ?? null,
     ...account,
     needsReconnect: false,
@@ -98,7 +103,9 @@ export async function connectService(
   const isLatest = () => attempts.get(service) === attempt;
   const { changeService } = store.getState();
   stopWork(service);
-  changeService(service, { activity: { status: "connecting" }, error: null });
+  // A key was already checked: there is nothing to wait for outside of Vee.
+  const status = options.key ? "reading" : "connecting";
+  changeService(service, { activity: { status }, error: null });
 
   const stop = (error: Message | null) => {
     if (isLatest()) {

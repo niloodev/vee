@@ -39,6 +39,15 @@ const focusLogin: ISteamModels["focusLogin"] = () => ask("steam_focus_login");
 const cancelLogin: ISteamModels["cancelLogin"] = () =>
   ask("steam_cancel_login");
 
+const checkKey: ISteamModels["checkKey"] = (account, key) =>
+  ask("steam_check_key", { account, key });
+
+const saveKey: ISteamModels["saveKey"] = (key) =>
+  ask("steam_save_key", { key });
+
+const openKeyPage: ISteamModels["openKeyPage"] = () =>
+  ask("open_key_page", { page: "steam" });
+
 const readLibrary: ISteamModels["readLibrary"] = async (account) =>
   listOf(steamGameSchema, await ask("steam_library", { account }));
 
@@ -54,14 +63,17 @@ const forgetAccess: ISteamModels["forgetAccess"] = () => ask("steam_forget");
 
 export {
   cancelLogin,
+  checkKey,
   focusLogin,
   forgetAccess,
   logIn,
   openGame,
+  openKeyPage,
   readAccounts,
   readDetails,
   readImage,
   readLibrary,
   readLocalGames,
   readStamp,
+  saveKey,
 };

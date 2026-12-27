@@ -62,7 +62,7 @@ function AccountModalContent() {
     integrations: (
       <div className="flex flex-col gap-6">
         <IntegrationsPanel />
-        <CoversTab draft={draft} setField={setField} />
+        <CoversTab setField={setField} />
       </div>
     ),
     games: <GamesTab draft={draft} setField={setField} />,

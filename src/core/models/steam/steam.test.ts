@@ -2,12 +2,15 @@ import { invoke } from "@tauri-apps/api/core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
+  checkKey,
   logIn,
+  openKeyPage,
   readAccounts,
   readDetails,
   readImage,
   readLibrary,
   readLocalGames,
+  saveKey,
 } from "./steam";
 
 vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn() }));
@@ -63,5 +66,18 @@ describe("steam model", () => {
       id: "620",
       shape: "cover",
     });
+  });
+
+  it("hands the key only to the commands that test and keep it", async () => {
+    answer(null);
+    await checkKey(id, "k");
+    await saveKey("k");
+    await openKeyPage();
+
+    expect(vi.mocked(invoke).mock.calls).toEqual([
+      ["steam_check_key", { account: id, key: "k" }],
+      ["steam_save_key", { key: "k" }],
+      ["open_key_page", { page: "steam" }],
+    ]);
   });
 });

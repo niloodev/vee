@@ -2,6 +2,20 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-26 · Conexão fácil
+
+Os passos das chaves foram escritos sem ver as páginas por dentro: confira se batem com o que você vê ao entrar em cada site.
+
+- [ ] Configurações > Dados > "Repetir as boas-vindas": terceiro passo, Contas; conectar ali mesmo e entrar
+- [ ] No primeiro uso, "Agora não, entrar" leva à biblioteca sem conectar nada
+- [ ] Entrar no meio de uma conexão: as Configurações abrem na aba Integrações, onde ela continua
+- [ ] "Pôr uma chave" do TMDB e do SteamGridDB: a página certa abre, os passos batem, e colar a chave já testa e guarda
+- [ ] Colar a chave curta do TMDB: o aviso diz qual é a certa
+- [ ] Colar a linha inteira da página (com o texto em volta): o Vee acha a chave no meio
+- [ ] Trocar e remover uma chave ("Desfazer" traz de volta); as outras mudanças abertas nas Configurações continuam lá
+- [ ] Steam > "Usar uma chave": traz os jogos não instalados sem o login
+- [ ] Peça a alguém que nunca usou uma chave para conectar os dois serviços sem ajuda
+
 ## 2026-12-26 · Integrações: Steam
 
 Nada é escrito na Steam. O login numa conta real só o dono pode conferir: os testes param na página de login.
@@ -126,7 +140,7 @@ O dono aprovou a etapa no app em 2026-12-23, sem comentar item a item.
 - [ ] Editor: campo de imagem do pacote para capa e ícone (escolher e ajustar o corte, trocar, remover); colar com Ctrl+V entra sem recorte; buscar uma capa depois de remover mostra a nova
 - [ ] Tela do item: "Trocar capa" abre o campo num diálogo; o X remove a capa
 - [ ] Configurações: abas no topo, janela sem pular de altura, "Configurações salvas" como aviso no topo
-- [ ] Boas-vindas: passos "Idioma" e "Perfil"; foto do perfil no campo de imagem
+- [ ] Boas-vindas: ~~passos "Idioma" e "Perfil"~~ (agora são três: "Conexão fácil"); foto do perfil no campo de imagem
 - [ ] Busca de capa: colar uma imagem copiada do navegador aplica na hora
 
 ## 2026-12-13 · F1, peças básicas e campos

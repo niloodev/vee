@@ -59,7 +59,10 @@ const closeSettings = () =>
     screen.getAllByRole("button", { name: "Fechar" }).at(-1) as HTMLElement,
   );
 const pick = (label: string, language: string) =>
-  userEvent.selectOptions(screen.getByLabelText(label), language);
+  userEvent.selectOptions(
+    screen.getByRole("combobox", { name: label }),
+    language,
+  );
 const heading = (name: string) =>
   screen.getByRole("heading", { level: 1, name });
 
@@ -156,7 +159,8 @@ describe("language of the interface", () => {
     await click("Começar");
     await userEvent.type(screen.getByLabelText("Nome de exibição"), "Novo");
     await userEvent.type(screen.getByLabelText("Nome de usuário"), "novo");
-    await click("Entrar");
+    await click("Avançar");
+    await click("Agora não, entrar");
 
     expect(saveAccount).toHaveBeenCalledWith(
       expect.objectContaining({ username: "novo", language: "pt-BR" }),

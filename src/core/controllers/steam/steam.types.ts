@@ -18,6 +18,9 @@ export interface ISteamController {
   logIn: () => Answer<SteamAccount | null>;
   focusLogin: () => Answer<null>;
   cancelLogin: () => Answer<null>;
+  checkKey: (account: string, key: string) => Answer<null>;
+  saveKey: (key: string) => Answer<null>;
+  openKeyPage: () => Answer<null>;
   getLibrary: (account: string) => Answer<SteamGame[]>;
   getDetails: (id: string, language: SteamLanguage) => Answer<SteamDetails>;
   getImage: (id: string, shape: SteamShape) => Answer<Blob>;

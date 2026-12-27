@@ -25,8 +25,8 @@ export default function ShellLayout({
             <div className="flex flex-1 flex-col overflow-auto">{children}</div>
             <AccountModal />
             <UpdateDialog />
-            <Notices />
           </AccountGate>
+          <Notices />
         </DomainScope>
       </BootGate>
     </NativeMenuGuard>

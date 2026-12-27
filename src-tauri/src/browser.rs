@@ -1,3 +1,4 @@
+use serde::Deserialize;
 use tauri::Url;
 
 const IMAGE_SEARCH: &str = "https://www.google.com/search";
@@ -19,6 +20,29 @@ pub fn open_image_search(query: String) -> Result<(), ()> {
     tauri_plugin_opener::open_url(url.as_str(), None::<&str>).map_err(|_| ())
 }
 
+/// Where a person gets a key of their own.
+#[derive(Clone, Copy, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum KeyPage {
+    Tmdb,
+    SteamGridDb,
+    Steam,
+}
+
+fn key_page_url(page: KeyPage) -> &'static str {
+    match page {
+        KeyPage::Tmdb => "https://www.themoviedb.org/settings/api",
+        KeyPage::SteamGridDb => "https://www.steamgriddb.com/profile/preferences/api",
+        KeyPage::Steam => "https://steamcommunity.com/dev/apikey",
+    }
+}
+
+/// The window only chooses which page, never the address.
+#[tauri::command(async)]
+pub fn open_key_page(page: KeyPage) -> Result<(), ()> {
+    tauri_plugin_opener::open_url(key_page_url(page), None::<&str>).map_err(|_| ())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -37,6 +61,20 @@ mod tests {
                 ("q".into(), "a&udm=1 #b \" https://evil.com".to_string())
             ]
         );
+    }
+
+    #[test]
+    fn opens_only_the_pages_it_knows() {
+        for (name, host) in [
+            ("tmdb", "www.themoviedb.org"),
+            ("steamGridDb", "www.steamgriddb.com"),
+            ("steam", "steamcommunity.com"),
+        ] {
+            let page: KeyPage = serde_json::from_value(name.into()).unwrap();
+            let url = Url::parse(key_page_url(page)).unwrap();
+            assert_eq!((url.scheme(), url.host_str()), ("https", Some(host)));
+        }
+        assert!(serde_json::from_value::<KeyPage>("https://evil.com".into()).is_err());
     }
 
     #[test]

@@ -20,6 +20,10 @@ export interface ReplaceItemsProps {
   setItems: (items: IItem[]) => void;
 }
 
+export interface AddSampleItemsProps extends ReplaceItemsProps {
+  current?: IItem[];
+}
+
 export interface ClearLibraryProps extends ReplaceItemsProps {
   setMonthMinutes: (minutes: number) => void;
 }

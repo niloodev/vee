@@ -95,6 +95,7 @@ Sempre por `changeItem` (ou `trackProgress`), passando uma função do item atua
 - "Abrir em...": `services/outside.ts` entrega os links à `library` (`outsideLinks`), que não conhece o serviço.
 - Stremio: `src-tauri/src/stremio.rs` fala com o serviço e entrega só o que o Vee usa; o conector (`connectors/stremio`) converte isso em item: `watched` lê os episódios vistos, `position` acha o lugar e `stremio.items` decide o que muda. Outro serviço reaproveita `remote.rs` (rede com limites), `vault.rs` (acesso salvo) e, na janela, `core/models/remote` e `core/controllers/remote` (motivo da falha).
 - Steam: `steam.rs` lê os arquivos deste computador, e `steam_web.rs`, a conta, a loja e a janela do login. O conector junta os dois. `accounts` e `full` do `Connector` são para um serviço assim, que já funciona só com o computador; `watch` avisa quando os arquivos mudam.
+- Chave da pessoa: `KeyDialog` com um `KeyGuide` (passos, página e teste) serve à Steam e às capas. Página nova: `KeyPage` em `browser.rs`.
 - Janela nova que abre página de fora: rótulo próprio, fora de `capabilities`. `only_from_vee` (`lib.rs`) recusa os comandos dela.
 
 ### Servidor MCP
@@ -140,5 +141,5 @@ Ordem de abertura: `GlobalProviders` (store > idioma > conta > tema > itens > MC
 ## Alvo (dívida conhecida)
 
 - **Ciclo entre módulos:** o `shell` importa os outros módulos para registrá-los, e todos importam `useApp` ou `AppStore` do `shell`. Alvo: store e acessor em um ponto neutro. Não aumente o ciclo: do `shell`, só `useApp`, `useAppStore` e os tipos `AppStore` e `AppStoreApi`.
-- **Exceções entre módulos:** `library` é a base: `media`, `games`, `account`, `integrations`, `mcp` e `updates` usam seus services, regras e componentes, e ela não conhece nenhum deles. `account` lê `mcp.constants`, os hooks e textos de `updates` e o painel, os textos e o `emptyLibrary` de `integrations`; o `shell`, o `useUpdateMenu`, o `SyncButton` e os slices dos dois.
+- **Exceções entre módulos:** `library` é a base: `media`, `games`, `account`, `integrations`, `mcp` e `updates` usam seus services, regras e componentes, e ela não conhece nenhum deles. `account` lê `mcp.constants`, os hooks e textos de `updates` e o painel, o `KeyDialog`, o `INTEGRATIONS_TAB`, os textos e o `emptyLibrary` de `integrations`; o `shell`, o `useUpdateMenu`, o `SyncButton` e os slices dos dois.
 - **Controllers fora dos services:** `AccountProvider.hook`, `ItemsProvider.hook`, `McpProvider.hook` e `mcp/tools` chamam controllers direto. Código novo usa um service do módulo.

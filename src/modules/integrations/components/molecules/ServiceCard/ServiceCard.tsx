@@ -10,6 +10,7 @@ import {
   VisuallyHidden,
 } from "@niloodev/frog-ui";
 
+import { KeyDialog } from "@/modules/integrations/components/molecules/KeyDialog";
 import { Icon } from "@/shared/components/atoms";
 import { frogMessages, useText } from "@/shared/i18n";
 import { whenClosed } from "@/shared/utils";
@@ -47,6 +48,11 @@ export function ServiceCard(props: ServiceCardProps) {
     cancelDisconnect,
     disconnect,
     disconnectQuestion,
+    keyGuide,
+    askForKey,
+    lostKey,
+    closeKey,
+    connectWithKey,
   } = useServiceCard(props);
   const announced = stage === "connecting" ? connector.waitingLabel : news;
 
@@ -105,9 +111,24 @@ export function ServiceCard(props: ServiceCardProps) {
               tone="warning"
               title={t(messages.expired(connector.name))}
               action={
-                <Button variant="primary" size="sm" onClick={reconnect}>
-                  {t(messages.reconnect)}
-                </Button>
+                <div className="flex flex-wrap gap-2">
+                  {lostKey && (
+                    <Button variant="primary" size="sm" onClick={askForKey}>
+                      {t(messages.changeKey)}
+                    </Button>
+                  )}
+                  <Button
+                    variant={lostKey ? "ghost" : "primary"}
+                    size="sm"
+                    onClick={reconnect}
+                  >
+                    {t(
+                      lostKey && connector.full
+                        ? connector.full.label
+                        : messages.reconnect,
+                    )}
+                  </Button>
+                </div>
               }
             >
               {t(messages.expiredHint)}
@@ -165,10 +186,23 @@ export function ServiceCard(props: ServiceCardProps) {
           )}
 
           {canConnectAll && connector.full && (
-            <FullAccess {...connector.full} onConnect={connectAll} />
+            <FullAccess
+              label={connector.full.label}
+              about={connector.full.about}
+              onConnect={connectAll}
+              onUseKey={askForKey}
+            />
           )}
         </div>
       </Card>
+
+      {keyGuide && (
+        <KeyDialog
+          guide={keyGuide}
+          onDone={connectWithKey}
+          onClose={closeKey}
+        />
+      )}
 
       <AlertDialog
         open={isAskingToDisconnect}

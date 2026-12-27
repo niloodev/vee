@@ -1,7 +1,7 @@
 import { fetch } from "@tauri-apps/plugin-http";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { searchCovers } from "./covers";
+import { checkKey, searchCovers } from "./covers";
 import type { CoverQuery } from "./covers.types";
 
 vi.mock("@tauri-apps/plugin-http", () => ({ fetch: vi.fn() }));
@@ -357,5 +357,31 @@ describe("several sources", () => {
         image: "https://image.tmdb.org/t/p/w780/b.jpg",
       },
     ]);
+  });
+});
+
+describe("testing a key", () => {
+  it("asks the source with the key of the person", async () => {
+    vi.mocked(fetch).mockImplementation(async () =>
+      answer({ results: [], data: [] }),
+    );
+
+    await checkKey("tmdb", "mine");
+    await checkKey("steamGridDb", "mine");
+
+    expect(calls()).toEqual([
+      "https://api.themoviedb.org/3/search/movie?query=vee",
+      "https://www.steamgriddb.com/api/v2/search/autocomplete/vee",
+    ]);
+    for (const [, options] of vi.mocked(fetch).mock.calls)
+      expect(options?.headers).toMatchObject({ Authorization: "Bearer mine" });
+  });
+
+  it("fails with the reason", async () => {
+    vi.mocked(fetch).mockResolvedValue(answer({}, 401));
+
+    await expect(checkKey("tmdb", "wrong")).rejects.toMatchObject({
+      reason: "invalidKey",
+    });
   });
 });

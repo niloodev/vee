@@ -4,6 +4,7 @@ O que o Vee acha que falta ou não serve no design system. O repositório do fro
 
 | # | Peça | O que falta | Como o Vee contorna hoje | Onde no Vee |
 |---|---|---|---|---|
+| 46 | `List` | Falta um marcador numerado que gere `<ol>`: `marker` só tem `caret`, `dot` e `none` | `marker="none"` com o número num `span` ao lado do texto | `KeyDialog` |
 | 45 | `DataTable` | Com `pageSize`, os botões de página ficam em inglês: `labels.pagination` só dá o nome do grupo. Faltam `previousLabel`, `nextLabel`, `pageLabel` e `placeLabel` da `Pagination` nos `labels` | Sem contorno (só aparece com mais de 50 títulos) | `ImportPreview` |
 | 44 | `DataTable` | Com `virtual`, a última linha é 1 px mais baixa que as outras e a conta de `useVirtualRows` diz que ela não está à vista: o rodapé conta uma a menos e o Tab na última linha volta para a primeira, sem saída | `pageSize` no lugar de `virtual` | `ImportPreview` |
 | 43 | `ImageCropper` | Abrir o ajuste de fora, como a `ref` já faz com a escolha do arquivo | O menu do campo não tem "Ajustar", só o botão da barra | `ImagePicker` |
