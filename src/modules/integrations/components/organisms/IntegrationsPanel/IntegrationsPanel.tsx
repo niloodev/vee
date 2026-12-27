@@ -2,10 +2,11 @@
 
 import { Alert, Button, Skeleton, VisuallyHidden } from "@niloodev/frog-ui";
 
-import { useRef } from "react";
-
 import { integrationErrors } from "@/core/controllers/integrations";
-import { ServiceCard } from "@/modules/integrations/components/molecules";
+import {
+  ServiceCard,
+  serviceCardId,
+} from "@/modules/integrations/components/molecules";
 import { ImportPreview } from "@/modules/integrations/components/organisms/ImportPreview";
 import { CONNECTORS } from "@/modules/integrations/connectors";
 import { useIntegrations } from "@/modules/integrations/hooks";
@@ -16,7 +17,6 @@ import { messages } from "./IntegrationsPanel.messages";
 /** Every service Vee reads from, and what comes in from each. */
 export function IntegrationsPanel() {
   const t = useText();
-  const panelRef = useRef<HTMLDivElement>(null);
   const {
     status,
     services,
@@ -34,11 +34,7 @@ export function IntegrationsPanel() {
   } = useIntegrations();
 
   return (
-    <div
-      ref={panelRef}
-      tabIndex={-1}
-      className="flex flex-col gap-4 outline-none"
-    >
+    <div className="flex flex-col gap-4">
       <p className="text-[12px] leading-relaxed text-text-dim">
         {t(messages.about)}
       </p>
@@ -87,7 +83,9 @@ export function IntegrationsPanel() {
           integration={services[preview.service].integration}
           onImport={(chosen) => void importTitles(chosen)}
           onClose={closePreview}
-          finalFocus={() => panelRef.current}
+          finalFocus={() =>
+            document.getElementById(serviceCardId(preview.service))
+          }
         />
       )}
     </div>

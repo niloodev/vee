@@ -25,18 +25,26 @@ export function ItemCard({ model, onOpen, menu, titleLevel }: ItemCardProps) {
       titleLevel={titleLevel}
       subtitle={model.subtitle}
       src={model.cover}
-      tone={model.typeChip.tone}
+      tone={model.typeChip?.tone ?? "accent"}
       color={model.color}
       onSelect={onOpen}
       badge={<StatusBadge status={model.status} />}
       corner={
-        <>
-          <Icon name={model.typeChip.icon} size={13} />
-          <VisuallyHidden>{model.typeChip.label}</VisuallyHidden>
-        </>
+        model.typeChip && (
+          <>
+            <Icon name={model.typeChip.icon} size={13} />
+            <VisuallyHidden>{model.typeChip.label}</VisuallyHidden>
+          </>
+        )
       }
       footer={
         <div className="flex flex-col gap-2.5">
+          {model.meta && (
+            <div className="truncate text-[12px] text-text-dim">
+              {model.meta}
+            </div>
+          )}
+
           {(model.iconChip || model.ready) && (
             <div className="flex items-center justify-between gap-2">
               {model.iconChip && (
@@ -72,12 +80,6 @@ export function ItemCard({ model, onOpen, menu, titleLevel }: ItemCardProps) {
                   {model.progress.pct}%
                 </span>
               </div>
-            </div>
-          )}
-
-          {model.meta && (
-            <div className="truncate text-[12px] text-text-dim">
-              {model.meta}
             </div>
           )}
 

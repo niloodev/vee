@@ -1,5 +1,5 @@
 import type { IItem } from "@/core/models/items";
-import { typeOf } from "@/modules/library/library.utils";
+import { searchTextsOf, typeOf } from "@/modules/library/library.utils";
 import type {
   LibraryBrowse,
   LibraryFilters,
@@ -16,9 +16,7 @@ const SORTERS: Record<LibrarySort, ((a: IItem, b: IItem) => number) | null> = {
 const matchesQuery = (item: IItem, query: string) => {
   const term = query.trim().toLowerCase();
   if (!term) return true;
-  return [item.title, ...item.genres].some((text) =>
-    text.toLowerCase().includes(term),
-  );
+  return searchTextsOf(item).some((text) => text.toLowerCase().includes(term));
 };
 
 /** Genres that differ only in case are the same genre. */

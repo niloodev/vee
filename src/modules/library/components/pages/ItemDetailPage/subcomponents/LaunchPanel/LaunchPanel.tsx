@@ -4,18 +4,26 @@ import {
   formatLastPlayed,
   formatMinutes,
 } from "@/modules/library/library.utils";
-import { canLaunch } from "@/modules/library/rules";
+import {
+  canLaunch,
+  describeCommand,
+  launchCommandOf,
+} from "@/modules/library/rules";
 import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
 import { messages } from "./LaunchPanel.messages";
 import type { LaunchPanelProps } from "./LaunchPanel.types";
 
-export function LaunchPanel({ game, onLaunch }: LaunchPanelProps) {
+export function LaunchPanel({ game, isFollowed, onLaunch }: LaunchPanelProps) {
   const t = useText();
   const isReady = canLaunch(game);
-  const reason =
-    game.status === "installed" ? messages.noLauncher : messages[game.status];
+  const command = describeCommand(launchCommandOf(game));
+  const reasons = {
+    installed: messages.noLauncher,
+    uninstalled: isFollowed ? messages.followed : messages.uninstalled,
+    archived: messages.archived,
+  };
   const history = [
     game.lastPlayed &&
       `${t(messages.lastPlayed)} ${t(formatLastPlayed(game.lastPlayed))}`,
@@ -36,9 +44,16 @@ export function LaunchPanel({ game, onLaunch }: LaunchPanelProps) {
         {t(messages.launch)}
       </Button>
       <div className="min-w-0 text-[12px]">
-        <div className="truncate text-text-body" title={game.launcher}>
-          {isReady ? game.launcher : t(reason)}
-        </div>
+        {isReady ? (
+          <div
+            className="line-clamp-4 break-words text-text-body"
+            title={command}
+          >
+            {command}
+          </div>
+        ) : (
+          <p className="text-text-body">{t(reasons[game.status])}</p>
+        )}
         {history.length > 0 && (
           <div className="mt-1 text-text-dim">{history.join(" · ")}</div>
         )}

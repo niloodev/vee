@@ -1,5 +1,3 @@
-import { formatMinutes } from "@/modules/library/library.utils";
-import { STATUS_LABELS } from "@/shared/components/atoms";
 import { message } from "@/shared/i18n";
 
 export const messages = {
@@ -32,10 +30,4 @@ export const messages = {
     "Copie a chave, de 32 letras e números, e cole abaixo.",
   ),
   open: message("Open in Steam", "Abrir na Steam"),
-  state: (isInstalled: boolean, minutes: number) => {
-    const state = STATUS_LABELS[isInstalled ? "installed" : "uninstalled"];
-    if (minutes === 0) return state;
-    const time = formatMinutes(minutes);
-    return message(`${state.en} · ${time}`, `${state["pt-BR"]} · ${time}`);
-  },
 };

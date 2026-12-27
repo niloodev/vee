@@ -88,9 +88,58 @@ describe("buildGamesDashboard", () => {
     const cards = [
       game(1, { status: "installed", launcher: "steam://run/1" }),
       game(2, { status: "installed", launcher: "" }),
-    ].map((item) => toGameCard(item, english));
+    ].map(toGameCard);
 
     expect(cards.map((card) => card.ready)).toEqual([true, false]);
+  });
+
+  it("tells the platform and the year, and nothing when it knows neither", () => {
+    expect(toGameCard(game(1, { platform: "SNES", year: 1995 })).subtitle).toBe(
+      "SNES · 1995",
+    );
+    expect(
+      toGameCard(game(1, { platform: "", year: undefined })).subtitle,
+    ).toBeUndefined();
+  });
+
+  it("does not repeat the platform where the genres go", () => {
+    expect(
+      toGameCard(game(1, { platform: "PC", genres: [] })).meta,
+    ).toBeUndefined();
+  });
+
+  it("tells the platform in the list, with the genres when there are any", () => {
+    const detail = (genres: string[]) =>
+      toGameCard(game(1, { platform: "SNES", genres })).detail;
+
+    expect(detail(["RPG", "Adventure", "Classic"])).toBe(
+      "SNES · RPG · Adventure",
+    );
+    expect(detail([])).toBe("SNES");
+  });
+
+  it("leaves the line of the list empty instead of repeating the year", () => {
+    const card = toGameCard(game(1, { platform: "", genres: [], year: 2024 }));
+
+    expect(card.detail).toBe("");
+  });
+
+  it("has no line in the featured card for a game with nothing to tell", () => {
+    const meta = (change: Partial<IGameItem>) =>
+      buildGamesDashboard(
+        [
+          game(1, {
+            status: "installed",
+            genres: [],
+            lastPlayed: "",
+            ...change,
+          }),
+        ],
+        english,
+      ).featured?.items[0].meta;
+
+    expect(meta({})).toBeUndefined();
+    expect(meta({ genres: ["RPG"] })).toEqual({ genres: "RPG" });
   });
 
   it("averages rated games and skips unrated ones", () => {

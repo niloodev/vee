@@ -174,4 +174,17 @@ describe("browsing the library", () => {
     expect(screen.getByRole("searchbox")).toHaveValue("");
     expect(screen.getAllByText("Delta").length).toBeGreaterThan(0);
   });
+
+  it("offers types only where there are types", async () => {
+    await click(/^Filter/);
+    expect(screen.getByLabelText("Type")).toBeInTheDocument();
+    expect(screen.getByText("Types")).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("radio", { name: "Games" }));
+    await click(/^Filter/);
+
+    expect(screen.getByText("Genre")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Type")).toBeNull();
+    expect(screen.queryByText("Types")).toBeNull();
+  });
 });

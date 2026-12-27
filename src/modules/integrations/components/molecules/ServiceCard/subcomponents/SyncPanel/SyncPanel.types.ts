@@ -8,4 +8,5 @@ export interface SyncPanelProps {
   onAutoSync: (isOn: boolean) => void;
   onChoose: () => void;
   onSync: () => void;
+  onDisconnect: () => void;
 }

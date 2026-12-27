@@ -3,11 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as controllers from "@/core/controllers/steam";
 import type { IGameItem } from "@/core/models/items";
 import type { SteamLocalGame } from "@/core/models/steam";
+import { readState, writeState } from "@/modules/integrations/connectors/games";
 import { createFinder } from "@/modules/integrations/engine";
 import type { TitleDetails } from "@/modules/integrations/integrations.types";
 import { changeStatus, createBlankItem } from "@/modules/library/rules";
 
-import { readState, writeState } from "./state";
 import { steam } from "./steam";
 
 vi.mock("@/core/controllers/steam", async (importOriginal) => ({
@@ -476,14 +476,35 @@ describe("creating and following a game", () => {
     expect(find({ externalId: "620", name: "Prey" } as never)).toBe(prey);
   });
 
-  it("finds the game by its link first, and never an emulated one", () => {
+  it("does not take a port that RecompLauncher opens for the game of the store", () => {
+    const port = game({
+      launcher: "C:\\Apps\\RecompLauncher\\recomplauncher.exe",
+      launcherArgs: "--play portal2-recomp",
+    });
+
+    expect(steam.itemKeys(port)).toEqual([]);
+  });
+
+  it("finds the game by its link first", () => {
     const title = { externalId: "620", name: "Portal™ 2" } as never;
 
     expect(steam.titleKeys(title)[0]).toBe(
       steam.itemKeys(game({ title: "Other", launcher: "steam://run/620" }))[0],
     );
-    expect(steam.itemKeys(game({ gameType: "Emulated" }))).toEqual([]);
     expect(steam.itemKeys(createBlankItem("media"))).toEqual([]);
+  });
+
+  it("finds a game by its name when another program opens it, such as an emulator", () => {
+    const title = { externalId: "620", name: "Portal 2" } as never;
+    const [key] = steam.itemKeys(
+      game({
+        title: "Portal 2",
+        launcher: "C:\\mgba.exe",
+        launcherArgs: '"D:\\a.gba"',
+      }),
+    );
+
+    expect(steam.titleKeys(title)).toContain(key);
   });
 });
 

@@ -330,6 +330,7 @@ const readService = async (
   return {
     links,
     problem: reading.problem,
+    reason: reading.error,
     plan: planSync(
       reading.titles.filter(isUsable).slice(0, MAX_TITLES),
       links,
@@ -380,7 +381,7 @@ const runSync = async (
   isQuick: boolean,
 ): Promise<SyncOutcome> => {
   const { store, connector, isCurrent } = work;
-  const { plan, links, problem } = await readService(
+  const { plan, links, problem, reason } = await readService(
     work,
     integration,
     isQuick,
@@ -417,7 +418,7 @@ const runSync = async (
   if (!isCurrent()) return CANCELLED;
   const error = changes.error() ?? arrivals.error();
   if (isQuick) return { ok: true, added: 0, changed: changes.count() };
-  if (problem) return report(work, problem);
+  if (problem) return report(work, problem, reason);
   if (error) return report(work, "failed", error);
   await changeIntegration(store, connector.id, {
     needsReconnect: false,
@@ -506,9 +507,13 @@ export const previewImport = (
     const work = startWork(store, service);
     changeService(service, { activity: { status: "reading" }, error: null });
     try {
-      const { plan, problem } = await readService(work, integration, false);
+      const { plan, problem, reason } = await readService(
+        work,
+        integration,
+        false,
+      );
       if (!work.isCurrent()) return CANCELLED;
-      if (problem) return await report(work, problem);
+      if (problem) return await report(work, problem, reason);
       const titles = [...plan.created, ...plan.leftOut];
       setImportPreview({
         service,

@@ -11,6 +11,10 @@ export const messages = {
     "Not installed on this computer. Install it and change the status to play.",
     "Não está instalado neste computador. Instale e mude o estado para jogar.",
   ),
+  followed: message(
+    "Not installed on this computer. Once you install it, Vee changes the status on the next update. If it does not, change it below.",
+    "Não está instalado neste computador. Depois de instalar, o Vee muda o estado na próxima atualização. Se não mudar, mude abaixo.",
+  ),
   noLauncher: message(
     "Set a launcher in Edit to open it from here.",
     "Defina um launcher em Editar para jogar.",

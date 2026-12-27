@@ -46,7 +46,8 @@ export function useServiceCard({
   const stage = stageOf(state);
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [accountId, setAccountId] = useState<string>();
-  const isLocal = connector.full !== undefined && integration?.access === "";
+  const readsHere = Boolean(connector.full ?? connector.accounts);
+  const isLocal = readsHere && integration?.access === "";
   const canPick = stage === "disconnected";
 
   useEffect(() => {
@@ -88,8 +89,10 @@ export function useServiceCard({
     if (hasFocus.current && isLost) cardRef.current?.focus();
   }, [stage]);
 
+  const { openAgain } = connector;
   const identity = () => {
-    if (stage === "connecting") return messages.waiting;
+    if (stage === "connecting")
+      return openAgain ? messages.waiting : messages.looking;
     if (!integration) return messages.notConnected;
     if (integration.needsReconnect) return messages.lost;
     return integration.accountName
@@ -127,10 +130,12 @@ export function useServiceCard({
     disconnectQuestion: messages.disconnectQuestion(
       isLocal ? "local" : (integration?.access ?? ""),
     ),
-    openAgain: async () => {
-      const error = await connector.openAgain();
-      if (error) toast({ title: t(error), tone: "danger" });
-    },
+    openAgain:
+      openAgain &&
+      (async () => {
+        const error = await openAgain();
+        if (error) toast({ title: t(error), tone: "danger" });
+      }),
     isAskingToDisconnect: disconnection.isOpen,
     askToDisconnect: disconnection.open,
     cancelDisconnect: disconnection.close,

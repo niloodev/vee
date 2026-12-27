@@ -28,8 +28,6 @@ const account: IAccount = {
   gamesColor: "",
   mcpEnabled: false,
   mcpKey: "",
-  emulator: "",
-  emulatorArgs: "",
   tmdbToken: "",
   steamGridDbKey: "",
   checkUpdates: true,

@@ -34,6 +34,7 @@ const game = {
   ...itemsSeed.at(-1),
   id: 2,
   uid: "game",
+  platform: "Dreamcast",
   status: "installed",
   launcher: "D:\\game.exe",
   launcherTrusted: true,
@@ -104,6 +105,9 @@ describe("reading", () => {
     expect(await run("search_library", { query: "SCI-FI" })).toMatchObject({
       result: { total: 1, items: [{ uid: "series" }] },
     });
+    expect(await run("search_library", { query: "dreamcast" })).toMatchObject({
+      result: { total: 1, items: [{ uid: "game" }] },
+    });
     expect(await run("search_library", { limit: 1, offset: 1 })).toMatchObject({
       result: { total: 2, items: [{ uid: "series" }] },
     });
@@ -136,7 +140,7 @@ describe("writing", () => {
   });
 
   it.each([
-    ["add_game", { title: "A", gameType: "Native", launcher: "C:\\x.exe" }],
+    ["add_game", { title: "A", launcher: "C:\\x.exe" }],
     ["update_game", { uid: "game", launcher: "C:\\x.exe" }],
     ["update_game", { uid: "game", launcherTrusted: true }],
     ["update_title", { uid: "series", id: 9 }],

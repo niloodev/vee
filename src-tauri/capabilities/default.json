@@ -17,7 +17,6 @@
     "sql:allow-execute",
     "sql:allow-select",
     "sql:allow-close",
-    "dialog:allow-open",
     "updater:allow-check",
     "updater:allow-download",
     "updater:allow-install",

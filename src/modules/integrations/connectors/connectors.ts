@@ -1,11 +1,12 @@
 import type { ServiceId } from "@/core/models/integrations";
 import type { Connector } from "@/modules/integrations/integrations.types";
 
+import { recomp } from "./recomp";
 import { steam } from "./steam";
 import { stremio } from "./stremio";
 
 /** The services Vee can read from, in the order they are shown. */
-export const CONNECTORS: Connector[] = [stremio, steam];
+export const CONNECTORS: Connector[] = [stremio, steam, recomp];
 
 export const connectorOf = (service: ServiceId) => {
   const connector = CONNECTORS.find(({ id }) => id === service);

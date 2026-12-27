@@ -121,15 +121,13 @@ describe("revertChange", () => {
 describe("applyChanges", () => {
   const imported: IGameItem = {
     ...game,
-    gameType: "Emulated",
-    emulator: "C:\\Windows\\System32\\cmd.exe",
+    launcher: "C:\\Windows\\System32\\cmd.exe",
     launcherArgs: "/c calc",
-    launcher: "D:\\missing.sfc",
     launcherTrusted: false,
   };
 
   it("does not trust a command from outside because part of it was edited", () => {
-    const changed = applyChanges(imported, { launcher: "D:\\found.sfc" });
+    const changed = applyChanges(imported, { launcherArgs: "/c calc 2" });
 
     expect(changed).toMatchObject({ launcherTrusted: false });
   });

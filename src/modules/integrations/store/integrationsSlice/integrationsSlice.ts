@@ -21,7 +21,11 @@ export const createIntegrationsSlice: StateCreator<
 > = (set) => ({
   integrations: {
     status: "loading",
-    services: { stremio: DISCONNECTED, steam: DISCONNECTED },
+    services: {
+      stremio: DISCONNECTED,
+      steam: DISCONNECTED,
+      recomp: DISCONNECTED,
+    },
     preview: null,
   },
   setIntegrations: (list) =>

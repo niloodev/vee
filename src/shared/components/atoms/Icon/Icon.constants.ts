@@ -28,7 +28,6 @@ import {
 import {
   Archive,
   Bookmark,
-  Cpu,
   Download,
   Film,
   Gamepad2,
@@ -76,7 +75,6 @@ export const ICONS = {
   mic: Mic,
   layers: Layers,
   monitor: Monitor,
-  cpu: Cpu,
   crop: CropIcon,
   star: Star,
   clock: ClockIcon,

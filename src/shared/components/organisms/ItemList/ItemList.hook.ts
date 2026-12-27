@@ -36,6 +36,7 @@ export function useItemList({ menuOf }: Pick<ItemListProps, "menuOf">) {
       {
         id: "detail",
         label: t(messages.detail),
+        value: (card) => card.detail,
         width: "9rem",
         overflow: "truncate",
         render: (card) => createElement(DetailCell, { card }),

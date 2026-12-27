@@ -11,8 +11,19 @@ export const isMedia = (item: IItem): item is IMediaItem =>
 export const isGame = (item: IItem): item is IGameItem =>
   item.domain === "games";
 
+/** Only titles have types: every game is just a game. */
 export const typeOf = (item: IItem) =>
-  item.domain === "media" ? item.type : item.gameType;
+  item.domain === "media" ? item.type : undefined;
+
+/** What a search looks at. */
+export const searchTextsOf = (item: IItem) => [
+  item.title,
+  ...item.genres,
+  ...(item.domain === "games" ? [item.platform] : []),
+];
+
+export const platformAndYear = (game: IGameItem) =>
+  [game.platform, game.year].filter(Boolean).join(" · ");
 
 export const typeTab = (type: string, heading: Message): LibraryTab => ({
   heading,

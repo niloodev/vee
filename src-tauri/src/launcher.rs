@@ -11,7 +11,6 @@ const STEAM_ACTIONS: [&str; 3] = ["run", "rungameid", "launch"];
 pub enum LaunchError {
     NotSupported,
     ProgramNotFound,
-    RomNotFound,
     NeedsAdmin,
     Failed,
 }
@@ -60,23 +59,9 @@ pub fn parse_program(text: &str) -> Result<Program<'_>, LaunchError> {
     Ok(Program::Executable(path))
 }
 
-fn check_rom(rom: Option<&str>) -> Result<(), LaunchError> {
-    match rom.map(Path::new) {
-        None => Ok(()),
-        Some(path) if !is_local_path(path) => Err(LaunchError::NotSupported),
-        Some(path) if !path.exists() => Err(LaunchError::RomNotFound),
-        Some(_) => Ok(()),
-    }
-}
-
 /// Starts a game without a shell: the arguments reach the program exactly as given.
 #[tauri::command]
-pub fn launch_game(
-    program: String,
-    args: Vec<String>,
-    rom: Option<String>,
-) -> Result<(), LaunchError> {
-    check_rom(rom.as_deref())?;
+pub fn launch_game(program: String, args: Vec<String>) -> Result<(), LaunchError> {
     match parse_program(&program)? {
         Program::Steam(link) => {
             tauri_plugin_opener::open_url(link, None::<&str>).map_err(|_| LaunchError::Failed)
@@ -141,34 +126,17 @@ mod tests {
     }
 
     #[test]
-    fn tells_a_missing_program_from_a_missing_rom() {
-        let missing = r"C:\does-not-exist\game.exe";
+    fn tells_a_missing_program() {
         assert_eq!(
-            launch_game(missing.into(), vec![], None),
+            launch_game(r"C:\does-not-exist\game.exe".into(), vec![]),
             Err(LaunchError::ProgramNotFound)
-        );
-        assert_eq!(
-            launch_game(REAL_EXE.into(), vec![], Some(r"C:\nothing.sfc".into())),
-            Err(LaunchError::RomNotFound)
-        );
-        assert_eq!(
-            launch_game(
-                REAL_EXE.into(),
-                vec![],
-                Some(r"\\server\share\a.sfc".into())
-            ),
-            Err(LaunchError::NotSupported)
         );
     }
 
     #[test]
     fn starts_a_local_program() {
         assert_eq!(
-            launch_game(
-                REAL_EXE.into(),
-                vec!["where.exe".into()],
-                Some(r"C:\Windows".into())
-            ),
+            launch_game(REAL_EXE.into(), vec!["where.exe".into()]),
             Ok(())
         );
     }

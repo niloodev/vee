@@ -49,18 +49,20 @@ export function FilterPanel({ types, genres }: FilterPanelProps) {
           removeLabel={(genre) => t(frogMessages.removeTag(genre))}
         />
 
-        <Select
-          label={t(messages.type)}
-          options={[
-            { value: "", label: t(messages.all) },
-            ...types.map((type) => ({
-              value: type.value,
-              label: t(type.label),
-            })),
-          ]}
-          value={filters.type ?? ""}
-          onValueChange={(type) => pickType(type || null)}
-        />
+        {types.length > 0 && (
+          <Select
+            label={t(messages.type)}
+            options={[
+              { value: "", label: t(messages.all) },
+              ...types.map((type) => ({
+                value: type.value,
+                label: t(type.label),
+              })),
+            ]}
+            value={filters.type ?? ""}
+            onValueChange={(type) => pickType(type || null)}
+          />
+        )}
 
         <RatingField
           label={t(messages.rating)}

@@ -19,6 +19,8 @@ export interface RemoteTitle {
   isSuggested: boolean;
   /** The service does not say its name now: enough to update the item, not to show it to the person. */
   isNameless?: boolean;
+  /** The program of the service on this computer, when it is the one that opens the title. */
+  program?: string;
 }
 
 /** What a service, or an addon of it, tells about one title. */
@@ -52,6 +54,8 @@ export type Problem = "expired" | "offline";
 export interface Reading {
   titles: RemoteTitle[];
   problem?: Problem;
+  /** What to tell the person, when it is not the connection. */
+  error?: Message;
 }
 
 export interface ReadOptions {
@@ -128,8 +132,8 @@ export interface Connector {
     signal: AbortSignal,
     options?: ConnectOptions,
   ) => Promise<ConnectResult>;
-  /** Opens again the page where the connection is confirmed. */
-  openAgain: () => Promise<Message | null>;
+  /** Opens again the page where the connection is confirmed, when there is one. */
+  openAgain?: () => Promise<Message | null>;
   /** Deletes the saved access. */
   disconnect: () => Promise<boolean>;
   read: (options: ReadOptions) => Promise<Reading>;

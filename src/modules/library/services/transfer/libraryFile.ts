@@ -1,15 +1,21 @@
-import type { IItem } from "@/core/models/items";
+import type { IGameItem, IItem } from "@/core/models/items";
 import { itemSchema } from "@/core/models/items";
 import type { IProgressEntry } from "@/core/models/progress";
 import { progressEntrySchema } from "@/core/models/progress";
-import { normalizeItem, trustAfterImport } from "@/modules/library/rules";
+import {
+  normalizeItem,
+  trustAfterImport,
+  usedSettings,
+  withoutEmulator,
+} from "@/modules/library/rules";
 import { untranslated } from "@/shared/i18n";
 import type { Message } from "@/shared/i18n";
 
 import { messages } from "./transfer.messages";
 import type { ImportPlan, LibraryFileResult } from "./transfer.types";
 
-const FILE_VERSION = 1;
+/** Version 2 has no emulated games. */
+const FILE_VERSION = 2;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
@@ -17,7 +23,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 const describeKey = (item: IItem) =>
   JSON.stringify([
     item.domain,
-    item.domain === "media" ? item.type : item.gameType,
+    item.domain === "media" ? item.type : item.platform.toLowerCase(),
     item.title.toLowerCase(),
     item.year ?? null,
   ]);
@@ -66,7 +72,21 @@ const titleOf = (raw: unknown, index: number) => {
     : messages.noTitle(index + 1);
 };
 
-/** Matches each item of the file with the library: by uid, or by domain, type, title and year when the file has no uid. */
+/** What a file does not tell about how a game runs stays as it is in the library. */
+const withStoredLaunch = (
+  raw: unknown,
+  game: IGameItem,
+  stored?: IGameItem,
+): IGameItem =>
+  isRecord(raw) && usedSettings(raw) && stored?.launcher
+    ? {
+        ...game,
+        launcher: stored.launcher,
+        launcherArgs: stored.launcherArgs,
+      }
+    : game;
+
+/** Matches each item of the file with the library: by uid, or by domain, title, year and type (the platform, for a game) when the file has no uid. */
 export const planImport = (
   file: { items: unknown[]; progress: unknown[] },
   current: IItem[],
@@ -78,7 +98,7 @@ export const planImport = (
 
   file.items.forEach((raw, index) => {
     const parsed = itemSchema.safeParse(
-      isRecord(raw) ? { ...raw, id: undefined } : raw,
+      isRecord(raw) ? { ...withoutEmulator(raw), id: undefined } : raw,
     );
     if (!parsed.success) {
       rejected.push(titleOf(raw, index));
@@ -88,12 +108,10 @@ export const planImport = (
     const stored = item.uid
       ? byUid.get(item.uid)
       : byKey.get(describeKey(item));
+    const storedGame = stored?.domain === "games" ? stored : undefined;
     const trusted =
       item.domain === "games"
-        ? trustAfterImport(
-            item,
-            stored?.domain === "games" ? stored : undefined,
-          )
+        ? trustAfterImport(withStoredLaunch(raw, item, storedGame), storedGame)
         : item;
     planned.set(stored?.uid ?? item.uid ?? describeKey(item), {
       ...trusted,

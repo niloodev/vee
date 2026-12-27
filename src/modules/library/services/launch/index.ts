@@ -1,1 +1,1 @@
-export { openGame, browseRom } from "./launch";
+export { openGame } from "./launch";

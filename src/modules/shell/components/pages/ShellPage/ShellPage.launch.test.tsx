@@ -172,23 +172,30 @@ describe("launching a game", () => {
     );
 
     expect(button("Launch game")).toBeDisabled();
+    const heading = screen.getByRole("heading", { level: 1, name: "Alpha" });
+    expect(
+      within(heading.parentElement!).getByText(
+        `${game.platform} · ${game.year}`,
+      ),
+    ).toBeInTheDocument();
   });
 
   it("asks again when only part of an imported command was edited", async () => {
     await openLibrary({
       ...game,
-      gameType: "Emulated",
-      emulator: "C:\\cmd.exe",
+      launcher: "C:\\cmd.exe",
       launcherArgs: "/c x",
     });
     await userEvent.click(screen.getAllByRole("button", { name: "Alpha" })[0]);
 
     await click("Edit");
-    await userEvent.type(screen.getByLabelText("ROM"), "2");
+    await userEvent.type(screen.getByLabelText("Arguments"), "2");
     await click("Save");
     await click("Launch game");
 
-    expect(await screen.findByText(/cmd\.exe/)).toBeInTheDocument();
+    expect(
+      within(await screen.findByRole("dialog")).getByText("C:\\cmd.exe /c x2"),
+    ).toBeInTheDocument();
     expect(launchGame).not.toHaveBeenCalled();
   });
 
@@ -425,13 +432,5 @@ describe("choosing an installed game", () => {
     expect(
       await screen.findByRole("button", { name: /^Celeste/ }),
     ).toBeEnabled();
-  });
-
-  it("is not offered for a ROM", async () => {
-    await edit({ gameType: "Emulated" });
-
-    expect(
-      screen.queryByRole("button", { name: "Choose an installed game" }),
-    ).not.toBeInTheDocument();
   });
 });

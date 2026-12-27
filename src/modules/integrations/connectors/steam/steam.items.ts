@@ -1,6 +1,11 @@
-import { MAX_COUNT } from "@/core/models/items";
 import type { IGameItem, IItem } from "@/core/models/items";
-import { EXACT } from "@/modules/integrations/engine";
+import {
+  fillGame,
+  keysOf,
+  place,
+  readState,
+  withTime,
+} from "@/modules/integrations/connectors/games";
 import type {
   ChangeOptions,
   RemoteTitle,
@@ -8,9 +13,7 @@ import type {
 } from "@/modules/integrations/integrations.types";
 import { createBlankItem, hasLaunchData } from "@/modules/library/rules";
 
-import { plain } from "../connectors.utils";
-import { readState } from "./state";
-import type { PlayState } from "./state";
+import { isRecompLauncher } from "../connectors.utils";
 
 const STEAM_LINK = /^steam:\/\/(?:rungameid|run|launch)\/(\d+)/i;
 
@@ -18,55 +21,21 @@ const linkTo = (id: string) => `steam://rungameid/${id}`;
 
 const idIn = (launcher: string) => STEAM_LINK.exec(launcher)?.[1];
 
-export const keysOf = (id: string | undefined, title: string) => {
-  const name = plain(title);
-  return [...(id ? [`${EXACT}${id}`] : []), ...(name ? [`title:${name}`] : [])];
-};
-
-/** A link of Steam already says which game it is: another one with the same name is another game. */
+/** A link of Steam already says which game it is: another one with the same name is another game. So is a port that RecompLauncher opens. */
 export const itemKeys = (item: IItem) => {
-  if (item.domain !== "games" || item.gameType !== "Native") return [];
+  if (item.domain !== "games") return [];
+  if (isRecompLauncher(item.launcher)) return [];
   const id = idIn(item.launcher);
   return keysOf(id, id ? "" : item.title);
 };
 
-const later = (current: string, seconds: number) =>
-  seconds * 1000 > (Date.parse(current) || 0)
-    ? new Date(seconds * 1000).toISOString()
-    : current;
-
-/** An archived game stays archived, and goes back to the right place when restored. */
-const place = (item: IGameItem, isInstalled: boolean): IGameItem => {
-  const status = isInstalled ? "installed" : "uninstalled";
-  return item.status === "archived"
-    ? { ...item, prevStatus: status }
-    : { ...item, status };
-};
-
-const withTime = (
-  item: IGameItem,
-  { minutes, lastPlayed }: PlayState,
-): IGameItem => ({
-  ...item,
-  playtime: Math.min(MAX_COUNT, Math.max(item.playtime, minutes)),
-  lastPlayed: later(item.lastPlayed, lastPlayed),
-});
-
-/** Fills what is empty, so nothing the person wrote is lost. The link is made here from a number and needs no confirmation, but arguments that were already there still do. */
+/** The link is made here from a number and needs no confirmation, but arguments that were already there still do. */
 const fill = (
   item: IGameItem,
   id: string,
   details: TitleDetails,
 ): IGameItem => ({
-  ...item,
-  year: item.year ?? details.year,
-  genres: item.genres.length > 0 ? item.genres : details.genres,
-  developer: item.developer || details.developer,
-  publisher: item.publisher || details.publisher,
-  description: item.description || details.summary,
-  cover: item.cover || details.cover,
-  banner: item.banner || details.banner,
-  icon: item.icon || details.icon,
+  ...fillGame(item, details),
   ...(item.launcher === "" && {
     launcher: linkTo(id),
     launcherTrusted: item.launcherTrusted || !hasLaunchData(item),

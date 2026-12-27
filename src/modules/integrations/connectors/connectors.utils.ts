@@ -32,3 +32,7 @@ export const loadImage = async (
     return "";
   }
 };
+
+/** Whether a game is opened by RecompLauncher, which can have a port of a game that Steam also sells. */
+export const isRecompLauncher = (launcher: string) =>
+  /(^|[\\/])recomplauncher\.exe$/i.test(launcher);

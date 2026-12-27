@@ -10,5 +10,4 @@ export interface ILauncherController {
   launchGame: (
     command: LaunchCommand,
   ) => Promise<ControllerResult<null, LauncherError>>;
-  pickRom: () => Promise<ControllerResult<string | null, LauncherError>>;
 }

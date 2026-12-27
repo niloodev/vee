@@ -11,6 +11,7 @@ export const messages = {
   notConnected: message("Not connected", "Não conectado"),
   lost: message("Access lost", "Acesso perdido"),
   waiting: message("Waiting for you", "Esperando você"),
+  looking: message("Looking", "Procurando"),
   never: message("Not updated yet", "Ainda não atualizou"),
   updated: updatedLabel,
   progress: (done: number, total: number) =>

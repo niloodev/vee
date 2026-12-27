@@ -17,6 +17,16 @@ import {
 } from "@/core/controllers/steam";
 import { MAX_LABEL, MAX_TEXT } from "@/core/models/items";
 import type { SteamGame, SteamLocalGame } from "@/core/models/steam";
+import {
+  joinStates,
+  keysOf,
+  NO_DETAILS,
+  readState,
+  SHAPE_LIMITS,
+  stateLabel,
+  watchStamp,
+  writeState,
+} from "@/modules/integrations/connectors/games";
 import type {
   Account,
   Connector,
@@ -25,14 +35,11 @@ import type {
   RemoteTitle,
   TitleDetails,
 } from "@/modules/integrations/integrations.types";
-import { BANNER_LIMITS, COVER_LIMITS, ICON_LIMITS } from "@/shared/utils";
 
 import { genresOf, loadImage } from "../connectors.utils";
-import { joinStates, readState, writeState } from "./state";
-import { changeItem, createItem, itemKeys, keysOf } from "./steam.items";
+import { changeItem, createItem, itemKeys } from "./steam.items";
 import { messages } from "./steam.messages";
 
-const LOOK_EVERY = 60_000;
 const KEY_LENGTH = 32;
 const KEY = /\b[0-9a-f]{32}\b/i;
 
@@ -127,7 +134,7 @@ const toRemote = (
     domain: "games",
     name: name || id,
     isNameless: name === "",
-    about: messages.state(isInstalled, state.minutes),
+    about: stateLabel(isInstalled, state.minutes),
     seen: writeState(state),
     isSuggested: true,
   };
@@ -173,43 +180,20 @@ const read: Connector["read"] = async ({ integration, known, isQuick }) => {
 const languageOf = () =>
   document.documentElement.lang === "pt-BR" ? "brazilian" : "english";
 
-const EMPTY: TitleDetails = {
-  title: "",
-  genres: [],
-  summary: "",
-  developer: "",
-  publisher: "",
-  cover: "",
-  banner: "",
-  icon: "",
-  total: 0,
-  epDuration: 0,
-  value: 0,
-  epMinute: 0,
-  isWatched: false,
-  isComplete: true,
-};
-
-const LIMITS = {
-  cover: COVER_LIMITS,
-  banner: BANNER_LIMITS,
-  icon: ICON_LIMITS,
-};
-
-const imageOf = (id: string, shape: keyof typeof LIMITS) =>
-  loadImage(getImage(id, shape), LIMITS[shape], steamErrors.missing);
+const imageOf = (id: string, shape: keyof typeof SHAPE_LIMITS) =>
+  loadImage(getImage(id, shape), SHAPE_LIMITS[shape], steamErrors.missing);
 
 const details: Connector["details"] = async (
   { externalId, name: shown, isNameless },
   { withImages },
 ): Promise<TitleDetails> => {
   const name = isNameless ? "" : shown;
-  if (!withImages) return { ...EMPTY, title: name };
+  if (!withImages) return { ...NO_DETAILS, title: name };
   const answer = await getDetails(externalId, languageOf());
   if ("error" in answer)
     // Out of the store is an answer. The others are worth asking again.
     return {
-      ...EMPTY,
+      ...NO_DETAILS,
       title: name,
       isComplete: answer.error === steamErrors.missing,
     };
@@ -221,7 +205,7 @@ const details: Connector["details"] = async (
     imageOf(externalId, "icon"),
   ]);
   return {
-    ...EMPTY,
+    ...NO_DETAILS,
     title: (found.name || name).slice(0, MAX_LABEL),
     year:
       found.released > 0
@@ -236,19 +220,6 @@ const details: Connector["details"] = async (
     icon: icon ?? "",
     isComplete: [cover, banner, icon].every((image) => image !== null),
   };
-};
-
-const watch: Connector["watch"] = ({ accountId }, onChange) => {
-  let last: string | null = null;
-  const look = async () => {
-    const stamp = await getStamp(accountId);
-    if ("error" in stamp) return;
-    if (last !== null && stamp.payload !== last) onChange();
-    last = stamp.payload;
-  };
-  void look();
-  const timer = setInterval(() => void look(), LOOK_EVERY);
-  return () => clearInterval(timer);
 };
 
 export const steam: Connector = {
@@ -287,5 +258,6 @@ export const steam: Connector = {
       return "error" in result ? result.error : null;
     },
   },
-  watch,
+  watch: ({ accountId }, onChange) =>
+    watchStamp(() => getStamp(accountId), onChange),
 };

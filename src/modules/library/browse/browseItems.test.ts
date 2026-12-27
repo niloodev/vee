@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { IMediaItem } from "@/core/models/items";
+import type { IGameItem, IMediaItem } from "@/core/models/items";
 import { itemsSeed } from "@/core/models/items";
 import {
   defaultLibraryState,
@@ -48,6 +48,21 @@ describe("browseItems", () => {
     ];
 
     expect(ids(items, {}, (item) => item.status === "dropped")).toEqual([2]);
+  });
+
+  it("finds games by their platform", () => {
+    const game = itemsSeed.find((item) => item.domain === "games") as IGameItem;
+    const games = [
+      { ...game, id: 1, platform: "SNES" },
+      { ...game, id: 2, platform: "PC" },
+    ];
+
+    expect(
+      browseItems(games, all, {
+        ...defaultLibraryState.library,
+        query: "snes",
+      }).total,
+    ).toBe(1);
   });
 
   it("searches titles and genres, ignoring case and outer spaces", () => {
