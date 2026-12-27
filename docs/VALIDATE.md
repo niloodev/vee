@@ -4,6 +4,8 @@ O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #6
 
 ## 2026-12-26 · Conexão fácil
 
+O dono aprovou as etapas 18 a 21 em 2026-12-26, sem comentar item a item: vale para esta seção e para as duas seguintes.
+
 Os passos das chaves foram escritos sem ver as páginas por dentro: confira se batem com o que você vê ao entrar em cada site.
 
 - [ ] Configurações > Dados > "Repetir as boas-vindas": terceiro passo, Contas; conectar ali mesmo e entrar
