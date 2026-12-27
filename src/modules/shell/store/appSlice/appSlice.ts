@@ -2,6 +2,7 @@ import { createStore } from "zustand";
 
 import { createAccountSlice } from "@/modules/account/store/accountSlice";
 import { createGamesSlice } from "@/modules/games/store/gamesSlice";
+import { createIntegrationsSlice } from "@/modules/integrations/store/integrationsSlice";
 import { createLibrarySlice } from "@/modules/library/store/librarySlice";
 import { createMcpSlice } from "@/modules/mcp/store/mcpSlice";
 import { createMediaSlice } from "@/modules/media/store/mediaSlice";
@@ -16,6 +17,7 @@ export const createAppStore = () =>
   createStore<AppStore>()((...args) => ({
     ...createAccountSlice(...args),
     ...createGamesSlice(...args),
+    ...createIntegrationsSlice(...args),
     ...createLibrarySlice(...args),
     ...createMcpSlice(...args),
     ...createMediaSlice(...args),

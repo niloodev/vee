@@ -5,6 +5,7 @@ export const messages = {
   ...domainMessages,
   games: message("Games", "Jogos"),
   installed: message("Installed", "Instalados"),
+  uninstalled: message("Not installed", "Não instalados"),
   native: message("Native", "Nativos"),
   emulated: message("Emulated", "Emulados"),
   one: message("game", "jogo"),
@@ -19,9 +20,17 @@ export const messages = {
     "Tudo da sua coleção",
   ),
   installedSubtitle: message("On disk", "No disco"),
+  uninstalledSubtitle: message(
+    "Yours, but not on this computer",
+    "Seus, mas fora deste computador",
+  ),
+  uninstalledHint: message(
+    "Games you have but did not install show up here.",
+    "Os jogos que você tem, mas não instalou, aparecem aqui.",
+  ),
   archivedSubtitle: message(
-    "Uninstalled, kept on record",
-    "Desinstalados, mas registrados",
+    "Out of the way, kept on record",
+    "Fora da coleção, mas registrados",
   ),
   genres: message("Genres", "Gêneros"),
   jumpBack: message("Jump back in", "Voltar a jogar"),

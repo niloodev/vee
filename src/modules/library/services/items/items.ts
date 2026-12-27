@@ -17,6 +17,7 @@ import type {
   ClearLibraryProps,
   ItemsResult,
   RemoveItemProps,
+  AddSampleItemsProps,
   ReplaceItemsProps,
   SaveItemProps,
   SaveItemResult,
@@ -116,11 +117,17 @@ export const clearLibrary = ({
     return { ok: true };
   });
 
+/** Leaves out the samples the person already has, from an account connected before this. */
 export const addSampleItems = ({
+  current = [],
   setItems,
-}: ReplaceItemsProps): Promise<ItemsResult> =>
+}: AddSampleItemsProps): Promise<ItemsResult> =>
   asWhole(async () => {
-    for (const item of itemsSeed) {
+    const known = new Set(current.map(({ title }) => title.toLowerCase()));
+    const samples = itemsSeed.filter(
+      ({ title }) => !known.has(title.toLowerCase()),
+    );
+    for (const item of samples) {
       const result = await inOrder(() => createItem(item));
       if ("error" in result) {
         await reloadItems({ setItems });

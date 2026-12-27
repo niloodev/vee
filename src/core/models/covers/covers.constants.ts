@@ -13,5 +13,9 @@ export const COVER_SOURCES = {
     offers: { film: ["cover", "banner"], series: ["cover", "banner"] },
     key: "tmdbToken",
   },
+  cinemeta: {
+    name: "Cinemeta",
+    offers: { film: ["cover", "banner"], series: ["cover", "banner"] },
+  },
   tvmaze: { name: "TVmaze", offers: { series: ["cover"] } },
 } as const satisfies Record<string, CoverSourceInfo>;

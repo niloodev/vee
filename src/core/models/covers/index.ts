@@ -1,7 +1,9 @@
 export {
+  checkKey,
   CoverError,
   fetchImage,
   openImageSearch,
+  openKeyPage,
   searchCovers,
 } from "./covers";
 export { COVER_SOURCES } from "./covers.constants";
@@ -16,4 +18,5 @@ export type {
   CoverSourceId,
   CoverSourceInfo,
   ICoverModels,
+  KeyedSource,
 } from "./covers.types";

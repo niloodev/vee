@@ -21,8 +21,8 @@ export const messages = {
   ),
   waiting: (sources: string) =>
     message(
-      `For more results, add your ${sources} key in Settings, Covers.`,
-      `Mais resultados com a chave do ${sources} (Configurações, Capas).`,
+      `For more results, add your ${sources} key in Settings, Integrations.`,
+      `Mais resultados com a chave do ${sources} (Configurações, Integrações).`,
     ),
   google: message("Search on Google", "Buscar no Google"),
   googleHint: message(

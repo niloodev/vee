@@ -32,6 +32,11 @@
         {
           "url": "https://shared.steamstatic.com/store_item_assets/steam/apps/*"
         },
+        { "url": "https://v3-cinemeta.strem.io/catalog/*" },
+        { "url": "https://images.metahub.space/poster/*" },
+        { "url": "https://images.metahub.space/background/*" },
+        { "url": "https://live.metahub.space/poster/*" },
+        { "url": "https://live.metahub.space/background/*" },
         { "url": "https://api.tvmaze.com/search/shows*" },
         { "url": "https://static.tvmaze.com/uploads/images/*" }
       ]

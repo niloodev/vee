@@ -21,7 +21,7 @@ export function useItemDetailPage({
   onLaunch,
 }: ItemDetailPageProps) {
   const t = useText();
-  const { openItem, openEditor } = useApp();
+  const { outsideLinks, openItem, openEditor } = useApp();
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [error, setError] = useState<Message | null>(null);
   const deletion = useOpenState();
@@ -50,6 +50,11 @@ export function useItemDetailPage({
     };
 
   const back = () => openItem(null);
+  const link = outsideLinks[item.uid ?? ""];
+  const outside = link && {
+    label: t(link.label),
+    onSelect: () => void link.open().then(setError),
+  };
   const edit = () => openEditor(item.id ?? null);
   const stepEpisodes = onStored(actions.stepEpisodes);
   const finish = onStored(actions.finish);
@@ -62,6 +67,7 @@ export function useItemDetailPage({
     titleSize: titleSizeOf(item.title),
     error,
     back,
+    outside,
     edit,
     patch: onStored(actions.patch),
     trackEpisodes: stepEpisodes,
@@ -78,6 +84,7 @@ export function useItemDetailPage({
     menu: itemMenu(item, t, {
       back: { label: t(messages.backTo(config.label)), onSelect: back },
       launch: () => onLaunch(item),
+      outside,
       edit,
       stepEpisodes,
       finish,

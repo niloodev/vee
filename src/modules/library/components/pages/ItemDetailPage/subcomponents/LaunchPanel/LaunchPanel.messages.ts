@@ -7,9 +7,14 @@ export const messages = {
     "Restore this game to launch it.",
     "Restaure este jogo para jogar.",
   ),
+  uninstalled: message(
+    "Not installed on this computer. Install it and change the status to play.",
+    "Não está instalado neste computador. Instale e mude o estado para jogar.",
+  ),
   noLauncher: message(
     "Set a launcher in Edit to open it from here.",
     "Defina um launcher em Editar para jogar.",
   ),
   lastPlayed: message("Last played:", "Última vez:"),
+  played: (time: string) => message(`${time} played`, `${time} de jogo`),
 };

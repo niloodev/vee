@@ -84,6 +84,9 @@ export const itemMenu = (
           },
         ]
       : []),
+    ...(actions.outside
+      ? [{ ...actions.outside, icon: menuIcon("externalLink") }]
+      : []),
     {
       label: t(itemMessages.edit),
       icon: menuIcon("pencil"),

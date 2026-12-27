@@ -13,15 +13,16 @@ import { Icon } from "@/shared/components/atoms";
 
 import { frogMessages, useText } from "@/shared/i18n";
 
-import { STEPS } from "./WelcomeModal.constants";
+import { ACCOUNTS_STEP, STEPS } from "./WelcomeModal.constants";
 import { useWelcomeModal } from "./WelcomeModal.hook";
 import { messages } from "./WelcomeModal.messages";
 import type { WelcomeModalProps } from "./WelcomeModal.types";
-import { WelcomeIntro, WelcomeProfile } from "./subcomponents";
+import { WelcomeAccounts, WelcomeIntro, WelcomeProfile } from "./subcomponents";
 
 export function WelcomeModal({ onComplete }: WelcomeModalProps) {
   const t = useText();
   const {
+    stepRef,
     step,
     draft,
     withSamples,
@@ -35,6 +36,7 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
     back,
     next,
     handleSubmit,
+    hasAccounts,
     isLast,
     canCancel,
   } = useWelcomeModal({ onComplete });
@@ -54,9 +56,17 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
         className="absolute inset-x-0 top-0 z-[10] h-11"
       />
 
-      <Card className="relative z-[1] max-h-full w-[500px] max-w-[90vw] overflow-y-auto">
+      <Card
+        className={`relative z-[1] max-h-full max-w-[90vw] overflow-y-auto ${step === ACCOUNTS_STEP ? "w-[780px]" : "w-[500px]"}`}
+      >
         <div className="flex flex-col gap-6">
-          <div className="min-h-[260px]">
+          <div
+            ref={stepRef}
+            tabIndex={-1}
+            role="group"
+            aria-label={t(STEPS[step])}
+            className="min-h-[260px] outline-none"
+          >
             {step === 0 && (
               <WelcomeIntro value={draft.language} onChange={setLanguage} />
             )}
@@ -71,6 +81,7 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
                 }
               />
             )}
+            {step === ACCOUNTS_STEP && <WelcomeAccounts />}
           </div>
 
           {error && <Alert tone="danger">{t(error)}</Alert>}
@@ -113,12 +124,12 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
 
               {isLast && (
                 <Button
-                  variant="primary"
-                  icon={<Icon name="check" size={15} />}
+                  variant={hasAccounts ? "primary" : "secondary"}
+                  icon={hasAccounts && <Icon name="check" size={15} />}
                   onClick={handleSubmit}
                   disabled={isSaving || !canAdvance}
                 >
-                  {t(messages.enter)}
+                  {t(hasAccounts ? messages.enter : messages.enterWithout)}
                 </Button>
               )}
             </div>

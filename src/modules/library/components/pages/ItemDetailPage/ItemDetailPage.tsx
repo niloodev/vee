@@ -28,6 +28,7 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
     error,
     isDeleting,
     back,
+    outside,
     edit,
     patch,
     trackEpisodes,
@@ -59,6 +60,7 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
           error={error}
           isArchived={item.status === "archived"}
           onBack={back}
+          outside={outside}
           onEdit={edit}
           onToggleArchive={toggleArchive}
           onDelete={askToDelete}

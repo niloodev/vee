@@ -6,10 +6,10 @@ Adaptação do guia agnóstico de stack do [bootstrap-architecture-atomic](https
 
 ```text
 ENTRADA    src/app        rotas do App Router, finas: só compõem páginas e gates
-FEATURES   src/modules    shell, library, media, games, account, mcp, updates
+FEATURES   src/modules    shell, library, media, games, account, integrations, mcp, updates
 DOMÍNIO    src/core       controllers > models > services, providers, tokens CSS
 FOLHA      src/shared     componentes, tipos e idiomas (i18n), sem conhecer o domínio
-NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, programas instalados, servidor MCP, atualização, instância única, permissões
+NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, programas instalados, contas conectadas e acesso salvo, servidor MCP, atualização, instância única, permissões
 ```
 
 - As dependências só descem. `shared` não importa nenhuma outra camada.
@@ -25,7 +25,7 @@ NATIVO     src-tauri      janela, migrations do SQLite, backups, abrir jogos, pr
 | Conversão | `core/models/<x>/<x>.utils.ts` | Linha do SQLite <> item do domínio |
 | Controller | `core/controllers/<x>/<x>.ts` | Valida com o schema, chama o model, traduz exceção e devolve o envelope |
 | Erros | `core/controllers/<x>/<x>.errors.ts` | Catálogo de `Message`, referenciado por nome |
-| Nativo | `core/models/backup`, `launcher`, `installed`, `covers`, `mcp`, `updates` | Comando do Rust (`invoke`), plugin nativo e rede também só se usam em um model |
+| Nativo | `core/models/backup`, `launcher`, `installed`, `covers`, `stremio`, `steam`, `mcp`, `updates` | Comando do Rust (`invoke`), plugin nativo e rede também só se usam em um model |
 | Fontes de imagem | `core/models/covers` | `COVER_SOURCES` diz o que cada uma oferece; a busca fica em `sources/<fonte>.ts`. Fonte nova: os dois, o schema em `covers.schemas.ts`, o registro em `SEARCHES`, o endereço em `capabilities/default.json` e uma decisão |
 | Conexão | `core/services/database` | Conexão única e preguiçosa com `sqlite:vee.db` |
 | Caso de uso | `modules/<x>/services` | Chama controllers e atualiza a store. Do model, só schema, tipos, constantes e o seed; nunca funções |
@@ -71,6 +71,7 @@ Cada módulo de biblioteca exporta um `LibraryModule` (`id`, `label`, `icon`, `d
 | `media` / `games` | `<x>.library.ts`: abas, tipos e textos do domínio; `dashboard/`: funções puras de `IItem[]` para view model |
 | `mcp` | Ferramentas do servidor MCP (`tools/`) e o provider que o liga e desliga |
 | `account` | Perfil, boas-vindas, modal de configurações |
+| `integrations` | Serviços de fora, só leitura: `connectors/` (o que é de cada serviço), `engine/` (compara o que o serviço mostra com o último visto; funções puras), `services/` (conectar, prévia, importar e sincronizar), a aba de Configurações e o `SyncButton` da barra de título |
 | `updates` | Atualização pelo GitHub: o provider consulta ao abrir e a cada 24 h; `useUpdates` e `useUpdateMenu` servem a aba Sobre e os menus; `UpdateDialog` mostra as novidades, baixa e instala |
 
 Módulo novo: pasta, descriptor, registro no `shell/shell.config.tsx`, slice (se precisar) em `shell/store/appSlice/appSlice.ts` e `appSlice.types.ts`, e uma linha aqui.
@@ -84,6 +85,18 @@ Sempre por `changeItem` (ou `trackProgress`), passando uma função do item atua
 - Item: `itemMenu` (`library/menu`) monta as entradas, e as ações vêm de `useItemActions`. Quem liga os dois é `useItemMenus` na biblioteca (com os avisos e o foco; vale para o botão direito e para as reticências) e `ItemDetailPage.hook` na tela do item: ação nova entra nos dois.
 - Área nova: `MenuArea` com `label` e `items`; se o menu depende do alvo, `menuOf`. Um diálogo dentro da área já fica de fora.
 - O menu é atalho: a ação precisa existir também num botão à vista.
+
+### Integrações
+
+- Cada serviço é um `Connector` (`integrations.types.ts`) em `CONNECTORS`; motor, telas e avisos não conhecem nenhum pelo nome. Serviço novo: `SERVICES` no model, o conector, o registro e o estado inicial em `integrationsSlice`.
+- `integrations` guarda a conexão, e `integration_links`, um vínculo por título: `seen` é o último estado visto no serviço, e só uma diferença nele muda o item. `itemUid` nulo é um título que a pessoa deixou de fora; o de um item que não existe mais foi apagado no Vee. `written` guarda o que veio de uma fonte reserva, até a certa responder; `total`, o último total que o serviço disse, para separar do que a pessoa digitou.
+- Um trabalho por vez em cada serviço (`services/queue.ts`). O `inOrder` fica nas gravações; o trabalho inteiro vai em `asWhole`.
+- O motor é testado com um conector falso (`testing/fakeConnector.ts`) sobre um SQLite real, em `core/providers/integrations.test.ts`: é a camada que pode juntar módulo e banco.
+- "Abrir em...": `services/outside.ts` entrega os links à `library` (`outsideLinks`), que não conhece o serviço.
+- Stremio: `src-tauri/src/stremio.rs` fala com o serviço e entrega só o que o Vee usa; o conector (`connectors/stremio`) converte isso em item: `watched` lê os episódios vistos, `position` acha o lugar e `stremio.items` decide o que muda. Outro serviço reaproveita `remote.rs` (rede com limites), `vault.rs` (acesso salvo) e, na janela, `core/models/remote` e `core/controllers/remote` (motivo da falha).
+- Steam: `steam.rs` lê os arquivos deste computador, e `steam_web.rs`, a conta, a loja e a janela do login. O conector junta os dois. `accounts` e `full` do `Connector` são para um serviço assim, que já funciona só com o computador; `watch` avisa quando os arquivos mudam.
+- Chave da pessoa: `KeyDialog` com um `KeyGuide` (passos, página e teste) serve à Steam e às capas. Página nova: `KeyPage` em `browser.rs`.
+- Janela nova que abre página de fora: rótulo próprio, fora de `capabilities`. `only_from_vee` (`lib.rs`) recusa os comandos dela.
 
 ### Servidor MCP
 
@@ -103,7 +116,7 @@ Interface em inglês e pt-BR, sem biblioteca: tudo em `@/shared/i18n`.
 
 - O valor no banco não muda com o idioma: `status`, `type` e `unit` têm rótulo em `STATUS_LABELS`, `TYPE_LABELS` e `UNIT_LABELS`.
 - No MCP, use `error.en`.
-- Texto repetido entre unidades mora em um catálogo comum: `fieldMessages`, `itemMessages`, `searchMessages`, `browseMessages` e `domainMessages` (`library`), `commonMessages` (`shared/i18n`), `profileMessages` (`account`), `updateMessages` (`updates`), `cardMessages` e `colorNames` (`shared/components`: nomes das cores prontas), `frogMessages` (`shared/i18n`: textos fixos das peças do frog-ui, passados nos `*Label`), `imageMessages` (`shared/utils`: erros de imagem).
+- Texto repetido entre unidades mora em um catálogo comum: `fieldMessages`, `itemMessages`, `searchMessages`, `browseMessages` e `domainMessages` (`library`), `commonMessages` (`shared/i18n`), `profileMessages` (`account`), `updateMessages` (`updates`), `integrationMessages` (`integrations`), `cardMessages` e `colorNames` (`shared/components`: nomes das cores prontas), `frogMessages` (`shared/i18n`: textos fixos das peças do frog-ui, passados nos `*Label`), `imageMessages` (`shared/utils`: erros de imagem).
 - O ESLint recusa texto solto no JSX, mas não vê atributos (`label`, `aria-label`) nem ternários: isso é da revisão.
 - O `title` de um `Dialog` ou `AlertDialog` é o nome traduzido, lido pelo leitor de tela (decisão #74). O `Dialog` recebe `closeLabel={t(frogMessages.closeDialog)}`; o `AlertDialog`, `cancelLabel` e `confirmLabel` traduzidos.
 - Em pt-BR, prefira a versão curta: o texto costuma crescer uns 20%, e a janela mínima é de 1280 x 720.
@@ -111,9 +124,9 @@ Interface em inglês e pt-BR, sem biblioteca: tudo em `@/shared/i18n`.
 
 ## Estado
 
-Uma store Zustand por montagem (`AppStoreProvider`), composta de slices de cada módulo em `shell/store/appSlice` e lida por `useApp()`, que lança erro fora do provider. Cada slice separa `State` de `Actions`. Dados assíncronos têm `status`: `loading`, `ready` ou `error`; `updates` tem os próprios estados (`updatesSlice.types.ts`).
+Uma store Zustand por montagem (`AppStoreProvider`), composta de slices de cada módulo em `shell/store/appSlice` e lida por `useApp()`, que lança erro fora do provider. Trabalho que continua depois do render, como uma sincronização, lê a store por `useAppStore()`; para mostrar algo, sempre `useApp()`. Cada slice separa `State` de `Actions`. Dados assíncronos têm `status`: `loading`, `ready` ou `error`; `updates` tem os próprios estados (`updatesSlice.types.ts`).
 
-Ordem de abertura: `GlobalProviders` (store > idioma > conta > tema > itens > MCP > atualização) > `NativeMenuGuard` (tira o menu do navegador) > `BootGate` (abre direto; a tela de abertura só no primeiro uso ou em carga demorada, decisão #92) > `DomainScope` (cor do domínio ativo para tudo abaixo, diálogos inclusive) > `AccountGate` (erro se a conta não carrega, boas-vindas no primeiro uso) > `ShellPage` (erro se os itens não carregam).
+Ordem de abertura: `GlobalProviders` (store > idioma > conta > tema > itens > MCP > atualização > integrações) > `NativeMenuGuard` (tira o menu do navegador) > `BootGate` (abre direto; a tela de abertura só no primeiro uso ou em carga demorada, decisão #92) > `DomainScope` (cor do domínio ativo para tudo abaixo, diálogos inclusive) > `AccountGate` (erro se a conta não carrega, boas-vindas no primeiro uso) > `ShellPage` (erro se os itens não carregam).
 
 ## Definition of Done
 
@@ -127,6 +140,6 @@ Ordem de abertura: `GlobalProviders` (store > idioma > conta > tema > itens > MC
 
 ## Alvo (dívida conhecida)
 
-- **Ciclo entre módulos:** o `shell` importa os outros módulos para registrá-los, e todos importam `useApp` ou `AppStore` do `shell`. Alvo: store e acessor em um ponto neutro. Não aumente o ciclo: do `shell`, só `useApp` e `AppStore`.
-- **Exceções entre módulos:** `library` é a base: `media`, `games`, `account`, `mcp` e `updates` usam seus services, regras e componentes, e ela não conhece nenhum deles. `account` lê `mcp.constants` e os hooks e textos de `updates`; o `shell`, o `useUpdateMenu` e o slice dele.
+- **Ciclo entre módulos:** o `shell` importa os outros módulos para registrá-los, e todos importam `useApp` ou `AppStore` do `shell`. Alvo: store e acessor em um ponto neutro. Não aumente o ciclo: do `shell`, só `useApp`, `useAppStore` e os tipos `AppStore` e `AppStoreApi`.
+- **Exceções entre módulos:** `library` é a base: `media`, `games`, `account`, `integrations`, `mcp` e `updates` usam seus services, regras e componentes, e ela não conhece nenhum deles. `account` lê `mcp.constants`, os hooks e textos de `updates` e o painel, o `KeyDialog`, o `INTEGRATIONS_TAB`, os textos e o `emptyLibrary` de `integrations`; o `shell`, o `useUpdateMenu`, o `SyncButton` e os slices dos dois.
 - **Controllers fora dos services:** `AccountProvider.hook`, `ItemsProvider.hook`, `McpProvider.hook` e `mcp/tools` chamam controllers direto. Código novo usa um service do módulo.

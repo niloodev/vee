@@ -180,7 +180,7 @@ describe("CoverSearch", () => {
     await search();
 
     expect(searchCovers).toHaveBeenCalledWith(
-      expect.objectContaining({ sources: ["tvmaze"] }),
+      expect.objectContaining({ sources: ["cinemeta", "tvmaze"] }),
     );
     expect(screen.getByText(/add your TMDB key/)).toBeInTheDocument();
   });

@@ -12,9 +12,13 @@ const keys = { tmdbToken: "tmdb", steamGridDbKey: "" };
 
 describe("sourcesFor", () => {
   it("leaves TVmaze out of the wide covers, since it has none", () => {
-    expect(sourcesFor("series", "banner", keys).ready).toEqual(["tmdb"]);
+    expect(sourcesFor("series", "banner", keys).ready).toEqual([
+      "tmdb",
+      "cinemeta",
+    ]);
     expect(sourcesFor("series", "cover", keys).ready).toEqual([
       "tmdb",
+      "cinemeta",
       "tvmaze",
     ]);
   });

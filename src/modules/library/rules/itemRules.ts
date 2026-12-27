@@ -125,7 +125,7 @@ const LAUNCH_FIELDS = [
 export const isSameLaunch = (a: IGameItem, b: IGameItem) =>
   LAUNCH_FIELDS.every((field) => a[field] === b[field]);
 
-const hasLaunchData = (game: IGameItem) =>
+export const hasLaunchData = (game: IGameItem) =>
   [game.launcher, game.emulator, game.launcherArgs].some(Boolean);
 
 /** What the person typed is trusted, unless part of the command came from outside and was never confirmed. */

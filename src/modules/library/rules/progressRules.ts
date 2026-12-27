@@ -1,5 +1,6 @@
 import type { IMediaItem } from "@/core/models/items";
 import { TYPE_LABELS, unitLabel } from "@/modules/library/library.messages";
+import { formatMinutes } from "@/modules/library/library.utils";
 import { untranslated } from "@/shared/i18n";
 import type { Message } from "@/shared/i18n";
 
@@ -58,11 +59,6 @@ export const finishFilm = (item: IMediaItem): IMediaItem => ({
   value: item.total > 0 ? item.total : item.value,
   status: "completed",
 });
-
-const formatMinutes = (minutes: number) => {
-  const hours = Math.floor(minutes / 60);
-  return hours > 0 ? `${hours}h ${minutes % 60}m` : `${minutes}m`;
-};
 
 export const progressLabel = (item: IMediaItem): Message => {
   if (item.type === "Film")

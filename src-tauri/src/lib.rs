@@ -4,11 +4,33 @@ mod files;
 mod installed;
 mod launcher;
 mod mcp;
+mod remote;
 mod shell;
 mod steam;
+mod steam_web;
+mod stremio;
 mod updates;
+mod vault;
 
+use tauri::ipc::Invoke;
+use tauri::{Manager, WindowEvent};
 use tauri_plugin_sql::{Migration, MigrationKind};
+
+/// The window of Vee. The one of the Steam login shows pages from outside.
+const MAIN_WINDOW: &str = "main";
+
+/// Tauri already refuses commands from pages without a capability. This does not depend on it.
+fn only_from_vee(
+    handler: impl Fn(Invoke) -> bool + Send + Sync + 'static,
+) -> impl Fn(Invoke) -> bool + Send + Sync + 'static {
+    move |invoke| {
+        if invoke.message.webview_ref().label() == MAIN_WINDOW {
+            return handler(invoke);
+        }
+        invoke.resolver.reject("not allowed");
+        true
+    }
+}
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -125,6 +147,18 @@ pub fn run() {
             sql: include_str!("../migrations/0012_add_check_updates.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 13,
+            description: "create_integrations",
+            sql: include_str!("../migrations/0013_create_integrations.sql"),
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 14,
+            description: "add_link_total",
+            sql: include_str!("../migrations/0014_add_link_total.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
     let schema_version = migrations.last().map_or(0, |migration| migration.version);
@@ -137,18 +171,26 @@ pub fn run() {
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(mcp::Mcp::default())
+        .manage(stremio::Stremio::default())
+        .manage(steam_web::SteamWeb::default())
         .manage(backup::SchemaVersion(schema_version))
         .plugin(
             tauri_plugin_sql::Builder::default()
                 .add_migrations("sqlite:vee.db", migrations)
                 .build(),
         )
-        .invoke_handler(tauri::generate_handler![
+        .on_window_event(|window, event| {
+            if window.label() == MAIN_WINDOW && matches!(event, WindowEvent::Destroyed) {
+                steam_web::close_window(window.app_handle());
+            }
+        })
+        .invoke_handler(only_from_vee(tauri::generate_handler![
             backup::prepare_database,
             backup::storage_info,
             backup::new_backup,
             backup::prune_backups,
             browser::open_image_search,
+            browser::open_key_page,
             installed::list_installed_games,
             installed::pick_program,
             installed::read_program_images,
@@ -156,10 +198,32 @@ pub fn run() {
             mcp::mcp_start,
             mcp::mcp_stop,
             mcp::mcp_answer,
+            steam::steam_accounts,
+            steam::steam_local_games,
+            steam::steam_stamp,
+            steam_web::steam_login,
+            steam_web::steam_focus_login,
+            steam_web::steam_cancel_login,
+            steam_web::steam_check_key,
+            steam_web::steam_save_key,
+            steam_web::steam_library,
+            steam_web::steam_details,
+            steam_web::steam_image,
+            steam_web::steam_open,
+            steam_web::steam_forget,
+            stremio::stremio_start,
+            stremio::stremio_open_link,
+            stremio::stremio_check,
+            stremio::stremio_cancel,
+            stremio::stremio_library,
+            stremio::stremio_details,
+            stremio::stremio_image,
+            stremio::stremio_open,
+            stremio::stremio_disconnect,
             updates::updates_supported,
             updates::open_releases_page,
             updates::show_window
-        ])
+        ]))
         .setup(|app| {
             if cfg!(debug_assertions) {
                 app.handle().plugin(

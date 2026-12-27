@@ -6,6 +6,8 @@ export interface DetailToolbarProps {
   error: Message | null;
   isArchived: boolean;
   onBack: () => void;
+  /** The same title in another service, when it came from one. */
+  outside?: { label: string; onSelect: () => void };
   onEdit: () => void;
   onToggleArchive: () => void;
   onDelete: () => void;

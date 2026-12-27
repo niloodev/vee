@@ -93,6 +93,7 @@ export function useLibraryPage({
     total: result.total,
     isHome,
     isEmpty: pool.length === 0,
+    emptyHint: (pool.length > 0 && tab.emptyHint) || config.emptyHint,
     searching,
     openItem,
     runFeatured: (id: number) => {

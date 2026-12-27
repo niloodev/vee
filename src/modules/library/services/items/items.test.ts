@@ -138,6 +138,24 @@ describe("library item services", () => {
     expect(removeItem).not.toHaveBeenCalled();
   });
 
+  it("leaves out the samples the person already has", async () => {
+    vi.mocked(controllers.createItem).mockImplementation(async (created) =>
+      saved(created),
+    );
+    vi.mocked(controllers.getItems).mockResolvedValue({
+      message: "",
+      payload: [],
+    });
+    const mine = { ...item, title: itemsSeed[0].title.toUpperCase() };
+
+    await addSampleItems({ current: [mine], setItems: vi.fn() });
+
+    const created = vi
+      .mocked(controllers.createItem)
+      .mock.calls.map(([sample]) => sample.title);
+    expect(created).toEqual(itemsSeed.slice(1).map(({ title }) => title));
+  });
+
   it("stops the samples at the first failure and shows what was stored", async () => {
     vi.mocked(controllers.getItems).mockResolvedValue({
       message: "",

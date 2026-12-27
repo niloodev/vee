@@ -19,6 +19,8 @@ export interface LibraryTab {
   heading: Message;
   subtitle: Message;
   matches: (item: IItem) => boolean;
+  /** Where its titles come from, when that is not obvious in an empty tab. */
+  emptyHint?: Message;
 }
 
 export interface LibraryTypeOption {

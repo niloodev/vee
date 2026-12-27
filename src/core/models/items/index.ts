@@ -22,6 +22,8 @@ export {
   MAX_GENRES,
   MAX_YEAR,
   MAX_GENRE_LENGTH,
+  MAX_LABEL,
+  MAX_TEXT,
   MEDIA_UNITS,
 } from "./items.schemas";
 export { itemsSeed } from "./items.seed";

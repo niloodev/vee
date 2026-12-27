@@ -3,6 +3,7 @@ export {
   applyChanges,
   changeStatus,
   createBlankItem,
+  hasLaunchData,
   isSameLaunch,
   normalizeItem,
   restoreItem,

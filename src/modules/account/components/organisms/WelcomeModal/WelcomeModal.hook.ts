@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type { AccountDraft } from "@/modules/account/account.types";
 import { createAccount } from "@/modules/account/services";
 import { addSampleItems } from "@/modules/library/services";
-import { useApp } from "@/modules/shell/store/appSlice";
+import { INTEGRATIONS_TAB } from "@/modules/integrations/integrations.constants";
+import { useApp, useAppStore } from "@/modules/shell/store/appSlice";
 import type { LanguagePreference, Message } from "@/shared/i18n";
 
 import { DEFAULT_DRAFT, STEP_COUNT } from "./WelcomeModal.constants";
@@ -13,9 +14,13 @@ import { messages } from "./WelcomeModal.messages";
 import type { WelcomeModalProps } from "./WelcomeModal.types";
 
 export function useWelcomeModal({ onComplete }: WelcomeModalProps) {
-  const { account, setAccount, setItems, setPreviewLanguage } = useApp();
+  const { account, integrations, setAccount, setItems, setPreviewLanguage } =
+    useApp();
+  const store = useAppStore();
   const current = account.data;
   const [step, setStep] = useState(0);
+  const stepRef = useRef<HTMLDivElement>(null);
+  const shownStep = useRef(step);
   const [draft, setDraft] = useState<AccountDraft>(() =>
     current
       ? {
@@ -29,6 +34,12 @@ export function useWelcomeModal({ onComplete }: WelcomeModalProps) {
   const [withSamples, setWithSamples] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<Message | null>(null);
+
+  /** The button that moved on is gone in the next step, and the focus would go with it. */
+  useEffect(() => {
+    if (shownStep.current !== step) stepRef.current?.focus();
+    shownStep.current = step;
+  }, [step]);
 
   const setField = useCallback(
     <K extends keyof AccountDraft>(key: K, value: AccountDraft[K]) =>
@@ -44,10 +55,22 @@ export function useWelcomeModal({ onComplete }: WelcomeModalProps) {
     [setField, setPreviewLanguage],
   );
 
+  /** Who leaves in the middle of a connection goes on with it in Settings. */
   const leave = useCallback(() => {
     setPreviewLanguage(null);
     onComplete?.();
-  }, [setPreviewLanguage, onComplete]);
+    const { integrations: latest, openAccountTab } = store.getState();
+    const isHalfway =
+      latest.preview !== null ||
+      Object.values(latest.services).some(({ activity }) =>
+        ["connecting", "reading"].includes(activity.status),
+      );
+    if (isHalfway) openAccountTab(INTEGRATIONS_TAB);
+  }, [setPreviewLanguage, onComplete, store]);
+
+  const hasAccounts = Object.values(integrations.services).some(
+    ({ integration, activity }) => integration || activity.status !== "idle",
+  );
 
   const canAdvance = useMemo(() => {
     if (step === 1)
@@ -69,7 +92,10 @@ export function useWelcomeModal({ onComplete }: WelcomeModalProps) {
     setError(null);
 
     if (withSamples) {
-      const samples = await addSampleItems({ setItems });
+      const samples = await addSampleItems({
+        current: store.getState().items.data,
+        setItems,
+      });
       setWithSamples(false);
       if (!samples.ok) {
         setIsSaving(false);
@@ -86,9 +112,10 @@ export function useWelcomeModal({ onComplete }: WelcomeModalProps) {
     }
 
     leave();
-  }, [draft, current, withSamples, setAccount, setItems, leave]);
+  }, [draft, current, withSamples, setAccount, setItems, leave, store]);
 
   return {
+    stepRef,
     step,
     draft,
     withSamples,
@@ -102,6 +129,7 @@ export function useWelcomeModal({ onComplete }: WelcomeModalProps) {
     back,
     next,
     handleSubmit,
+    hasAccounts,
     isLast: step === STEP_COUNT - 1,
     canCancel: current !== null,
   };

@@ -10,4 +10,5 @@ export type {
   LibrarySlice,
   LibrarySort,
   LibraryView,
+  OutsideLink,
 } from "./librarySlice.types";

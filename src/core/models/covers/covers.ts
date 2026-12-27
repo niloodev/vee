@@ -6,9 +6,13 @@ import {
   CoverFailure,
   CoverSourceId,
   ICoverModels,
+  KeyedSource,
   SearchSource,
 } from "./covers.types";
 import {
+  checkSteamGridDbKey,
+  checkTmdbKey,
+  searchCinemeta,
   searchSteam,
   searchSteamGridDb,
   searchTmdb,
@@ -21,7 +25,13 @@ const SEARCHES: Record<CoverSourceId, SearchSource> = {
   steam: searchSteam,
   steamGridDb: searchSteamGridDb,
   tmdb: searchTmdb,
+  cinemeta: searchCinemeta,
   tvmaze: searchTvmaze,
+};
+
+const CHECKS: Record<KeyedSource, (key: string) => Promise<void>> = {
+  tmdb: checkTmdbKey,
+  steamGridDb: checkSteamGridDbKey,
 };
 
 const reasonOf = (error: unknown): CoverFailure => {
@@ -63,4 +73,16 @@ const fetchImage: ICoverModels["fetchImage"] = async (url) =>
 const openImageSearch: ICoverModels["openImageSearch"] = (query) =>
   invoke("open_image_search", { query });
 
-export { CoverError, fetchImage, openImageSearch, searchCovers };
+const checkKey: ICoverModels["checkKey"] = (source, key) => CHECKS[source](key);
+
+const openKeyPage: ICoverModels["openKeyPage"] = (source) =>
+  invoke("open_key_page", { page: source });
+
+export {
+  checkKey,
+  CoverError,
+  fetchImage,
+  openImageSearch,
+  openKeyPage,
+  searchCovers,
+};

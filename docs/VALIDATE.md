@@ -2,6 +2,53 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-26 · Conexão fácil
+
+O dono aprovou as etapas 18 a 21 em 2026-12-26, sem comentar item a item: vale para esta seção e para as duas seguintes.
+
+Os passos das chaves foram escritos sem ver as páginas por dentro: confira se batem com o que você vê ao entrar em cada site.
+
+- [ ] Configurações > Dados > "Repetir as boas-vindas": terceiro passo, Contas; conectar ali mesmo e entrar
+- [ ] No primeiro uso, "Agora não, entrar" leva à biblioteca sem conectar nada
+- [ ] Entrar no meio de uma conexão: as Configurações abrem na aba Integrações, onde ela continua
+- [ ] "Pôr uma chave" do TMDB e do SteamGridDB: a página certa abre, os passos batem, e colar a chave já testa e guarda
+- [ ] Colar a chave curta do TMDB: o aviso diz qual é a certa
+- [ ] Colar a linha inteira da página (com o texto em volta): o Vee acha a chave no meio
+- [ ] Trocar e remover uma chave ("Desfazer" traz de volta); as outras mudanças abertas nas Configurações continuam lá
+- [ ] Steam > "Usar uma chave": traz os jogos não instalados sem o login
+- [ ] Peça a alguém que nunca usou uma chave para conectar os dois serviços sem ajuda
+
+## 2026-12-26 · Integrações: Steam
+
+Nada é escrito na Steam. O login numa conta real só o dono pode conferir: os testes param na página de login.
+
+- [ ] Configurações > Integrações > "Conectar a Steam": com várias contas neste computador, dá para escolher; conecta na hora, sem login
+- [ ] A prévia lista os jogos instalados; os que já estavam no Vee aparecem como "Já está lá" e não duplicam
+- [ ] Horas e última vez na tela do jogo iguais às da Steam
+- [ ] Trocar capa, capa horizontal e ícone de um jogo da Steam (e de um título do Stremio), atualizar algumas vezes: os seus ficam
+- [ ] Jogar algo pela Steam e fechar: em um minuto ou dois, as horas mudam no Vee sem clique
+- [ ] "Entrar na Steam": a janela é a página da Steam (senha, QR ou o aviso no celular); depois do login ela fecha sozinha e a prévia mostra também os não instalados
+- [ ] Um jogo não instalado: aba "Não instalados", sem "Jogar"; instalar pela Steam o leva para "Instalados"
+- [ ] Desconectar o disco dos jogos com o Vee aberto: eles continuam "Instalados"
+- [ ] Fechar a janela do login no meio: volta ao que era, sem erro
+- [ ] No dia seguinte ao login, atualizar funciona sem pedir login de novo
+- [ ] Desconectar, conectar de novo e clicar em "Entrar na Steam": pede o login outra vez
+
+## 2026-12-26 · Integrações: Stremio
+
+Use a sua conta: nada é escrito no Stremio. O app de dev tem banco e acesso próprios, separados do Vee instalado.
+
+- [ ] Configurações > Integrações > "Conectar o Stremio": o navegador abre, você confirma e volta; o Vee mostra a sua conta sem digitar nada
+- [ ] A prévia lista seus títulos; importar mostra o andamento, e dá para fechar as Configurações no meio
+- [ ] Fichas no idioma dos addons da conta, com capa, episódios e o ponto certo (confira uma série pela metade, uma terminada e um filme)
+- [ ] Assistir a um episódio no Stremio e voltar ao Vee: o item anda sozinho, sem clique, e as horas do mês somam
+- [ ] Mudar o progresso, a nota ou o título no Vee e atualizar: o que você mudou fica
+- [ ] Apagar no Vee um título que veio de lá: não volta sozinho; em "Escolher o que entra" dá para trazer de novo
+- [ ] Botão de atualizar na barra de título, e a dica com a hora da última vez
+- [ ] "Abrir no Stremio" no menu do botão direito e na tela do item
+- [ ] Desconectar: os títulos ficam; conectar de novo na mesma conta pergunta outra vez o que entra
+- [ ] Buscar capa de um filme sem ter chave nenhuma; as chaves do TMDB e do SteamGridDB agora ficam nesta aba
+
 ## 2026-12-24 · Abertura direta
 
 O dono aprovou a etapa no app compilado em 2026-12-24, sem comentar item a item. Confira no app compilado: o `npm run dev` carrega devagar e mostra a tela de abertura à toa. A carga demorada e o primeiro uso foram medidos num app de teste; o erro ao abrir o banco só tem teste automático.
@@ -95,7 +142,7 @@ O dono aprovou a etapa no app em 2026-12-23, sem comentar item a item.
 - [ ] Editor: campo de imagem do pacote para capa e ícone (escolher e ajustar o corte, trocar, remover); colar com Ctrl+V entra sem recorte; buscar uma capa depois de remover mostra a nova
 - [ ] Tela do item: "Trocar capa" abre o campo num diálogo; o X remove a capa
 - [ ] Configurações: abas no topo, janela sem pular de altura, "Configurações salvas" como aviso no topo
-- [ ] Boas-vindas: passos "Idioma" e "Perfil"; foto do perfil no campo de imagem
+- [ ] Boas-vindas: ~~passos "Idioma" e "Perfil"~~ (agora são três: "Conexão fácil"); foto do perfil no campo de imagem
 - [ ] Busca de capa: colar uma imagem copiada do navegador aplica na hora
 
 ## 2026-12-13 · F1, peças básicas e campos

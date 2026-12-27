@@ -3,6 +3,7 @@
 import { AlertDialog, Button, Dialog, Tabs } from "@niloodev/frog-ui";
 import type { ReactNode } from "react";
 
+import { IntegrationsPanel } from "@/modules/integrations/components/organisms";
 import { countOf, ITEM_NOUN } from "@/modules/library/library.utils";
 import { ImportDialog } from "@/modules/library/components/organisms";
 import { Icon } from "@/shared/components/atoms";
@@ -58,8 +59,13 @@ function AccountModalContent() {
     profile: (
       <ProfileTab draft={draft} setField={setField} setLanguage={setLanguage} />
     ),
+    integrations: (
+      <div className="flex flex-col gap-6">
+        <IntegrationsPanel />
+        <CoversTab setField={setField} />
+      </div>
+    ),
     games: <GamesTab draft={draft} setField={setField} />,
-    covers: <CoversTab draft={draft} setField={setField} />,
     theme: <ThemeTab draft={draft} setAccent={setAccent} />,
     mcp: <McpTab draft={draft} onToggle={toggleMcp} onRegen={regenKey} />,
     data: (

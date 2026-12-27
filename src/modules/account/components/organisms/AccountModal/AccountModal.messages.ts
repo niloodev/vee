@@ -7,7 +7,6 @@ export const messages = {
   discardDialog: message("Discard changes", "Descartar mudanças"),
   profile: message("Profile", "Perfil"),
   games: message("Games", "Jogos"),
-  covers: message("Covers", "Capas"),
   theme: message("Theme", "Tema"),
   mcp: untranslated("MCP"),
   data: message("Data", "Dados"),

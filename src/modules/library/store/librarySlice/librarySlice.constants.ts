@@ -21,4 +21,5 @@ export const defaultLibraryState: LibraryState = {
     openItemId: null,
     editor: null,
   },
+  outsideLinks: {},
 };

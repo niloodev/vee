@@ -41,10 +41,16 @@ export interface CoverSearchResult {
   failure?: CoverFailure;
 }
 
+/** The sources that work better with a key of the person. */
+export type KeyedSource = Extract<CoverSourceId, "tmdb" | "steamGridDb">;
+
 export type SearchSource = (query: CoverQuery) => Promise<CoverCandidate[]>;
 
 export interface ICoverModels {
   searchCovers: (query: CoverQuery) => Promise<CoverSearchResult>;
   fetchImage: (url: string) => Promise<Blob>;
   openImageSearch: (query: string) => Promise<void>;
+  /** Fails with the reason when the source does not take the key. */
+  checkKey: (source: KeyedSource, key: string) => Promise<void>;
+  openKeyPage: (source: KeyedSource) => Promise<void>;
 }

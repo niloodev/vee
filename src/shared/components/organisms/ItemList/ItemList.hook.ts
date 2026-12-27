@@ -23,6 +23,7 @@ export function useItemList({ menuOf }: Pick<ItemListProps, "menuOf">) {
         id: "title",
         label: t(messages.title),
         value: (card) => card.title,
+        width: "16rem",
         overflow: "truncate",
         render: (card) => createElement(TitleCell, { card }),
       },
@@ -35,7 +36,8 @@ export function useItemList({ menuOf }: Pick<ItemListProps, "menuOf">) {
       {
         id: "detail",
         label: t(messages.detail),
-        width: "13rem",
+        width: "9rem",
+        overflow: "truncate",
         render: (card) => createElement(DetailCell, { card }),
       },
       {

@@ -12,6 +12,7 @@ export function DetailToolbar({
   error,
   isArchived,
   onBack,
+  outside,
   onEdit,
   onToggleArchive,
   onDelete,
@@ -34,6 +35,16 @@ export function DetailToolbar({
             / {title}
           </span>
           <div className="ml-auto flex flex-none gap-2">
+            {outside && (
+              <Button
+                variant="secondary"
+                size="sm"
+                icon={<Icon name="externalLink" size={14} />}
+                onClick={outside.onSelect}
+              >
+                {outside.label}
+              </Button>
+            )}
             <Button
               variant="secondary"
               size="sm"

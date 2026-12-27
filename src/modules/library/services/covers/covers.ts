@@ -1,6 +1,8 @@
 import {
+  checkKey,
   fetchImage,
   openImageSearch,
+  openKeyPage,
   searchCovers,
 } from "@/core/controllers/covers";
 import { COVER_SOURCES } from "@/core/models/covers";
@@ -11,6 +13,7 @@ import type {
   CoverShape,
   CoverSourceId,
   CoverSourceInfo,
+  KeyedSource,
 } from "@/core/models/covers";
 import type { IItem } from "@/core/models/items";
 import {
@@ -19,6 +22,7 @@ import {
   ICON_LIMITS,
   readImage,
 } from "@/shared/utils";
+import type { Message } from "@/shared/i18n";
 import type { ImageLimits } from "@/shared/utils";
 
 import { messages } from "./covers.messages";
@@ -119,3 +123,19 @@ export const browseImages = (
   kind: CoverKind,
   shape: CoverShape,
 ) => openImageSearch(`${title} ${SEARCH_WORDS[kind][shape]}`);
+
+/** What is wrong with a key of the person, or null when it works. */
+export async function checkCoverKey(
+  source: KeyedSource,
+  key: string,
+): Promise<Message | null> {
+  const result = await checkKey(source, key);
+  return "error" in result ? result.error : null;
+}
+
+export async function openCoverKeyPage(
+  source: KeyedSource,
+): Promise<Message | null> {
+  const result = await openKeyPage(source);
+  return "error" in result ? result.error : null;
+}
