@@ -22,9 +22,9 @@ const MAX_IMAGE: u64 = 2 * 1024 * 1024;
 const MAX_LIBRARIES: usize = 50;
 const MAX_MANIFESTS: usize = 5000;
 const MAX_CACHED: usize = 200;
-/// Public ids of people start here: what comes after is the number of the account.
 const MAX_APP_ID: usize = 10;
 const MAX_DEPTH: usize = 64;
+/// Public ids of people start here: what comes after is the number of the account.
 const FIRST_ACCOUNT: u64 = 76_561_197_960_265_728;
 const INSTALLED_FLAG: u32 = 4;
 /// Steamworks Common Redistributables: shared files, not a game.

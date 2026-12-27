@@ -1,6 +1,6 @@
 import type { IIntegration } from "@/core/models/integrations";
 import { integrationMessages } from "@/modules/integrations/integrations.messages";
-import { formatMoment } from "@/modules/integrations/integrations.utils";
+import { updatedLabel } from "@/modules/integrations/integrations.utils";
 import { message } from "@/shared/i18n";
 
 export const messages = {
@@ -12,10 +12,7 @@ export const messages = {
   lost: message("Access lost", "Acesso perdido"),
   waiting: message("Waiting for you", "Esperando você"),
   never: message("Not updated yet", "Ainda não atualizou"),
-  updated: (moment: string) => {
-    const at = formatMoment(moment);
-    return message(`Updated ${at.en}`, `Atualizado ${at["pt-BR"]}`);
-  },
+  updated: updatedLabel,
   progress: (done: number, total: number) =>
     message(`${done} of ${total}`, `${done} de ${total}`),
   keepUsing: message(

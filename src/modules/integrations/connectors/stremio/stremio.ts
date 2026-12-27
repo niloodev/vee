@@ -10,7 +10,7 @@ import {
   startLink,
   stremioErrors,
 } from "@/core/controllers/stremio";
-import { MAX_COUNT, MAX_GENRE_LENGTH, MAX_GENRES } from "@/core/models/items";
+import { MAX_COUNT, MAX_LABEL, MAX_TEXT } from "@/core/models/items";
 import type { StremioMeta, StremioTitle } from "@/core/models/stremio";
 import type {
   Connector,
@@ -20,7 +20,7 @@ import type {
 import { TYPE_LABELS } from "@/modules/library/library.messages";
 import { BANNER_LIMITS, COVER_LIMITS } from "@/shared/utils";
 
-import { loadImage } from "../connectors.utils";
+import { genresOf, loadImage } from "../connectors.utils";
 import { episodesOf, minutesOf, positionOf } from "./position";
 import {
   MINUTE,
@@ -42,8 +42,6 @@ const CHECK_EVERY = 3000;
 const CODE_LASTS = 10 * MINUTE;
 /** Less than this is having a look, not watching. */
 const MIN_MINUTES = 5;
-const MAX_TITLE = 300;
-const MAX_SUMMARY = 10_000;
 
 const pause = (time: number, signal: AbortSignal) =>
   new Promise<void>((resolve) => {
@@ -92,7 +90,7 @@ const wasWatched = (title: StremioTitle) => {
 const toRemote = (title: StremioTitle): RemoteTitle => ({
   externalId: title._id,
   domain: "media",
-  name: title.name.slice(0, MAX_TITLE),
+  name: title.name.slice(0, MAX_LABEL),
   about: TYPE_LABELS[TYPE_OF_KIND[title.type]],
   kind: title.type,
   seen: writeState(stateOf(title)),
@@ -123,11 +121,6 @@ const imageOf = ({ type, _id }: StremioTitle, isBanner: boolean) =>
     stremioErrors.missing,
   );
 
-const genresOf = ({ genres }: StremioMeta) =>
-  [...new Set(genres.map((name) => name.trim().slice(0, MAX_GENRE_LENGTH)))]
-    .filter(Boolean)
-    .slice(0, MAX_GENRES);
-
 const yearOf = ({ releaseInfo }: StremioMeta) =>
   Number(/\d{4}/.exec(releaseInfo)?.[0]) || undefined;
 
@@ -157,10 +150,10 @@ const details: Connector["details"] = async (
   ]);
 
   return {
-    title: meta.name.slice(0, MAX_TITLE),
+    title: meta.name.slice(0, MAX_LABEL),
     year: yearOf(meta),
-    genres: genresOf(meta),
-    summary: meta.description.slice(0, MAX_SUMMARY),
+    genres: genresOf(meta.genres),
+    summary: meta.description.slice(0, MAX_TEXT),
     developer: "",
     publisher: "",
     cover: cover ?? "",

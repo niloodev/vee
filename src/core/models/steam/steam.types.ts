@@ -19,7 +19,7 @@ export type SteamDetails = z.infer<typeof steamDetailsSchema>;
 export interface ISteamModels {
   /** The accounts used on this computer, starting with the one in use. */
   readAccounts: () => Promise<SteamAccount[]>;
-  /** Null when this computer does not have the files of the account. */
+  /** Null when this computer does not have Steam. */
   readLocalGames: (account: string) => Promise<SteamLocalGame[] | null>;
   /** Changes when Steam writes its files. */
   readStamp: (account: string) => Promise<string>;

@@ -27,3 +27,8 @@ export const formatMoment = (moment: string, now = new Date()): Message => {
     `em ${day["pt-BR"]} às ${time["pt-BR"]}`,
   );
 };
+
+export const updatedLabel = (lastSyncAt: string): Message => {
+  const at = formatMoment(lastSyncAt);
+  return message(`Updated ${at.en}`, `Atualizado ${at["pt-BR"]}`);
+};

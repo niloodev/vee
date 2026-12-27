@@ -15,7 +15,7 @@ import {
   saveKey,
   steamErrors,
 } from "@/core/controllers/steam";
-import { MAX_GENRE_LENGTH, MAX_GENRES } from "@/core/models/items";
+import { MAX_LABEL, MAX_TEXT } from "@/core/models/items";
 import type { SteamGame, SteamLocalGame } from "@/core/models/steam";
 import type {
   Account,
@@ -27,7 +27,7 @@ import type {
 } from "@/modules/integrations/integrations.types";
 import { BANNER_LIMITS, COVER_LIMITS, ICON_LIMITS } from "@/shared/utils";
 
-import { loadImage } from "../connectors.utils";
+import { genresOf, loadImage } from "../connectors.utils";
 import { joinStates, readState, writeState } from "./state";
 import { changeItem, createItem, itemKeys, keysOf } from "./steam.items";
 import { messages } from "./steam.messages";
@@ -35,8 +35,6 @@ import { messages } from "./steam.messages";
 const LOOK_EVERY = 60_000;
 const KEY_LENGTH = 32;
 const KEY = /\b[0-9a-f]{32}\b/i;
-const MAX_LABEL = 300;
-const MAX_SUMMARY = 10_000;
 
 const readAccounts = async () => {
   const accounts = await getAccounts();
@@ -229,14 +227,8 @@ const details: Connector["details"] = async (
       found.released > 0
         ? new Date(found.released * 1000).getUTCFullYear()
         : undefined,
-    genres: [
-      ...new Set(
-        found.genres.map((genre) => genre.trim().slice(0, MAX_GENRE_LENGTH)),
-      ),
-    ]
-      .filter(Boolean)
-      .slice(0, MAX_GENRES),
-    summary: found.summary.slice(0, MAX_SUMMARY),
+    genres: genresOf(found.genres),
+    summary: found.summary.slice(0, MAX_TEXT),
     developer: found.developer.slice(0, MAX_LABEL),
     publisher: found.publisher.slice(0, MAX_LABEL),
     cover: cover ?? "",

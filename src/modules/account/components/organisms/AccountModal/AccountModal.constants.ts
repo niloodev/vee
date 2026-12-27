@@ -1,4 +1,5 @@
 import type { IAccount } from "@/core/models/account";
+import { INTEGRATIONS_TAB } from "@/modules/integrations/integrations.constants";
 import { integrationMessages } from "@/modules/integrations/integrations.messages";
 import { colorNames } from "@/shared/components/molecules";
 import type { ColorPreset } from "@/shared/components/molecules";
@@ -9,7 +10,7 @@ import type { AccountTabDef } from "./AccountModal.types";
 export const ACCOUNT_TABS: AccountTabDef[] = [
   { id: "profile", label: messages.profile, icon: "user" },
   {
-    id: "integrations",
+    id: INTEGRATIONS_TAB,
     label: integrationMessages.integrations,
     icon: "refresh",
   },
