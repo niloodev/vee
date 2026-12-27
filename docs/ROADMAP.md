@@ -96,7 +96,6 @@ Pedido do dono durante a 23 (decisão #108).
 | 23 | Um arquivo da Steam que não pôde ser lido mostra o aviso de conferir a conexão (anterior à etapa): `Reading.error` já permite dizer o motivo certo |
 | 23 | O `LaunchPanel` monta à mão uma superfície que o `Card` do pacote oferece (anterior à etapa) |
 | 18 | `integrations/services/sync.ts` tem 600 linhas e junta a sincronização, a prévia e a importação: separar quando voltar a mexer nele |
-| 24 | Trocar o emulador por "Procurar" limpa os argumentos (decisão #61), e agora a ROM está neles: falta o dono decidir se os caminhos entre aspas ficam |
 | 24 | A foto dos jogos no README (`docs/assets/games.png`) ainda mostra os tipos, na lateral e nos destaques, e não tem "Não instalados": tirar outra na próxima release |
 
 ## Histórico
