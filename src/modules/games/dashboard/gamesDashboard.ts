@@ -1,5 +1,4 @@
 import type { IGameItem, IItem } from "@/core/models/items";
-import { GAME_TYPE_OPTIONS } from "@/modules/games/games.constants";
 import { messages } from "@/modules/games/games.messages";
 import { MAX_FEATURED } from "@/modules/library/library.constants";
 import type { LibraryDashboard } from "@/modules/library/library.types";
@@ -8,33 +7,19 @@ import {
   formatLastPlayed,
   initialsOf,
   isGame,
+  platformAndYear,
 } from "@/modules/library/library.utils";
-import { TYPE_LABELS } from "@/modules/library/library.messages";
 import { canLaunch } from "@/modules/library/rules";
 import type { Translate } from "@/shared/i18n";
-import type {
-  CardModel,
-  FeaturedModel,
-  StatDef,
-  TypeChip,
-} from "@/shared/types";
-
-const chipOf = (item: IGameItem, t: Translate): TypeChip => {
-  const { label, icon, tone } =
-    GAME_TYPE_OPTIONS.find((option) => option.value === item.gameType) ??
-    GAME_TYPE_OPTIONS[0];
-  return { label: t(label), icon, tone };
-};
+import type { CardModel, FeaturedModel, StatDef } from "@/shared/types";
 
 const playedAt = (item: IGameItem) => Date.parse(item.lastPlayed) || 0;
 
-const subtitleOf = (item: IGameItem, t: Translate) =>
-  [t(TYPE_LABELS[item.gameType]), item.platform, item.year]
-    .filter((part) => part !== "" && part != null)
-    .join(" · ");
+const detailOf = (item: IGameItem) =>
+  [item.platform, ...item.genres.slice(0, 2)].filter(Boolean).join(" · ");
 
 const metaOf = (item: IGameItem) =>
-  item.genres.slice(0, 2).join(" · ") || item.platform || undefined;
+  item.genres.slice(0, 2).join(" · ") || undefined;
 
 const computeStats = (games: IGameItem[], t: Translate): StatDef[] => [
   {
@@ -64,37 +49,39 @@ const computeStats = (games: IGameItem[], t: Translate): StatDef[] => [
   },
 ];
 
-export const toGameCard = (item: IGameItem, t: Translate): CardModel => ({
+export const toGameCard = (item: IGameItem): CardModel => ({
   id: item.id ?? 0,
   kind: "games",
   title: item.title,
   cover: item.cover || undefined,
   status: item.status,
-  typeChip: chipOf(item, t),
   year: item.year,
   rating: item.rating,
-  subtitle: subtitleOf(item, t),
+  subtitle: platformAndYear(item) || undefined,
+  detail: detailOf(item),
   meta: metaOf(item),
   iconChip: { src: item.icon || undefined, initials: initialsOf(item.title) },
   ready: canLaunch(item),
   color: item.color || undefined,
 });
 
+const featuredMetaOf = (item: IGameItem, t: Translate) => {
+  const genres = metaOf(item);
+  const lastPlayed = item.lastPlayed
+    ? t(formatLastPlayed(item.lastPlayed))
+    : undefined;
+  return genres || lastPlayed ? { genres, lastPlayed } : undefined;
+};
+
 const toFeatured = (item: IGameItem, t: Translate): FeaturedModel => ({
   id: item.id ?? 0,
   title: item.title,
   image: item.banner || item.cover || undefined,
-  tone: chipOf(item, t).tone,
+  tone: "accent",
   color: item.color || undefined,
-  eyebrowLabel: chipOf(item, t).label,
   caption: item.platform || undefined,
   iconChip: { src: item.icon || undefined, initials: initialsOf(item.title) },
-  meta: {
-    genres: item.genres.slice(0, 2).join(" · ") || item.platform || undefined,
-    lastPlayed: item.lastPlayed
-      ? t(formatLastPlayed(item.lastPlayed))
-      : undefined,
-  },
+  meta: featuredMetaOf(item, t),
   actionLabel: canLaunch(item) ? t(messages.launch) : undefined,
 });
 

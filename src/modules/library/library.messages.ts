@@ -1,18 +1,13 @@
 import type { CoverShape } from "@/core/models/covers";
-import type { IGameItem, IMediaItem } from "@/core/models/items";
+import type { IMediaItem } from "@/core/models/items";
 import { message, untranslated } from "@/shared/i18n";
 import type { Message } from "@/shared/i18n";
 
-export const TYPE_LABELS: Record<
-  IMediaItem["type"] | IGameItem["gameType"],
-  Message
-> = {
+export const TYPE_LABELS: Record<IMediaItem["type"], Message> = {
   Series: message("Series", "Série"),
   Film: message("Film", "Filme"),
   Podcast: untranslated("Podcast"),
   "Video series": message("Video series", "Série de vídeos"),
-  Native: message("Native", "Nativo"),
-  Emulated: message("Emulated", "Emulado"),
 };
 
 export const UNIT_LABELS: Record<IMediaItem["unit"], Message> = {

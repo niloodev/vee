@@ -2,7 +2,6 @@ import { z } from "zod";
 
 import {
   GAME_STATUSES,
-  GAME_TYPES,
   gameItemSchema,
   MEDIA_STATUSES,
   MEDIA_TYPES,
@@ -56,9 +55,13 @@ const { title } = mediaItemSchema.shape;
 
 export const searchSchema = z.strictObject({
   domain: z.enum(["media", "games"]).optional(),
-  query: z.string().max(300).optional().describe("Text in the title or genre"),
+  query: z
+    .string()
+    .max(300)
+    .optional()
+    .describe("Text in the title, in a genre or in the platform of a game"),
   status: z.enum([...MEDIA_STATUSES, ...GAME_STATUSES]).optional(),
-  type: z.enum([...MEDIA_TYPES, ...GAME_TYPES]).optional(),
+  type: z.enum(MEDIA_TYPES).optional().describe("Only titles have a type"),
   limit: z.number().int().min(1).max(100).default(50),
   offset: z.number().int().min(0).default(0),
 });
@@ -73,7 +76,6 @@ export const addMediaSchema = z.strictObject({
 
 export const addGameSchema = z.strictObject({
   title,
-  gameType: gameItemSchema.shape.gameType,
   ...gameFields,
 });
 

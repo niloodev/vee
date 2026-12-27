@@ -6,8 +6,6 @@ export const messages = {
   games: message("Games", "Jogos"),
   installed: message("Installed", "Instalados"),
   uninstalled: message("Not installed", "Não instalados"),
-  native: message("Native", "Nativos"),
-  emulated: message("Emulated", "Emulados"),
   one: message("game", "jogo"),
   many: message("games", "jogos"),
   search: message("Search your games", "Buscar nos jogos"),

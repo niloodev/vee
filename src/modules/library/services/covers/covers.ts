@@ -15,7 +15,7 @@ import type {
   CoverSourceInfo,
   KeyedSource,
 } from "@/core/models/covers";
-import type { IItem } from "@/core/models/items";
+import type { IItem, IMediaItem } from "@/core/models/items";
 import {
   BANNER_LIMITS,
   COVER_LIMITS,
@@ -32,11 +32,9 @@ import type {
   FindCoversResult,
 } from "./covers.types";
 
-const KIND_OF_TYPE: Partial<Record<string, CoverKind>> = {
+const KIND_OF_TYPE: Partial<Record<IMediaItem["type"], CoverKind>> = {
   Film: "film",
   Series: "series",
-  Native: "game",
-  Emulated: "game",
 };
 
 const SEARCH_WORDS: Record<CoverKind, Record<CoverShape, string>> = {
@@ -58,7 +56,7 @@ export const IMAGE_LIMITS: Record<CoverShape, ImageLimits> = {
 
 /** Podcasts and video series have no source, only the search in the browser. */
 export const coverKindOf = (item: IItem): CoverKind =>
-  KIND_OF_TYPE[item.domain === "media" ? item.type : item.gameType] ?? "other";
+  item.domain === "games" ? "game" : (KIND_OF_TYPE[item.type] ?? "other");
 
 /** Splits the sources for an image into the ones ready to search and the ones waiting for a key. */
 export const sourcesFor = (

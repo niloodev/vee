@@ -160,6 +160,12 @@ pub fn run() {
             sql: include_str!("../migrations/0014_add_link_total.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 15,
+            description: "emulated_to_common_games",
+            sql: include_str!("../migrations/0015_emulated_to_common_games.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
     let schema_version = migrations.last().map_or(0, |migration| migration.version);
@@ -168,7 +174,6 @@ pub fn run() {
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             updates::show_window(app.clone());
         }))
-        .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(mcp::Mcp::default())

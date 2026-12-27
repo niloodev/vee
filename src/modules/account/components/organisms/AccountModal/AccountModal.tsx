@@ -19,7 +19,6 @@ import {
   AboutTab,
   CoversTab,
   DataTab,
-  GamesTab,
   McpTab,
   ProfileTab,
   ThemeTab,
@@ -65,7 +64,6 @@ function AccountModalContent() {
         <CoversTab setField={setField} />
       </div>
     ),
-    games: <GamesTab draft={draft} setField={setField} />,
     theme: <ThemeTab draft={draft} setAccent={setAccent} />,
     mcp: <McpTab draft={draft} onToggle={toggleMcp} onRegen={regenKey} />,
     data: (

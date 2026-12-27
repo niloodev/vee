@@ -36,11 +36,13 @@ export interface CardModel {
   title: string;
   cover?: string;
   status: BadgeStatus;
-  typeChip: TypeChip;
+  typeChip?: TypeChip;
   rating: number;
   year?: number;
   subtitle?: string;
   meta?: string;
+  /** The line of the list, in place of the subtitle. */
+  detail?: string;
   progress?: CardProgress;
   iconChip?: IconChip;
   ready?: boolean;
@@ -55,7 +57,7 @@ export interface FeaturedModel {
   tone: Tone;
   color?: string;
   eyebrowIcon?: IconName;
-  eyebrowLabel: string;
+  eyebrowLabel?: string;
   caption?: string;
   progress?: CardProgress;
   iconChip?: IconChip;

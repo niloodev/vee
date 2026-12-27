@@ -6,7 +6,6 @@ export const messages = {
   sections: message("Settings sections", "Seções das configurações"),
   discardDialog: message("Discard changes", "Descartar mudanças"),
   profile: message("Profile", "Perfil"),
-  games: message("Games", "Jogos"),
   theme: message("Theme", "Tema"),
   mcp: untranslated("MCP"),
   data: message("Data", "Dados"),

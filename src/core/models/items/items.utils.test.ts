@@ -44,7 +44,6 @@ const fullGame: IItem = {
   ...commonFields,
   domain: "games",
   title: "Full game",
-  gameType: "Emulated",
   status: "archived",
   prevStatus: "installed",
   platform: "SNES",
@@ -55,7 +54,6 @@ const fullGame: IItem = {
   installSize: 66,
   installDir: "a directory",
   launcher: "a launcher",
-  emulator: "an emulator",
   launcherArgs: "some args",
   launcherTrusted: true,
   icon: "icon.png",
@@ -100,7 +98,7 @@ describe("items.utils", () => {
     const media = itemsSeed.find((item) => item.domain === "media")!;
     const game = itemsSeed.find((item) => item.domain === "games")!;
 
-    expect(toRow(media).gameType).toBeNull();
+    expect(toRow(media).platform).toBeNull();
     expect(toRow(game).type).toBeNull();
   });
 

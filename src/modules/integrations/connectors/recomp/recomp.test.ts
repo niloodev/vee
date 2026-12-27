@@ -254,7 +254,6 @@ describe("creating and following a game", () => {
 
     expect(created).toMatchObject({
       title: "Paper Mario: The Thousand-Year Door",
-      gameType: "Native",
       status: "installed",
       launcherTrusted: true,
       description: "A remake.",
@@ -264,11 +263,9 @@ describe("creating and following a game", () => {
       playtime: 7,
       lastPlayed: new Date(PLAYED * 1000).toISOString(),
     });
-    expect(
-      launchCommandOf(created, { emulator: "", emulatorArgs: "" }),
-    ).toEqual({
-      ok: true,
-      command: { program: PROGRAM, args: ["--play", "ttydrecomp"] },
+    expect(launchCommandOf(created)).toEqual({
+      program: PROGRAM,
+      args: ["--play", "ttydrecomp"],
     });
   });
 
@@ -431,13 +428,12 @@ describe("finding a game in the library", () => {
     expect(find(game({ launcher: "", launcherArgs: "" }), title)).toBeDefined();
   });
 
-  it("does not take it for the one of Steam, another port or an emulated one", () => {
+  it("does not take it for the one of Steam or another port", () => {
     const steam = { launcher: "steam://rungameid/620", launcherArgs: "" };
     expect(find(game(steam), title)).toBeUndefined();
     expect(
       find(game({ launcherArgs: "--play other-port" }), title),
     ).toBeUndefined();
-    expect(find(game({ gameType: "Emulated" }), title)).toBeUndefined();
     expect(recomp.itemKeys(createBlankItem("media"))).toEqual([]);
   });
 });

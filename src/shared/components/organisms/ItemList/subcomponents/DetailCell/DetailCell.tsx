@@ -19,7 +19,7 @@ export function DetailCell({ card }: CellProps) {
     />
   ) : (
     <span className="block truncate text-[12px] text-text-dim">
-      {card.meta ?? card.subtitle}
+      {card.detail ?? card.subtitle}
     </span>
   );
 }

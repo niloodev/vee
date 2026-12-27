@@ -3,7 +3,7 @@ import { z } from "zod";
 import { getItems } from "@/core/controllers/items";
 import type { IItem } from "@/core/models/items";
 import type { McpAnswer, McpToolDefinition } from "@/core/models/mcp";
-import { typeOf } from "@/modules/library/library.utils";
+import { searchTextsOf, typeOf } from "@/modules/library/library.utils";
 import {
   applyChanges,
   createBlankItem,
@@ -104,9 +104,7 @@ const matches = (
     (!status || item.status === status) &&
     (!type || typeOf(item) === type) &&
     (!term ||
-      [item.title, ...item.genres].some((text) =>
-        text.toLowerCase().includes(term),
-      ))
+      searchTextsOf(item).some((text) => text.toLowerCase().includes(term)))
   );
 };
 

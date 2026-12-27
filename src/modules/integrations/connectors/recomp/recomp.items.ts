@@ -31,7 +31,7 @@ const idIn = ({ launcher, launcherArgs }: IGameItem) => {
 
 /** A game opened by a launcher already says which one it is: the one of Steam, or another port, is another game. */
 export const itemKeys = (item: IItem) => {
-  if (item.domain !== "games" || item.gameType !== "Native") return [];
+  if (item.domain !== "games") return [];
   const isElsewhere = /^steam:/i.test(item.launcher);
   const isHere = isRecompLauncher(item.launcher);
   return keysOf(idIn(item), isElsewhere || isHere ? "" : item.title);

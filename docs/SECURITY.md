@@ -25,7 +25,7 @@ App local de um usuário. As entradas não confiáveis são o JSON importado (in
 | Acesso às contas | No Gerenciador de Credenciais do Windows, fora do banco, dos backups, da exportação e dos logs; o app de desenvolvimento guarda o dele à parte. O nome (no Stremio, o e-mail) e o id da conta ficam no banco e nos backups, não na exportação. Cancelar a conexão invalida o código, e desconectar apaga o acesso antes de tudo | `src-tauri/src/vault.rs`, `integrations/services/session.ts` |
 | Atualização | Consulta por HTTPS ao abrir e a cada 24 h, que se desliga em Configurações > Sobre e não leva dado da pessoa. Nada é baixado sem clique. O instalador só roda com a assinatura da chave do Vee, feita para a versão anunciada; versão fora do SemVer é recusada, e as novidades têm limite de tamanho e aparecem como texto. Sem endereço ou sem chave pública, não consulta; um build de desenvolvimento só aceita um servidor em `127.0.0.1` | `tauri.conf.json`, `src-tauri/src/updates.rs`, `core/models/updates` |
 | Chave de assinatura | A privada fica com o dono e no ambiente `release` do GitHub. Quem protege o ambiente (tags `v*` e a aprovação do dono) é a configuração dele, feita à mão (`docs/DEPLOY.md`). Só o passo que assina a vê, num job que não compila nem roda scripts de instalação; o manifesto é conferido com a chave pública antes do rascunho | `.github/workflows/release.yml`, `scripts/release` |
-| Servidor MCP | Desligado por padrão, só em `127.0.0.1:2215`. Chave de 256 bits por cabeçalho, comparada em tempo constante; `Host` só de loopback, `Origin` recusado, corpo até 1 MB. Não exclui nem toca em launcher, emulador, argumentos ou imagens | `src-tauri/src/mcp.rs`, `modules/mcp/tools` |
+| Servidor MCP | Desligado por padrão, só em `127.0.0.1:2215`. Chave de 256 bits por cabeçalho, comparada em tempo constante; `Host` só de loopback, `Origin` recusado, corpo até 1 MB. Não exclui nem toca em launcher, argumentos ou imagens | `src-tauri/src/mcp.rs`, `modules/mcp/tools` |
 | Segredos | Nenhum no repositório; `.env*` e `*.key` fora do git | `.gitignore` |
 | Porta de depuração do crítico | Só em `npm run dev:critic`, com o banco de dev, em `127.0.0.1:9222`. Nunca entra na config do instalador | `scripts/critic/dev.mjs` |
 | Design system | O frog-ui vem do npm, do escopo do autor (`@niloodev`), com versão travada no `package-lock.json` e `npm ci` no CI | `package.json` |
@@ -46,6 +46,7 @@ App local de um usuário. As entradas não confiáveis são o JSON importado (in
 | O job que assina confia no instalador que veio do job que compila | Uma dependência comprometida no build teria o binário dela assinado. Separar os jobs protege a chave, não o conteúdo | aceito; versões travadas nos lockfiles |
 | O `latest.json` e o instalador vão inteiros para a memória | Quem controla a release conseguiria travar o app | aceito |
 | Chave da atualização vazada | Quem também publicar uma release no repositório instala o que quiser nas máquinas | aceito; ao suspeitar, trocar a chave e avisar na página de releases |
+| Os argumentos de um launcher não são verificados, e podem apontar para um caminho de rede | Um arquivo importado faria o programa abrir um endereço de outra máquina, que receberia a identificação do Windows da pessoa | aceito: o comando inteiro aparece na confirmação, e só abre se ela aceitar |
 
 ## Checklist de mudança
 

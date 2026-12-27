@@ -142,7 +142,6 @@ const gameItem = (index) => ({
   domain: "games",
   title: titleOf(GAME_TITLES, index),
   status: index % 4 === 3 ? "archived" : "installed",
-  gameType: index % 3 === 0 ? "Emulated" : "Native",
   platform: index % 3 === 0 ? "SNES" : "Windows",
   developer: index % 4 === 1 ? "" : "Supergiant Games",
   publisher: "",
@@ -173,7 +172,7 @@ const progress = Array.from({ length: 40 }, (_, index) => ({
 writeFileSync(
   output,
   JSON.stringify(
-    { app: "vee", version: 1, exportedAt: daysAgo(0), items, progress },
+    { app: "vee", version: 2, exportedAt: daysAgo(0), items, progress },
     null,
     2,
   ),

@@ -58,9 +58,7 @@ export function useItemEditor({ domain, item, onClose }: ItemEditorProps) {
   const [isReading, setIsReading] = useState(false);
   const draft = applyChanges(initial, changes);
   const canChooseInstalled =
-    draft.domain === "games" &&
-    draft.gameType === "Native" &&
-    draft.status === "installed";
+    draft.domain === "games" && draft.status === "installed";
   const [isSaving, setIsSaving] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
   const [error, setError] = useState<Message | null>(null);

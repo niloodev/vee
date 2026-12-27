@@ -4,7 +4,11 @@ import {
   formatLastPlayed,
   formatMinutes,
 } from "@/modules/library/library.utils";
-import { canLaunch } from "@/modules/library/rules";
+import {
+  canLaunch,
+  describeCommand,
+  launchCommandOf,
+} from "@/modules/library/rules";
 import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
 
@@ -14,6 +18,7 @@ import type { LaunchPanelProps } from "./LaunchPanel.types";
 export function LaunchPanel({ game, isFollowed, onLaunch }: LaunchPanelProps) {
   const t = useText();
   const isReady = canLaunch(game);
+  const command = describeCommand(launchCommandOf(game));
   const reasons = {
     installed: messages.noLauncher,
     uninstalled: isFollowed ? messages.followed : messages.uninstalled,
@@ -40,8 +45,11 @@ export function LaunchPanel({ game, isFollowed, onLaunch }: LaunchPanelProps) {
       </Button>
       <div className="min-w-0 text-[12px]">
         {isReady ? (
-          <div className="truncate text-text-body" title={game.launcher}>
-            {game.launcher}
+          <div
+            className="line-clamp-4 break-words text-text-body"
+            title={command}
+          >
+            {command}
           </div>
         ) : (
           <p className="text-text-body">{t(reasons[game.status])}</p>

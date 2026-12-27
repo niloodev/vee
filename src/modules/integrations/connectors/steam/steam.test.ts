@@ -485,14 +485,26 @@ describe("creating and following a game", () => {
     expect(steam.itemKeys(port)).toEqual([]);
   });
 
-  it("finds the game by its link first, and never an emulated one", () => {
+  it("finds the game by its link first", () => {
     const title = { externalId: "620", name: "Portal™ 2" } as never;
 
     expect(steam.titleKeys(title)[0]).toBe(
       steam.itemKeys(game({ title: "Other", launcher: "steam://run/620" }))[0],
     );
-    expect(steam.itemKeys(game({ gameType: "Emulated" }))).toEqual([]);
     expect(steam.itemKeys(createBlankItem("media"))).toEqual([]);
+  });
+
+  it("finds a game by its name when another program opens it, such as an emulator", () => {
+    const title = { externalId: "620", name: "Portal 2" } as never;
+    const [key] = steam.itemKeys(
+      game({
+        title: "Portal 2",
+        launcher: "C:\\mgba.exe",
+        launcherArgs: '"D:\\a.gba"',
+      }),
+    );
+
+    expect(steam.titleKeys(title)).toContain(key);
   });
 });
 

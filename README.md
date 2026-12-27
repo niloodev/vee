@@ -15,7 +15,7 @@
 
 ## About
 
-- A personal library and journal for two domains that share one space: **Media** (series, films, podcasts, video series) with progress tracking, and **Games**, a launcher-style collection where each title is **Native** or **Emulated**.
+- A personal library and journal for two domains that share one space: **Media** (series, films, podcasts, video series) with progress tracking, and **Games**, a launcher-style collection that opens your games, from Steam, from RecompLauncher or from any program on your computer.
 - **Local first**: no login, no server, no telemetry. Vee goes online to search images, only when you ask, and to test a cover key you add; to look for a new version on GitHub, when it opens and once a day, which you can turn off; and, only if you connect them, to read your Stremio account, with its addons, and your Steam games, or to get the images of your RecompLauncher games. Nothing is ever written to those accounts. An image search sends only the title; the version check sends nothing of yours. The Google search opens in your browser. It lives on your machine in a frameless, draggable desktop window.
 - Per-domain states: Media flows through Watching / Backlog / Completed / Dropped / Archived; Games are Installed / Not installed / Archived.
 - Retro **terminal / CRT** aesthetic: blueprint grid, a phosphor glow that follows your cursor, pixel display type, and an animated boot splash on the first launch. After that Vee opens straight into the library.

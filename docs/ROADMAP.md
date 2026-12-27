@@ -65,6 +65,12 @@ Meta seguinte: integração com o RecompLauncher (decisões #106 e #107).
 |---|---|---|---|
 | 23 | RecompLauncher: jogos, horas, ficha, "Jogar" e "Abrir no RecompLauncher" | Conectar com um clique; jogar pelo Vee abre o jogo e as horas voltam sozinhas; o mesmo jogo na Steam não se mistura; com o programa ausente ou a biblioteca dele ilegível, nada muda | ◐ |
 
+Pedido do dono durante a 23 (decisão #108).
+
+| # | Entrega | Critério de aceite | Estado |
+|---|---|---|---|
+| 24 | Sem a divisão entre nativo e emulado | Nenhuma tela fala em tipo de jogo; um jogo emulado que já existia continua abrindo com o mesmo comando, e o de uma exportação antiga também, se o arquivo trouxer o emulador e os argumentos dele | ◐ |
+
 ## Definido para cada etapa
 
 | Etapa | Ponto |
@@ -90,6 +96,8 @@ Meta seguinte: integração com o RecompLauncher (decisões #106 e #107).
 | 23 | Um arquivo da Steam que não pôde ser lido mostra o aviso de conferir a conexão (anterior à etapa): `Reading.error` já permite dizer o motivo certo |
 | 23 | O `LaunchPanel` monta à mão uma superfície que o `Card` do pacote oferece (anterior à etapa) |
 | 18 | `integrations/services/sync.ts` tem 600 linhas e junta a sincronização, a prévia e a importação: separar quando voltar a mexer nele |
+| 24 | Trocar o emulador por "Procurar" limpa os argumentos (decisão #61), e agora a ROM está neles: falta o dono decidir se os caminhos entre aspas ficam |
+| 24 | A foto dos jogos no README (`docs/assets/games.png`) ainda mostra os tipos, na lateral e nos destaques, e não tem "Não instalados": tirar outra na próxima release |
 
 ## Histórico
 
@@ -132,3 +140,4 @@ Meta seguinte: integração com o RecompLauncher (decisões #106 e #107).
 | 2026-12-27 | 18 a 21 | pr-review na branch inteira: 1 aviso e 5 sugestões, corrigidos ("Reconectar" na barra de título abria o login para quem usa uma chave), e 1 sugestão nos achados abertos | Validadas pelo dono no app em 2026-12-26 |
 | 2026-12-27 | 1.5.0 | Versão 1.5.0 em `package.json`, `tauri.conf.json` e `Cargo.toml`, `CHANGELOG` fechado e tag `v1.5.0`: o `release.yml` gera a release em rascunho | Publicada e testada pelo dono em 2026-12-27. Instalada por cima da 1.4.0: a primeira atualização pelo próprio app fica para a versão seguinte (`docs/VALIDATE.md`) |
 | 2026-12-27 | 23 | crítico do Impeccable na janela: média 7,9, Nielsen 32/40, corrigir > corrigido (botão sem efeito ao conectar, ícone de "Emulados", cartões longos, motivo cortado em "Jogar") · quality: corrigir > corrigido ("Jogar" quebrava se o programa mudasse de pasta, uma ficha estranha derrubava o catálogo) · security: aprovado, com o jogo ligado sempre no programa que o Windows registra e datas do futuro ignoradas · ui, pelo código: corrigir > corrigido (aviso que mandava conferir a internet, anel de foco cortado nas boas-vindas, foco depois da prévia) · docs: corrigir > corrigido | Validada pelo dono no app, antes das correções dos revisores: o que mudou está em `docs/VALIDATE.md`. Falta o `next build`, que não coube na memória: o CI roda no push |
+| 2026-12-27 | 24 | crítico do Impeccable na janela: média 8,0, Nielsen 31/40, corrigir > corrigido (plataforma fora da lista e da busca, "Jogar" sem a ROM) · quality: corrigir > corrigido (exportação antiga importada por cima apagava o launcher de quem usava o emulador padrão) · security: aprovado, com limite de tamanho na conversão e os argumentos de rede registrados em `docs/SECURITY.md` · ui, pelo código, e docs: corrigir > corrigido | Validada pelo dono no app, antes das correções dos revisores: o que mudou está em `docs/VALIDATE.md`. Falta o `next build`, que não coube na memória: o CI roda no push |

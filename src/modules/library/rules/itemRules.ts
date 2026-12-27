@@ -36,7 +36,6 @@ export const createBlankItem = (domain: DomainId): IItem =>
         ...COMMON_FIELDS,
         domain,
         status: "installed",
-        gameType: "Native",
         platform: "PC",
         developer: "",
         publisher: "",
@@ -45,7 +44,6 @@ export const createBlankItem = (domain: DomainId): IItem =>
         installSize: 0,
         installDir: "",
         launcher: "",
-        emulator: "",
         launcherArgs: "",
         launcherTrusted: false,
         icon: "",
@@ -115,18 +113,11 @@ export const revertChange = <Item extends IItem>(
   };
 };
 
-const LAUNCH_FIELDS = [
-  "gameType",
-  "launcher",
-  "emulator",
-  "launcherArgs",
-] as const;
-
 export const isSameLaunch = (a: IGameItem, b: IGameItem) =>
-  LAUNCH_FIELDS.every((field) => a[field] === b[field]);
+  a.launcher === b.launcher && a.launcherArgs === b.launcherArgs;
 
 export const hasLaunchData = (game: IGameItem) =>
-  [game.launcher, game.emulator, game.launcherArgs].some(Boolean);
+  game.launcher !== "" || game.launcherArgs !== "";
 
 /** What the person typed is trusted, unless part of the command came from outside and was never confirmed. */
 const trustAfterEdit = (before: IItem, after: IItem): IItem => {

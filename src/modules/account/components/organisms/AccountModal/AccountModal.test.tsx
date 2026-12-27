@@ -33,8 +33,6 @@ function OpenModal() {
       gamesColor: "",
       mcpEnabled: false,
       mcpKey: "",
-      emulator: "",
-      emulatorArgs: "",
       tmdbToken: "",
       steamGridDbKey: "",
       language: "",

@@ -91,6 +91,82 @@ describe("library file", () => {
     expect(plan([{ ...old, color: "red; x" }]).rejected).toHaveLength(1);
   });
 
+  it("brings an emulated game of an older file as a common one, to be confirmed", () => {
+    const { uid, ...game } = library.find((item) => item.domain === "games")!;
+    const old = {
+      ...game,
+      title: "Old one",
+      gameType: "Emulated",
+      launcher: "D:\\a.sfc",
+      emulator: "C:\\mgba.exe",
+      launcherTrusted: true,
+    };
+
+    expect(uid).toBeDefined();
+    expect(plan([old]).created).toEqual([
+      expect.objectContaining({
+        launcher: "C:\\mgba.exe",
+        launcherArgs: '"D:\\a.sfc"',
+        launcherTrusted: false,
+      }),
+    ]);
+  });
+
+  describe("an emulated game of an older file, over the one it became", () => {
+    const game = library.find((item) => item.domain === "games") as IGameItem;
+    const became: IGameItem = {
+      ...game,
+      launcher: "C:\\retroarch.exe",
+      launcherArgs: '-L core.dll "D:\\a.sfc"',
+      launcherTrusted: true,
+    };
+    const old = {
+      ...game,
+      gameType: "Emulated",
+      launcher: "D:\\a.sfc",
+      emulator: "",
+      launcherArgs: "",
+    };
+    const updated = (change: object) =>
+      planImport({ items: [{ ...old, ...change }], progress: [] }, [became])
+        .updated[0];
+
+    it.each([
+      ["the emulator", {}],
+      ["the arguments", { emulator: "C:\\retroarch.exe" }],
+    ])("keeps %s that came from Settings", (_name, change) => {
+      expect(updated(change)).toEqual(
+        expect.objectContaining({
+          launcher: became.launcher,
+          launcherArgs: became.launcherArgs,
+          launcherTrusted: true,
+        }),
+      );
+    });
+
+    it("follows a file that tells the whole command, and asks again", () => {
+      expect(updated({ emulator: "C:\\mgba.exe", launcherArgs: "-f" })).toEqual(
+        expect.objectContaining({
+          launcher: "C:\\mgba.exe",
+          launcherArgs: '-f "D:\\a.sfc"',
+          launcherTrusted: false,
+        }),
+      );
+    });
+  });
+
+  it("keeps the same game of two platforms apart when there is no uid", () => {
+    const game = library.find((item) => item.domain === "games") as IGameItem;
+    const old = { ...game, uid: undefined, title: "Both" };
+
+    expect(
+      plan([
+        { ...old, platform: "PC" },
+        { ...old, platform: "SNES" },
+      ]).created,
+    ).toHaveLength(2);
+  });
+
   it("counts broken history entries", () => {
     const result = planImport(
       { items: [], progress: [entry, { ...entry, uid: undefined }, 3] },
@@ -105,7 +181,7 @@ describe("library file", () => {
     ["not json", "not valid JSON"],
     ["[]", "not a Vee export"],
     ['{"items":3}', "not a Vee export"],
-    ['{"items":[],"version":2}', "newer version"],
+    ['{"items":[],"version":3}', "newer version"],
   ])("explains why it refuses %s", (text, reason) => {
     expect(parseLibraryFile(text)).toMatchObject({
       ok: false,

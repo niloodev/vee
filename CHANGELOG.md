@@ -12,7 +12,14 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 - The card of a connected service is shorter: "Disconnect" is next to the other actions.
 - A game that is not installed says the whole reason it cannot be played, and one that comes from a connected service no longer asks you to change its status yourself.
+- The search finds games by platform, and the list shows it.
+- The page of a game shows the command that opens it, with its arguments.
+- MCP: games have no `type` and `add_game` no longer takes `gameType`. The search also looks at the platform.
 - With the keyboard, the focus stays visible after you connect, bring titles in or disconnect a service.
+
+### Removed
+
+- The split of games into Native and Emulated, with its tabs, its filter and the default emulator in Settings. A game that ran on an emulator keeps working: the emulator is now its launcher, and the ROM is in its arguments. A new game from an older export asks before it opens, and if it relied on the emulator or the arguments of Settings, set them again: the file does not have them. A file exported from this version on can only be imported by this version or a newer one.
 
 ## [1.5.0] - 2026-12-27
 

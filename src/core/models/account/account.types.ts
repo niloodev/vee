@@ -12,8 +12,6 @@ export interface AccountRow {
   gamesColor: string;
   mcpEnabled: number;
   mcpKey: string;
-  emulator: string;
-  emulatorArgs: string;
   tmdbToken: string;
   steamGridDbKey: string;
   language: string;

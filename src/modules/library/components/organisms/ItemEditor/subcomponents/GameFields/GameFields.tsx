@@ -1,9 +1,8 @@
 import { Input, Select } from "@niloodev/frog-ui";
 
 import type { IGameItem } from "@/core/models/items";
-import { GAME_STATUSES, GAME_TYPES } from "@/core/models/items";
+import { GAME_STATUSES } from "@/core/models/items";
 import { PathField } from "@/modules/library/components/molecules";
-import { TYPE_LABELS } from "@/modules/library/library.messages";
 import { toOptions } from "@/modules/library/library.utils";
 import { STATUS_LABELS } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
@@ -13,19 +12,10 @@ import type { GameFieldsProps } from "../../ItemEditor.types";
 
 export function GameFields({ draft, change, onPickProgram }: GameFieldsProps) {
   const t = useText();
-  const isEmulated = draft.gameType === "Emulated";
 
   return (
     <>
       <div className="grid grid-cols-2 gap-4">
-        <Select
-          label={t(messages.type)}
-          options={toOptions(GAME_TYPES, TYPE_LABELS, t)}
-          value={draft.gameType}
-          onChange={(event) =>
-            change({ gameType: event.target.value as IGameItem["gameType"] })
-          }
-        />
         <Select
           label={t(messages.status)}
           options={toOptions(GAME_STATUSES, STATUS_LABELS, t)}
@@ -60,24 +50,12 @@ export function GameFields({ draft, change, onPickProgram }: GameFieldsProps) {
         </p>
       ) : (
         <>
-          {isEmulated && (
-            <PathField
-              label={t(messages.emulator)}
-              kind="program"
-              value={draft.emulator}
-              onChange={(emulator) => change({ emulator })}
-              placeholder={t(messages.emulatorHint)}
-            />
-          )}
           <PathField
-            label={t(isEmulated ? messages.rom : messages.launcher)}
-            kind={isEmulated ? "rom" : "program"}
+            label={t(messages.launcher)}
             value={draft.launcher}
             onChange={(launcher) => change({ launcher })}
             onPickProgram={onPickProgram}
-            placeholder={
-              isEmulated ? "D:\\ROMs\\game.sfc" : t(messages.launcherExample)
-            }
+            placeholder={t(messages.launcherExample)}
           />
           <Input
             label={t(messages.args)}
@@ -85,10 +63,8 @@ export function GameFields({ draft, change, onPickProgram }: GameFieldsProps) {
             spellCheck={false}
             value={draft.launcherArgs}
             onChange={(event) => change({ launcherArgs: event.target.value })}
-            placeholder={
-              isEmulated ? '-L "cores\\snes9x_libretro.dll" "{rom}"' : ""
-            }
-            hint={isEmulated ? t(messages.argsHint) : t(messages.optional)}
+            placeholder={t(messages.argsExample)}
+            hint={t(messages.argsHint)}
           />
         </>
       )}

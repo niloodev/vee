@@ -45,6 +45,7 @@ export interface LibraryConfig {
   emptyLabel: Message;
   emptyHint: Message;
   tabs: Record<string, LibraryTab>;
+  /** Empty when the domain has no types. */
   types: LibraryTypeOption[];
   buildDashboard: (
     items: IItem[],

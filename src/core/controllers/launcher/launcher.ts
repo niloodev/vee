@@ -1,7 +1,4 @@
-import {
-  launchGame as launchGameModel,
-  pickRom as pickRomModel,
-} from "@/core/models/launcher";
+import { launchGame as launchGameModel } from "@/core/models/launcher";
 
 import { launcherErrors } from "./launcher.errors";
 import { ILauncherController, LauncherError } from "./launcher.types";
@@ -20,14 +17,5 @@ export const launchGame: ILauncherController["launchGame"] = async (
   } catch (error) {
     console.error("launchGame failed:", error);
     return { error: translate(error) };
-  }
-};
-
-export const pickRom: ILauncherController["pickRom"] = async () => {
-  try {
-    return { message: "File picked", payload: await pickRomModel() };
-  } catch (error) {
-    console.error("pickRom failed:", error);
-    return { error: launcherErrors.pickerNotOpened };
   }
 };

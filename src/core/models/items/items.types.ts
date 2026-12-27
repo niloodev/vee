@@ -26,7 +26,6 @@ export interface ItemRow {
   epDuration: number | null;
   subtitle: string | null;
   synopsis: string | null;
-  gameType: string | null;
   platform: string | null;
   developer: string | null;
   publisher: string | null;
@@ -35,7 +34,6 @@ export interface ItemRow {
   installSize: number | null;
   installDir: string | null;
   launcher: string | null;
-  emulator: string | null;
   launcherArgs: string | null;
   launcherTrusted: number | null;
   icon: string | null;

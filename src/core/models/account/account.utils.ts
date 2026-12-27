@@ -9,8 +9,6 @@ export const toAccount = (row: AccountRow): IAccount => ({
   gamesColor: accountSchema.shape.gamesColor.catch("").parse(row.gamesColor),
   mcpEnabled: row.mcpEnabled === 1,
   mcpKey: row.mcpKey,
-  emulator: row.emulator,
-  emulatorArgs: row.emulatorArgs,
   tmdbToken: row.tmdbToken,
   steamGridDbKey: row.steamGridDbKey,
   language: accountSchema.shape.language.catch("").parse(row.language),

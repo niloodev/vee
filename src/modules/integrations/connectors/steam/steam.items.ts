@@ -23,7 +23,7 @@ const idIn = (launcher: string) => STEAM_LINK.exec(launcher)?.[1];
 
 /** A link of Steam already says which game it is: another one with the same name is another game. So is a port that RecompLauncher opens. */
 export const itemKeys = (item: IItem) => {
-  if (item.domain !== "games" || item.gameType !== "Native") return [];
+  if (item.domain !== "games") return [];
   if (isRecompLauncher(item.launcher)) return [];
   const id = idIn(item.launcher);
   return keysOf(id, id ? "" : item.title);

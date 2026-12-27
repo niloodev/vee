@@ -11,8 +11,6 @@ const COLUMNS = [
   "gamesColor",
   "mcpEnabled",
   "mcpKey",
-  "emulator",
-  "emulatorArgs",
   "tmdbToken",
   "steamGridDbKey",
   "language",

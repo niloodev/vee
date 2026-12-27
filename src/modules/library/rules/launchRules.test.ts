@@ -16,16 +16,6 @@ const game = {
   title: "A",
   launcher: "D:\\Games\\a.exe",
 } as IGameItem;
-const rom: IGameItem = {
-  ...game,
-  gameType: "Emulated",
-  launcher: "D:\\My ROMs\\Chrono Trigger.sfc",
-};
-const none = { emulator: "", emulatorArgs: "" };
-const retroarch = {
-  emulator: "C:\\RetroArch\\retroarch.exe",
-  emulatorArgs: '-L "cores\\snes9x.dll" "{rom}"',
-};
 
 describe("splitArgs", () => {
   it.each([
@@ -39,34 +29,13 @@ describe("splitArgs", () => {
 });
 
 describe("launchCommandOf", () => {
-  it("runs a native game with its own arguments", () => {
-    expect(launchCommandOf({ ...game, launcherArgs: "-w" }, none)).toEqual({
-      ok: true,
-      command: { program: game.launcher, args: ["-w"] },
+  it("runs the launcher with its own arguments, keeping a quoted path as one", () => {
+    const launcherArgs = '-L "cores\\snes9x.dll" "D:\\My ROMs\\a.sfc"';
+
+    expect(launchCommandOf({ ...game, launcherArgs })).toEqual({
+      program: game.launcher,
+      args: ["-L", "cores\\snes9x.dll", "D:\\My ROMs\\a.sfc"],
     });
-  });
-
-  it("runs a ROM in the default emulator, as a single argument", () => {
-    expect(launchCommandOf(rom, retroarch)).toEqual({
-      ok: true,
-      command: {
-        program: retroarch.emulator,
-        args: ["-L", "cores\\snes9x.dll", rom.launcher],
-        rom: rom.launcher,
-      },
-    });
-  });
-
-  it("prefers the emulator of the game and adds the ROM when it is missing", () => {
-    const own = { ...rom, emulator: "C:\\mgba.exe", launcherArgs: "-f" };
-
-    expect(launchCommandOf(own, retroarch)).toMatchObject({
-      command: { program: "C:\\mgba.exe", args: ["-f", rom.launcher] },
-    });
-  });
-
-  it("asks for an emulator when there is none", () => {
-    expect(launchCommandOf(rom, none)).toMatchObject({ ok: false });
   });
 });
 
@@ -97,9 +66,7 @@ describe("trustAfterImport", () => {
     expect(trustAfterImport(game, trusted).launcherTrusted).toBe(true);
     for (const change of [
       { launcher: "D:\\other.exe" },
-      { emulator: "D:\\other.exe" },
       { launcherArgs: "-x" },
-      { gameType: "Emulated" as const },
     ])
       expect(
         trustAfterImport({ ...trusted, ...change }, trusted).launcherTrusted,

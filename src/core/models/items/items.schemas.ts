@@ -20,7 +20,6 @@ export const MEDIA_TYPES = [
   "Podcast",
   "Video series",
 ] as const;
-export const GAME_TYPES = ["Native", "Emulated"] as const;
 export const MEDIA_UNITS = ["eps", "videos", "min"] as const;
 
 export const MAX_IMAGE_LENGTH = 3_000_000;
@@ -30,6 +29,7 @@ export const MAX_YEAR = 9999;
 export const MAX_GENRE_LENGTH = 60;
 export const MAX_LABEL = 300;
 export const MAX_TEXT = 10_000;
+export const MAX_LAUNCH = 2000;
 
 const count = z.number().int().min(0).max(MAX_COUNT).default(0);
 const label = z.string().trim().max(MAX_LABEL).default("");
@@ -82,7 +82,6 @@ export const gameItemSchema = z.object({
   ...baseFields,
   domain: z.literal("games"),
   status: z.enum(GAME_STATUSES),
-  gameType: z.enum(GAME_TYPES),
   platform: label,
   developer: label,
   publisher: label,
@@ -90,9 +89,8 @@ export const gameItemSchema = z.object({
   lastPlayed: label,
   installSize: count,
   installDir: z.string().trim().max(2000).default(""),
-  launcher: z.string().trim().max(2000).default(""),
-  emulator: z.string().trim().max(2000).default(""),
-  launcherArgs: z.string().trim().max(2000).default(""),
+  launcher: z.string().trim().max(MAX_LAUNCH).default(""),
+  launcherArgs: z.string().trim().max(MAX_LAUNCH).default(""),
   launcherTrusted: z.boolean().default(false),
   icon: imageSchema,
   color: colorSchema,

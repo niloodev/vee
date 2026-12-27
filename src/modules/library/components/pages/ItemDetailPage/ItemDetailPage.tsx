@@ -3,7 +3,7 @@
 import { Container, GridBackground, Tag } from "@niloodev/frog-ui";
 
 import { DeleteDialog } from "@/modules/library/components/organisms";
-import { typeOf } from "@/modules/library/library.utils";
+import { platformAndYear, typeOf } from "@/modules/library/library.utils";
 import { StatusBadge, Icon } from "@/shared/components/atoms";
 import { MenuArea } from "@/shared/components/molecules";
 import { useText } from "@/shared/i18n";
@@ -42,9 +42,7 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
     menu,
   } = useItemDetailPage(props);
 
-  const type =
-    config.types.find((option) => option.value === typeOf(item)) ??
-    config.types[0];
+  const type = config.types.find(({ value }) => value === typeOf(item));
   const summary = item.domain === "media" ? item.synopsis : item.description;
 
   return (
@@ -74,11 +72,21 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
 
           <div className="min-w-0">
             <div className="mb-3 flex flex-wrap items-center gap-2.5">
-              <Tag tone={type.tone} icon={<Icon name={type.icon} size={13} />}>
-                {t(type.label)}
-              </Tag>
-              {item.year !== undefined && (
+              {type && (
+                <Tag
+                  tone={type.tone}
+                  icon={<Icon name={type.icon} size={13} />}
+                >
+                  {t(type.label)}
+                </Tag>
+              )}
+              {item.domain === "media" && item.year !== undefined && (
                 <span className="text-[12px] text-text-dim">· {item.year}</span>
+              )}
+              {item.domain === "games" && platformAndYear(item) && (
+                <span className="min-w-0 break-words text-[12px] text-text-dim">
+                  {platformAndYear(item)}
+                </span>
               )}
               <StatusBadge status={item.status} />
             </div>

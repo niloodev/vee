@@ -1,9 +1,8 @@
 import type { LibraryConfig } from "@/modules/library/library.types";
-import { isGame, typeTab } from "@/modules/library/library.utils";
+import { isGame } from "@/modules/library/library.utils";
 
 import { messages } from "./games.messages";
 import { buildGamesDashboard, toGameCard } from "./dashboard/gamesDashboard";
-import { GAME_TYPE_OPTIONS } from "./games.constants";
 
 export const gamesLibrary: LibraryConfig = {
   domain: "games",
@@ -14,7 +13,7 @@ export const gamesLibrary: LibraryConfig = {
   gridTitle: messages.all,
   emptyLabel: messages.none,
   emptyHint: messages.emptyHint,
-  types: GAME_TYPE_OPTIONS,
+  types: [],
   tabs: {
     library: {
       heading: messages.heading,
@@ -37,10 +36,7 @@ export const gamesLibrary: LibraryConfig = {
       subtitle: messages.archivedSubtitle,
       matches: (item) => item.status === "archived",
     },
-    native: typeTab("Native", messages.native),
-    emulated: typeTab("Emulated", messages.emulated),
   },
   buildDashboard: buildGamesDashboard,
-  toCards: (items, t) =>
-    items.filter(isGame).map((item) => toGameCard(item, t)),
+  toCards: (items) => items.filter(isGame).map(toGameCard),
 };

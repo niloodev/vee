@@ -2,6 +2,18 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-27 · Jogos sem tipo
+
+- [ ] A lateral dos jogos só tem Biblioteca, Instalados, Não instalados e Arquivados; os filtros não têm "Tipo"
+- [ ] Cartões, lista e tela do jogo mostram a plataforma e o ano, e o destaque, a plataforma, sem "Nativo" nem "Emulado"
+- [ ] Buscar por uma plataforma, como "PC", acha os jogos dela
+- [ ] Novo jogo e Editar: sem tipo, emulador nem ROM; a dica dos argumentos explica o caso do emulador
+- [ ] Configurações sem a aba Jogos
+- [ ] Um jogo emulado: launcher no emulador, a ROM entre aspas nos argumentos, e "Jogar" abre a ROM; ao lado dele aparece o comando, com a ROM
+- [ ] Escolher o emulador no launcher preenche o ícone vazio com o do emulador: diga se incomoda
+- [ ] A lista com uma plataforma de nome longo: o texto cortado aparece ao parar o ponteiro
+- [ ] Importar uma exportação antiga com jogos emulados: os novos entram como jogos comuns e pedem confirmação antes de abrir
+
 ## 2026-12-27 · Integrações: RecompLauncher
 
 Nada é escrito no RecompLauncher. O dono validou a etapa em 2026-12-27, sem comentar item a item. Os quatro últimos itens são das correções que vieram depois.
@@ -103,7 +115,7 @@ O dono aprovou a etapa no app em 2026-12-23, sem comentar item a item.
 - [ ] Nota: sem o botão "Limpar nota"; clicar na estrela marcada, Delete ou Backspace zeram (editor, tela do item e filtro, onde zero é "Qualquer nota"); o valor ou "Sem nota" escrito ao lado das estrelas
 - [ ] Barra de título: "vee · <aba>.sh" à esquerda, o caminho no centro, os botões da janela colados na borda direita e na altura da barra, o fechar vermelho ao passar o ponteiro; arrastar e maximizar continuam
 - [ ] Abertura: as linhas entram uma a uma sem a caixa mudar de altura, e a barra de progresso acompanha (desde "Abertura direta", só no primeiro uso ou em carga demorada)
-- [ ] Cartões de jogo com cor: o tipo ("NATIVO") volta à cor do tipo, a cor do jogo só na borda e na luz; o editor não avisa mais de cor escura
+- [ ] Cartões de jogo com cor: ~~o tipo ("NATIVO") volta à cor do tipo~~ (jogo não tem mais tipo, decisão #108), a cor do jogo só na borda e na luz; o editor não avisa mais de cor escura
 - [ ] Destaques com a capa horizontal quando houver, e com a vertical quando não houver; buscar a capa horizontal na Steam
 - [ ] Espaço entre "Todos os jogos" (e "Voltar a jogar") e os cartões
 

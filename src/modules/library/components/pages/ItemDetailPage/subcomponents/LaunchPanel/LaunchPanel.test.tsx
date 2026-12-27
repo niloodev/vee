@@ -38,6 +38,18 @@ describe("LaunchPanel", () => {
     expect(screen.queryByText(/change the status to play/)).toBeNull();
   });
 
+  it("shows what will run, with the ROM of an emulator", () => {
+    show({
+      status: "installed",
+      launcher: "C:\\mgba.exe",
+      launcherArgs: '-f "D:\\My ROMs\\a.gba"',
+    });
+
+    expect(
+      screen.getByText('C:\\mgba.exe -f "D:\\My ROMs\\a.gba"'),
+    ).toBeVisible();
+  });
+
   it("does not show time that was never counted", () => {
     show({ status: "installed", playtime: 0 });
 

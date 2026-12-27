@@ -22,8 +22,6 @@ function Controls() {
             gamesColor: "",
             mcpEnabled: false,
             mcpKey: "",
-            emulator: "",
-            emulatorArgs: "",
             tmdbToken: "",
             steamGridDbKey: "",
             language: "",

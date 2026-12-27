@@ -1,3 +1,4 @@
+export { usedSettings, withoutEmulator } from "./emulatedGame";
 export * from "./fillRules";
 export {
   applyChanges,
@@ -22,7 +23,6 @@ export {
   canLaunch,
   describeCommand,
   launchCommandOf,
-  ROM_TOKEN,
   splitArgs,
   trustAfterImport,
 } from "./launchRules";

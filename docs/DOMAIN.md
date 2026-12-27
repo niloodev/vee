@@ -35,8 +35,8 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Item | Qualquer título da biblioteca | `IItem`, união de `IMediaItem` e `IGameItem` |
 | Módulo | Área da sidebar ligada a um domínio | `ModuleDescriptor` |
 | Aba | Filtro dentro do módulo | `activeTabId` |
-| Launcher | Programa ou link `steam://` de um jogo Native; a ROM, de um Emulated | `launcher` |
-| Argumentos | Linha de argumentos; `{rom}` vira o caminho da ROM | `launcherArgs` |
+| Launcher | Programa ou link `steam://` que abre um jogo. Numa ROM, é o emulador | `launcher` |
+| Argumentos | Linha de argumentos do launcher. Numa ROM, leva o caminho dela, entre aspas | `launcherArgs` |
 | Operator | O dono da instalação | `IAccount` |
 
 ### Termos da interface
@@ -65,12 +65,13 @@ Tipos: Series, Film, Podcast, Video series. Estados: `watching`, `backlog`, `com
 
 ## Games
 
-Tipos: Native (executável) e Emulated (ROM por emulador). Estados: `installed`, `uninstalled`, `archived`. Só o instalado abre.
+Sem tipos: todo jogo é um jogo (decisão #108). Estados: `installed`, `uninstalled`, `archived`. Só o instalado abre.
 
 - Jogo com `launcher` e instalado aparece como "Ready" e pode ser aberto.
-- Emulated usa o `emulator` e os argumentos do jogo; vazios, usa os de Settings. Se os argumentos não citam `{rom}`, ela entra no fim.
+- Um jogo emulado de antes da migration 15, ou de uma exportação da versão 1, vira comum: o emulador passa a ser o launcher, e a ROM entra nos argumentos. O que o jogo não tinha vinha das Configurações: a migration usa o de lá, e a importação, que não o conhece, mantém o do jogo que já está na biblioteca. Num jogo novo, falta escolher.
 - `color` é a cor escolhida para o jogo, em `#rrggbb`; vazia, vale a borda comum.
 - Escolher um programa preenche ícone e capa (e o título, se veio da lista), só onde está vazio ou onde o Vee preencheu nesta mesma edição. Os argumentos acompanham o programa (decisão #61).
+- A busca acha um jogo pelo título, pelo gênero e pela plataforma.
 - Abrir grava `lastPlayed`. O Vee não mede o tempo de jogo: `playtime`, em minutos, vem da Steam ou do RecompLauncher.
 
 ## Integrações
@@ -102,7 +103,7 @@ O que vale para todo serviço está nas decisões #93 a #105.
 - **Sem login nem chave**, o Vee lê a Steam deste computador: a conta em uso, ou outra que já entrou aqui. Um jogo que entrou e foi desinstalado continua recebendo as horas.
 - Com o disco dos jogos desconectado, ou um arquivo da Steam que não pôde ser lido, o estado fica como estava: só uma leitura certa diz que um jogo saiu.
 - Instalar ou desinstalar na Steam troca o estado, e um arquivado continua arquivado (muda o `prevStatus`). Um jogo que a pessoa abre por outro launcher não muda de estado.
-- A ligação com um item que já existe é pelo id no launcher, qualquer que seja o ano, ou, num jogo que nem a Steam nem o RecompLauncher abrem, pelo nome, com até 1 ano de diferença. Só com jogos Native. Só os campos vazios são preenchidos, inclusive o launcher.
+- A ligação com um item que já existe é pelo id no launcher, qualquer que seja o ano, ou, num jogo que nem a Steam nem o RecompLauncher abrem, pelo nome, com até 1 ano de diferença. Só os campos vazios são preenchidos, inclusive o launcher.
 - Entrar na conta, ou pôr uma chave, depois de já ter importado pergunta de novo o que entra: a lista cresce.
 - As horas de jogo, de qualquer serviço, não entram em "Hours this month", que é só de mídia.
 
@@ -115,13 +116,13 @@ O que vale para todo serviço está nas decisões #93 a #105.
 
 - Sem o programa neste computador, ou com a biblioteca dele ilegível, nada muda no Vee. Sem o catálogo, as horas e o estado continuam, e a ficha é pedida de novo depois.
 - O programa que mudou de pasta é trocado nos jogos ligados na sincronização seguinte.
-- Instalar ou remover troca o estado só do jogo que abre por ele. A ligação com um item que já existe é pelo id no comando ou, num jogo que nem ele nem a Steam abrem, pelo nome, com até 1 ano de diferença (decisão #107). Só com jogos Native.
+- Instalar ou remover troca o estado só do jogo que abre por ele. A ligação com um item que já existe é pelo id no comando ou, num jogo que nem ele nem a Steam abrem, pelo nome, com até 1 ano de diferença (decisão #107).
 - Um projeto que traz vários jogos entra como um item só.
 
 ## Regras comuns
 
 - `rating` vai de 0 a 5; 0 é "sem nota" e não entra na média.
-- Item arquivado sai da grade da Library e das abas de tipo, e continua no banco: aparece só em Archived, onde o filtro de tipo ainda funciona.
+- Item arquivado sai da grade da Library e, em Media, das abas de tipo, e continua no banco: aparece só em Archived, onde os filtros ainda funcionam.
 - `prevStatus` guarda o estado anterior ao arquivar, e Restore volta para ele.
 - Título é obrigatório. `value` não passa de `total` quando há total.
 - Arquivar um jogo mantém o `launcher`, que só volta a abrir depois de restaurado.

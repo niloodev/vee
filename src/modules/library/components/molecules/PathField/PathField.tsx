@@ -11,19 +11,13 @@ import type { PathFieldProps } from "./PathField.types";
 
 export function PathField({
   label,
-  kind,
   value,
   onChange,
   onPickProgram,
   placeholder,
-  hint,
 }: PathFieldProps) {
   const t = useText();
-  const { error, browse } = usePathField({
-    kind,
-    onChange,
-    onPickProgram,
-  });
+  const { error, browse } = usePathField(onPickProgram);
 
   return (
     <Input
@@ -33,7 +27,6 @@ export function PathField({
       value={value}
       onChange={(event) => onChange(event.target.value)}
       placeholder={placeholder}
-      hint={hint}
       error={error && t(error)}
       suffix={
         <Button
