@@ -4,7 +4,7 @@ O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #6
 
 ## 2026-12-26 · Conexão fácil
 
-O dono aprovou as etapas 18 a 21 em 2026-12-26, sem comentar item a item: vale para esta seção e para as duas seguintes.
+O dono aprovou as etapas 18 a 21 em 2026-12-26, sem comentar item a item: vale para esta seção e para as duas seguintes. Em 2026-12-27, disse que testou o login real na Steam e as chaves, e depois publicou e testou a 1.5.0.
 
 Os passos das chaves foram escritos sem ver as páginas por dentro: confira se batem com o que você vê ao entrar em cada site.
 
@@ -20,7 +20,7 @@ Os passos das chaves foram escritos sem ver as páginas por dentro: confira se b
 
 ## 2026-12-26 · Integrações: Steam
 
-Nada é escrito na Steam. O login numa conta real só o dono pode conferir: os testes param na página de login.
+Nada é escrito na Steam. O login numa conta real só o dono pode conferir, e ele conferiu em 2026-12-27: os testes param na página de login.
 
 - [ ] Configurações > Integrações > "Conectar a Steam": com várias contas neste computador, dá para escolher; conecta na hora, sem login
 - [ ] A prévia lista os jogos instalados; os que já estavam no Vee aparecem como "Já está lá" e não duplicam
@@ -60,7 +60,7 @@ O dono aprovou a etapa no app compilado em 2026-12-24, sem comentar item a item.
 
 O dono aprovou a etapa no app em 2026-12-24, com uma atualização simulada, e depois instalou e validou a 1.4.0 publicada, sem comentar item a item.
 
-O app de dev não se atualiza: nele só dá para ver a aba Sobre sem a consulta. Os outros pontos valem no instalador de teste (`docs/DEPLOY.md`) ou da 1.4.0 para a versão seguinte. A primeira atualização pelo GitHub de verdade se confere na próxima release.
+O app de dev não se atualiza: nele só dá para ver a aba Sobre sem a consulta. Os outros pontos valem no instalador de teste (`docs/DEPLOY.md`) ou da 1.4.0 para a versão seguinte. A primeira atualização pelo GitHub de verdade é a da 1.4.0 para a 1.5.0, publicada em 2026-12-27: falta registrar se ela foi feita pelo próprio app.
 
 - [ ] Configurações > Sobre: versão, "Procurar agora" e a chave "Procurar ao abrir o Vee"; as sete abas cabem na janela nos dois idiomas
 - [ ] Aviso de versão nova ao abrir; "Ver novidades" abre o diálogo com as duas versões e as novidades
