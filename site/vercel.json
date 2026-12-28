@@ -7,7 +7,7 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/en",
+      "source": "/en/",
       "destination": "/",
       "permanent": true
     }
