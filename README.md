@@ -24,7 +24,9 @@
 
 | Library | Item | Games |
 |---|---|---|
-| ![Media library](./docs/assets/library.png) | ![Item page with progress](./docs/assets/item.png) | ![Game library](./docs/assets/games.png) |
+| ![Media library](./docs/assets/library.webp) | ![Item page with progress](./docs/assets/item.webp) | ![Game library](./docs/assets/games.webp) |
+
+Sample library, on 1.6.0. Covers from [TVmaze](https://www.tvmaze.com) (CC BY-SA) and Steam.
 
 ## Install
 
