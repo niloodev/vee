@@ -1,9 +1,12 @@
 node_modules
 .next
 out
+site/dist
+site/dist-ssr
 src-tauri/target
 src-tauri/gen
 package-lock.json
+site/package-lock.json
 .claude/skills/vee-design
 *.md
 vendor

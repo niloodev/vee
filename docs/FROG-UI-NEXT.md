@@ -4,6 +4,8 @@ O que o Vee acha que falta ou não serve no design system. O repositório do fro
 
 | # | Peça | O que falta | Como o Vee contorna hoje | Onde no Vee |
 |---|---|---|---|---|
+| 49 | `Terminal` | O nome do campo sai em inglês ("... command"), sem uma prop para traduzir | Sem contorno | `Shell` do site |
+| 48 | `GridBackground` | Com `drift`, a grade gasta cerca de um núcleo inteiro do processador enquanto está à vista (medido no site do Vee; sem `drift`, uns 5%) | Sem `drift` | `Page` do site |
 | 47 | `FeaturedCard` | `kind` e `caption` longos não cortam: ocupam várias linhas e encostam no `action`. Falta cortar com reticências | Sem contorno: a plataforma vai no `caption`, e as comuns são curtas | Destaque dos jogos |
 | 46 | `List` | Falta um marcador numerado que gere `<ol>`: `marker` só tem `caret`, `dot` e `none` | `marker="none"` com o número num `span` ao lado do texto | `KeyDialog` |
 | 45 | `DataTable` | Com `pageSize`, os botões de página ficam em inglês: `labels.pagination` só dá o nome do grupo. Faltam `previousLabel`, `nextLabel`, `pageLabel` e `placeLabel` da `Pagination` nos `labels` | Sem contorno (só aparece com mais de 50 títulos) | `ImportPreview` |

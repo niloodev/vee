@@ -1,0 +1,26 @@
+{
+  "name": "vee-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "covers": "node scripts/covers.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@niloodev/frog-ui": "0.4.0",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "6.4.0",
+    "typescript": "^5",
+    "vite": "8.4.6"
+  }
+}

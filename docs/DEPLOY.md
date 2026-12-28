@@ -49,6 +49,26 @@ O mesmo número em `package.json`, `src-tauri/tauri.conf.json` e `src-tauri/Carg
 3. Baixe o instalador do rascunho, instale por cima da versão anterior e confira os dados.
 4. Publicar o rascunho é decisão do dono, e **oferece a versão a todos os Vee instalados**. Pre-release não é oferecida. Ao publicar um rascunho antigo, desmarque "Set as the latest release": sem `latest.json` ou com versão menor, ninguém recebe a atual.
 
+## Site
+
+A landing page fica em `site/`, um pacote separado do app (decisão #109). Precisa do Node 22.12 ou mais novo, então o padrão da Vercel serve.
+
+```bash
+cd site
+npm ci
+npm run dev        # http://localhost:5173
+npm run typecheck
+npm run build      # saída em site/dist, com a página já desenhada no HTML
+npm run check:seo  # confere o HTML do último build, nas duas línguas
+npm run covers     # redesenha site/public/covers a partir de site/drawings
+```
+
+- **Vercel:** Root Directory `site`; o resto vem de `site/vercel.json`. O endereço do `canonical`, do sitemap e dos dados estruturados vem de `VERCEL_PROJECT_PRODUCTION_URL` (o domínio de produção do projeto) e, sem ela, é `vee.niloo.dev`. Ligou ou trocou o domínio, faça um deploy novo.
+- **SEO:** títulos, dados estruturados e `llms.txt` ficam em `site/src/head.ts`; `robots.txt`, `sitemap.xml` e `404.html` saem de `site/scripts/prerender.mjs`. O autor usa o mesmo `@id` do portfolio e do frog-ui (`https://www.niloo.dev/#person`), para os buscadores lerem os três como da mesma pessoa. Sem nota de usuários nos dados enquanto não existir nenhuma.
+- **Idiomas:** português em `/` e inglês em `/en/`, a mesma página desenhada duas vezes. Texto novo é sempre `say("English", "Português")` (`site/src/language.ts`). O `hreflang` liga as duas, e quem não lê nenhuma recebe a inglesa. O `check:seo` acusa um texto na língua errada, menos o que só aparece depois de um clique.
+- **A cada release publicada:** troque `VERSION`, `HASH` (o SHA-256 da release), `SIZE` e `UPDATED` em `site/src/site.ts`. `UPDATED` também muda quando o texto do site muda. Só depois de publicar: antes disso, o botão de baixar daria erro.
+- `site/public/og.png` e `og-en.png` são as imagens de compartilhamento, uma foto da cena da TV com o título.
+
 ## Dados do usuário
 
 | O quê | Onde (Windows) |
