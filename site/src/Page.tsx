@@ -41,7 +41,7 @@ import { SiteActions, SiteBrand, SiteFooter } from "./SiteBar";
 /** Paints one poster out of sight while the page opens. The first one costs about 150 ms, and it would show in the middle of the dive into the demo. */
 const FirstPoster = () => (
   <div className="first-poster" inert aria-hidden="true">
-    <PosterCard title="Vee" titleLevel={2} src={dimCover("expanse")} />
+    <PosterCard title="vee" titleLevel={2} src={dimCover("expanse")} />
   </div>
 );
 
@@ -75,8 +75,8 @@ function Hero({ onStart }: { onStart: () => void }) {
           </Heading>
           <Text size="lg" color="strong">
             {say(
-              "Vee is a Windows app that keeps track of everything you watch and play and launches your games from one place. With Steam and Stremio connected, it logs your progress by itself.",
-              "O Vee é um app para Windows que guarda tudo o que você assiste e joga e abre os seus jogos de um lugar só. Com a Steam e o Stremio conectados, ele anota o progresso sozinho.",
+              "vee is a Windows app that keeps track of everything you watch and play and launches your games from one place. With Steam and Stremio connected, it logs your progress by itself.",
+              "O vee é um app para Windows que guarda tudo o que você assiste e joga e abre os seus jogos de um lugar só. Com a Steam e o Stremio conectados, ele anota o progresso sozinho.",
             )}
           </Text>
           <div className="hero__actions">
@@ -204,8 +204,8 @@ function Rehearsal() {
             ) : (
               <Text>
                 {say(
-                  "The warning shows up because Vee does not have the paid certificate that Windows uses to recognize new programs yet.",
-                  "O aviso aparece porque o Vee ainda não tem o certificado pago que o Windows usa para reconhecer programas novos.",
+                  "The warning shows up because vee does not have the paid certificate that Windows uses to recognize new programs yet.",
+                  "O aviso aparece porque o vee ainda não tem o certificado pago que o Windows usa para reconhecer programas novos.",
                 )}
               </Text>
             )}
@@ -293,7 +293,7 @@ export function Page() {
           <div className="app__after">
             <div>
               <Heading id="app-title" size="lg">
-                {say("You are inside Vee", "Você está dentro do Vee")}
+                {say("You are inside vee", "Você está dentro do vee")}
               </Heading>
               <Text>
                 {say(
@@ -314,7 +314,7 @@ export function Page() {
           <div className="get__main">
             <Heading id="get-title" size="lg">
               {isStarted
-                ? say("Vee is downloading.", "O Vee está baixando.")
+                ? say("vee is downloading.", "O vee está baixando.")
                 : say(
                     "Your library starts today.",
                     "Sua biblioteca começa hoje.",
@@ -380,16 +380,16 @@ export function Page() {
                   "Preciso ter Steam ou Stremio?",
                 ),
                 content: say(
-                  "No. If you connect them, Vee only reads: it changes nothing in your accounts and never sees your password.",
-                  "Não. Se conectar, o Vee só lê: não muda nada nas suas contas nem vê a sua senha.",
+                  "No. If you connect them, vee only reads: it changes nothing in your accounts and never sees your password.",
+                  "Não. Se conectar, o vee só lê: não muda nada nas suas contas nem vê a sua senha.",
                 ),
               },
               {
                 id: "data",
                 title: say("Where is my data?", "Onde ficam os meus dados?"),
                 content: say(
-                  "In a file on your computer. It stays there if you uninstall Vee, unless you ask to delete it, and you can take everything to another computer in one file.",
-                  "Num arquivo no seu computador. Eles continuam lá se você desinstalar o Vee, a não ser que você peça para apagar, e dá para levar tudo num arquivo para outro computador.",
+                  "In a file on your computer. It stays there if you uninstall vee, unless you ask to delete it, and you can take everything to another computer in one file.",
+                  "Num arquivo no seu computador. Eles continuam lá se você desinstalar o vee, a não ser que você peça para apagar, e dá para levar tudo num arquivo para outro computador.",
                 ),
               },
               {
@@ -399,8 +399,8 @@ export function Page() {
                   "Funciona no Mac, no Linux ou no celular?",
                 ),
                 content: say(
-                  "No. For now, Vee is only for Windows.",
-                  "Não. Por enquanto, o Vee é só para Windows.",
+                  "No. For now, vee is only for Windows.",
+                  "Não. Por enquanto, o vee é só para Windows.",
                 ),
               },
               {
@@ -410,8 +410,8 @@ export function Page() {
                   "Como recebo as próximas versões?",
                 ),
                 content: say(
-                  "Vee tells you when a new version is out and shows what changed. It only downloads if you accept.",
-                  "O Vee avisa quando sai uma versão nova e mostra o que mudou. Só baixa se você aceitar.",
+                  "vee tells you when a new version is out and shows what changed. It only downloads if you accept.",
+                  "O vee avisa quando sai uma versão nova e mostra o que mudou. Só baixa se você aceitar.",
                 ),
               },
               {

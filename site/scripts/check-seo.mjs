@@ -7,8 +7,8 @@ const report = [];
 
 const VERSIONS = [
   {
-    file: "index.html",
-    path: "",
+    file: "pt/index.html",
+    path: "pt/",
     lang: "pt-BR",
     locale: "pt_BR",
     words: [
@@ -21,8 +21,8 @@ const VERSIONS = [
     foreign: /\b(the|your|you|with|and)\b/i,
   },
   {
-    file: "en/index.html",
-    path: "en/",
+    file: "index.html",
+    path: "",
     lang: "en",
     locale: "en_US",
     words: [
@@ -38,7 +38,7 @@ const VERSIONS = [
 
 const site =
   /<link rel="canonical" href="([^"]+)"/.exec(read("index.html"))?.[1] ?? "";
-if (!/^https:\/\/[^/]+\/$/.test(site))
+if (site !== "https://vee.niloo.dev/")
   problems.push(`the address of the site is "${site}"`);
 
 /** Names that look like the other language. */
@@ -74,7 +74,7 @@ for (const { file, path, lang, locale, words, foreign } of VERSIONS) {
   ].map(([, language, href]) => `${language} ${href}`);
   expect(
     alternates.join() ===
-      [`pt-BR ${site}`, `en ${site}en/`, `x-default ${site}en/`].join(),
+      [`en ${site}`, `pt-BR ${site}pt/`, `x-default ${site}`].join(),
     `hreflang is ${alternates.join(", ")}`,
   );
   expect(

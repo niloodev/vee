@@ -6,20 +6,20 @@ import { Mark } from "./Mark";
 export const Lost = () => (
   <Container as="main" size="sm" className="lost">
     <EmptyState
-      title="Esta página não existe."
+      title="This page does not exist."
       titleLevel={1}
       art={<Mark size={96} />}
       action={
         <div className="lost__ways">
-          <Button href="/">Ir para o Vee</Button>
-          <Button href="/en/" variant="outline" lang="en" hrefLang="en">
-            Go to Vee in English
+          <Button href="/">Go to vee</Button>
+          <Button href="/pt/" variant="outline" lang="pt-BR" hrefLang="pt-BR">
+            Em português
           </Button>
         </div>
       }
     >
-      O endereço pode ter mudado ou ter sido digitado errado.{" "}
-      <span lang="en">This page does not exist.</span>
+      The address may have changed or been mistyped.{" "}
+      <span lang="pt-BR">Esta página não existe.</span>
     </EmptyState>
   </Container>
 );

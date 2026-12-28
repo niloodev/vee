@@ -63,11 +63,11 @@ npm run check:seo  # confere o HTML do último build, nas duas línguas
 npm run covers     # redesenha site/public/covers a partir de site/drawings
 ```
 
-- **Vercel:** Root Directory `site`; o resto vem de `site/vercel.json`. O endereço do `canonical`, do sitemap e dos dados estruturados vem de `VERCEL_PROJECT_PRODUCTION_URL` (o domínio de produção do projeto) e, sem ela, é `vee.niloo.dev`. Ligou ou trocou o domínio, faça um deploy novo.
+- **Vercel:** Root Directory `site`; o resto vem de `site/vercel.json`. Cada push na `main` publica em https://vee.niloo.dev. Trocou o domínio: mude `SITE` em `site/src/head.ts`, de onde saem o `canonical`, o sitemap e os dados estruturados, e em `site/scripts/check-seo.mjs`.
 - **SEO:** títulos, dados estruturados e `llms.txt` ficam em `site/src/head.ts`; `robots.txt`, `sitemap.xml` e `404.html` saem de `site/scripts/prerender.mjs`. O autor usa o mesmo `@id` do portfolio e do frog-ui (`https://www.niloo.dev/#person`), para os buscadores lerem os três como da mesma pessoa. Sem nota de usuários nos dados enquanto não existir nenhuma.
-- **Idiomas:** português em `/` e inglês em `/en/`, a mesma página desenhada duas vezes. Texto novo é sempre `say("English", "Português")` (`site/src/language.ts`). O `hreflang` liga as duas, e quem não lê nenhuma recebe a inglesa. O `check:seo` acusa um texto na língua errada, menos o que só aparece depois de um clique.
+- **Idiomas:** inglês em `/` e português em `/pt/`, como no portfolio: a mesma página desenhada duas vezes. O nome é `vee`, em minúsculas, até no começo da frase; só o logo é `VEE`. Texto novo é sempre `say("English", "Português")` (`site/src/language.ts`). O `hreflang` liga as duas, e quem não lê nenhuma recebe a inglesa. O `check:seo` acusa um texto na língua errada, menos o que só aparece depois de um clique.
 - **A cada release publicada:** troque `VERSION`, `HASH` (o SHA-256 da release), `SIZE` e `UPDATED` em `site/src/site.ts`. `UPDATED` também muda quando o texto do site muda. Só depois de publicar: antes disso, o botão de baixar daria erro.
-- `site/public/og.png` e `og-en.png` são as imagens de compartilhamento, uma foto da cena da TV com o título.
+- `site/public/og.png` e `og-pt.png` são as imagens de compartilhamento, uma foto da cena da TV com o título.
 
 ## Dados do usuário
 

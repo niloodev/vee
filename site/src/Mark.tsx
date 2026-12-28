@@ -16,7 +16,7 @@ const dot = (x: number, y: number, fill: string) => (
   />
 );
 
-/** The mark of the Vee. With `gaze`, the eyes follow the pointer. */
+/** The mark of the vee. With `gaze`, the eyes follow the pointer. */
 export function Mark({
   size,
   gaze,

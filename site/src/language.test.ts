@@ -13,14 +13,14 @@ afterEach(() => {
 });
 
 describe("the language of the page", () => {
-  it("is Portuguese in the main address", async () => {
+  it("is Portuguese in its own address", async () => {
     const { say, decimal, PLACES } = await open("pt-BR");
     expect(say("Download", "Baixar")).toBe("Baixar");
     expect(decimal(17.94)).toBe("17,9");
     expect(PLACES.download).toBe("baixar");
   });
 
-  it("is English in the other one", async () => {
+  it("is English in the main address", async () => {
     const { say, decimal, PLACES } = await open("en");
     expect(say("Download", "Baixar")).toBe("Download");
     expect(decimal(17.94)).toBe("17.9");

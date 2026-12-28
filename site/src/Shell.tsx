@@ -11,8 +11,8 @@ const HELP: Reply = [
   [
     "output",
     say(
-      "media, games   changes the side of Vee",
-      "midia, jogos   troca o lado do Vee",
+      "media, games   changes the side of vee",
+      "midia, jogos   troca o lado do vee",
     ),
   ],
   ["output", `${say("color <name>  ", "cor <nome>    ")} ${COLORS}`],
@@ -95,7 +95,7 @@ export function Shell() {
       case "open":
       case "abrir":
         goTo(PLACES.app);
-        return [["success", say("opening Vee", "abrindo o Vee")]];
+        return [["success", say("opening vee", "abrindo o vee")]];
       case "download":
       case "baixar":
         goTo(PLACES.download);

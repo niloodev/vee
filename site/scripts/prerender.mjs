@@ -11,11 +11,10 @@ import { pathToFileURL } from "node:url";
 const OUT = "dist";
 const server = pathToFileURL("dist-ssr/entry-server.js").href;
 /** The same page twice: the address of the import says the language. */
-const versions = [await import(`${server}?pt`), await import(`${server}?en`)];
+const versions = [await import(`${server}?en`), await import(`${server}?pt`)];
 const [main] = versions;
 
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "vee.niloo.dev";
-const site = `https://${host}/`;
+const { SITE: site } = main;
 const save = (file, text) => writeFileSync(join(OUT, file), text);
 const escape = (text) =>
   text
@@ -48,14 +47,14 @@ const share = (version) => {
   return [
     `<link rel="canonical" href="${url}" />`,
     ...version
-      .alternates(site)
+      .alternates()
       .map(
         ([language, href]) =>
           `<link rel="alternate" hreflang="${language}" href="${href}" />`,
       ),
     meta("name", "description", DESCRIPTION),
     meta("property", "og:type", "website"),
-    meta("property", "og:site_name", "Vee"),
+    meta("property", "og:site_name", "vee"),
     meta("property", "og:locale", version.LOCALE),
     meta("property", "og:locale:alternate", version.OTHER_LOCALE),
     meta("property", "og:title", TITLE),
@@ -70,12 +69,12 @@ const share = (version) => {
     meta("name", "twitter:description", DESCRIPTION),
     meta("name", "twitter:image", image),
     meta("name", "twitter:image:alt", SHARE_ALT),
-    `<script type="application/ld+json">${JSON.stringify(version.structuredData(site)).replaceAll("<", "\\u003c")}</script>`,
+    `<script type="application/ld+json">${JSON.stringify(version.structuredData()).replaceAll("<", "\\u003c")}</script>`,
   ];
 };
 const page = (language, title, tags, body) =>
   template
-    .replace('<html lang="pt-BR"', `<html lang="${language}"`)
+    .replace('<html lang="en"', `<html lang="${language}"`)
     .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>`)
     .replace("</head>", () => `  ${tags.join("\n    ")}\n  </head>`)
     .replace('<div id="root"></div>', () => body);
@@ -97,7 +96,7 @@ save(
   "404.html",
   page(
     main.TAG,
-    "Página não encontrada | Vee",
+    "Page not found | vee",
     [meta("name", "robots", "noindex")],
     await main.renderLost(),
   ).replace(/<script type="module".*?<\/script>/, ""),
@@ -112,7 +111,7 @@ ${versions.map(({ LANGUAGE, PATHS, UPDATED }) => `  <url><loc>${site}${PATHS[LAN
 </urlset>
 `,
 );
-save("llms.txt", main.llms(site));
+save("llms.txt", main.llms());
 rmSync("dist-ssr", { recursive: true, force: true });
 console.log(
   `Drew the page in ${versions.length} languages, 404.html, robots.txt, sitemap.xml and llms.txt for ${site}`,

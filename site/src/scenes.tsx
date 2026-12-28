@@ -87,7 +87,7 @@ export const STEPS: Step[] = [
     time: "18:50",
     tab: say("Home", "Chegou"),
     length: 1,
-    title: say("This is a night with Vee.", "Assim é uma noite com o Vee."),
+    title: say("This is a night with vee.", "Assim é uma noite com o vee."),
     text: say(
       "Scroll down. You play and watch as always, and it remembers where you stopped.",
       "Role a página. Você joga e assiste como sempre, e ele guarda onde você parou.",
@@ -117,8 +117,8 @@ export const STEPS: Step[] = [
     length: 1,
     title: say("You close Celeste.", "Você fecha o Celeste."),
     text: say(
-      "Connect Steam once, and Vee adds up the time of each game. You do not even need to sign in.",
-      "Ligue a Steam uma vez, e o Vee soma o tempo de cada jogo. Nem precisa entrar na sua conta.",
+      "Connect Steam once, and vee adds up the time of each game. You do not even need to sign in.",
+      "Ligue a Steam uma vez, e o vee soma o tempo de cada jogo. Nem precisa entrar na sua conta.",
     ),
     piece: (
       <FeaturedCard
@@ -154,8 +154,8 @@ export const STEPS: Step[] = [
     length: 1.6,
     title: say("You press play on Stremio.", "Você dá play no Stremio."),
     text: say(
-      "With your account connected, Vee knows the episode and the minute you are on.",
-      "Com a conta conectada, o Vee sabe qual é o episódio e em que minuto você está.",
+      "With your account connected, vee knows the episode and the minute you are on.",
+      "Com a conta conectada, o vee sabe qual é o episódio e em que minuto você está.",
     ),
     piece: <Expanse seen={7} />,
     mood: {
@@ -240,8 +240,8 @@ export const STEPS: Step[] = [
       "Você dorme sem decorar nada.",
     ),
     text: say(
-      "When you open it again, Vee checks what changed and shows the next episode.",
-      "Quando abrir de novo, o Vee confere o que mudou e mostra o próximo episódio.",
+      "When you open it again, vee checks what changed and shows the next episode.",
+      "Quando abrir de novo, o vee confere o que mudou e mostra o próximo episódio.",
     ),
     piece: <Hours value={18.7} />,
     mood: {

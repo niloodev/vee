@@ -177,7 +177,7 @@ function furniture() {
   return p;
 }
 
-/** The Vee, tiny, for when the camera goes into the monitor. */
+/** The vee, tiny, for when the camera goes into the monitor. */
 /** The demo window in blocks, at the same places, so the picture can turn into the real one. */
 export function drawTinyVee() {
   const p = new Pixels(184, 112, "#0c0e12");

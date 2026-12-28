@@ -3,28 +3,31 @@ import { INSTALLER, REPO, SIZE, UPDATED, VERSION } from "./site";
 
 export { PATHS, UPDATED };
 
+/** Public address of the site, as published. */
+export const SITE = "https://vee.niloo.dev/";
+
 export const TITLE = say(
-  "Vee: track your shows, films and games on your PC",
-  "Vee: app para organizar séries, filmes e jogos no PC",
+  "vee: track your shows, films and games on your PC",
+  "vee: app para organizar séries, filmes e jogos no PC",
 );
 export const DESCRIPTION = say(
-  "Remember which episode you are on and launch your games from one place. Vee is free, for Windows, and keeps it all on your computer, with no account.",
-  "Lembre em que episódio você parou e abra seus jogos de um lugar só. O Vee é grátis, para Windows, e guarda tudo no seu computador, sem criar conta.",
+  "Remember which episode you are on and launch your games from one place. vee is free, for Windows, and keeps it all on your computer, with no account.",
+  "Lembre em que episódio você parou e abra seus jogos de um lugar só. O vee é grátis, para Windows, e guarda tudo no seu computador, sem criar conta.",
 );
-export const SHARE_IMAGE = say("og-en.png", "og.png");
+export const SHARE_IMAGE = say("og.png", "og-pt.png");
 export const SHARE_ALT = say(
-  "The frog of Vee watching TV in a pixel art room, next to the title: remember which episode you are on",
-  "O sapo do Vee vendo TV num quarto em pixel art, ao lado do título: lembre em que episódio você parou",
+  "The frog of vee watching TV in a pixel art room, next to the title: remember which episode you are on",
+  "O sapo do vee vendo TV num quarto em pixel art, ao lado do título: lembre em que episódio você parou",
 );
-const TAGS: Record<Language, string> = { pt: "pt-BR", en: "en" };
+const TAGS: Record<Language, string> = { en: "en", pt: "pt-BR" };
 export const TAG = TAGS[LANGUAGE];
 export const LOCALE = say("en_US", "pt_BR");
 export const OTHER_LOCALE = say("pt_BR", "en_US");
 /** The addresses of the page, for search engines to show each person the right one. Whoever reads neither language gets the English one. */
-export const alternates = (site: string) => [
-  [TAGS.pt, site + PATHS.pt],
-  [TAGS.en, site + PATHS.en],
-  ["x-default", site + PATHS.en],
+export const alternates = () => [
+  [TAGS.en, SITE + PATHS.en],
+  [TAGS.pt, SITE + PATHS.pt],
+  ["x-default", SITE + PATHS.en],
 ];
 const PROJECT = "https://www.niloo.dev/projects/vee";
 const PROJECT_PT = "https://www.niloo.dev/pt/projects/vee";
@@ -40,16 +43,16 @@ const author = {
 };
 
 /** There are no ratings because nobody rated it yet: never make one up. */
-export const structuredData = (site: string) => {
-  const url = site + PATHS[LANGUAGE];
+export const structuredData = () => {
+  const url = SITE + PATHS[LANGUAGE];
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": `${site}#site`,
-        name: "Vee",
-        url: site,
+        "@id": `${SITE}#site`,
+        name: "vee",
+        url: SITE,
         inLanguage: Object.values(TAGS),
         publisher: { "@id": author["@id"] },
       },
@@ -60,18 +63,18 @@ export const structuredData = (site: string) => {
         name: TITLE,
         description: DESCRIPTION,
         inLanguage: TAG,
-        isPartOf: { "@id": `${site}#site` },
-        mainEntity: { "@id": `${site}#app` },
-        primaryImageOfPage: site + SHARE_IMAGE,
+        isPartOf: { "@id": `${SITE}#site` },
+        mainEntity: { "@id": `${SITE}#app` },
+        primaryImageOfPage: SITE + SHARE_IMAGE,
         dateModified: UPDATED,
       },
       {
         "@type": "SoftwareApplication",
-        "@id": `${site}#app`,
-        name: "Vee",
+        "@id": `${SITE}#app`,
+        name: "vee",
         description: DESCRIPTION,
         url,
-        image: site + SHARE_IMAGE,
+        image: SITE + SHARE_IMAGE,
         applicationCategory: "MultimediaApplication",
         operatingSystem: "Windows 10, Windows 11",
         softwareVersion: VERSION,
@@ -90,11 +93,11 @@ export const structuredData = (site: string) => {
 };
 
 /** One file for the whole site, in English. */
-export const llms = (site: string) => `# Vee
+export const llms = () => `# vee
 
 > A free Windows app that keeps track of the shows, films, podcasts and games of a person, marks where they stopped and launches their games. Everything stays on their computer.
 
-Vee is for people who watch series and play on a PC. It marks the episode and the minute, adds up the hours, keeps notes and covers, and launches games from Steam, from emulators or from any program.
+vee is for people who watch series and play on a PC. It marks the episode and the minute, adds up the hours, keeps notes and covers, and launches games from Steam, from emulators or from any program.
 
 - System: Windows 10 and 11
 - Price: free and open source, MIT license
@@ -106,8 +109,8 @@ Vee is for people who watch series and play on a PC. It marks the episode and th
 
 ## Links
 
-- [Site in English](${site + PATHS.en})
-- [Site in Portuguese](${site + PATHS.pt})
+- [Site in English](${SITE + PATHS.en})
+- [Site in Portuguese](${SITE + PATHS.pt})
 - [Installer](${INSTALLER})
 - [Release notes](${REPO}/releases)
 - [Source](${REPO})

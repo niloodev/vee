@@ -32,7 +32,7 @@ export const SiteBrand = () => (
   <a
     href={`#${PLACES.start}`}
     className="site-brand"
-    aria-label={say("Vee, start", "Vee, início")}
+    aria-label={say("vee, start", "vee, início")}
   >
     <Logo name="VEE" size="sm" cursor={false} mark={<Mark />} />
   </a>
@@ -87,7 +87,7 @@ function SiteSearch() {
   });
   const items: CommandItem[] = [
     place(PLACES.start, say("Start", "Início")),
-    place(PLACES.night, say("A night with Vee", "Uma noite com o Vee"), [
+    place(PLACES.night, say("A night with vee", "Uma noite com o vee"), [
       say("how it works", "como funciona"),
       "steam",
       "stremio",
@@ -189,7 +189,7 @@ function SiteSearch() {
   ];
   return (
     <CommandPalette
-      label={say("Search the Vee site", "Buscar no site do Vee")}
+      label={say("Search the vee site", "Buscar no site do vee")}
       placeholder={say(
         "Type a place or a command",
         "Digite um lugar ou um comando",
@@ -234,7 +234,7 @@ function SiteSearch() {
 /** The same page in the other language. */
 const Other = () => (
   <Button
-    href={say("/", "/en/")}
+    href={say("/pt/", "/")}
     variant="ghost"
     size="sm"
     lang={say("pt-BR", "en")}
@@ -351,8 +351,8 @@ export function SiteFooter() {
         />
         <Text size="sm" color="dim">
           {say(
-            "Vee is not affiliated with Steam, Stremio or the titles in the examples. The covers and the room are original drawings.",
-            "O Vee não tem vínculo com a Steam, com o Stremio nem com os títulos dos exemplos. As capas e o quarto são desenhos próprios.",
+            "vee is not affiliated with Steam, Stremio or the titles in the examples. The covers and the room are original drawings.",
+            "O vee não tem vínculo com a Steam, com o Stremio nem com os títulos dos exemplos. As capas e o quarto são desenhos próprios.",
           )}
         </Text>
       </div>

@@ -66,8 +66,8 @@ function Wire() {
         "Nada sai sem você saber",
       )}
       description={say(
-        "There is no Vee account and no server of ours: your library is a file on your computer. Flip the switches to see what goes through the internet.",
-        "Não existe conta do Vee nem servidor nosso: a sua biblioteca é um arquivo no seu computador. Ligue e desligue para ver o que passa pela internet.",
+        "There is no vee account and no server of ours: your library is a file on your computer. Flip the switches to see what goes through the internet.",
+        "Não existe conta do vee nem servidor nosso: a sua biblioteca é um arquivo no seu computador. Ligue e desligue para ver o que passa pela internet.",
       )}
       icon={<Globe size="1em" />}
       tone="accent"
@@ -88,8 +88,8 @@ function Wire() {
           {!open.length && (
             <span>
               {say(
-                "Complete silence. Vee keeps working.",
-                "Silêncio total. O Vee continua funcionando.",
+                "Complete silence. vee keeps working.",
+                "Silêncio total. O vee continua funcionando.",
               )}
             </span>
           )}
@@ -126,8 +126,8 @@ function Capes() {
     <Card
       title={say("Any cover you like", "A capa que você quiser")}
       description={say(
-        "Vee searches and you choose. You can also paste an image or use your own.",
-        "O Vee busca e você escolhe. Também dá para colar uma imagem ou usar a sua.",
+        "vee searches and you choose. You can also paste an image or use your own.",
+        "O vee busca e você escolhe. Também dá para colar uma imagem ou usar a sua.",
       )}
       icon={<ImageIcon size="1em" />}
       className="bench__lead"
@@ -269,8 +269,8 @@ function Assistant() {
     <Card
       title={say("Your AI can log it too", "A sua IA também anota")}
       description={say(
-        "Tell your assistant, and it logs it in Vee. Off by default.",
-        "Conte para o seu assistente, e ele marca no Vee. Vem desligado.",
+        "Tell your assistant, and it logs it in vee. Off by default.",
+        "Conte para o seu assistente, e ele marca no vee. Vem desligado.",
       )}
       icon={<Sparkles size="1em" />}
       data-accent="magenta"
@@ -282,8 +282,8 @@ function Assistant() {
             <p className="chat__bot" role="status">
               <CheckIcon />{" "}
               {say(
-                "Logged in Vee: Severance, 5 of 9.",
-                "Anotado no Vee: Ruptura, 5 de 9.",
+                "Logged in vee: Severance, 5 of 9.",
+                "Anotado no vee: Ruptura, 5 de 9.",
               )}
             </p>
             <Button

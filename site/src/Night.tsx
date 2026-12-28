@@ -261,8 +261,8 @@ export function Night() {
       toast({
         title: say("It ate your coin.", "Ficha engolida."),
         description: say(
-          "Vee cannot launch this one yet. Your games, yes.",
-          "Este o Vee ainda não abre. Os seus jogos, sim.",
+          "vee cannot launch this one yet. Your games, yes.",
+          "Este o vee ainda não abre. Os seus jogos, sim.",
         ),
       });
   };
@@ -276,7 +276,7 @@ export function Night() {
     >
       <VisuallyHidden>
         <h2 id="night-title">
-          {say("A night with Vee", "Uma noite com o Vee")}
+          {say("A night with vee", "Uma noite com o vee")}
         </h2>
         <ol>
           {STEPS.flatMap((it) => (it.then ? [it, it.then] : [it])).map((it) => (

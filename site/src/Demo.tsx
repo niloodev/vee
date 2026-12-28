@@ -388,8 +388,8 @@ export function Demo({
     toast({
       title: say("This is only the demo", "Aqui é só a demonstração"),
       description: say(
-        `With Vee installed, ${game.name} would open now.`,
-        `No Vee instalado, ${game.name} abriria agora.`,
+        `With vee installed, ${game.name} would open now.`,
+        `No vee instalado, ${game.name} abriria agora.`,
       ),
     });
 

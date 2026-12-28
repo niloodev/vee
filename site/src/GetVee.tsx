@@ -8,7 +8,7 @@ async function sendToComputer() {
   const url = location.href.split("#")[0];
   if (navigator.share) {
     try {
-      return await navigator.share({ title: "Vee", url });
+      return await navigator.share({ title: "vee", url });
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") return;
     }
@@ -46,7 +46,7 @@ export function GetVee({ onStart }: { onStart: () => void }) {
           {say("Send to my PC", "Mandar para o PC")}
         </Button>
         <Text size="sm">
-          {say("Vee is for Windows.", "O Vee é para Windows.")}{" "}
+          {say("vee is for Windows.", "O vee é para Windows.")}{" "}
           <Link href={INSTALLER}>
             {say("Download it here anyway", "Baixar aqui mesmo assim")}
           </Link>
@@ -64,7 +64,7 @@ export function GetVee({ onStart }: { onStart: () => void }) {
         setTimeout(() => goTo(PLACES.download), 300);
       }}
     >
-      {say("Download Vee", "Baixar o Vee")}
+      {say("Download vee", "Baixar o vee")}
     </Button>
   );
 }
