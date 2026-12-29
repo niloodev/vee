@@ -102,10 +102,28 @@ describe("items.utils", () => {
     expect(toRow(game).type).toBeNull();
   });
 
+  it("reads a value out of its list as the first state of an item", () => {
+    const odd = { type: "?", status: "?", unit: "?", prevStatus: "?" };
+
+    expect(toItem({ ...toRow(fullMedia), ...odd })).toMatchObject({
+      type: "Series",
+      status: "backlog",
+      unit: "eps",
+      prevStatus: undefined,
+    });
+    expect(toItem({ ...toRow(fullGame), ...odd })).toMatchObject({
+      status: "installed",
+      prevStatus: undefined,
+    });
+  });
+
   it("falls back to no genres when the stored JSON is broken", () => {
     const row = toRow(itemsSeed[0]);
 
     expect(toItem({ ...row, genres: "not json" }).genres).toEqual([]);
     expect(toItem({ ...row, genres: "{}" }).genres).toEqual([]);
+    expect(toItem({ ...row, genres: '[1, "Drama", null]' }).genres).toEqual([
+      "Drama",
+    ]);
   });
 });

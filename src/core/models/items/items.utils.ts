@@ -1,4 +1,5 @@
-import { IGameItem, IItem, IMediaItem, ItemRow } from "./items.types";
+import { gameItemSchema, mediaItemSchema } from "./items.schemas";
+import { IItem, ItemRow } from "./items.types";
 
 export const ITEM_COLUMNS = [
   "uid",
@@ -40,10 +41,25 @@ export const ITEM_COLUMNS = [
 const parseGenres = (raw: string): string[] => {
   try {
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    return Array.isArray(parsed)
+      ? parsed.filter((genre) => typeof genre === "string")
+      : [];
   } catch {
     return [];
   }
+};
+
+/** A value out of its list would have no label to show, as in a library changed by another program. */
+const mediaLists = {
+  type: mediaItemSchema.shape.type.catch("Series"),
+  status: mediaItemSchema.shape.status.catch("backlog"),
+  unit: mediaItemSchema.shape.unit.catch("eps"),
+  prevStatus: mediaItemSchema.shape.prevStatus.catch(undefined),
+};
+
+const gameLists = {
+  status: gameItemSchema.shape.status.catch("installed"),
+  prevStatus: gameItemSchema.shape.prevStatus.catch(undefined),
 };
 
 export const toItem = (row: ItemRow): IItem => {
@@ -65,7 +81,7 @@ export const toItem = (row: ItemRow): IItem => {
     return {
       ...base,
       domain: "games",
-      status: (row.status ?? "installed") as IGameItem["status"],
+      status: gameLists.status.parse(row.status),
       platform: row.platform ?? "",
       developer: row.developer ?? "",
       publisher: row.publisher ?? "",
@@ -79,23 +95,23 @@ export const toItem = (row: ItemRow): IItem => {
       icon: row.icon ?? "",
       color: row.color ?? "",
       description: row.description ?? "",
-      prevStatus: (row.prevStatus ?? undefined) as IGameItem["prevStatus"],
+      prevStatus: gameLists.prevStatus.parse(row.prevStatus),
     };
   }
 
   return {
     ...base,
     domain: "media",
-    type: (row.type ?? "Series") as IMediaItem["type"],
-    status: (row.status ?? "backlog") as IMediaItem["status"],
+    type: mediaLists.type.parse(row.type),
+    status: mediaLists.status.parse(row.status),
     value: row.value ?? 0,
     total: row.total ?? 0,
-    unit: (row.unit ?? "eps") as IMediaItem["unit"],
+    unit: mediaLists.unit.parse(row.unit),
     epMinute: row.epMinute ?? 0,
     epDuration: row.epDuration ?? 0,
     subtitle: row.subtitle ?? "",
     synopsis: row.synopsis ?? "",
-    prevStatus: (row.prevStatus ?? undefined) as IMediaItem["prevStatus"],
+    prevStatus: mediaLists.prevStatus.parse(row.prevStatus),
   };
 };
 
