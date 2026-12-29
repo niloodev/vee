@@ -4,6 +4,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-29
+
 ### Added
 
 - Windows shortcuts for your games, in the menu and on the page of a game that has a launcher: on the desktop, in the Start menu and on the taskbar, with the name and the icon the game has in Vee. The shortcut opens the game through Vee, without showing the window, and changes when you change the game. The open game keeps the icon you chose on the taskbar, even when Steam or another launcher opens it.
