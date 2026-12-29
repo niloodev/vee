@@ -1,12 +1,12 @@
 import { say } from "./language";
 
 export const REPO = "https://github.com/niloodev/vee";
-export const VERSION = "1.6.0";
+export const VERSION = "1.7.0";
 /** Day of the last change in what the page says, for search engines. */
-export const UPDATED = "2026-12-28";
+export const UPDATED = "2026-12-29";
 export const INSTALLER = `${REPO}/releases/download/v${VERSION}/Vee_${VERSION}_x64-setup.exe`;
 export const HASH =
-  "fb5bdd1fb25d01f7ed57c8e6cd0091ac2ba921b4688de7e4873ebb0f7985eaed";
+  "13f5c7d5ebd844217e7a45832ef809349c9b7d165cb559be2c458ce85b78eb9c";
 /** Of the installer. */
 export const SIZE = "7 MB";
 export const NEW_TAB = say("(opens in a new tab)", "(abre em outra aba)");
