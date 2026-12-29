@@ -1,19 +1,24 @@
 import type { MenuEntry } from "@niloodev/frog-ui";
 
-import { MEDIA_STATUSES } from "@/core/models/items";
+import { MAX_RATING, MEDIA_STATUSES } from "@/core/models/items";
 import type { IItem, IMediaItem } from "@/core/models/items";
-import { itemMessages } from "@/modules/library/library.messages";
+import { RATINGS } from "@/modules/library/library.constants";
+import {
+  fieldMessages,
+  itemMessages,
+} from "@/modules/library/library.messages";
 import {
   canHaveShortcut,
   canLaunch,
   describeProgress,
 } from "@/modules/library/rules";
 import { STATUS_LABELS } from "@/shared/components/atoms";
+import { frogMessages } from "@/shared/i18n";
 import type { Translate } from "@/shared/i18n";
 import type { MenuContent } from "@/shared/types";
 
 import type { ItemMenuActions, MediaMenuActions } from "./itemMenu.types";
-import { menuIcon, withLines } from "./menu.utils";
+import { choiceMenu, menuIcon, withLines } from "./menu.utils";
 
 const progressEntries = (
   item: IMediaItem,
@@ -57,6 +62,29 @@ const statusEntries = (
     },
   })),
 ];
+
+const ratingEntry = (
+  { rating }: IItem,
+  t: Translate,
+  onChoose: (rating: number) => void,
+) =>
+  choiceMenu(
+    {
+      label: t(fieldMessages.rating),
+      icon: "star",
+      options: RATINGS.map((value) => ({
+        value,
+        label: t(
+          value === 0
+            ? fieldMessages.noRating
+            : frogMessages.score(value, MAX_RATING),
+        ),
+      })),
+      value: rating,
+      onChoose,
+    },
+    t,
+  );
 
 /** What can be done with an item, for the right click and for the button of its card. */
 export const itemMenu = (
@@ -105,6 +133,7 @@ export const itemMenu = (
           },
         ]
       : []),
+    ratingEntry(item, t, actions.rate),
   ];
 
   return {

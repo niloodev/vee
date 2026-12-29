@@ -125,7 +125,7 @@ O que vale para todo serviço está nas decisões #93 a #105.
 
 ## Regras comuns
 
-- `rating` vai de 0 a 5; 0 é "sem nota" e não entra na média.
+- `rating` vai de 0 a 5, de 0,5 em 0,5 (decisão #115); 0 é "sem nota" e não entra na média.
 - Item arquivado sai da grade da Library e, em Media, das abas de tipo, e continua no banco: aparece só em Archived, onde os filtros ainda funcionam.
 - `prevStatus` guarda o estado anterior ao arquivar, e Restore volta para ele.
 - Título é obrigatório. `value` não passa de `total` quando há total.

@@ -19,6 +19,7 @@ export function FeaturedCard({
   menu,
 }: FeaturedCardProps) {
   const t = useText();
+  const more = <MoreButton title={model.title} menu={menu} isOverImage />;
 
   return (
     <Featured
@@ -45,56 +46,58 @@ export function FeaturedCard({
         )
       }
       action={
-        model.actionLabel && (
-          <Button
-            aria-label={t(messages.action(model.actionLabel, model.title))}
-            onClick={onAction}
-            variant="primary"
-            size="sm"
-            icon={<Icon name="play" size={13} />}
-          >
-            {model.actionLabel}
-          </Button>
+        model.actionLabel ? (
+          <div className="flex items-center gap-2">
+            <Button
+              aria-label={t(messages.action(model.actionLabel, model.title))}
+              onClick={onAction}
+              variant="primary"
+              size="sm"
+              icon={<Icon name="play" size={13} />}
+            >
+              {model.actionLabel}
+            </Button>
+            {more}
+          </div>
+        ) : (
+          more
         )
       }
     >
-      <div className="flex items-center gap-3">
-        <div className="flex min-w-0 flex-1 flex-col gap-3">
-          {model.progress && (
-            <div className="flex items-center gap-3">
-              <div className="max-w-[200px] flex-1">
-                <ProgressBar
-                  variant="bar"
-                  size="sm"
-                  aria-label={t(messages.progress)}
-                  value={model.progress.value}
-                  max={model.progress.total}
-                />
-              </div>
-              <span className="text-[12px] text-text-body">
-                {model.progress.text} · {model.progress.pct}%
-              </span>
+      <div className="flex flex-col gap-3">
+        {model.progress && (
+          <div className="flex items-center gap-3">
+            <div className="max-w-[200px] flex-1">
+              <ProgressBar
+                variant="bar"
+                size="sm"
+                aria-label={t(messages.progress)}
+                value={model.progress.value}
+                max={model.progress.total}
+              />
             </div>
-          )}
+            <span className="text-[12px] text-text-strong">
+              {model.progress.text} · {model.progress.pct}%
+            </span>
+          </div>
+        )}
 
-          {model.meta && (
-            <div className="flex items-center gap-3.5 text-[12px] text-text-body">
-              {model.meta.genres && (
-                <span className="inline-flex items-center gap-1.5">
-                  <Icon name="layers" size={12} className="text-text-dim" />
-                  {model.meta.genres}
-                </span>
-              )}
-              {model.meta.lastPlayed && (
-                <span className="inline-flex items-center gap-1.5 text-text-dim">
-                  <Icon name="refresh" size={11} />
-                  {model.meta.lastPlayed}
-                </span>
-              )}
-            </div>
-          )}
-        </div>
-        <MoreButton title={model.title} menu={menu} />
+        {model.meta && (
+          <div className="flex items-center gap-3.5 text-[12px] text-text-strong">
+            {model.meta.genres && (
+              <span className="inline-flex items-center gap-1.5">
+                <Icon name="layers" size={12} />
+                {model.meta.genres}
+              </span>
+            )}
+            {model.meta.lastPlayed && (
+              <span className="inline-flex items-center gap-1.5">
+                <Icon name="refresh" size={11} />
+                {model.meta.lastPlayed}
+              </span>
+            )}
+          </div>
+        )}
       </div>
     </Featured>
   );

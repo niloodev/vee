@@ -62,12 +62,14 @@ const gameLists = {
   prevStatus: gameItemSchema.shape.prevStatus.catch(undefined),
 };
 
+const rating = mediaItemSchema.shape.rating.catch(0);
+
 export const toItem = (row: ItemRow): IItem => {
   const base = {
     id: row.id,
     uid: row.uid,
     title: row.title,
-    rating: row.rating,
+    rating: rating.parse(row.rating),
     year: row.year ?? undefined,
     genres: parseGenres(row.genres),
     notes: row.notes,

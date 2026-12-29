@@ -41,7 +41,7 @@ export function useTitlebar() {
     items: [
       {
         label: t(isMaximized ? messages.restore : messages.maximize),
-        icon: icon(isMaximized ? "copy" : "square", 12),
+        icon: isMaximized ? icon("restore", 14) : icon("square", 12),
         onSelect: toggleMaximize,
       },
       {

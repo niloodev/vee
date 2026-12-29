@@ -39,6 +39,19 @@ describe("library file", () => {
     });
   });
 
+  it("asks for a newer Vee only when there are half stars", () => {
+    const versionOf = (items: IItem[]) =>
+      JSON.parse(buildLibraryFile(items, [], "2026-12-29")).version;
+    const half = [{ ...library[0], rating: 3.5 }, ...library.slice(1)];
+
+    expect(versionOf(library)).toBe(2);
+    expect(versionOf(half)).toBe(3);
+
+    const file = parseLibraryFile(buildLibraryFile(half, [], "2026-12-29"));
+    if (!file.ok) throw new Error(file.error.en);
+    expect(planImport(file, []).created[0]).toMatchObject({ rating: 3.5 });
+  });
+
   it("updates instead of duplicating when imported again", () => {
     const { created, updated } = plan(library.map((i) => ({ ...i, id: 99 })));
 
@@ -181,7 +194,7 @@ describe("library file", () => {
     ["not json", "not valid JSON"],
     ["[]", "not a Vee export"],
     ['{"items":3}', "not a Vee export"],
-    ['{"items":[],"version":3}', "newer version"],
+    ['{"items":[],"version":4}', "newer version"],
   ])("explains why it refuses %s", (text, reason) => {
     expect(parseLibraryFile(text)).toMatchObject({
       ok: false,

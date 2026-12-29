@@ -111,6 +111,14 @@ describe("revertChange", () => {
     });
   });
 
+  it("takes a rating back", () => {
+    const rated = { ...media, rating: 4.5 };
+
+    expect(revertChange(rated, { previous: media, item: rated })).toEqual(
+      media,
+    );
+  });
+
   it("does nothing when the same field changed again since", () => {
     const current = changeStatus(item, "completed");
 

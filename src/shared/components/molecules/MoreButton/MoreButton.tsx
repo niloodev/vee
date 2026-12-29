@@ -10,7 +10,11 @@ import { messages } from "./MoreButton.messages";
 import type { MoreButtonProps } from "./MoreButton.types";
 
 /** The visible way to the menu of an item, for people who do not think of a right click. */
-export function MoreButton({ title, menu }: MoreButtonProps) {
+export function MoreButton({
+  title,
+  menu,
+  isOverImage = false,
+}: MoreButtonProps) {
   const t = useText();
   const { isOpen, changeOpen, items } = useMoreButton({ menu });
   const label = t(messages.actions(title));
@@ -24,7 +28,7 @@ export function MoreButton({ title, menu }: MoreButtonProps) {
       align="end"
       trigger={
         <IconButton
-          variant="ghost"
+          variant={isOverImage ? "outline" : "ghost"}
           size="sm"
           icon={<Icon name="ellipsis" size={16} />}
           label={label}

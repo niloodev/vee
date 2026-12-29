@@ -39,19 +39,12 @@ export const messages = {
         : message(`Bring in ${count} titles`, `Trazer ${count} títulos`),
   finish: message("Done", "Concluir"),
   nothing: message("Nothing new to bring in", "Nada novo para trazer"),
-  selectAll: message("Choose this page", "Marcar esta página"),
-  pagination: message("Pages of titles", "Páginas de títulos"),
   selectRow: (name: string) => message(`Choose ${name}`, `Marcar ${name}`),
   selected: (count: number) =>
     message(`${count} chosen`, count === 1 ? "1 marcado" : `${count} marcados`),
   clear: message("Clear", "Desmarcar"),
   selectEvery: (total: number) =>
     message(`Choose all ${total}`, `Marcar todos os ${total}`),
-  count: (total: number) =>
-    message(
-      total === 1 ? "1 title" : `${total} titles`,
-      total === 1 ? "1 título" : `${total} títulos`,
-    ),
   range: (first: number, last: number, total: number) =>
     message(
       `${first} to ${last} of ${total}`,

@@ -6,7 +6,7 @@ export const frogMessages = {
   increase: message("Increase", "Aumentar"),
   decrease: message("Decrease", "Diminuir"),
   score: (score: number, max: number) =>
-    message(`${score} of ${max}`, `${score} de ${max}`),
+    message(`${score} of ${max}`, `${score.toLocaleString("pt-BR")} de ${max}`),
   removeTag: (tag: string) => message(`Remove ${tag}`, `Remover ${tag}`),
   repeatedTag: (tag: string) =>
     message(`${tag} is already there`, `${tag} já está na lista`),
@@ -27,6 +27,7 @@ export const frogMessages = {
   stepDone: message("done", "concluído"),
   stepInvalid: message("needs attention", "precisa de atenção"),
   cancel: message("Cancel", "Cancelar"),
+  back: message("Back", "Voltar"),
 };
 
 /** Names of places that more than one module points to. */

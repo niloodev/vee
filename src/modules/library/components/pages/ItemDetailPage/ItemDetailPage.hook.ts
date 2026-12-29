@@ -88,6 +88,7 @@ export function useItemDetailPage({
       openShortcuts: () => onShortcuts(item),
       outside,
       edit,
+      rate: onStored(actions.rate),
       stepEpisodes,
       finish,
       changeStatus,

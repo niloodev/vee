@@ -1,25 +1,45 @@
 # Validar
 
-O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Em 2026-12-28, o dono validou tudo o que estava aberto até ali, em bloco. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
+O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Em 2026-12-28 e em 2026-12-29, o dono validou tudo o que estava aberto até ali, em bloco, menos o que só dá para conferir com a próxima versão. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
+
+## 2026-12-29 · frog-ui 0.5.0, depois dos revisores
+
+- [ ] No app instalado: Editar um título com capa salva > "Ajustar" abre o recorte, sem erro
+- [ ] Botão direito no fundo da biblioteca: "Ordenar por" tem ícone próprio, diferente do de "Filtros"
+
+## 2026-12-29 · frog-ui 0.5.0 e meia estrela
+
+O dono validou a etapa no app em 2026-12-29, sem comentar item a item.
+
+- [x] Editor e tela do item: a metade esquerda da estrela dá meia nota, e passar o ponteiro na nota marcada mostra "Limpar nota"
+- [x] Filtros: nota mínima 3,5 deixa de fora o que tem 3
+- [x] Botão direito num título > "Sua nota": escolher uma nota mostra o aviso, e a nota aparece no cartão
+- [x] Botão direito no fundo da biblioteca > "Ordenar por" abre ao lado
+- [x] Com a janela em 1280 x 720, o menu de um cartão de baixo cabe inteiro, sem rolar por dentro
+- [x] Reticências no cartão (ao lado do título) e no destaque, com fundo próprio, à vista sobre qualquer imagem
+- [x] Cartões de jogo e lista: a nota agora traz o número ao lado das estrelas
+- [x] Botão direito na capa, no editor: "Ajustar imagem" abre o recorte, e a tela rola até os botões dele
+- [x] Barra de título: dica em cada botão, o fechar fica vermelho, e o ícone de restaurar são dois quadrados
+- [x] Configurações > Integrações > "Escolher o que entra": a lista rola inteira, sem páginas
 
 ## 2026-12-29 · Atalhos dos jogos, depois dos revisores
 
 O dono validou a etapa no app em 2026-12-29. Aqui fica o que mudou depois e o que ainda não foi provado. No app de dev, os atalhos do menu Iniciar vão para `Vee games (dev)` e só abrem com o servidor do front no ar (`npm run dev:next`). A janela preta de console não existe no app instalado.
 
-- [ ] Um jogo da Steam pelo atalho: aberto, fica no botão fixado, com o ícone escolhido no Vee
-- [ ] Um launcher que estava fechado: quando o jogo abre, a janela do launcher volta a ter o ícone dela
-- [ ] Com algo digitado no editor, usar o atalho de um jogo arquivado: o aviso não oferece "Ver o jogo", e o texto continua lá
-- [ ] Excluir um jogo com atalho apaga o atalho; limpar a biblioteca, não
-- [ ] Instalar a próxima versão por cima, com "desinstalar antes" marcado: os atalhos ficam. Desinstalar: somem
+- [x] Um jogo da Steam pelo atalho: aberto, fica no botão fixado, com o ícone escolhido no Vee
+- [x] Um launcher que estava fechado: quando o jogo abre, a janela do launcher volta a ter o ícone dela
+- [x] Com algo digitado no editor, usar o atalho de um jogo arquivado: o aviso não oferece "Ver o jogo", e o texto continua lá
+- [x] Excluir um jogo com atalho apaga o atalho; limpar a biblioteca, não
+- [ ] Só dá para conferir com a próxima versão: instalar por cima, com "desinstalar antes" marcado: os atalhos ficam. Desinstalar: somem
 
 ## 2026-12-29 · Backups, depois dos revisores
 
 O que mudou na tela depois da validação da seção seguinte.
 
-- [ ] Configurações > Dados: "Backups" é a primeira seção, acima de "Arquivo da biblioteca"
-- [ ] A frase sobre quais cópias ficam na pasta, e a do "Local dos dados"
-- [ ] A confirmação de restaurar diz de onde veio o backup
-- [ ] Na tela de erro da conta (difícil de provocar), o botão "Restaurar um backup"
+- [x] Configurações > Dados: "Backups" é a primeira seção, acima de "Arquivo da biblioteca"
+- [x] A frase sobre quais cópias ficam na pasta, e a do "Local dos dados"
+- [x] A confirmação de restaurar diz de onde veio o backup
+- [x] Na tela de erro da conta (difícil de provocar), o botão "Restaurar um backup"
 
 ## 2026-12-29 · Backups
 

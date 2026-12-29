@@ -10,6 +10,7 @@ export interface ItemMenuActions {
   /** The same title in another service, when it came from one. */
   outside?: { label: string; onSelect: () => void };
   edit: () => void;
+  rate: (rating: number) => void;
   stepEpisodes: (episodes: number) => void;
   finish: () => void;
   changeStatus: (status: IItem["status"]) => void;

@@ -80,13 +80,10 @@ export function useImportPreview({
     cancelLabel: isFirst ? messages.cancel : messages.close,
     newOnes: messages.newOnes(integration?.autoSync ?? true),
     labels: {
-      selectAll: t(messages.selectAll),
-      pagination: t(messages.pagination),
       selectRow: (name: string) => t(messages.selectRow(name)),
       selected: (count: number) => t(messages.selected(count)),
       clear: t(messages.clear),
       selectEvery: (total: number) => t(messages.selectEvery(total)),
-      count: (total: number) => t(messages.count(total)),
       range: (first: number, last: number, total: number) =>
         t(messages.range(first, last, total)),
     },

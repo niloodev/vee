@@ -43,17 +43,10 @@ export function KeyDialog(props: KeyDialogProps) {
     >
       <form className="flex flex-col gap-4" onSubmit={submit}>
         <List
-          marker="none"
+          marker="number"
           items={guide.steps.map((step, index) => ({
             id: index,
-            content: (
-              <span className="flex gap-3 text-[13px] leading-relaxed">
-                <span className="font-pixel text-[20px] leading-none text-accent-text">
-                  {index + 1}
-                </span>
-                {t(step)}
-              </span>
-            ),
+            content: t(step),
           }))}
         />
         <div>

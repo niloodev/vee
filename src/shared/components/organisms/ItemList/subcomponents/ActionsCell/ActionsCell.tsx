@@ -6,7 +6,7 @@ import type { ActionsCellProps } from "../../ItemList.types";
 export function ActionsCell({ card, menuOf }: ActionsCellProps) {
   return (
     <span
-      className="flex justify-end text-start"
+      className="flex justify-end"
       onClick={(event) => event.stopPropagation()}
     >
       <MoreButton title={card.title} menu={() => menuOf(card.id)} />

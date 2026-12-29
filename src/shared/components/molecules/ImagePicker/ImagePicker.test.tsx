@@ -7,6 +7,7 @@ import {
   waitFor,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { readFileSync } from "node:fs";
 import { useState } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -123,6 +124,91 @@ describe("ImagePicker menu", () => {
     await userEvent.keyboard("{Escape}");
 
     expect(document.querySelector("input[type=file]")).toHaveFocus();
+  });
+
+  it("adjusts the picture, only when there is one", async () => {
+    const fetched = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response(new Blob(["x"], { type: "image/png" })));
+    const { unmount } = renderPicker("");
+    openMenu();
+    expect(
+      screen.queryByRole("menuitem", { name: "Adjust the picture" }),
+    ).toBeNull();
+    unmount();
+
+    renderPicker(IMAGE);
+    openMenu();
+    await userEvent.click(
+      screen.getByRole("menuitem", { name: "Adjust the picture" }),
+    );
+
+    await waitFor(() =>
+      expect(fetched).toHaveBeenCalledWith(IMAGE, expect.anything()),
+    );
+    fetched.mockRestore();
+  });
+
+  it("may read a stored picture in the installed app, which has a policy of its own", () => {
+    const config = JSON.parse(
+      readFileSync("src-tauri/tauri.conf.json", "utf8"),
+    );
+
+    expect(config.app.security.csp["connect-src"].split(" ")).toContain(
+      "data:",
+    );
+  });
+
+  it("says when the picture cannot be adjusted", async () => {
+    const fetched = vi
+      .spyOn(globalThis, "fetch")
+      .mockRejectedValue(new TypeError("refused"));
+    renderPicker(IMAGE);
+
+    await userEvent.click(screen.getByRole("button", { name: "Adjust" }));
+
+    expect(
+      await screen.findByText(/This picture cannot be adjusted/),
+    ).toBeVisible();
+    fetched.mockRestore();
+  });
+
+  it("comes into view when it grows with the focus inside, and only then", () => {
+    const original = ResizeObserver;
+    let resized = () => {};
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(callback: () => void) {
+          resized = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    const scroll = vi.fn();
+    const originalScroll = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = scroll;
+    const height = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get");
+    height.mockReturnValue(100);
+    renderPicker(IMAGE);
+
+    height.mockReturnValue(140);
+    resized();
+    expect(scroll).not.toHaveBeenCalled();
+
+    screen.getAllByRole("button")[0].focus();
+    height.mockReturnValue(120);
+    resized();
+    expect(scroll).not.toHaveBeenCalled();
+
+    height.mockReturnValue(180);
+    resized();
+    expect(scroll).toHaveBeenCalledWith({ block: "nearest" });
+
+    height.mockRestore();
+    Element.prototype.scrollIntoView = originalScroll;
+    vi.stubGlobal("ResizeObserver", original);
   });
 
   it("removes the picture and gives the focus to the empty field", async () => {

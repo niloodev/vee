@@ -104,6 +104,12 @@ describe("browseItems", () => {
     expect(filtered(items, { type: "Film", minRating: 3 })).toEqual([1]);
   });
 
+  it("takes half a star in the minimum rating", () => {
+    const items = [title(1, { rating: 3 }), title(2, { rating: 3.5 })];
+
+    expect(filtered(items, { minRating: 3.5 })).toEqual([2]);
+  });
+
   it("includes both ends of the year range and leaves out items with no year", () => {
     const items = [
       title(1, { year: 1999 }),

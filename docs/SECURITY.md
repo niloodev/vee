@@ -9,7 +9,7 @@ App local de um usuário. As entradas não confiáveis são o JSON importado (in
 | Permissões nativas | Plugins em lista explícita, só a janela `main`. Os comandos próprios do app não passam por ela: cada um valida o que recebe | `src-tauri/capabilities/default.json` |
 | SQL | Só nos models, sempre com parâmetros `$n`. A exceção é o Rust dos backups (`docs/ARCH.md`, Backups) | `src/core/models` |
 | Entrada | Schema Zod no controller antes do banco | `src/core/controllers` |
-| CSP | Só conteúdo do próprio app; imagens também de `data:` e `blob:`. `style-src` aceita inline, e por isso o Tauri não injeta nonce nele | `src-tauri/tauri.conf.json` |
+| CSP | Só conteúdo do próprio app; imagens também de `data:` e `blob:`. `connect-src` aceita `data:`, que não sai para a rede, para recortar de novo uma imagem guardada. `style-src` aceita inline, e por isso o Tauri não injeta nonce nele | `src-tauri/tauri.conf.json` |
 | Servidor de desenvolvimento | Só em `localhost` | `package.json` |
 | Imagens de item e avatar | Só `data:` PNG, JPEG, WebP ou GIF, até 3 MB; URL externa e SVG são recusados. Arquivo escolhido, colado ou buscado: até 20 MB e 50 milhões de pixels antes de decodificar | `imageSchema` em `items.schemas.ts`, `readImage` em `shared/utils` |
 | Importação | Até 200 MB, cada item validado pelo schema, prévia antes de gravar e backup antes de mudar | `src/modules/library/services/transfer` |

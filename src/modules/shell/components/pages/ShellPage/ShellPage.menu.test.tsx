@@ -139,6 +139,35 @@ describe("the menu of an item", () => {
     expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
   });
 
+  it("gives a rating from the card", async () => {
+    fireEvent.contextMenu(card("Beta"));
+    await choose("Your rating");
+    await choose("3.5 of 5", "menuitemradio");
+
+    await waitFor(() => expect(stored.get(2)).toMatchObject({ rating: 3.5 }));
+    expect((await screen.findAllByText("Rating: 3.5 of 5"))[0]).toBeVisible();
+    expect(card("Beta")).toHaveFocus();
+  });
+
+  it("offers a way back when a rating takes the card out of the filter", async () => {
+    await click("Filters");
+    const least = screen.getByRole("group", { name: "Minimum rating" });
+    await userEvent.click(
+      within(least).getByRole("radio", { name: "3.5 of 5" }),
+    );
+    fireEvent.contextMenu(card("Beta"));
+    await choose("Your rating");
+    await choose("2.5 of 5", "menuitemradio");
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: "Beta" })).toBeNull(),
+    );
+
+    await userEvent.click(await screen.findByRole("button", { name: "Undo" }));
+
+    await waitFor(() => expect(card("Beta")).toBeInTheDocument());
+    expect(stored.get(2)).toMatchObject({ rating: media.rating });
+  });
+
   it("offers a way back when a new status takes the card off the screen", async () => {
     await click("Backlog3");
     fireEvent.contextMenu(card("Beta"));
@@ -403,6 +432,15 @@ describe("the menu of the page of an item", () => {
     );
   });
 
+  it("gives a rating from the menu of the page", async () => {
+    fireEvent.contextMenu(title()!);
+    await choose("Your rating");
+    await choose("4.5 of 5", "menuitemradio");
+
+    await waitFor(() => expect(stored.get(2)).toMatchObject({ rating: 4.5 }));
+    expect(screen.getByRole("radio", { name: "4.5 of 5" })).toBeChecked();
+  });
+
   it("goes back to the library", async () => {
     fireEvent.contextMenu(title()!);
     await choose(/^Back to Media/);
@@ -429,6 +467,7 @@ describe("the menu of the library", () => {
     expect(screen.getByRole("table", { name: "Titles" })).toBeInTheDocument();
 
     openMenu();
+    await choose("Sort by");
     await choose("A to Z", "menuitemradio");
     expect(screen.getByLabelText("Sort by")).toHaveValue("title");
   });

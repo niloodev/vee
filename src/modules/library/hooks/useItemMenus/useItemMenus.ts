@@ -98,6 +98,7 @@ export function useItemMenus({ onLaunch, onShortcuts }: UseItemMenusProps) {
           onSelect: () => void outside.open().then(notifyError),
         },
         edit: () => openEditor(id),
+        rate: (rating) => void announce(id, () => actions.rate(id, rating)),
         stepEpisodes: (episodes) =>
           void announce(id, () => actions.stepEpisodes(id, episodes)),
         finish: () => void announce(id, () => actions.finish(id)),

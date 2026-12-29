@@ -92,9 +92,9 @@ export interface ItemChange {
   item: IItem;
 }
 
-const REVERTED_FIELDS = ["status", "prevStatus", "value", "epMinute"];
+const REVERTED_FIELDS = ["rating", "status", "prevStatus", "value", "epMinute"];
 
-/** Takes a change of status or progress back, unless something else touched the same fields since. */
+/** Takes a change of rating, status or progress back, unless something else touched the same fields since. */
 export const revertChange = <Item extends IItem>(
   current: Item,
   { previous, item }: ItemChange,

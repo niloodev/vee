@@ -13,6 +13,7 @@ const actions = {
   launch: vi.fn(),
   openShortcuts: vi.fn(),
   edit: vi.fn(),
+  rate: vi.fn(),
   stepEpisodes: vi.fn(),
   finish: vi.fn(),
   changeStatus: vi.fn(),
@@ -24,9 +25,9 @@ const actions = {
 const t = ({ en }: Message) => en;
 const menu = (item: IItem, extra: Partial<ItemMenuActions> = {}) =>
   itemMenu(item, t, { ...actions, ...extra }).items;
-const labels = (entries: MenuEntry[]) =>
+const labels = (entries: readonly MenuEntry[]) =>
   entries.map((entry) => ("label" in entry ? entry.label : "-"));
-const choose = (entries: MenuEntry[], label: string) => {
+const choose = (entries: readonly MenuEntry[], label: string) => {
   const entry = entries.find((one) => "label" in one && one.label === label);
   if (entry && "onSelect" in entry) entry.onSelect?.();
 };
@@ -52,6 +53,7 @@ describe("itemMenu", () => {
     expect(labels(menu(series))).toEqual([
       "Open",
       "Edit",
+      "Your rating",
       "-",
       "Finish episode 4",
       "Back one episode",
@@ -126,12 +128,31 @@ describe("itemMenu", () => {
     expect(actions.changeStatus).toHaveBeenCalledWith("dropped");
   });
 
+  it("gives half stars in a menu of its own, and skips the current rating", () => {
+    const entry = menu({ ...series, rating: 3.5 }).find(
+      (one) => "label" in one && one.label === "Your rating",
+    );
+    const ratings = entry && "items" in entry ? entry.items : [];
+
+    expect(labels(ratings)).toHaveLength(12);
+    expect(ratings).toContainEqual(
+      expect.objectContaining({ label: "3.5 of 5", checked: true }),
+    );
+    choose(ratings, "3.5 of 5");
+    expect(actions.rate).not.toHaveBeenCalled();
+    choose(ratings, "4.5 of 5");
+    expect(actions.rate).toHaveBeenCalledWith(4.5);
+    choose(ratings, "No rating");
+    expect(actions.rate).toHaveBeenLastCalledWith(0);
+  });
+
   it("offers to launch only a game that opens from the app", () => {
     expect(labels(menu(game))).toEqual([
       "Launch",
       "Open",
       "Edit",
       "Windows shortcuts",
+      "Your rating",
       "-",
       "Archive",
       "Delete",
@@ -139,10 +160,11 @@ describe("itemMenu", () => {
     expect(labels(menu({ ...game, launcher: "" }))).not.toContain("Launch");
   });
 
-  it("only restores or deletes what is archived", () => {
+  it("rates, restores or deletes what is archived, and nothing about its progress", () => {
     expect(labels(menu({ ...series, status: "archived" }))).toEqual([
       "Open",
       "Edit",
+      "Your rating",
       "-",
       "Restore",
       "Delete",

@@ -1,4 +1,4 @@
-import { IconButton } from "@niloodev/frog-ui";
+import { IconButton, Tooltip } from "@niloodev/frog-ui";
 
 import { Icon } from "@/shared/components/atoms";
 import { useText } from "@/shared/i18n";
@@ -18,24 +18,36 @@ export function WindowControls({
 
   return (
     <div>
-      <IconButton
-        variant="ghost"
-        icon={<Icon name="minus" size={14} />}
-        label={t(messages.minimize)}
-        onClick={onMinimize}
-      />
-      <IconButton
-        variant="ghost"
-        icon={<Icon name={isMaximized ? "copy" : "square"} size={12} />}
-        label={toggle}
-        onClick={onToggleMaximize}
-      />
-      <IconButton
-        variant="ghost"
-        icon={<Icon name="x" size={14} />}
-        label={t(messages.close)}
-        onClick={onClose}
-      />
+      <Tooltip content={t(messages.minimize)} side="bottom">
+        <IconButton
+          variant="ghost"
+          icon={<Icon name="minus" size={14} />}
+          label={t(messages.minimize)}
+          onClick={onMinimize}
+        />
+      </Tooltip>
+      <Tooltip content={toggle} side="bottom">
+        <IconButton
+          variant="ghost"
+          icon={
+            isMaximized ? (
+              <Icon name="restore" size={14} />
+            ) : (
+              <Icon name="square" size={12} />
+            )
+          }
+          label={toggle}
+          onClick={onToggleMaximize}
+        />
+      </Tooltip>
+      <Tooltip content={t(messages.close)} side="bottom">
+        <IconButton
+          variant="ghost"
+          icon={<Icon name="x" size={14} />}
+          label={t(messages.close)}
+          onClick={onClose}
+        />
+      </Tooltip>
     </div>
   );
 }

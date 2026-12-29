@@ -48,11 +48,23 @@ pub fn known_migrations() -> Migrator {
     )
 }
 
+/// Kept by halves, up to the last number. SQLite holds them in a column of whole numbers without losing anything.
+const BY_HALVES: [(&str, &str, u8); 1] = [("items", "rating", 5)];
+
 /// Reads a column as the type it has in Vee: SQLite keeps any value in any column.
-fn as_declared(name: &str, kind: &str, is_required: bool) -> String {
+fn as_declared(table: &str, name: &str, kind: &str, is_required: bool) -> String {
     let (value, empty) = if kind == "INTEGER" {
+        let halves = BY_HALVES
+            .iter()
+            .find(|(of, column, _)| (*of, *column) == (table, name));
+        let number = match halves {
+            Some((.., most)) => format!("min(round(\"{name}\" * 2) / 2, {most})"),
+            None => format!("CAST(\"{name}\" AS INTEGER)"),
+        };
         (
-            format!("CASE WHEN typeof(\"{name}\") IN ('integer', 'real') THEN max(CAST(\"{name}\" AS INTEGER), 0) END"),
+            format!(
+                "CASE WHEN typeof(\"{name}\") IN ('integer', 'real') THEN max({number}, 0) END"
+            ),
             "0",
         )
     } else {
@@ -82,7 +94,7 @@ async fn copy_table(
         .collect();
     let values: Vec<_> = columns
         .iter()
-        .map(|(name, kind, is_required)| as_declared(name, kind, *is_required))
+        .map(|(name, kind, is_required)| as_declared(table, name, kind, *is_required))
         .collect();
     let copy = format!(
         "INSERT INTO main.{table} ({}) SELECT {} FROM backup.{table} {rows}",
@@ -176,7 +188,8 @@ mod tests {
         library(&source).await;
         run(
             &source,
-            "UPDATE items SET id = id + 40, year = 1999, playtime = 90 WHERE uid = 'g';
+            "UPDATE items SET id = id + 40, year = 1999, playtime = 90, rating = 3.5 WHERE uid = 'g';
+             UPDATE items SET rating = 4 WHERE uid = 'm';
              INSERT INTO progress_log (uid, itemUid, minutes, loggedAt) VALUES ('p', 'm', 24, '2026-01-01');
              INSERT INTO integrations (service, accountId) VALUES ('stremio', 'me');
              INSERT INTO integration_links (service, externalId, seen, total) VALUES ('stremio', 'tt1', 'x', 8);",
@@ -215,6 +228,37 @@ mod tests {
         let values = "SELECT typeof(title) || title || '/' || rating || '/' || COALESCE(year, 'none') || '/' || playtime
              FROM items WHERE uid = 'g'";
         assert_eq!(text(&target, values).await, "textA/0/none/0");
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[tokio::test]
+    async fn reads_a_rating_in_halves_and_never_past_the_most() {
+        let dir = temp_dir("rebuild-rating");
+        for (index, (kept, read)) in [
+            ("3.3", "3.5"),
+            ("7.5", "5"),
+            ("99", "5"),
+            ("9e999", "5"),
+            ("1e308", "5"),
+            ("-9e999", "0"),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let source = dir.join(format!("source-{index}.db"));
+            let target = dir.join(format!("target-{index}.db"));
+            library(&source).await;
+            run(
+                &source,
+                &format!("UPDATE items SET rating = {kept} WHERE uid = 'g'"),
+            )
+            .await;
+
+            rebuild(&source, &target).await.unwrap();
+
+            let rating = "SELECT CAST(rating AS TEXT) FROM items WHERE uid = 'g'";
+            assert_eq!(text(&target, rating).await, read, "{kept}");
+        }
         fs::remove_dir_all(dir).unwrap();
     }
 }

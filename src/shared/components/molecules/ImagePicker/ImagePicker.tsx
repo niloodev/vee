@@ -33,6 +33,7 @@ export function ImagePicker({
     menu,
     menuOf,
     inputRef,
+    controlRef,
     fieldRef,
     error,
     fieldKey,
@@ -51,6 +52,7 @@ export function ImagePicker({
       <MenuArea {...menu} menuOf={menuOf}>
         <ImageCropper
           ref={inputRef}
+          controlRef={controlRef}
           key={fieldKey}
           label={label}
           hint={hint}
@@ -80,6 +82,8 @@ export function ImagePicker({
             wrongType: t(messages.wrongType),
             tooLarge: t(messages.tooLarge(MAX_IMAGE_SIZE_LABEL)),
             broken: t(imageMessages.broken),
+            unreachable: t(messages.unreachable),
+            release: t(messages.release),
           }}
         />
       </MenuArea>

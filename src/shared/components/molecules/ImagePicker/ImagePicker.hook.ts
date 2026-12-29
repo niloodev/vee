@@ -1,5 +1,6 @@
 "use client";
 
+import type { ImageCropperControl } from "@niloodev/frog-ui";
 import {
   createElement,
   useEffect,
@@ -35,6 +36,7 @@ export function useImagePicker({
 >) {
   const t = useText();
   const inputRef = useRef<HTMLInputElement>(null);
+  const controlRef = useRef<ImageCropperControl>(null);
   const fieldRef = useRef<HTMLDivElement>(null);
   const returnsFocus = useRef(false);
   const [error, setError] = useState<Message | null>(null);
@@ -88,6 +90,21 @@ export function useImagePicker({
 
   useEffect(() => returnFocus(), [fieldKey]);
 
+  /** Cutting makes the field taller, and its buttons could end up out of sight. */
+  useEffect(() => {
+    const field = fieldRef.current;
+    if (!field) return;
+    let height = field.offsetHeight;
+    const observer = new ResizeObserver(() => {
+      const hasGrown = field.offsetHeight > height;
+      height = field.offsetHeight;
+      if (hasGrown && field.contains(document.activeElement))
+        field.scrollIntoView({ block: "nearest" });
+    });
+    observer.observe(field);
+    return () => observer.disconnect();
+  }, []);
+
   const clear = () => {
     round.current++;
     returnsFocus.current = true;
@@ -99,12 +116,20 @@ export function useImagePicker({
   const menu: MenuContent = {
     label,
     items: [
+      ...(image
+        ? [
+            {
+              label: t(messages.adjustPicture),
+              icon: createElement(Icon, { name: "crop", size: 15 }),
+              onSelect: () => controlRef.current?.adjust(),
+            },
+          ]
+        : []),
       {
         label: t(image ? messages.changePicture : messages.choosePicture),
         icon: createElement(Icon, { name: "image", size: 15 }),
         onSelect: () => inputRef.current?.click(),
       },
-      ...menuItems,
       ...(image
         ? [
             {
@@ -114,6 +139,7 @@ export function useImagePicker({
             },
           ]
         : []),
+      ...menuItems,
     ],
   };
 
@@ -137,6 +163,7 @@ export function useImagePicker({
     menu,
     menuOf,
     inputRef,
+    controlRef,
     fieldRef,
     error,
     fieldKey,

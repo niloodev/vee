@@ -30,7 +30,16 @@ describe("RatingField", () => {
 
     expect(
       screen.getByRole("group", { name: "Minimum rating" }),
-    ).toHaveAccessibleDescription(/Delete or Backspace clears the rating/);
+    ).toHaveAccessibleDescription(/press Delete to clear/);
+  });
+
+  it("gives half stars", async () => {
+    const onValueChange = vi.fn();
+    renderField(3, onValueChange);
+
+    await userEvent.click(screen.getByRole("radio", { name: "3.5 of 5" }));
+
+    expect(onValueChange).toHaveBeenCalledWith(3.5);
   });
 
   it("has no button of its own to clear, the stars do it", () => {

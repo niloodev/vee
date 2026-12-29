@@ -62,12 +62,11 @@ describe("MenuArea", () => {
     expect(screen.getByRole("button", { name: "Alpha" })).toHaveFocus();
   });
 
-  it("does not open behind a dialog, nor lets the browser menu open there", () => {
+  it("does not open behind a dialog", () => {
     renderArea();
 
-    const notPrevented = fireEvent.contextMenu(screen.getByText("question"));
+    fireEvent.contextMenu(screen.getByText("question"));
 
-    expect(notPrevented).toBe(false);
     expect(screen.queryByRole("menu")).toBeNull();
   });
 

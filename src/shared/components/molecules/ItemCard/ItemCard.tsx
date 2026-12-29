@@ -28,6 +28,7 @@ export function ItemCard({ model, onOpen, menu, titleLevel }: ItemCardProps) {
       tone={model.typeChip?.tone ?? "accent"}
       color={model.color}
       onSelect={onOpen}
+      action={<MoreButton title={model.title} menu={menu} />}
       badge={<StatusBadge status={model.status} />}
       corner={
         model.typeChip && (
@@ -83,24 +84,17 @@ export function ItemCard({ model, onOpen, menu, titleLevel }: ItemCardProps) {
             </div>
           )}
 
-          <div className="flex items-center justify-between gap-2">
-            <div className="min-w-0">
-              {(model.rating > 0 || isGame) && (
-                <Rating
-                  readOnly
-                  label={t(messages.rating)}
-                  size="sm"
-                  emptyLabel={t(messages.unrated)}
-                  scoreLabel={(score, max) => t(frogMessages.score(score, max))}
-                  value={model.rating}
-                  showValue={!isGame || model.rating === 0}
-                />
-              )}
-            </div>
-            <div className="relative z-[1] flex-none">
-              <MoreButton title={model.title} menu={menu} />
-            </div>
-          </div>
+          {(model.rating > 0 || isGame) && (
+            <Rating
+              readOnly
+              label={t(messages.rating)}
+              size="sm"
+              emptyLabel={t(messages.unrated)}
+              scoreLabel={(score, max) => t(frogMessages.score(score, max))}
+              value={model.rating}
+              showValue
+            />
+          )}
         </div>
       }
     />

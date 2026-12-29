@@ -12,6 +12,21 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Backup in a folder, off until you choose one: once a day while it is open, Vee puts a copy of the library there, and "Back up now" does it at any time. In a folder of OneDrive, Google Drive or Dropbox, the copy goes to the cloud with it. The copies of the last 10 days with a backup stay there, one a day for each computer, without your keys.
 - "I already use Vee: restore a backup", in the welcome setup, brings your library to a new computer.
 
+### Changed
+
+- Ratings go by half stars: in the editor, on the page and in the menu of a title or game, in the filter and in MCP. The ones you gave stay the same. A file exported with a half star can only be imported by this version or a newer one.
+- Give a rating from the menu of a title or game, without opening it.
+- The rating of a game shows its number on the card, and so does the list.
+- The button with the actions of a title or game is next to its title on the cards, and at the top of the featured ones.
+- The menus fit in the window instead of scrolling, and "Sort by" is now a menu of its own.
+- "Adjust the picture" is in the menu of the image fields too.
+- The list of titles to bring in from a service shows all of them at once, without pages.
+- The buttons of the window say what they do on hover, and restoring it has an icon of its own.
+
+### Fixed
+
+- "Adjust" works on a picture you had already saved. In the installed app it said the picture could not be cut again.
+
 ## [1.6.0] - 2026-12-27
 
 ### Added

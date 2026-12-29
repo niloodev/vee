@@ -48,6 +48,17 @@ describe("describeChange", () => {
     );
   });
 
+  it("says the new rating in the numbers of each language, or that it is gone", () => {
+    const rated = { ...series, rating: 3.5 };
+    const said = describeChange({ previous: series, item: rated });
+
+    expect(said.en).toBe("Rating: 3.5 of 5");
+    expect(said["pt-BR"]).toBe("Nota: 3,5 de 5");
+    expect(describeChange({ previous: rated, item: series }).en).toBe(
+      "Rating cleared",
+    );
+  });
+
   it("speaks of a film that was already completed as watched", () => {
     const film: IMediaItem = { ...series, type: "Film", status: "completed" };
     expect(describeChange({ previous: film, item: finishFilm(film) }).en).toBe(

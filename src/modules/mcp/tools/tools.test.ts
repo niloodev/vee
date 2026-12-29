@@ -146,6 +146,7 @@ describe("writing", () => {
     ["update_title", { uid: "series", id: 9 }],
     ["add_title", { title: " ", type: "Film" }],
     ["update_title", { uid: "series", rating: 9 }],
+    ["update_title", { uid: "series", rating: 3.3 }],
   ])("refuses %s with %o", async (name, input) => {
     expect(await run(name, input)).toEqual({
       error: expect.stringContaining("Invalid input"),
@@ -155,9 +156,9 @@ describe("writing", () => {
   });
 
   it("changes only the fields that were sent", async () => {
-    await run("update_title", { uid: "series", rating: 2 });
+    await run("update_title", { uid: "series", rating: 2.5 });
 
-    expect(stored()).toEqual({ ...series, rating: 2 });
+    expect(stored()).toEqual({ ...series, rating: 2.5 });
   });
 
   it("applies the status rules of the app", async () => {

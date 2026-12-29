@@ -14,8 +14,9 @@ import type { Message } from "@/shared/i18n";
 import { messages } from "./transfer.messages";
 import type { ImportPlan, LibraryFileResult } from "./transfer.types";
 
-/** Version 2 has no emulated games. */
-const FILE_VERSION = 2;
+/** Version 2 has no emulated games. Version 3 has half stars, which an older Vee does not take. */
+const FILE_VERSION = 3;
+const WHOLE_STARS_VERSION = 2;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
@@ -36,7 +37,9 @@ export const buildLibraryFile = (
   JSON.stringify(
     {
       app: "vee",
-      version: FILE_VERSION,
+      version: items.every(({ rating }) => Number.isInteger(rating))
+        ? WHOLE_STARS_VERSION
+        : FILE_VERSION,
       exportedAt,
       items: items.map((item) => ({ ...item, id: undefined })),
       progress,

@@ -189,7 +189,7 @@ describe("opening a title", () => {
     expect(controllers.updateItem).toHaveBeenLastCalledWith(
       expect.objectContaining({ id: 1, rating: 0 }),
     );
-    expect(screen.getByRole("radio", { name: "1 of 5" })).toHaveFocus();
+    expect(screen.getByRole("radio", { name: "0.5 of 5" })).toHaveFocus();
   });
 
   it("takes the rating back to none when the chosen star is picked again", async () => {

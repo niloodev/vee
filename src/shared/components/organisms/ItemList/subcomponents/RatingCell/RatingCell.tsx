@@ -16,7 +16,7 @@ export function RatingCell({ card }: CellProps) {
       emptyLabel={t(messages.unrated)}
       scoreLabel={(score, max) => t(frogMessages.score(score, max))}
       value={card.rating}
-      showValue={card.rating === 0}
+      showValue
     />
   );
 }

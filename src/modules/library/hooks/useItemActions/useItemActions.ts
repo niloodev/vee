@@ -64,6 +64,8 @@ export function useItemActions(onError: (error: Message | null) => void) {
     return {
       patch: (id: number, change: Partial<IItem>) =>
         save(id, (current) => applyChanges(current, change)),
+      rate: (id: number, rating: number) =>
+        save(id, (current) => applyChanges(current, { rating })),
       stepEpisodes: (id: number, episodes: number) =>
         track(id, (current) => stepEpisodes(current, episodes)),
       stepMinutes: (id: number, minutes: number) =>

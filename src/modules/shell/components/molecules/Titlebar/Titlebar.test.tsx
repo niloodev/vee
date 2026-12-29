@@ -48,6 +48,17 @@ describe("Titlebar", () => {
     expect(appWindow.close).toHaveBeenCalled();
   });
 
+  it("says what each window button does on hover", async () => {
+    appWindow.isMaximized.mockResolvedValueOnce(true);
+    renderBar();
+
+    await userEvent.hover(
+      await screen.findByRole("button", { name: "Restore" }),
+    );
+
+    expect(await screen.findByText("Restore")).toBeInTheDocument();
+  });
+
   it("has the window actions on a right click, away from the dragging area", async () => {
     renderBar();
     const bar = screen.getByRole("banner");

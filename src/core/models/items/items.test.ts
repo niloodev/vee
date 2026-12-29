@@ -49,6 +49,12 @@ describe("items model on the real schema", () => {
     expect(await getItem(media.id!)).toEqual(media);
   });
 
+  it("keeps half a star in a column of whole numbers", async () => {
+    const { id } = await createItem({ ...itemsSeed[0], rating: 3.5 });
+
+    expect(await getItem(id!)).toMatchObject({ rating: 3.5 });
+  });
+
   it("gives each item an identity and dates", async () => {
     const first = await createItem(itemsSeed[0]);
     const second = await createItem(itemsSeed[0]);

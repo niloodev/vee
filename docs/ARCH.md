@@ -106,7 +106,7 @@ Sempre por `changeItem` (ou `trackProgress`), passando uma função do item atua
 - A janela nunca diz um caminho: pede por lugar (`computer`, `folder`, `file`) e nome. A pasta e o arquivo vêm do seletor do Windows.
 - `restoreBackup` roda em `afterAllSaved` e, quando dá certo, não termina: nada grava dados antigos no banco novo antes de a janela recarregar. Copiar e trocar não se cruzam (`LibraryFile`).
 - O SQL do Rust fica aqui: escreve só em cópias e bancos novos, e do banco do app só lê. Valor de fora só como parâmetro.
-- Coluna nova entra sozinha na restauração. Tabela nova: `TABLES` em `rebuild.rs`. Com chave, segredo, imagem ou confiança: veja `remove_keys` (`backup_folder.rs`) e as regras de `restore.rs`.
+- Coluna nova entra sozinha na restauração (se guarda metades, `BY_HALVES`). Tabela nova: `TABLES` em `rebuild.rs`. Com chave, segredo, imagem ou confiança: veja `remove_keys` (`backup_folder.rs`) e as regras de `restore.rs`.
 
 ## Idiomas
 

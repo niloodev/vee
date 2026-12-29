@@ -4,7 +4,22 @@ import { describe, expect, it } from "vitest";
 
 import { IMAGE_TYPES } from "@/shared/utils";
 
-import { MAX_IMAGE_LENGTH } from "./items.schemas";
+import { MAX_IMAGE_LENGTH, mediaItemSchema } from "./items.schemas";
+
+describe("rating", () => {
+  it.each([
+    [0, true],
+    [0.5, true],
+    [5, true],
+    [3.3, false],
+    [5.5, false],
+    [-0.5, false],
+  ])("with %d is valid: %s", (rating, isValid) => {
+    expect(mediaItemSchema.shape.rating.safeParse(rating).success).toBe(
+      isValid,
+    );
+  });
+});
 
 describe("imageSchema", () => {
   it("keeps the same images as a restore, which would drop the others", () => {

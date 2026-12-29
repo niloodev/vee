@@ -6,7 +6,6 @@ import { Icon } from "@/shared/components/atoms";
 import { frogMessages, useText } from "@/shared/i18n";
 import { whenClosed } from "@/shared/utils";
 
-import { ROWS_PER_PAGE } from "./ImportPreview.constants";
 import { idOf, useImportPreview } from "./ImportPreview.hook";
 import { messages } from "./ImportPreview.messages";
 import type { ImportPreviewProps } from "./ImportPreview.types";
@@ -65,7 +64,7 @@ export function ImportPreview(props: ImportPreviewProps) {
             caption={t(messages.caption)}
             hideCaption
             size="sm"
-            pageSize={ROWS_PER_PAGE}
+            virtual
             maxHeight="22rem"
             selectable
             selected={chosen}

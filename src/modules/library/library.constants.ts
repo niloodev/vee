@@ -1,3 +1,4 @@
+import { MAX_RATING, RATING_STEP } from "@/core/models/items";
 import type {
   LibrarySort,
   LibraryView,
@@ -7,6 +8,12 @@ import { message } from "@/shared/i18n";
 import type { Message } from "@/shared/i18n";
 
 export const MAX_FEATURED = 12;
+
+/** Every rating there is, from the best one to none. */
+export const RATINGS = Array.from(
+  { length: MAX_RATING / RATING_STEP + 1 },
+  (_, index) => MAX_RATING - index * RATING_STEP,
+);
 
 export const SORT_OPTIONS: { value: LibrarySort; label: Message }[] = [
   { value: "recent", label: message("Recently added", "Mais recentes") },

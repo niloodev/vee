@@ -8,7 +8,7 @@ import type { Translate } from "@/shared/i18n";
 import type { MenuContent } from "@/shared/types";
 
 import type { BrowseMenuProps } from "./browseMenu.types";
-import { menuIcon, withLines } from "./menu.utils";
+import { choiceMenu, menuIcon, withLines } from "./menu.utils";
 
 /** The menu of the library itself, away from any item. */
 export const browseMenu = (
@@ -49,12 +49,19 @@ export const browseMenu = (
       })),
     ],
     [
-      { type: "heading", label: t(browseMessages.sortBy), single: true },
-      ...SORT_OPTIONS.map((option) => ({
-        label: t(option.label),
-        checked: option.value === sort,
-        onSelect: () => onSort(option.value),
-      })),
+      choiceMenu(
+        {
+          label: t(browseMessages.sortBy),
+          icon: "sort",
+          options: SORT_OPTIONS.map(({ value, label }) => ({
+            value,
+            label: t(label),
+          })),
+          value: sort,
+          onChoose: onSort,
+        },
+        t,
+      ),
     ],
     [
       {

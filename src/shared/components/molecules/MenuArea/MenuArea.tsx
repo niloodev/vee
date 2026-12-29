@@ -13,7 +13,7 @@ export function MenuArea({
   className,
   children,
 }: MenuAreaProps) {
-  const { menu, chooseOnMenu, chooseOnTouch, keepTouch } = useMenuArea({
+  const { areaRef, itemsAt, labelAt, focusOpener } = useMenuArea({
     label,
     items,
     menuOf,
@@ -21,18 +21,16 @@ export function MenuArea({
 
   return (
     <ContextMenu
-      label={menu.label}
-      items={menu.items}
+      ref={areaRef}
+      label={labelAt}
+      items={itemsAt}
       className={className}
-      onPointerDown={keepTouch}
+      onContextMenu={focusOpener}
+      onPointerDown={(event) => {
+        if (event.pointerType === "touch") focusOpener(event);
+      }}
     >
-      <div
-        className="contents"
-        onContextMenu={chooseOnMenu}
-        onPointerDown={chooseOnTouch}
-      >
-        {children}
-      </div>
+      {children}
     </ContextMenu>
   );
 }

@@ -26,6 +26,8 @@ export const shortTitle = (title: string) =>
 
 /** What a change made from the menu did to the item. */
 export const describeChange = ({ previous, item }: ItemChange): Message => {
+  if (item.rating !== previous.rating)
+    return item.rating === 0 ? messages.unrated : messages.rated(item.rating);
   if (item.status === "archived") return messages.archived;
   if (item.domain === "games" || item.status !== previous.status)
     return messages.nowIn(STATUS_LABELS[item.status]);

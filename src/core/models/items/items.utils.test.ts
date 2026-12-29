@@ -117,6 +117,15 @@ describe("items.utils", () => {
     });
   });
 
+  it.each([null, 7.5, Number.POSITIVE_INFINITY])(
+    "reads a rating of %s as none",
+    (rating) => {
+      const row = { ...toRow(fullGame), rating: rating as number };
+
+      expect(toItem(row).rating).toBe(0);
+    },
+  );
+
   it("falls back to no genres when the stored JSON is broken", () => {
     const row = toRow(itemsSeed[0]);
 

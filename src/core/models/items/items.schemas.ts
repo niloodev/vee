@@ -30,6 +30,9 @@ export const MAX_GENRE_LENGTH = 60;
 export const MAX_LABEL = 300;
 export const MAX_TEXT = 10_000;
 export const MAX_LAUNCH = 2000;
+export const MAX_RATING = 5;
+/** A rating goes by half stars. */
+export const RATING_STEP = 0.5;
 
 const count = z.number().int().min(0).max(MAX_COUNT).default(0);
 const label = z.string().trim().max(MAX_LABEL).default("");
@@ -50,7 +53,7 @@ const baseFields = {
   id: z.number().int().positive().optional(),
   uid: z.string().min(1).max(64).optional(),
   title: z.string().trim().min(1).max(MAX_LABEL),
-  rating: z.number().int().min(0).max(5).default(0),
+  rating: z.number().min(0).max(MAX_RATING).multipleOf(RATING_STEP).default(0),
   year: z.number().int().min(0).max(MAX_YEAR).optional(),
   genres: z
     .array(z.string().trim().min(1).max(MAX_GENRE_LENGTH))

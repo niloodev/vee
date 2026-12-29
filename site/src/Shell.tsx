@@ -126,6 +126,7 @@ export function Shell() {
     <Window ref={box} title={say("site terminal", "terminal do site")} flush>
       <Terminal
         label={say("Site terminal", "Terminal do site")}
+        commandLabel={say("Command", "Comando")}
         lines={lines}
         onCommand={run}
         maxHeight="18rem"

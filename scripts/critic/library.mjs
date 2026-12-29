@@ -123,7 +123,7 @@ const mediaItem = (index) => {
     total,
     value: status === "completed" ? total : Math.min(total, index % 7),
     epDuration: unit === "eps" ? 45 : 0,
-    rating: index % 6,
+    rating: (index % 11) / 2,
     year: index % 9 === 4 ? undefined : 1990 + (index % 35),
     genres:
       index % 4 === 2 ? [] : [pick(GENRES, index), pick(GENRES, index + 2)],
@@ -146,7 +146,7 @@ const gameItem = (index) => ({
   developer: index % 4 === 1 ? "" : "Supergiant Games",
   publisher: "",
   playtime: (index * 37) % 4000,
-  rating: index % 6,
+  rating: (index % 11) / 2,
   year: index % 9 === 4 ? undefined : 1991 + (index % 34),
   genres: [pick(GENRES, index + 4)],
   description: index % 4 === 1 ? "" : "Run, die, learn, and try again.",
@@ -172,7 +172,7 @@ const progress = Array.from({ length: 40 }, (_, index) => ({
 writeFileSync(
   output,
   JSON.stringify(
-    { app: "vee", version: 2, exportedAt: daysAgo(0), items, progress },
+    { app: "vee", version: 3, exportedAt: daysAgo(0), items, progress },
     null,
     2,
   ),

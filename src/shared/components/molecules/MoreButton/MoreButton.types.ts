@@ -5,4 +5,6 @@ export interface MoreButtonProps {
   title: string;
   /** Built only when the menu opens. */
   menu: () => MenuContent | null;
+  /** Over a picture, where a button with no background would get lost. */
+  isOverImage?: boolean;
 }
