@@ -9,8 +9,8 @@ import {
   Stepper,
 } from "@niloodev/frog-ui";
 
+import { RestoreDialog } from "@/modules/backups/components/organisms";
 import { Icon } from "@/shared/components/atoms";
-
 import { frogMessages, useText } from "@/shared/i18n";
 
 import { ACCOUNTS_STEP, STEPS } from "./WelcomeModal.constants";
@@ -39,6 +39,9 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
     hasAccounts,
     isLast,
     canCancel,
+    isRestoring,
+    openRestore,
+    closeRestore,
   } = useWelcomeModal({ onComplete });
 
   return (
@@ -68,7 +71,11 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
             className="min-h-[260px] outline-none"
           >
             {step === 0 && (
-              <WelcomeIntro value={draft.language} onChange={setLanguage} />
+              <WelcomeIntro
+                value={draft.language}
+                onChange={setLanguage}
+                onRestore={canCancel ? undefined : openRestore}
+              />
             )}
             {step === 1 && (
               <WelcomeProfile
@@ -136,6 +143,7 @@ export function WelcomeModal({ onComplete }: WelcomeModalProps) {
           </div>
         </div>
       </Card>
+      {isRestoring && <RestoreDialog onClose={closeRestore} />}
     </div>
   );
 }

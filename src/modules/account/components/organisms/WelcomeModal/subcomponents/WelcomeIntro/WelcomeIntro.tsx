@@ -1,4 +1,4 @@
-import { List, Logo } from "@niloodev/frog-ui";
+import { Button, List, Logo } from "@niloodev/frog-ui";
 
 import { Icon, PlayMark } from "@/shared/components/atoms";
 
@@ -9,7 +9,7 @@ import { messages } from "./WelcomeIntro.messages";
 import { FEATURES } from "../../WelcomeModal.constants";
 import type { WelcomeIntroProps } from "../../WelcomeModal.types";
 
-export function WelcomeIntro(props: WelcomeIntroProps) {
+export function WelcomeIntro({ onRestore, ...language }: WelcomeIntroProps) {
   const t = useText();
 
   return (
@@ -44,8 +44,18 @@ export function WelcomeIntro(props: WelcomeIntroProps) {
         }))}
       />
       <div className="w-[240px] text-left">
-        <LanguageSelect {...props} />
+        <LanguageSelect {...language} />
       </div>
+      {onRestore && (
+        <Button
+          variant="ghost"
+          size="sm"
+          icon={<Icon name="undo" size={14} />}
+          onClick={onRestore}
+        >
+          {t(messages.restore)}
+        </Button>
+      )}
     </div>
   );
 }

@@ -4,10 +4,12 @@ use std::path::{Path, PathBuf};
 
 use serde::Serialize;
 use tauri::{AppHandle, Manager, State};
-use time::OffsetDateTime;
+use time::{Date, OffsetDateTime, Time};
 
-const DATABASE_FILE: &str = "vee.db";
-const BACKUPS_DIR: &str = "backups";
+use crate::restore;
+
+pub const DATABASE_FILE: &str = "vee.db";
+pub const BACKUPS_DIR: &str = "backups";
 const SCHEMA_FILE: &str = "schema-version";
 const KEPT_BACKUPS: usize = 3;
 
@@ -17,9 +19,11 @@ pub struct StorageInfo {
     backups: PathBuf,
 }
 
-fn backup_name(now: OffsetDateTime) -> String {
+/// A copy kept in a folder that other computers may use too says which one made it.
+pub fn backup_name(computer: Option<&str>, now: OffsetDateTime) -> String {
+    let computer = computer.map(|name| format!("{name}-")).unwrap_or_default();
     format!(
-        "vee-{:04}{:02}{:02}-{:02}{:02}{:02}-{:03}.db",
+        "vee-{computer}{:04}{:02}{:02}-{:02}{:02}{:02}-{:03}.db",
         now.year(),
         u8::from(now.month()),
         now.day(),
@@ -30,19 +34,91 @@ fn backup_name(now: OffsetDateTime) -> String {
     )
 }
 
-fn new_backup_path(data_dir: &Path) -> io::Result<PathBuf> {
+/// Who made a backup and when, read from its name. Nothing for any other file.
+pub struct BackupName {
+    pub computer: Option<String>,
+    pub taken_at: String,
+    pub moment: OffsetDateTime,
+}
+
+fn digits(text: &str, length: usize) -> Option<&str> {
+    (text.len() == length && text.bytes().all(|byte| byte.is_ascii_digit())).then_some(text)
+}
+
+fn is_computer_name(name: &str) -> bool {
+    !name.is_empty()
+        && name
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
+}
+
+fn moment_of(day: &str, time: &str) -> Option<OffsetDateTime> {
+    let month = day[4..6].parse::<u8>().ok()?.try_into().ok()?;
+    let date = Date::from_calendar_date(day[..4].parse().ok()?, month, day[6..].parse().ok()?);
+    let hour = Time::from_hms(
+        time[..2].parse().ok()?,
+        time[2..4].parse().ok()?,
+        time[4..].parse().ok()?,
+    );
+    Some(OffsetDateTime::new_utc(date.ok()?, hour.ok()?))
+}
+
+pub fn parse_backup_name(name: &str) -> Option<BackupName> {
+    let mut parts = name
+        .strip_prefix("vee-")?
+        .strip_suffix(".db")?
+        .rsplitn(4, '-');
+    let millis = digits(parts.next()?, 3)?;
+    let time = digits(parts.next()?, 6)?;
+    let day = digits(parts.next()?, 8)?;
+    let computer = parts.next();
+    if !computer.is_none_or(is_computer_name) {
+        return None;
+    }
+    let moment = moment_of(day, time)?;
+    Some(BackupName {
+        computer: computer.map(Into::into),
+        taken_at: format!(
+            "{}-{}-{}T{}:{}:{}.{millis}Z",
+            &day[..4],
+            &day[4..6],
+            &day[6..],
+            &time[..2],
+            &time[2..4],
+            &time[4..]
+        ),
+        moment,
+    })
+}
+
+pub fn new_backup_path(data_dir: &Path) -> io::Result<PathBuf> {
     let backups = data_dir.join(BACKUPS_DIR);
     fs::create_dir_all(&backups)?;
-    Ok(backups.join(backup_name(OffsetDateTime::now_utc())))
+    Ok(backups.join(backup_name(None, OffsetDateTime::now_utc())))
 }
 
-fn wal_of(database: &Path) -> PathBuf {
-    let mut name = database.as_os_str().to_owned();
-    name.push("-wal");
-    PathBuf::from(name)
+/// What SQLite leaves next to a database that was not closed. They belong to it: next to another database, they would change it.
+pub fn companions(database: &Path) -> [PathBuf; 2] {
+    ["-wal", "-journal"].map(|ending| {
+        let mut name = database.as_os_str().to_owned();
+        name.push(ending);
+        PathBuf::from(name)
+    })
 }
 
-fn prune(data_dir: &Path) -> io::Result<()> {
+/// A database and the companions it has, each with the name it takes in the target.
+pub fn files_of(database: &Path, target: &Path) -> Vec<(PathBuf, PathBuf)> {
+    let mut files = vec![(database.to_owned(), target.to_owned())];
+    files.extend(
+        companions(database)
+            .into_iter()
+            .zip(companions(target))
+            .filter(|(companion, _)| companion.exists()),
+    );
+    files
+}
+
+pub fn prune(data_dir: &Path) -> io::Result<()> {
     let mut backups: Vec<PathBuf> = fs::read_dir(data_dir.join(BACKUPS_DIR))?
         .filter_map(|entry| entry.ok().map(|entry| entry.path()))
         .filter(|path| {
@@ -54,10 +130,8 @@ fn prune(data_dir: &Path) -> io::Result<()> {
     backups.sort();
     let excess = backups.len().saturating_sub(KEPT_BACKUPS);
     for backup in &backups[..excess] {
-        fs::remove_file(backup)?;
-        let wal = wal_of(backup);
-        if wal.exists() {
-            fs::remove_file(wal)?;
+        for (file, _) in files_of(backup, backup) {
+            fs::remove_file(file)?;
         }
     }
     Ok(())
@@ -76,17 +150,15 @@ fn before_migrations(data_dir: &Path, schema_version: i64) -> io::Result<()> {
     let target = new_backup_path(data_dir)?;
     let database = data_dir.join(DATABASE_FILE);
     if database.exists() {
-        let wal = wal_of(&database);
-        if wal.exists() {
-            fs::copy(wal, wal_of(&target))?;
+        for (file, copy) in files_of(&database, &target) {
+            fs::copy(file, copy)?;
         }
-        fs::copy(&database, &target)?;
         prune(data_dir)?;
     }
     fs::write(marker, current)
 }
 
-fn data_dir(app: &AppHandle) -> Result<PathBuf, String> {
+pub fn data_dir(app: &AppHandle) -> Result<PathBuf, String> {
     app.path()
         .app_config_dir()
         .map_err(|error| error.to_string())
@@ -94,10 +166,17 @@ fn data_dir(app: &AppHandle) -> Result<PathBuf, String> {
 
 pub struct SchemaVersion(pub i64);
 
+/// Held by who reads the file of the library, or changes it for another, without the connection of the window.
+#[derive(Default)]
+pub struct LibraryFile(pub tokio::sync::Mutex<()>);
+
 /// Called by the window before it opens the database. If the copy fails, the database stays closed.
 #[tauri::command]
 pub fn prepare_database(app: AppHandle, schema: State<'_, SchemaVersion>) -> Result<(), String> {
-    before_migrations(&data_dir(&app)?, schema.0).map_err(|error| error.to_string())
+    let dir = data_dir(&app)?;
+    restore::finish_pending(&dir)
+        .and_then(|()| before_migrations(&dir, schema.0))
+        .map_err(|error| error.to_string())
 }
 
 #[tauri::command]
@@ -122,13 +201,7 @@ pub fn prune_backups(app: AppHandle) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    fn temp_dir(name: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("vee-test-{name}-{}", std::process::id()));
-        let _ = fs::remove_dir_all(&dir);
-        fs::create_dir_all(&dir).unwrap();
-        dir
-    }
+    use crate::testing::temp_dir;
 
     fn databases(dir: &Path) -> Vec<String> {
         let mut names: Vec<String> = fs::read_dir(dir.join(BACKUPS_DIR))
@@ -153,8 +226,31 @@ mod tests {
         assert_eq!(names.len(), 1);
         let copy = dir.join(BACKUPS_DIR).join(&names[0]);
         assert_eq!(fs::read_to_string(&copy).unwrap(), "data");
-        assert_eq!(fs::read_to_string(wal_of(&copy)).unwrap(), "pending");
+        assert_eq!(
+            fs::read_to_string(&companions(&copy)[0]).unwrap(),
+            "pending"
+        );
         fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn reads_back_the_names_it_gives() {
+        let now = OffsetDateTime::from_unix_timestamp(1_798_542_791).unwrap();
+        for computer in [None, Some("DESK-01")] {
+            let name = parse_backup_name(&backup_name(computer, now)).unwrap();
+            assert_eq!(name.computer.as_deref(), computer);
+            assert_eq!(name.taken_at, "2026-12-29T11:13:11.000Z");
+        }
+        for other in [
+            "vee.db",
+            "mine.db",
+            "vee-20261229-031311-173.db-wal",
+            "vee-20261229-031311.db",
+            "vee-..\\PC-20261229-031311-173.db",
+            "vee--20261229-031311-173.db",
+        ] {
+            assert!(parse_backup_name(other).is_none(), "{other}");
+        }
     }
 
     #[test]

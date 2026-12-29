@@ -72,6 +72,14 @@ Pedido do dono durante a 23 (decisão #108).
 | 24 | Sem a divisão entre nativo e emulado | Nenhuma tela fala em tipo de jogo; um jogo emulado que já existia continua abrindo com o mesmo comando, e o de uma exportação antiga também, se o arquivo trouxer o emulador e os argumentos dele | ✅ |
 | 25 | Release 1.6.0 | O Vee 1.5.0 instalado encontra a versão nova, atualiza pelo próprio app e abre com os dados | ✅ |
 
+Meta seguinte: backup fora do computador, sem servidor (decisões #110 e #111). Uma branch só para as duas.
+
+| # | Entrega | Critério de aceite | Estado |
+|---|---|---|---|
+| 26 | Restaurar um backup pelo app, em Configurações e nas boas-vindas | Restaurar devolve a biblioteca daquele dia sem fechar o app; o que havia vira backup; um arquivo danificado, de fora ou de versão mais nova é recusado sem mudar nada | ◐ |
+| 27 | Backup diário numa pasta escolhida | Com uma pasta do OneDrive, a cópia do dia aparece nela sem as chaves; dois computadores na mesma pasta não se misturam; a pasta que sumiu avisa uma vez por abertura | ◐ |
+| | Backup direto no Google Drive (adiado) | Precisa de app verificado no Google, política de privacidade no site e domínio confirmado. Com a permissão `drive.file`, o Vee só veria os arquivos dele | |
+
 ## Definido para cada etapa
 
 | Etapa | Ponto |
@@ -86,7 +94,7 @@ Pedido do dono durante a 23 (decisão #108).
 
 | Etapa | Achado |
 |---|---|
-| F6 | "Launcher" sem tradução em pt-BR e tamanhos de texto soltos (`text-[11..14px]`) em `DataTab`, `CoversTab`, `CoverSearch` e `TitleCell` (anterior à etapa); as caixas das abas `DataTab` e `AboutTab` são feitas à mão onde o pacote tem `Card` |
+| F6 | "Launcher" sem tradução em pt-BR e tamanhos de texto soltos (`text-[11..14px]`) em `DataTab`, `CoversTab`, `CoverSearch` e `TitleCell` (anterior à etapa); as caixas da aba `AboutTab` são feitas à mão onde o pacote tem `Card` |
 | F7 | Sem atalho para pular a barra de título e a lateral: desde a 0.4.0 o `AppShell` aceita a área de arrastar (`topbarProps`), falta adotá-lo no lugar da barra própria (`shell/Titlebar`, sobre o `Topbar`) e do `Sidebar` solto (decisão #88); abertura sem os botões da janela (suspeita) |
 | depois da 1.2 | A grade de miniaturas da busca de capas é feita à mão (`ul` com `grid-cols` e `img`): trocar por `Grid` e `Cover` do pacote; e os espaços entre os blocos do painel (`mb-[30px]`, `mb-[34px]`) por um `Stack` |
 | F7 | Com um diálogo aberto a 1280 x 720, ele cobre a barra de título e não dá para arrastar nem fechar a janela (suspeita, anterior à etapa) |
@@ -141,3 +149,4 @@ Pedido do dono durante a 23 (decisão #108).
 | 2026-12-27 | 23 | crítico do Impeccable na janela: média 7,9, Nielsen 32/40, corrigir > corrigido (botão sem efeito ao conectar, ícone de "Emulados", cartões longos, motivo cortado em "Jogar") · quality: corrigir > corrigido ("Jogar" quebrava se o programa mudasse de pasta, uma ficha estranha derrubava o catálogo) · security: aprovado, com o jogo ligado sempre no programa que o Windows registra e datas do futuro ignoradas · ui, pelo código: corrigir > corrigido (aviso que mandava conferir a internet, anel de foco cortado nas boas-vindas, foco depois da prévia) · docs: corrigir > corrigido | Validada pelo dono no app, antes das correções dos revisores: o que mudou está em `docs/VALIDATE.md`. O CI da PR #15 passou, com o `next build` |
 | 2026-12-27 | 24 | crítico do Impeccable na janela: média 8,0, Nielsen 31/40, corrigir > corrigido (plataforma fora da lista e da busca, "Jogar" sem a ROM) · quality: corrigir > corrigido (exportação antiga importada por cima apagava o launcher de quem usava o emulador padrão) · security: aprovado, com limite de tamanho na conversão e os argumentos de rede registrados em `docs/SECURITY.md` · ui, pelo código, e docs: corrigir > corrigido | Validada pelo dono no app, antes das correções dos revisores: o que mudou está em `docs/VALIDATE.md`. O CI da PR #15 passou, com o `next build` |
 | 2026-12-27 | 1.6.0 | Versão 1.6.0 em `package.json`, `tauri.conf.json` e `Cargo.toml`, `CHANGELOG` fechado e tag `v1.6.0`: o `release.yml` gera a release em rascunho | Publicada pelo dono em 2026-12-27. Primeira atualização de verdade pelo próprio app, da 1.5.0 para a 1.6.0, no Vee dele: a migration 15 rodou no banco, com cópia antes |
+| 2026-12-29 | 26 e 27 | security: corrigir > corrigido (um backup com o esquema adulterado mantinha a confiança de um launcher: agora só as linhas passam, para um banco novo; o Stremio não pedia para reconectar) · quality: corrigir > corrigido (falha seguinte calada depois de uma cópia manual, restaurar apagava backups, cópia e troca ao mesmo tempo, gravação antiga que podia cair no banco novo) · ui: corrigir > corrigido (Backups no topo da aba Dados, foco e aviso da lista vazia, erro velho ao lado de "Ligado", origem na confirmação) · docs: corrigir > corrigido | Validadas pelo dono no app antes das correções dos revisores: o que mudou está em `docs/VALIDATE.md`. Conferido na janela real: cópia, restauração e volta de um banco quebrado pela tela de erro. O `next build` não coube na memória deste computador: fica para o CI |

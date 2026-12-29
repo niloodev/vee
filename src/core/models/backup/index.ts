@@ -1,2 +1,20 @@
-export { createBackup, getStorageInfo } from "./backup";
-export type { IBackupModels, StorageInfo } from "./backup.types";
+export {
+  checkBackup,
+  copyToBackupFolder,
+  createBackup,
+  forgetBackupFolder,
+  getBackupFolder,
+  getStorageInfo,
+  listBackups,
+  pickBackup,
+  pickBackupFolder,
+  restoreBackup,
+} from "./backup";
+export type {
+  BackupChoice,
+  BackupContents,
+  BackupFile,
+  BackupFolder,
+  IBackupModels,
+  StorageInfo,
+} from "./backup.types";

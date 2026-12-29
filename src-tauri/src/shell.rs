@@ -18,8 +18,8 @@ use windows::Win32::System::Environment::ExpandEnvironmentStringsW;
 use windows::Win32::UI::Shell::Common::COMDLG_FILTERSPEC;
 use windows::Win32::UI::Shell::{
     FileOpenDialog, IFileOpenDialog, IShellItem, IShellLinkW, SHGetKnownFolderPath, ShellLink,
-    FOS_FILEMUSTEXIST, FOS_FORCEFILESYSTEM, FOS_NODEREFERENCELINKS, KF_FLAG_DEFAULT,
-    SIGDN_FILESYSPATH, SLGP_RAWPATH,
+    FILEOPENDIALOGOPTIONS, FOS_FILEMUSTEXIST, FOS_FORCEFILESYSTEM, FOS_NODEREFERENCELINKS,
+    FOS_PATHMUSTEXIST, FOS_PICKFOLDERS, KF_FLAG_DEFAULT, SIGDN_FILESYSPATH, SLGP_RAWPATH,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     DestroyIcon, GetIconInfo, PrivateExtractIconsW, HICON, ICONINFO,
@@ -209,19 +209,21 @@ pub fn read_icon(path: &Path) -> Option<Pixels> {
     }
 }
 
-/// Opens the file picker for a program or a shortcut. Returns the shortcut itself, not its target.
-pub fn pick_program(owner: HWND) -> Result<Option<PathBuf>> {
+fn pick(
+    owner: HWND,
+    options: FILEOPENDIALOGOPTIONS,
+    patterns: Option<PCWSTR>,
+) -> Result<Option<PathBuf>> {
     unsafe {
         let dialog: IFileOpenDialog =
             CoCreateInstance(&FileOpenDialog, None, CLSCTX_INPROC_SERVER)?;
-        dialog.SetOptions(
-            dialog.GetOptions()? | FOS_NODEREFERENCELINKS | FOS_FORCEFILESYSTEM | FOS_FILEMUSTEXIST,
-        )?;
-        let patterns: PCWSTR = w!("*.exe;*.lnk;*.url");
-        dialog.SetFileTypes(&[COMDLG_FILTERSPEC {
-            pszName: patterns,
-            pszSpec: patterns,
-        }])?;
+        dialog.SetOptions(dialog.GetOptions()? | FOS_FORCEFILESYSTEM | options)?;
+        if let Some(patterns) = patterns {
+            dialog.SetFileTypes(&[COMDLG_FILTERSPEC {
+                pszName: patterns,
+                pszSpec: patterns,
+            }])?;
+        }
         match dialog.Show(Some(owner)) {
             Err(error) if error.code() == ERROR_CANCELLED.to_hresult() => return Ok(None),
             shown => shown?,
@@ -229,6 +231,23 @@ pub fn pick_program(owner: HWND) -> Result<Option<PathBuf>> {
         let item: IShellItem = dialog.GetResult()?;
         Ok(take(item.GetDisplayName(SIGDN_FILESYSPATH)?).map(PathBuf::from))
     }
+}
+
+/// Opens the file picker for a program or a shortcut. Returns the shortcut itself, not its target.
+pub fn pick_program(owner: HWND) -> Result<Option<PathBuf>> {
+    pick(
+        owner,
+        FOS_NODEREFERENCELINKS | FOS_FILEMUSTEXIST,
+        Some(w!("*.exe;*.lnk;*.url")),
+    )
+}
+
+pub fn pick_folder(owner: HWND) -> Result<Option<PathBuf>> {
+    pick(owner, FOS_PICKFOLDERS | FOS_PATHMUSTEXIST, None)
+}
+
+pub fn pick_backup(owner: HWND) -> Result<Option<PathBuf>> {
+    pick(owner, FOS_FILEMUSTEXIST, Some(w!("*.db")))
 }
 
 #[cfg(test)]

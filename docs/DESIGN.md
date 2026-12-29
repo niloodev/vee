@@ -68,6 +68,7 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | `MenuArea`, `MoreButton`; menus de item, biblioteca, lateral, barra de título, capa e campos de imagem | `ContextMenu` e `DropdownMenu` com `IconButton` (decisão #89; pendências #37 a #43) | 14 | feito |
 | `integrations` `ServiceCard`, `SyncButton`, `ImportPreview` | `Card` com `StatusDot`, `Switch` e `ProgressBar`; `IconButton` com `Spinner` e `Tooltip`; `Dialog` com `DataTable` (pendências #44 e #45) | 18 | feito |
 | `integrations` `KeyDialog`; `account` `KeyRow`, `WelcomeAccounts` | `Dialog` com `List`, `PasswordInput` e `Alert`; `StatusDot` com `Button`; o `IntegrationsPanel` no passo Contas (pendência #46) | 21 | feito |
+| `backups` `BackupsPanel`, `RestoreDialog`; `account` `DataTab` | `Card` com `StatusDot`, `Alert` e `Button`; `Dialog` com `DataTable` (`onRowOpen`, `maxHeight`) e `Spinner`; `AlertDialog` com `description` e `DescriptionList` para confirmar | 26 | feito |
 
 ## Crítico visual
 

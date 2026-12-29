@@ -1,18 +1,20 @@
 # Segurança
 
-App local de um usuário. As entradas não confiáveis são o JSON importado (inclusive o launcher dentro dele), os atalhos, os arquivos da Steam e do RecompLauncher, os ícones de programas, as imagens (também as coladas), as respostas da busca de imagens, o que vem das contas conectadas (biblioteca, addons e imagens do Stremio; jogos, fichas e a página de login da Steam; imagens do RecompLauncher), o `latest.json` da atualização e os pedidos do servidor MCP.
+App local de um usuário. As entradas não confiáveis são o JSON importado (inclusive o launcher dentro dele), o backup que vem da pasta escolhida ou de um arquivo, os atalhos, os arquivos da Steam e do RecompLauncher, os ícones de programas, as imagens (também as coladas), as respostas da busca de imagens, o que vem das contas conectadas (biblioteca, addons e imagens do Stremio; jogos, fichas e a página de login da Steam; imagens do RecompLauncher), o `latest.json` da atualização e os pedidos do servidor MCP.
 
 ## Controles
 
 | Área | Controle | Onde |
 |---|---|---|
 | Permissões nativas | Plugins em lista explícita, só a janela `main`. Os comandos próprios do app não passam por ela: cada um valida o que recebe | `src-tauri/capabilities/default.json` |
-| SQL | Só nos models, sempre com parâmetros `$n` | `src/core/models` |
+| SQL | Só nos models, sempre com parâmetros `$n`. A exceção é o Rust dos backups (`docs/ARCH.md`, Backups) | `src/core/models` |
 | Entrada | Schema Zod no controller antes do banco | `src/core/controllers` |
 | CSP | Só conteúdo do próprio app; imagens também de `data:` e `blob:`. `style-src` aceita inline, e por isso o Tauri não injeta nonce nele | `src-tauri/tauri.conf.json` |
 | Servidor de desenvolvimento | Só em `localhost` | `package.json` |
 | Imagens de item e avatar | Só `data:` PNG, JPEG, WebP ou GIF, até 3 MB; URL externa e SVG são recusados. Arquivo escolhido, colado ou buscado: até 20 MB e 50 milhões de pixels antes de decodificar | `imageSchema` em `items.schemas.ts`, `readImage` em `shared/utils` |
 | Importação | Até 200 MB, cada item validado pelo schema, prévia antes de gravar e backup antes de mudar | `src/modules/library/services/transfer` |
+| Restaurar um backup | O caminho vem do seletor do Windows ou de um nome no formato dos backups. O arquivo é copiado e só a cópia é aberta: até 1 GB com os anexos do SQLite, tabelas e migrations do Vee, sem gatilho, visão nem tabela virtual, `integrity_check`, `trusted_schema` desligado. **Ela também não vira a biblioteca**: um esquema adulterado poderia anular o que o Vee grava, então só os valores passam, com o tipo de cada coluna, para um banco novo. Em tudo o que vem da pasta ou de um arquivo, mesmo feito aqui, os launchers perdem a confiança que neste computador não têm, a imagem e o avatar seguem a regra das imagens (acima), a cor que não é `#rrggbb` é apagada e a procura por atualização fica como está. O MCP fica sempre como está neste computador. A troca só renomeia, e o banco anterior vira backup | `src-tauri/src/restore.rs`, `rebuild.rs` |
+| Pasta de backup | Desligada até a pessoa escolher a pasta. A cópia sai sem as chaves do MCP, TMDB e SteamGridDB, com `VACUUM` depois de apagar para elas não ficarem nas páginas livres, e só ganha o nome final quando está completa. O Vee só apaga cópias com o nome deste computador, e ignora as de data no futuro | `src-tauri/src/backup_folder.rs` |
 | Abrir jogos | Sem shell, argumentos separados; só `.exe` em letra de unidade ou `steam://run`, `rungameid` e `launch` com número. Launcher de fora (importado ou com argumentos de atalho) pede confirmação, mesmo editado em parte | `src-tauri/src/launcher.rs`, `launchRules.ts` |
 | Navegador | A janela só escolhe as palavras; o endereço da busca é montado no Rust, e as páginas das chaves são três endereços fixos. Imagem colada é recodificada por `readImage` (sem recorte; limites na linha de imagens) | `src-tauri/src/browser.rs` |
 | Programas instalados | Só leitura, só em letra de unidade, e a lista pula unidades de rede. Atalho com argumentos nasce sem confiança e pede confirmação. O `.lnk` é lido sem ser resolvido, para não tocar na rede, e o destino passa pelas regras de abrir jogos. Arquivos da Steam têm limite de tamanho e o id só aceita dígitos | `src-tauri/src/installed.rs`, `shell.rs`, `steam.rs` |
@@ -34,11 +36,13 @@ App local de um usuário. As entradas não confiáveis são o JSON importado (in
 
 | Ponto | Risco | Situação |
 |---|---|---|
-| Chaves do MCP, TMDB e SteamGridDB em texto puro no banco | Quem lê a conta do Windows ou um backup lê as chaves. Não saem na exportação | aceito |
+| Chaves do MCP, TMDB e SteamGridDB em texto puro no banco | Quem lê a conta do Windows ou um backup deste computador lê as chaves. Não saem na exportação nem nas cópias da pasta | aceito |
 | Um endereço IPv6 global da rede de casa, ou o IP público do roteador, conta como internet pública | Um addon malicioso da própria conta conseguiria pedir uma página ali. A resposta só chega à janela se tiver o formato de uma ficha ou de uma imagem | aceito |
 | Desconectar apaga a chave deste computador, mas não encerra a sessão no Stremio nem na Steam, nem cancela uma chave que a pessoa criou, o que se faz na página dela | Quem copiou a chave antes continua lendo a conta | aceito: encerrar poderia derrubar a sessão do navegador da pessoa |
 | O perfil da janela da Steam guarda a sessão em arquivo, com a proteção do WebView2 | Outro programa da mesma pessoa consegue usar essa sessão, como a de qualquer navegador | aceito: é o que evita pedir o login todo dia. Desconectar apaga |
 | Quem lê a conta do Windows lê o Gerenciador de Credenciais | Outro programa da mesma pessoa consegue ler o acesso salvo | aceito: é o cofre do sistema, e não vai junto num backup do banco |
+| As cópias da pasta não são cifradas | Quem lê a pasta, ou a conta da nuvem dela, lê a biblioteca, as anotações, o histórico, o perfil, o caminho e os argumentos dos jogos e o nome das contas conectadas (no Stremio, o e-mail). As chaves e o acesso às contas não vão | aceito: cifrar pediria uma senha que, perdida, inutiliza o backup |
+| Dois computadores com o mesmo nome na mesma pasta | O Vee os toma por um só: a cópia do dia de um pode apagar a do outro | aceito: o Windows dá um nome diferente a cada um, e basta trocar um deles |
 | Porta 9222 aberta durante o `dev:critic` | Qualquer programa da máquina controla a janela de dev enquanto ela está aberta, inclusive chamando o `invoke` com as permissões dela (SQL, launcher, rede). Não é privilégio novo para um processo local, e páginas web não alcançam a porta. O banco de dev não tem dados reais, mas uma conta conectada nele sim: a janela lê a biblioteca dela (a chave não sai) | aceito, só em dev; desconecte ao terminar |
 | Instalador sem assinatura de código | O Windows avisa ao instalar; a página da release traz o SHA-256. A chave da atualização não muda isso | aceito |
 | Chave da atualização perdida | Nenhum Vee instalado se atualiza mais sozinho: é preciso instalar à mão uma versão com a chave nova | aceito, com cópia fora do PC (`docs/DEPLOY.md`) |
