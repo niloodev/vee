@@ -564,6 +564,21 @@ mod tests {
         done
     }
 
+    #[test]
+    fn refuses_a_file_too_large_before_copying_it() {
+        let dir = temp_dir("restore-large");
+        let source = dir.join("large.db");
+        fs::File::create(&source)
+            .and_then(|file| file.set_len(MAX_SIZE + 1))
+            .unwrap();
+
+        let refused = take_copy(&source, &dir.join(WORK_DIR));
+
+        assert_eq!(refused, Err(Refusal::NotABackup));
+        assert!(!dir.join(WORK_DIR).exists());
+        fs::remove_dir_all(dir).unwrap();
+    }
+
     #[tokio::test]
     async fn restores_only_what_was_checked() {
         let (dir, source) = staged("restore-unchecked").await;

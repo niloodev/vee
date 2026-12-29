@@ -61,7 +61,9 @@ describe("backup controller", () => {
   });
 
   it("keeps the reason the native side gives", async () => {
-    vi.mocked(models.copyToBackupFolder).mockRejectedValue("missing");
+    vi.mocked(models.copyToBackupFolder)
+      .mockRejectedValueOnce("missing")
+      .mockRejectedValueOnce("settingsNotRead");
     vi.mocked(models.pickBackupFolder).mockRejectedValue("notSaved");
     vi.mocked(models.checkBackup).mockRejectedValue("newer");
     vi.mocked(models.restoreBackup).mockRejectedValue("notRead");
@@ -71,6 +73,9 @@ describe("backup controller", () => {
     });
     expect(await pickBackupFolder()).toEqual({
       error: backupErrors.folderNotSaved,
+    });
+    expect(await copyToBackupFolder()).toEqual({
+      error: backupErrors.folderNotRead,
     });
     expect(await checkBackup(choice)).toEqual({ error: backupErrors.newer });
     expect(await restoreBackup(choice)).toEqual({

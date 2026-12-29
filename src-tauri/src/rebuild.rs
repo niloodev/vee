@@ -155,6 +155,21 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn knows_how_to_read_the_type_of_every_column() {
+        let dir = temp_dir("rebuild-columns");
+        let source = dir.join("source.db");
+        library(&source).await;
+
+        for (table, _) in TABLES {
+            let unknown = format!(
+                "SELECT COUNT(*) FROM pragma_table_info('{table}') WHERE type NOT IN ('TEXT', 'INTEGER')"
+            );
+            assert_eq!(number(&source, &unknown).await, 0, "{table}");
+        }
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[tokio::test]
     async fn keeps_every_value_of_a_library() {
         let dir = temp_dir("rebuild-same");
         let (source, target) = (dir.join("source.db"), dir.join("target.db"));
