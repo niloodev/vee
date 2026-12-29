@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -56,7 +56,8 @@ describe("Titlebar", () => {
       await screen.findByRole("button", { name: "Restore" }),
     );
 
-    expect(await screen.findByText("Restore")).toBeInTheDocument();
+    const hint = screen.getByText("Restore");
+    await waitFor(() => expect(hint.style.display).toBe("block"));
   });
 
   it("has the window actions on a right click, away from the dragging area", async () => {

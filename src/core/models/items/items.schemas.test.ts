@@ -4,7 +4,12 @@ import { describe, expect, it } from "vitest";
 
 import { IMAGE_TYPES } from "@/shared/utils";
 
-import { MAX_IMAGE_LENGTH, mediaItemSchema } from "./items.schemas";
+import {
+  MAX_IMAGE_LENGTH,
+  MAX_RATING,
+  mediaItemSchema,
+  RATING_STEP,
+} from "./items.schemas";
 
 describe("rating", () => {
   it.each([
@@ -18,6 +23,20 @@ describe("rating", () => {
     expect(mediaItemSchema.shape.rating.safeParse(rating).success).toBe(
       isValid,
     );
+  });
+});
+
+describe("rating in a restore", () => {
+  it("has the same steps and the same most as in the window", () => {
+    const source = readFileSync("src-tauri/src/rebuild.rs", "utf8");
+    const most = source.match(/\("items", "rating", (\d+)\)/)?.[1];
+    const steps = source.match(/round\([^)]*\* (\d+)\) \/ (\d+)/);
+
+    expect(Number(most)).toBe(MAX_RATING);
+    expect(steps?.slice(1).map(Number)).toEqual([
+      1 / RATING_STEP,
+      1 / RATING_STEP,
+    ]);
   });
 });
 
