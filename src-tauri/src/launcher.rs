@@ -135,6 +135,19 @@ mod tests {
     const REAL_EXE: &str = r"C:\Windows\System32\where.exe";
 
     #[test]
+    fn knows_who_opens_the_game() {
+        assert_eq!(
+            opener_of("steam://run/400"),
+            steam_folder().map(|folder| Opener::steam(&folder))
+        );
+        assert_eq!(
+            opener_of(REAL_EXE),
+            Some(Opener::program(Path::new(REAL_EXE)))
+        );
+        assert_eq!(opener_of("https://example.com/game.exe"), None);
+    }
+
+    #[test]
     fn accepts_steam_links_with_a_numeric_id() {
         for link in ["steam://run/400", "steam://rungameid/13262404129552826368"] {
             assert_eq!(parse_program(link), Ok(Program::Steam(link)));

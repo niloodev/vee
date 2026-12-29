@@ -221,7 +221,7 @@ describe("a game that did not open", () => {
       payload: "one",
     });
     await act(async () => vi.mocked(listenPlayRequests).mock.lastCall?.[0]());
-    await screen.findByText(/is archived/);
+    await screen.findByText(/is archived|as not installed/);
   };
 
   it("does not offer to leave what is being written", async () => {
@@ -258,6 +258,23 @@ describe("a game that did not open", () => {
       /Vee changes the status/,
     );
   });
+
+  it.each([/shortcuts/i, /Delete/])(
+    "closes the dialog of the menu entry %s before showing the game",
+    async (entry) => {
+      await openLibrary({ ...game, status: "uninstalled" });
+      fireEvent.contextMenu(screen.getAllByText("Alpha")[0]);
+      await userEvent.click(screen.getByRole("menuitem", { name: entry }));
+      await askLater();
+      await click("See the game");
+
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Alpha" }),
+      ).toBeVisible();
+      expect(screen.queryByRole("dialog")).toBeNull();
+      expect(screen.queryByRole("alertdialog")).toBeNull();
+    },
+  );
 
   it("can be seen from the explanation, on any screen", async () => {
     vi.mocked(takePlayRequest).mockResolvedValueOnce({

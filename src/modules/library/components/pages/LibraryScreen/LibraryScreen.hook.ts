@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { IItem } from "@/core/models/items";
+import { useItemMenus, useLaunchGame } from "@/modules/library/hooks";
 import { useApp } from "@/modules/shell/store/appSlice";
 import { focusItem, focusPageTitle } from "@/shared/utils";
 
@@ -16,6 +17,17 @@ export function useLibraryScreen({ config }: LibraryScreenProps) {
 
   const [shortcutsOf, setShortcutsOf] = useState<number | null>(null);
   const withShortcuts = find(shortcutsOf);
+  const openShortcuts = useCallback(
+    (item: IItem) => setShortcutsOf(item.id ?? null),
+    [],
+  );
+  const closeShortcuts = () => setShortcutsOf(null);
+
+  const { seeGame, ...launching } = useLaunchGame();
+  const menus = useItemMenus({
+    onLaunch: launching.launch,
+    onShortcuts: openShortcuts,
+  });
 
   const openItem =
     library.openItemId === null ? undefined : find(library.openItemId);
@@ -34,16 +46,23 @@ export function useLibraryScreen({ config }: LibraryScreenProps) {
     lastOpenId.current = openId;
   }, [openId]);
 
+  /** A dialog left open would cover the game. */
+  const leaveForGame = () => {
+    closeShortcuts();
+    menus.cancelDelete();
+    seeGame?.();
+  };
+
   return {
+    ...launching,
+    ...menus,
+    seeGame: seeGame && leaveForGame,
     openItem,
     editor: library.editor && { item: find(library.editor.itemId) },
     closeEditor,
     withShortcuts:
       withShortcuts?.domain === "games" ? withShortcuts : undefined,
-    openShortcuts: useCallback(
-      (item: IItem) => setShortcutsOf(item.id ?? null),
-      [],
-    ),
-    closeShortcuts: () => setShortcutsOf(null),
+    openShortcuts,
+    closeShortcuts,
   };
 }

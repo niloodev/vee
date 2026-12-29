@@ -21,10 +21,13 @@ const open = () => {
 describe("showDomain", () => {
   it("goes to the first tab of the other domain", () => {
     const store = open();
-    const start = store.getState().nav;
+    act(() => store.getState().setActiveTab("somewhere"));
     act(() => store.getState().showDomain("games"));
 
-    expect(store.getState().nav.activeModuleId).not.toBe(start.activeModuleId);
+    expect(store.getState().nav).toMatchObject({
+      activeModuleId: "games",
+      activeTabId: "library",
+    });
   });
 
   it("leaves the tab alone when the domain is already on screen", () => {

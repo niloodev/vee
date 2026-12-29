@@ -6,7 +6,6 @@ import {
   LaunchDialog,
   ShortcutDialog,
 } from "@/modules/library/components/organisms";
-import { useItemMenus, useLaunchGame } from "@/modules/library/hooks";
 
 import { ItemDetailPage } from "../ItemDetailPage";
 import { LibraryPage } from "../LibraryPage";
@@ -22,12 +21,16 @@ export function LibraryScreen(props: LibraryScreenProps) {
     withShortcuts,
     openShortcuts,
     closeShortcuts,
+    prompt,
+    launch,
+    confirm,
+    seeGame,
+    closePrompt,
+    menuOf,
+    deleting,
+    cancelDelete,
+    confirmDelete,
   } = useLibraryScreen(props);
-  const { prompt, launch, confirm, seeGame, closePrompt } = useLaunchGame();
-  const { menuOf, deleting, cancelDelete, confirmDelete } = useItemMenus({
-    onLaunch: launch,
-    onShortcuts: openShortcuts,
-  });
 
   return (
     <div className="relative flex min-w-0 flex-1">
@@ -49,14 +52,7 @@ export function LibraryScreen(props: LibraryScreenProps) {
         <LaunchDialog
           prompt={prompt}
           onConfirm={confirm}
-          onSeeGame={
-            seeGame &&
-            (() => {
-              closeShortcuts();
-              cancelDelete();
-              seeGame();
-            })
-          }
+          onSeeGame={seeGame}
           onClose={closePrompt}
         />
       )}

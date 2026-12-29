@@ -284,6 +284,18 @@ impl Home {
             .collect()
     }
 
+    /// The taskbar included.
+    fn found_everywhere(&self) -> impl Iterator<Item = Found> + '_ {
+        [
+            Some(&self.desktop),
+            Some(&self.start_menu),
+            self.taskbar.as_ref(),
+        ]
+        .into_iter()
+        .flatten()
+        .flat_map(|folder| self.found_in(folder))
+    }
+
     fn found_of(&self, place: Place, uid: &str) -> Vec<Found> {
         let mut found = self.found_in(self.folder(place));
         found.retain(|shortcut| shortcut.uid == uid);
@@ -308,15 +320,8 @@ impl Home {
 
     fn button_of(&self, uid: &str) -> Option<Button> {
         let key = key_of(uid)?;
-        let folders = [
-            Some(&self.desktop),
-            Some(&self.start_menu),
-            self.taskbar.as_ref(),
-        ];
-        let shortcut = folders
-            .into_iter()
-            .flatten()
-            .flat_map(|folder| self.found_in(folder))
+        let shortcut = self
+            .found_everywhere()
             .find(|shortcut| shortcut.uid == uid)?;
         Some(Button {
             app_id: self.app_id(&key),
@@ -327,15 +332,8 @@ impl Home {
     }
 
     fn games(&self) -> Vec<String> {
-        let folders = [
-            Some(&self.desktop),
-            Some(&self.start_menu),
-            self.taskbar.as_ref(),
-        ];
-        let mut games: Vec<String> = folders
-            .into_iter()
-            .flatten()
-            .flat_map(|folder| self.found_in(folder))
+        let mut games: Vec<String> = self
+            .found_everywhere()
             .map(|shortcut| shortcut.uid)
             .collect();
         games.sort();
@@ -568,12 +566,12 @@ pub async fn pin_to_taskbar(app: AppHandle, uid: String) -> Result<Pinned, Short
         let _ = sender.send(asked);
     })
     .map_err(not_saved)?;
-    let asked = receiver.await.map_err(not_saved)?;
+    let asked = receiver.await;
     // Windows reads the id a little after it is asked.
     tokio::time::sleep(PIN_WAIT).await;
     name_process(&identifier);
 
-    let answer = match asked {
+    let answer = match asked.map_err(not_saved)? {
         Ok(question) => question.await,
         Err(error) => Err(error),
     };
@@ -701,6 +699,12 @@ mod tests {
         assert_eq!(build_icon(&swapped), None);
         assert_eq!(build_icon(&broken), None);
         assert_eq!(build_icon(&pictures(9)[..5]), None);
+    }
+
+    #[test]
+    fn the_window_draws_the_sizes_this_side_reads() {
+        let window = include_str!("../../src/core/models/shortcuts/shortcuts.constants.ts");
+        assert!(window.contains(&format!("ICON_SIZES = {ICON_SIZES:?};")));
     }
 
     #[test]
