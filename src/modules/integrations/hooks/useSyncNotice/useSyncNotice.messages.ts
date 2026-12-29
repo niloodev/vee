@@ -1,5 +1,5 @@
-import { formatMoment } from "@/modules/integrations/integrations.utils";
 import { message } from "@/shared/i18n";
+import { formatMoment } from "@/shared/utils";
 
 export const messages = {
   offline: (service: string) =>
