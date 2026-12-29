@@ -15,6 +15,7 @@ const COLUMNS = [
   "steamGridDbKey",
   "language",
   "checkUpdates",
+  "staysOpen",
 ] as const satisfies (keyof AccountRow)[];
 
 const getAccount: IAccountModels["getAccount"] = async () => {

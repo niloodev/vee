@@ -5,4 +5,5 @@ export interface ItemDetailPageProps {
   config: LibraryConfig;
   item: IItem;
   onLaunch: (item: IItem) => void;
+  onShortcuts: (item: IItem) => void;
 }

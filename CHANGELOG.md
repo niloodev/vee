@@ -6,6 +6,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ### Added
 
+- Windows shortcuts for your games, in the menu and on the page of a game that has a launcher: on the desktop, in the Start menu and on the taskbar, with the name and the icon the game has in Vee. The shortcut opens the game through Vee, without showing the window, and changes when you change the game. The open game keeps the icon you chose on the taskbar, even when Steam or another launcher opens it.
+- Vee stays open next to the clock when you close the window, resting until you need it. Click the icon to come back, or right-click it to quit. To have the window quit Vee as before, turn it off in Settings > Profile.
 - Restore a backup from Settings > Data: from this computer, from the backup folder or from a file. Vee checks it, shows how many titles and games it has, and only then replaces the library. What you had becomes a backup, so you can go back. The keys of this computer stay; a connected account may ask you to connect again, and a game that comes from the folder or from a file may ask before it opens. It is also there when Vee cannot load your account.
 - Backup in a folder, off until you choose one: once a day while it is open, Vee puts a copy of the library there, and "Back up now" does it at any time. In a folder of OneDrive, Google Drive or Dropbox, the copy goes to the cloud with it. The copies of the last 10 days with a backup stay there, one a day for each computer, without your keys.
 - "I already use Vee: restore a backup", in the welcome setup, brings your library to a new computer.

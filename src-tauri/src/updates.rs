@@ -1,5 +1,5 @@
 use serde_json::Value;
-use tauri::{AppHandle, Manager};
+use tauri::AppHandle;
 
 const RELEASES_PAGE: &str = "https://github.com/niloodev/vee/releases";
 
@@ -38,16 +38,6 @@ pub fn updates_supported(app: AppHandle) -> bool {
 #[tauri::command(async)]
 pub fn open_releases_page() -> Result<(), ()> {
     tauri_plugin_opener::open_url(RELEASES_PAGE, None::<&str>).map_err(|_| ())
-}
-
-/// Brings the window back: when Vee is opened a second time, and when Windows refuses the installer, because the updater hides the window before opening it.
-#[tauri::command]
-pub fn show_window(app: AppHandle) {
-    if let Some(window) = app.get_webview_window("main") {
-        let _ = window.show();
-        let _ = window.unminimize();
-        let _ = window.set_focus();
-    }
 }
 
 #[cfg(test)]

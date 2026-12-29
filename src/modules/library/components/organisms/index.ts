@@ -8,3 +8,4 @@ export * from "./InstalledGames";
 export * from "./ItemEditor";
 export * from "./LaunchDialog";
 export * from "./LibraryToolbar";
+export * from "./ShortcutDialog";

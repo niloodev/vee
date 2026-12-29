@@ -10,6 +10,7 @@ import type { LaunchDialogProps } from "./LaunchDialog.types";
 export function LaunchDialog({
   prompt,
   onConfirm,
+  onSeeGame,
   onClose,
 }: LaunchDialogProps) {
   const t = useText();
@@ -24,9 +25,17 @@ export function LaunchDialog({
       size="md"
       footer={
         <div className="flex justify-end gap-2">
-          <Button variant={error ? "primary" : "ghost"} onClick={onClose}>
+          <Button
+            variant={error && !onSeeGame ? "primary" : "ghost"}
+            onClick={onClose}
+          >
             {t(error ? messages.close : messages.cancel)}
           </Button>
+          {error && onSeeGame && (
+            <Button variant="primary" onClick={onSeeGame}>
+              {t(messages.seeGame)}
+            </Button>
+          )}
           {!error && (
             <Button
               variant="primary"
@@ -45,7 +54,7 @@ export function LaunchDialog({
         ) : (
           <>
             <p>
-              <strong className="text-text-strong">{game.title}</strong>{" "}
+              <strong className="text-text-strong">{game?.title}</strong>{" "}
               {t(messages.warning)}
             </p>
             <code className="max-h-[160px] overflow-y-auto break-all rounded-sm border border-border-default bg-surface-well p-3 text-[12px] text-text-strong">

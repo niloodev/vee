@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
+import type { IItem } from "@/core/models/items";
 import { useApp } from "@/modules/shell/store/appSlice";
 import { focusItem, focusPageTitle } from "@/shared/utils";
 
@@ -12,6 +13,9 @@ export function useLibraryScreen({ config }: LibraryScreenProps) {
 
   const find = (id: number | null) =>
     items.data.find((item) => item.id === id && item.domain === config.domain);
+
+  const [shortcutsOf, setShortcutsOf] = useState<number | null>(null);
+  const withShortcuts = find(shortcutsOf);
 
   const openItem =
     library.openItemId === null ? undefined : find(library.openItemId);
@@ -34,5 +38,12 @@ export function useLibraryScreen({ config }: LibraryScreenProps) {
     openItem,
     editor: library.editor && { item: find(library.editor.itemId) },
     closeEditor,
+    withShortcuts:
+      withShortcuts?.domain === "games" ? withShortcuts : undefined,
+    openShortcuts: useCallback(
+      (item: IItem) => setShortcutsOf(item.id ?? null),
+      [],
+    ),
+    closeShortcuts: () => setShortcutsOf(null),
   };
 }

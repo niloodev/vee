@@ -42,6 +42,44 @@ export function encodeImage(
   return canvas.toDataURL("image/webp", QUALITY);
 }
 
+/** The largest square in the middle of an image, or the whole of it with room around when nothing can be cut. */
+export const squareOf = (
+  width: number,
+  height: number,
+  canCut: boolean,
+): ImageArea => {
+  const side = canCut ? Math.min(width, height) : Math.max(width, height);
+  return {
+    x: (width - side) / 2,
+    y: (height - side) / 2,
+    width: side,
+    height: side,
+  };
+};
+
+/** Draws an image as a square PNG in each size, and returns only the base64 of each. */
+export async function drawSquares(
+  source: string,
+  sizes: number[],
+  canCut: boolean,
+) {
+  const image = new Image();
+  image.src = source;
+  await image.decode();
+  const area = squareOf(image.naturalWidth, image.naturalHeight, canCut);
+  return sizes.map((size) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Canvas is not available");
+    context.imageSmoothingQuality = "high";
+    const { x, y, width, height } = area;
+    context.drawImage(image, x, y, width, height, 0, 0, size, size);
+    return canvas.toDataURL("image/png").split(",")[1];
+  });
+}
+
 /** Decodes an image and returns it as a reduced WebP data URL. Throws when the file is not an image, or is too large to decode safely. */
 export async function readImage(file: Blob, limits: ImageLimits) {
   if (file.size > MAX_IMAGE_BYTES)

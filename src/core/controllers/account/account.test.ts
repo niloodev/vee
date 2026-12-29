@@ -24,6 +24,7 @@ const account: IAccount = {
   steamGridDbKey: "",
   language: "",
   checkUpdates: true,
+  staysOpen: true,
 };
 const failure = new Error("database is locked");
 

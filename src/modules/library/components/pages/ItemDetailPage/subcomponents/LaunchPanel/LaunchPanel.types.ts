@@ -5,4 +5,5 @@ export interface LaunchPanelProps {
   /** Whether a connected service keeps the status of the game. */
   isFollowed: boolean;
   onLaunch: () => void;
+  onShortcuts: () => void;
 }

@@ -1,4 +1,4 @@
-export { readDataUrl, readImage } from "./readImage";
+export { drawSquares, readDataUrl, readImage } from "./readImage";
 export {
   AVATAR_LIMITS,
   IMAGE_TYPES,

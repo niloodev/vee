@@ -77,6 +77,7 @@ npm run covers     # redesenha site/public/covers a partir de site/drawings
 | Backups | `%APPDATA%\com.vee.app\backups\`, os 3 últimos. Restaurar acrescenta um sem apagar os outros: a limpeza vem no próximo automático |
 | Pasta de backup escolhida | O caminho, em `%APPDATA%\com.vee.app\backup-folder.json`; as cópias, na subpasta `Vee backups` dela (`Vee backups (dev)` no app de dev), a última de cada dia, dos 10 últimos dias com cópia de cada computador |
 | Restauração em curso | `%APPDATA%\com.vee.app\restore\`, apagada ao restaurar ou na próxima abertura |
+| Atalhos dos jogos | Na área de trabalho e em `Vee games` no menu Iniciar (`Vee games (dev)` no app de dev); os ícones, em `%APPDATA%\com.vee.app\shortcuts\` |
 | Cache do WebView | `%LOCALAPPDATA%\com.vee.app\` |
 | Acesso às contas conectadas | Gerenciador de Credenciais do Windows, `com.vee.app/stremio` e `com.vee.app/steam` (no app de dev, `com.vee.app.dev/...`) |
 | Sessão da Steam, se a pessoa entrou na conta | `%LOCALAPPDATA%\com.vee.app\steam-login\` |
@@ -85,5 +86,7 @@ npm run covers     # redesenha site/public/covers a partir de site/drawings
 - `npm run tauri build` gera o app que abre o banco **real**. Para testar o binário sem tocar nele, acrescente `-- --config src-tauri/tauri.dev.conf.json`.
 - Antes de aplicar um schema novo, de importar ou de limpar, o app copia o banco (`src-tauri/src/backup.rs`). Para restaurar, use Configurações > Dados ou, se a conta não carrega, o botão da tela de erro. Se nem a janela abre: feche o app, apague `vee.db`, `vee.db-wal` e `vee.db-shm`, e copie o backup como `vee.db` (se ele tiver um `-wal` ou um `-journal`, copie junto com o nome correspondente).
 - Apagar a pasta de dados ou desinstalar não apaga o acesso salvo: antes, use Desconectar em Configurações > Integrações, ou apague a credencial no Windows e, na Steam, também a pasta `steam-login`.
+- Desinstalar apaga os atalhos dos jogos (`src-tauri/windows/hooks.nsh` chama `vee.exe --remove-shortcuts`); atualizar, não, nem pelo app nem por um instalador mais novo que desinstala antes. O que está fixado na barra de tarefas é do Windows, e a pessoa tira à mão.
+- Fechar a janela pode deixar o Vee aberto perto do relógio: antes de trocar arquivos, use Sair no ícone.
 - As migrations rodam ao abrir o banco e só andam para a frente. O plugin confere o conteúdo de cada uma: editar uma migration já aplicada impede o banco de abrir.
 - Trocar o `identifier` do `tauri.conf.json` muda a pasta e "some" com os dados.

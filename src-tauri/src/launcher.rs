@@ -2,6 +2,11 @@ use std::path::{Component, Path, Prefix};
 use std::process::Command;
 
 use serde::Serialize;
+use tauri::AppHandle;
+
+use crate::shortcuts::button_of;
+use crate::steam::steam_folder;
+use crate::taskbar::{next_turn, Follower, Opener};
 
 const NEEDS_ADMIN: i32 = 740;
 const STEAM_ACTIONS: [&str; 3] = ["run", "rungameid", "launch"];
@@ -56,31 +61,71 @@ pub fn parse_program(text: &str) -> Result<Program<'_>, LaunchError> {
     if !path.is_file() {
         return Err(LaunchError::ProgramNotFound);
     }
+    if is_vee(path) {
+        return Err(LaunchError::NotSupported);
+    }
     Ok(Program::Executable(path))
 }
 
+/// A shortcut of Vee as the launcher of its own game would open itself forever.
+fn is_vee(path: &Path) -> bool {
+    std::env::current_exe().is_ok_and(|vee| {
+        let has_same_name = path
+            .file_name()
+            .zip(vee.file_name())
+            .is_some_and(|(name, own)| name.eq_ignore_ascii_case(own));
+        has_same_name && path.canonicalize().ok() == vee.canonicalize().ok()
+    })
+}
+
 /// Starts a game without a shell: the arguments reach the program exactly as given.
-#[tauri::command]
-pub fn launch_game(program: String, args: Vec<String>) -> Result<(), LaunchError> {
-    match parse_program(&program)? {
-        Program::Steam(link) => {
-            tauri_plugin_opener::open_url(link, None::<&str>).map_err(|_| LaunchError::Failed)
-        }
-        Program::Executable(path) => {
-            let mut command = Command::new(path);
-            command.args(args);
-            if let Some(folder) = path.parent() {
-                command.current_dir(folder);
-            }
-            command
-                .spawn()
-                .map(|_| ())
-                .map_err(|error| match error.raw_os_error() {
-                    Some(NEEDS_ADMIN) => LaunchError::NeedsAdmin,
-                    _ => LaunchError::Failed,
-                })
-        }
+#[tauri::command(async)]
+pub fn launch_game(
+    app: AppHandle,
+    program: String,
+    args: Vec<String>,
+    uid: Option<String>,
+) -> Result<(), LaunchError> {
+    let turn = next_turn();
+    let button = uid.and_then(|uid| button_of(&app.config().identifier, &uid));
+    let follower = button.and_then(|button| Some((opener_of(&program)?, button)));
+    let follower = follower.map(|(opener, button)| (Follower::new(opener), button));
+    let started = launch(&program, &args)?;
+    if let Some((follower, button)) = follower {
+        follower.follow(turn, started, button);
     }
+    Ok(())
+}
+
+fn opener_of(program: &str) -> Option<Opener> {
+    match parse_program(program).ok()? {
+        Program::Steam(_) => Some(Opener::steam(&steam_folder()?)),
+        Program::Executable(path) => Some(Opener::program(path)),
+    }
+}
+
+/// Opens it and says its process. Steam is asked to open the game, so there is none to say.
+fn launch(program: &str, args: &[String]) -> Result<Option<u32>, LaunchError> {
+    let path = match parse_program(program)? {
+        Program::Steam(link) => {
+            return tauri_plugin_opener::open_url(link, None::<&str>)
+                .map(|()| None)
+                .map_err(|_| LaunchError::Failed)
+        }
+        Program::Executable(path) => path,
+    };
+    let mut command = Command::new(path);
+    command.args(args);
+    if let Some(folder) = path.parent() {
+        command.current_dir(folder);
+    }
+    command
+        .spawn()
+        .map(|process| Some(process.id()))
+        .map_err(|error| match error.raw_os_error() {
+            Some(NEEDS_ADMIN) => LaunchError::NeedsAdmin,
+            _ => LaunchError::Failed,
+        })
 }
 
 #[cfg(all(test, windows))]
@@ -126,18 +171,27 @@ mod tests {
     }
 
     #[test]
+    fn refuses_vee_itself() {
+        let vee = std::env::current_exe().unwrap();
+        for path in [
+            vee.to_string_lossy().into(),
+            vee.to_string_lossy().to_uppercase(),
+        ] {
+            assert_eq!(parse_program(&path), Err(LaunchError::NotSupported));
+        }
+    }
+
+    #[test]
     fn tells_a_missing_program() {
         assert_eq!(
-            launch_game(r"C:\does-not-exist\game.exe".into(), vec![]),
+            launch(r"C:\does-not-exist\game.exe", &[]),
             Err(LaunchError::ProgramNotFound)
         );
     }
 
     #[test]
     fn starts_a_local_program() {
-        assert_eq!(
-            launch_game(REAL_EXE.into(), vec!["where.exe".into()]),
-            Ok(())
-        );
+        let started = launch(REAL_EXE, &["where.exe".into()]).unwrap();
+        assert!(started.is_some());
     }
 }

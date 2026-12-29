@@ -38,6 +38,7 @@ export const fieldMessages = {
 export const itemMessages = {
   open: message("Open", "Abrir"),
   launch: message("Launch", "Jogar"),
+  shortcuts: message("Windows shortcuts", "Atalhos do Windows"),
   edit: message("Edit", "Editar"),
   archive: message("Archive", "Arquivar"),
   restore: message("Restore", "Restaurar"),

@@ -3,6 +3,7 @@ import { message } from "@/shared/i18n";
 export const messages = {
   section: message("Launch", "Jogar"),
   launch: message("Launch game", "Jogar"),
+  shortcuts: message("Shortcuts", "Atalhos"),
   archived: message(
     "Restore this game to launch it.",
     "Restaure este jogo para jogar.",

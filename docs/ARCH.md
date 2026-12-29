@@ -9,7 +9,7 @@ ENTRADA    src/app        rotas do App Router, finas: só compõem páginas e ga
 FEATURES   src/modules    shell, library, media, games, account, backups, integrations, mcp, updates
 DOMÍNIO    src/core       controllers > models > services, providers, tokens CSS
 FOLHA      src/shared     componentes, tipos e idiomas (i18n), sem conhecer o domínio
-NATIVO     src-tauri      janela, migrations do SQLite, backups, restauração e pasta de backup, abrir jogos, programas instalados, contas conectadas e acesso salvo, servidor MCP, atualização, instância única, permissões
+NATIVO     src-tauri      janela, migrations do SQLite, backups, restauração e pasta de backup, abrir jogos e os atalhos deles, ícone perto do relógio, programas instalados, contas conectadas e acesso salvo, servidor MCP, atualização, instância única, permissões
 ```
 
 - As dependências só descem. `shared` não importa nenhuma outra camada.
@@ -25,7 +25,7 @@ NATIVO     src-tauri      janela, migrations do SQLite, backups, restauração e
 | Conversão | `core/models/<x>/<x>.utils.ts` | Linha do SQLite <> item do domínio |
 | Controller | `core/controllers/<x>/<x>.ts` | Valida com o schema, chama o model, traduz exceção e devolve o envelope |
 | Erros | `core/controllers/<x>/<x>.errors.ts` | Catálogo de `Message`, referenciado por nome |
-| Nativo | `core/models/backup`, `launcher`, `installed`, `covers`, `stremio`, `steam`, `recomp`, `mcp`, `updates` | Comando do Rust (`invoke`), plugin nativo e rede também só se usam em um model |
+| Nativo | `core/models/backup`, `launcher`, `installed`, `covers`, `stremio`, `steam`, `recomp`, `mcp`, `updates`, `shortcuts`, `tray` | Comando do Rust (`invoke`), plugin nativo e rede também só se usam em um model |
 | Fontes de imagem | `core/models/covers` | `COVER_SOURCES` diz o que cada uma oferece; a busca fica em `sources/<fonte>.ts`. Fonte nova: os dois, o schema em `covers.schemas.ts`, o registro em `SEARCHES`, o endereço em `capabilities/default.json` e uma decisão |
 | Conexão | `core/services/database` | Conexão única e preguiçosa com `sqlite:vee.db`. `replaceDatabase` fecha o banco para trocar o arquivo; depois, só recarregar a janela o reabre |
 | Caso de uso | `modules/<x>/services` | Chama controllers e atualiza a store. Do model, só schema, tipos, constantes e o seed; nunca funções |
@@ -86,14 +86,19 @@ Sempre por `changeItem` (ou `trackProgress`), passando uma função do item atua
 
 - Cada serviço é um `Connector` (`integrations.types.ts`) em `CONNECTORS`; motor, telas e avisos não conhecem nenhum pelo nome. Serviço novo: `SERVICES` no model, o conector, o registro e o estado inicial em `integrationsSlice`.
 - `integrations` guarda a conexão, e `integration_links`, um vínculo por título: `seen` é o último estado visto no serviço, e só uma diferença nele muda o item. `itemUid` nulo é um título que a pessoa deixou de fora; o de um item que não existe mais foi apagado no Vee. `written` guarda o que veio de uma fonte reserva, até a certa responder; `total`, o último total que o serviço disse, para separar do que a pessoa digitou.
-- Um trabalho por vez em cada serviço (`services/queue.ts`). O `inOrder` fica nas gravações; o trabalho inteiro vai em `asWhole`. O motor é testado com um conector falso (`testing/fakeConnector.ts`) sobre um SQLite real, em `core/providers/integrations.test.ts`: é a camada que pode juntar módulo e banco.
-- "Abrir em...": `services/outside.ts` entrega os links à `library` (`outsideLinks`), que não conhece o serviço.
+- Um trabalho por vez em cada serviço (`services/queue.ts`). O `inOrder` fica nas gravações; o trabalho inteiro vai em `asWhole`. O motor é testado com um conector falso (`testing/fakeConnector.ts`) sobre um SQLite real, em `core/providers/integrations.test.ts`: é a camada que pode juntar módulo e banco. "Abrir em...": `services/outside.ts` entrega os links à `library` (`outsideLinks`), que não conhece o serviço.
 - Stremio: `src-tauri/src/stremio.rs` fala com o serviço e entrega só o que o Vee usa; o conector (`connectors/stremio`) converte isso em item: `watched` lê os episódios vistos, `position` acha o lugar e `stremio.items` decide o que muda. Outro serviço reaproveita `remote.rs` (rede com limites), `vault.rs` (acesso salvo) e, na janela, `core/models/remote` e `core/controllers/remote` (motivo da falha).
 - Steam: `steam.rs` lê os arquivos deste computador, e `steam_web.rs`, a conta, a loja e a janela do login. O conector junta os dois. `accounts` e `full` do `Connector` são para um serviço assim, que já funciona só com o computador; `watch` avisa quando os arquivos mudam.
 - RecompLauncher: `recomp.rs` acha o programa pelo registro do link dele e lê a biblioteca e o catálogo; o catálogo, grande, só é relido quando muda ou quando aparece um jogo novo. O conector (`connectors/recomp`) não tem login: `accounts` diz que ele é deste computador.
 - O que vale para todo jogo (horas, estado, preencher o vazio, vigiar os arquivos) fica em `connectors/games`. O `program` de um `RemoteTitle` é para o serviço que abre os jogos por um programa dele.
-- Chave da pessoa: `KeyDialog` com um `KeyGuide` (passos, página e teste) serve à Steam e às capas. Página nova: `KeyPage` em `browser.rs`.
-- Janela nova que abre página de fora: rótulo próprio, fora de `capabilities`. `only_from_vee` (`lib.rs`) recusa os comandos dela.
+- Chave da pessoa: `KeyDialog` com um `KeyGuide` (passos, página e teste) serve à Steam e às capas. Página nova: `KeyPage` em `browser.rs`. Janela nova que abre página de fora: rótulo próprio, fora de `capabilities`. `only_from_vee` (`lib.rs`) recusa os comandos dela.
+
+### Atalhos, repouso e servidor MCP
+
+- `shortcuts.rs`: cria, muda e apaga os `.lnk`, o único registro. `taskbar.rs` acompanha o jogo aberto e junta as janelas dele ao botão do atalho. `library/services/shortcuts` desenha o ícone, e o `ShortcutsProvider` leva aos atalhos o que mudou no jogo.
+- `--play` guarda o pedido e avisa a janela (`watchPlayRequests`); `useLaunchGame` abre o jogo ou chama `showWindow` para perguntar.
+- `tray.rs`: a janela escondida segue viva, com os timers, mas não desenha. Nada pode supor que a janela está à vista.
+- `src-tauri/src/mcp.rs` cuida da rede e da chave e não conhece as ferramentas: recebe as definições da janela ao ligar e devolve cada pedido a ela (evento `mcp-request`, resposta em `mcp_answer`). Ferramenta nova: só em `modules/mcp/tools`, com `z.strictObject` e teste. Precisa da janela viva.
 
 ### Backups
 
@@ -102,10 +107,6 @@ Sempre por `changeItem` (ou `trackProgress`), passando uma função do item atua
 - `restoreBackup` roda em `afterAllSaved` e, quando dá certo, não termina: nada grava dados antigos no banco novo antes de a janela recarregar. Copiar e trocar não se cruzam (`LibraryFile`).
 - O SQL do Rust fica aqui: escreve só em cópias e bancos novos, e do banco do app só lê. Valor de fora só como parâmetro.
 - Coluna nova entra sozinha na restauração. Tabela nova: `TABLES` em `rebuild.rs`. Com chave, segredo, imagem ou confiança: veja `remove_keys` (`backup_folder.rs`) e as regras de `restore.rs`.
-
-### Servidor MCP
-
-`src-tauri/src/mcp.rs` cuida da rede e da chave e não conhece as ferramentas: recebe as definições da janela ao ligar e devolve cada pedido a ela (evento `mcp-request`, resposta em `mcp_answer`). Ferramenta nova: só em `modules/mcp/tools`, com `z.strictObject` e teste. Precisa da janela aberta.
 
 ## Idiomas
 
@@ -119,8 +120,7 @@ Interface em inglês e pt-BR, sem biblioteca: tudo em `@/shared/i18n`.
 | Funções puras de view model | Recebem `t` (`dashboard/`) |
 | `LanguageProvider` | Escolhe o idioma: prévia em Settings > conta > Windows |
 
-- O valor no banco não muda com o idioma: `status`, `type` e `unit` têm rótulo em `STATUS_LABELS`, `TYPE_LABELS` e `UNIT_LABELS`.
-- No MCP, use `error.en`.
+- O valor no banco não muda com o idioma: `status`, `type` e `unit` têm rótulo em `STATUS_LABELS`, `TYPE_LABELS` e `UNIT_LABELS`. No MCP, use `error.en`.
 - Texto repetido entre unidades mora em um catálogo comum: `fieldMessages`, `itemMessages`, `searchMessages`, `browseMessages` e `domainMessages` (`library`), `commonMessages` (`shared/i18n`), `profileMessages` (`account`), `updateMessages` (`updates`), `integrationMessages` (`integrations`), `cardMessages` e `colorNames` (`shared/components`: nomes das cores prontas), `frogMessages` (`shared/i18n`: textos fixos das peças do frog-ui, passados nos `*Label`), `imageMessages` (`shared/utils`: erros de imagem).
 - O ESLint recusa texto solto no JSX, mas não vê atributos (`label`, `aria-label`) nem ternários: isso é da revisão.
 - O `title` de um `Dialog` ou `AlertDialog` é o nome traduzido, lido pelo leitor de tela (decisão #74). O `Dialog` recebe `closeLabel={t(frogMessages.closeDialog)}`; o `AlertDialog`, `cancelLabel` e `confirmLabel` traduzidos.
@@ -131,7 +131,7 @@ Interface em inglês e pt-BR, sem biblioteca: tudo em `@/shared/i18n`.
 
 Uma store Zustand por montagem (`AppStoreProvider`), composta de slices de cada módulo em `shell/store/appSlice` e lida por `useApp()`, que lança erro fora do provider. Trabalho que continua depois do render, como uma sincronização, lê a store por `useAppStore()`; para mostrar algo, sempre `useApp()`. Cada slice separa `State` de `Actions`. Dados assíncronos têm `status`: `loading`, `ready` ou `error`; `updates` tem os próprios estados (`updatesSlice.types.ts`).
 
-Ordem de abertura: `GlobalProviders` (store > idioma > conta > tema > itens > MCP > atualização > integrações > backups) > `NativeMenuGuard` (tira o menu do navegador) > `BootGate` (abre direto; a tela de abertura só no primeiro uso ou em carga demorada, decisão #92) > `DomainScope` (cor do domínio ativo para tudo abaixo, diálogos inclusive) > `AccountGate` (erro se a conta não carrega, boas-vindas no primeiro uso) > `ShellPage` (erro se os itens não carregam).
+Ordem de abertura: `GlobalProviders` (store > idioma > conta > tema > relógio (`TrayProvider`) > itens > atalhos > MCP > atualização > integrações > backups) > `NativeMenuGuard` (tira o menu do navegador) > `BootGate` (abre direto; a tela de abertura só no primeiro uso ou em carga demorada, decisão #92) > `DomainScope` (cor do domínio ativo para tudo abaixo, diálogos inclusive) > `AccountGate` (erro se a conta não carrega, boas-vindas no primeiro uso) > `ShellPage` (erro se os itens não carregam).
 
 ## Definition of Done
 

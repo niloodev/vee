@@ -21,6 +21,7 @@ const account = Object.fromEntries(
 ) as unknown as IAccount;
 account.mcpEnabled = true;
 account.checkUpdates = true;
+account.staysOpen = true;
 account.language = "pt-BR";
 account.mediaColor = "#ff8a4c";
 account.gamesColor = "#9b5de5";
@@ -44,14 +45,18 @@ describe("account model on the real schema", () => {
       displayName: "Other",
       mcpEnabled: false,
       checkUpdates: false,
+      staysOpen: false,
     };
     await saveAccount(changed);
     expect(await getAccount()).toEqual(changed);
   });
 
-  it("looks for updates in an account from before the option", async () => {
+  it.each([
+    ["looks for updates", "checkUpdates"],
+    ["stays open", "staysOpen"],
+  ] as const)("%s in an account from before the option", async (_, option) => {
     const migrations = readMigrations();
-    const added = migrations.findIndex((sql) => sql.includes("checkUpdates"));
+    const added = migrations.findIndex((sql) => sql.includes(option));
     const database = createMemoryDatabase(migrations.slice(0, added));
     database.sqlite.exec(
       "INSERT INTO account (id, username, displayName) VALUES (1, 'ez', 'Ez')",
@@ -59,7 +64,7 @@ describe("account model on the real schema", () => {
     migrations.slice(added).forEach((sql) => database.sqlite.exec(sql));
     state.database = database;
 
-    expect((await getAccount())?.checkUpdates).toBe(true);
+    expect((await getAccount())?.[option]).toBe(true);
   });
 
   it("follows the system when the stored language is unknown", async () => {

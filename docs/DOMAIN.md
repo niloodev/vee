@@ -15,6 +15,8 @@ Um usuário só, o dono da máquina ("operator" na interface). Sem login e sem p
 | Restaurar um backup pelo app (decisão #111) | pronto |
 | Backup diário numa pasta escolhida, desligado por padrão (decisão #110) | pronto |
 | Abrir jogos pelo app | pronto |
+| Atalhos do Windows para os jogos (decisão #112) | pronto |
+| Continuar aberto perto do relógio (decisão #113) | pronto |
 | Capas (vertical e horizontal, decisão #87) e ícones por upload, colando e por busca na web | pronto (Podcast e Video series só pelo navegador) |
 | Servidor MCP local, leitura e escrita | pronto |
 | Interface em inglês e pt-BR | pronto |
@@ -128,4 +130,5 @@ O que vale para todo serviço está nas decisões #93 a #105.
 - `prevStatus` guarda o estado anterior ao arquivar, e Restore volta para ele.
 - Título é obrigatório. `value` não passa de `total` quando há total.
 - Arquivar um jogo mantém o `launcher`, que só volta a abrir depois de restaurado.
+- Só um jogo com `launcher` pode ganhar um atalho do Windows. O de um jogo arquivado, não instalado, sem launcher ou que não existe mais abre a janela do Vee com o motivo.
 - `subtitle`, `playtime` (mostrado na tela do jogo), `installSize` e `installDir` existem no banco e não são editados pela interface.

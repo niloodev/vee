@@ -368,7 +368,7 @@ pub fn steam_stamp(account: String) -> String {
         .join("-")
 }
 
-fn steam_folder() -> Option<PathBuf> {
+pub fn steam_folder() -> Option<PathBuf> {
     let mut buffer = [0u16; 1024];
     let mut size = size_of_val(&buffer) as u32;
     let status = unsafe {

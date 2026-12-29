@@ -21,7 +21,7 @@ serde_json = "1"
 serde = { version = "1.0", features = ["derive"] }
 log = "0.4"
 time = { version = "0.3", features = ["local-offset"] }
-tauri = { version = "2.11.2", features = [] }
+tauri = { version = "2.11.2", features = ["tray-icon"] }
 tauri-plugin-log = "2"
 tauri-plugin-sql = { version = "2", features = ["sqlite"] }
 sqlx = { version = "0.9.1", default-features = false, features = ["sqlite", "runtime-tokio", "migrate"] }
@@ -36,15 +36,24 @@ tauri-plugin-single-instance = "2"
 base64 = "0.22"
 png = "0.18"
 windows = { version = "0.62", features = [
+  "Foundation",
+  "UI_Shell",
   "Win32_Foundation",
   "Win32_Graphics_Gdi",
   "Win32_Security_Credentials",
+  "Win32_Storage_EnhancedStorage",
   "Win32_Storage_FileSystem",
   "Win32_System_Com",
+  "Win32_System_Com_StructuredStorage",
+  "Win32_System_Diagnostics_ToolHelp",
   "Win32_System_Environment",
   "Win32_System_Registry",
+  "Win32_System_Threading",
+  "Win32_System_Variant",
   "Win32_UI_Shell",
   "Win32_UI_Shell_Common",
+  "Win32_UI_Shell_PropertiesSystem",
   "Win32_UI_WindowsAndMessaging",
 ] }
 tauri-plugin-updater = "2.14"
+webview2-com = "0.39"

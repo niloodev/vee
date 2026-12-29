@@ -51,4 +51,5 @@ export const EMPTY_ACCOUNT: IAccount = {
   steamGridDbKey: "",
   language: "",
   checkUpdates: true,
+  staysOpen: true,
 };

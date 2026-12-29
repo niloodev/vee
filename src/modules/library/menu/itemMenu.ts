@@ -3,7 +3,11 @@ import type { MenuEntry } from "@niloodev/frog-ui";
 import { MEDIA_STATUSES } from "@/core/models/items";
 import type { IItem, IMediaItem } from "@/core/models/items";
 import { itemMessages } from "@/modules/library/library.messages";
-import { canLaunch, describeProgress } from "@/modules/library/rules";
+import {
+  canHaveShortcut,
+  canLaunch,
+  describeProgress,
+} from "@/modules/library/rules";
 import { STATUS_LABELS } from "@/shared/components/atoms";
 import type { Translate } from "@/shared/i18n";
 import type { MenuContent } from "@/shared/types";
@@ -92,6 +96,15 @@ export const itemMenu = (
       icon: menuIcon("pencil"),
       onSelect: actions.edit,
     },
+    ...(canHaveShortcut(item)
+      ? [
+          {
+            label: t(itemMessages.shortcuts),
+            icon: menuIcon("monitor"),
+            onSelect: actions.openShortcuts,
+          },
+        ]
+      : []),
   ];
 
   return {

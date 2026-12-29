@@ -5464,6 +5464,7 @@ dependencies = [
  "time",
  "tokio",
  "tokio-util",
+ "webview2-com",
  "windows",
 ]
 

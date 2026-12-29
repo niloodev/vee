@@ -2,6 +2,16 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Em 2026-12-28, o dono validou tudo o que estava aberto até ali, em bloco. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-29 · Atalhos dos jogos, depois dos revisores
+
+O dono validou a etapa no app em 2026-12-29. Aqui fica o que mudou depois e o que ainda não foi provado. No app de dev, os atalhos do menu Iniciar vão para `Vee games (dev)` e só abrem com o servidor do front no ar (`npm run dev:next`). A janela preta de console não existe no app instalado.
+
+- [ ] Um jogo da Steam pelo atalho: aberto, fica no botão fixado, com o ícone escolhido no Vee
+- [ ] Um launcher que estava fechado: quando o jogo abre, a janela do launcher volta a ter o ícone dela
+- [ ] Com algo digitado no editor, usar o atalho de um jogo arquivado: o aviso não oferece "Ver o jogo", e o texto continua lá
+- [ ] Excluir um jogo com atalho apaga o atalho; limpar a biblioteca, não
+- [ ] Instalar a próxima versão por cima, com "desinstalar antes" marcado: os atalhos ficam. Desinstalar: somem
+
 ## 2026-12-29 · Backups, depois dos revisores
 
 O que mudou na tela depois da validação da seção seguinte.

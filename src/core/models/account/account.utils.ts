@@ -13,6 +13,7 @@ export const toAccount = (row: AccountRow): IAccount => ({
   steamGridDbKey: row.steamGridDbKey,
   language: accountSchema.shape.language.catch("").parse(row.language),
   checkUpdates: row.checkUpdates === 1,
+  staysOpen: row.staysOpen === 1,
 });
 
 /** SQLite has no booleans: they are kept as 0 and 1. */

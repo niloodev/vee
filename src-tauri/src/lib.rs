@@ -10,11 +10,14 @@ mod recomp;
 mod remote;
 mod restore;
 mod shell;
+mod shortcuts;
 mod steam;
 mod steam_web;
 mod stremio;
+mod taskbar;
 #[cfg(test)]
 mod testing;
+mod tray;
 mod updates;
 mod vault;
 
@@ -170,18 +173,44 @@ pub(crate) fn migrations() -> Vec<Migration> {
             sql: include_str!("../migrations/0015_emulated_to_common_games.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 16,
+            description: "add_stays_open",
+            sql: include_str!("../migrations/0016_add_stays_open.sql"),
+            kind: MigrationKind::Up,
+        },
     ]
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    let mut context = tauri::generate_context!();
+    let identifier = context.config().identifier.clone();
+    let args: Vec<String> = std::env::args_os()
+        .map(|arg| arg.to_string_lossy().into_owned())
+        .collect();
+    if shortcuts::asks_to_remove_all(&args) {
+        return shortcuts::remove_all(&identifier);
+    }
+    shortcuts::name_process(&identifier);
+
+    let game = shortcuts::game_to_play(&args);
+    if game.is_some() {
+        for window in &mut context.config_mut().app.windows {
+            window.visible = false;
+            window.focus = false;
+        }
+    }
     let migrations = migrations();
     let schema_version = migrations.last().map_or(0, |migration| migration.version);
 
     tauri::Builder::default()
-        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
-            updates::show_window(app.clone());
-        }))
+        .plugin(tauri_plugin_single_instance::init(
+            |app, args, _cwd| match shortcuts::game_to_play(&args) {
+                Some(game) => shortcuts::ask_to_play(app, game),
+                None => tray::show(app),
+            },
+        ))
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(mcp::Mcp::default())
@@ -191,12 +220,15 @@ pub fn run() {
         .manage(backup::SchemaVersion(schema_version))
         .manage(backup::LibraryFile::default())
         .manage(restore::Restore::default())
+        .manage(shortcuts::PlayRequest::default())
+        .manage(tray::StaysOpen::default())
         .plugin(
             tauri_plugin_sql::Builder::default()
                 .add_migrations("sqlite:vee.db", migrations)
                 .build(),
         )
         .on_window_event(|window, event| {
+            tray::on_window_event(window, event);
             if window.label() == MAIN_WINDOW && matches!(event, WindowEvent::Destroyed) {
                 steam_web::close_window(window.app_handle());
             }
@@ -228,6 +260,14 @@ pub fn run() {
             restore::pick_backup,
             restore::check_backup,
             restore::restore_backup,
+            shortcuts::take_play_request,
+            shortcuts::shortcut_games,
+            shortcuts::shortcut_places,
+            shortcuts::create_shortcut,
+            shortcuts::remove_shortcut,
+            shortcuts::refresh_shortcuts,
+            shortcuts::forget_shortcuts,
+            shortcuts::pin_to_taskbar,
             steam::steam_accounts,
             steam::steam_local_games,
             steam::steam_stamp,
@@ -250,11 +290,19 @@ pub fn run() {
             stremio::stremio_image,
             stremio::stremio_open,
             stremio::stremio_disconnect,
+            tray::set_tray,
+            tray::show_window,
             updates::updates_supported,
-            updates::open_releases_page,
-            updates::show_window
+            updates::open_releases_page
         ]))
-        .setup(|app| {
+        .setup(move |app| {
+            tray::create(app.handle())?;
+            if let Some(game) = game {
+                shortcuts::ask_to_play(app.handle(), game);
+                if let Some(window) = app.get_webview_window(MAIN_WINDOW) {
+                    tray::rest(&window, true);
+                }
+            }
             if cfg!(debug_assertions) {
                 app.handle().plugin(
                     tauri_plugin_log::Builder::default()
@@ -264,6 +312,6 @@ pub fn run() {
             }
             Ok(())
         })
-        .run(tauri::generate_context!())
+        .run(context)
         .expect("error while running tauri application");
 }

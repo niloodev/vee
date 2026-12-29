@@ -39,6 +39,7 @@ const account = (checkUpdates: boolean) =>
     mediaColor: "",
     gamesColor: "",
     checkUpdates,
+    staysOpen: true,
   });
 
 function Controls() {

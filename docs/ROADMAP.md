@@ -76,9 +76,15 @@ Meta seguinte: backup fora do computador, sem servidor (decisões #110 e #111). 
 
 | # | Entrega | Critério de aceite | Estado |
 |---|---|---|---|
-| 26 | Restaurar um backup pelo app, em Configurações e nas boas-vindas | Restaurar devolve a biblioteca daquele dia sem fechar o app; o que havia vira backup; um arquivo danificado, de fora ou de versão mais nova é recusado sem mudar nada | ◐ |
-| 27 | Backup diário numa pasta escolhida | Com uma pasta do OneDrive, a cópia do dia aparece nela sem as chaves; dois computadores na mesma pasta não se misturam; a pasta que sumiu avisa uma vez por abertura | ◐ |
+| 26 | Restaurar um backup pelo app, em Configurações e nas boas-vindas | Restaurar devolve a biblioteca daquele dia sem fechar o app; o que havia vira backup; um arquivo danificado, de fora ou de versão mais nova é recusado sem mudar nada | ✅ |
+| 27 | Backup diário numa pasta escolhida | Com uma pasta do OneDrive, a cópia do dia aparece nela sem as chaves; dois computadores na mesma pasta não se misturam; a pasta que sumiu avisa uma vez por abertura | ✅ |
 | | Backup direto no Google Drive (adiado) | Precisa de app verificado no Google, política de privacidade no site e domínio confirmado. Com a permissão `drive.file`, o Vee só veria os arquivos dele | |
+
+Pedido do dono antes da próxima release (decisões #112 e #113).
+
+| # | Entrega | Critério de aceite | Estado |
+|---|---|---|---|
+| 28 | Atalhos do Windows para os jogos, e o Vee aberto perto do relógio | O atalho abre o jogo com o ícone escolhido no Vee, com o Vee aberto ou fechado, sem mostrar a janela; trocar o nome ou o ícone muda o atalho; fechar a janela deixa o Vee parado perto do relógio, e isso se desliga em Configurações | ◐ |
 
 ## Definido para cada etapa
 
@@ -105,6 +111,7 @@ Meta seguinte: backup fora do computador, sem servidor (decisões #110 e #111). 
 | 23 | Um arquivo da Steam que não pôde ser lido mostra o aviso de conferir a conexão (anterior à etapa): `Reading.error` já permite dizer o motivo certo |
 | 23 | O `LaunchPanel` monta à mão uma superfície que o `Card` do pacote oferece (anterior à etapa) |
 | 18 | `integrations/services/sync.ts` tem 600 linhas e junta a sincronização, a prévia e a importação: separar quando voltar a mexer nele |
+| 28 | Sair pelo ícone perto do relógio, ou fechar a janela com o repouso desligado, encerra na hora: uma importação no meio para onde estava (no X, anterior à etapa) |
 
 ## Histórico
 
@@ -150,3 +157,4 @@ Meta seguinte: backup fora do computador, sem servidor (decisões #110 e #111). 
 | 2026-12-27 | 24 | crítico do Impeccable na janela: média 8,0, Nielsen 31/40, corrigir > corrigido (plataforma fora da lista e da busca, "Jogar" sem a ROM) · quality: corrigir > corrigido (exportação antiga importada por cima apagava o launcher de quem usava o emulador padrão) · security: aprovado, com limite de tamanho na conversão e os argumentos de rede registrados em `docs/SECURITY.md` · ui, pelo código, e docs: corrigir > corrigido | Validada pelo dono no app, antes das correções dos revisores: o que mudou está em `docs/VALIDATE.md`. O CI da PR #15 passou, com o `next build` |
 | 2026-12-27 | 1.6.0 | Versão 1.6.0 em `package.json`, `tauri.conf.json` e `Cargo.toml`, `CHANGELOG` fechado e tag `v1.6.0`: o `release.yml` gera a release em rascunho | Publicada pelo dono em 2026-12-27. Primeira atualização de verdade pelo próprio app, da 1.5.0 para a 1.6.0, no Vee dele: a migration 15 rodou no banco, com cópia antes |
 | 2026-12-29 | 26 e 27 | security: corrigir > corrigido (um backup com o esquema adulterado mantinha a confiança de um launcher: agora só as linhas passam, para um banco novo; o Stremio não pedia para reconectar) · quality: corrigir > corrigido (falha seguinte calada depois de uma cópia manual, restaurar apagava backups, cópia e troca ao mesmo tempo, gravação antiga que podia cair no banco novo) · ui: corrigir > corrigido (Backups no topo da aba Dados, foco e aviso da lista vazia, erro velho ao lado de "Ligado", origem na confirmação) · docs: corrigir > corrigido · pr-review na branch inteira: 3 avisos e 1 sugestão, todos de teste, corrigidos | Validadas pelo dono no app antes das correções dos revisores: o que mudou está em `docs/VALIDATE.md`. Conferido na janela real: cópia, restauração e volta de um banco quebrado pela tela de erro. O `next build` não coube na memória deste computador: fica para o CI |
+| 2026-12-29 | 28 | crítico do Impeccable na janela: média 8,1, Nielsen 32/40, corrigir > corrigido (dez achados, seis médios) · security: corrigir > corrigido (um título com "@" fazia o Windows procurar um arquivo na rede ao ler o atalho; o Vee aceitava a si mesmo como launcher e se abria sem fim) · quality: corrigir > corrigido (o jogo se perdia quando quem o abriu fechava logo; um jogo sem atalho herdava o ícone de outro; instalar uma versão nova apagava os atalhos; aviso quando o Windows não deixa apagar) · ui, pelo código: corrigir > corrigido ("Ver o jogo" jogava fora uma edição aberta) · docs: corrigir > corrigido | Validada pelo dono no app antes das correções dos revisores: o que mudou está em `docs/VALIDATE.md`. Conferido na janela real: fixar, abrir com o Vee aberto, escondido e fechado, e o ícone com um jogo do RecompLauncher. A regra da desinstalação foi provada com um instalador de teste mínimo. Falta o CI, que só roda depois do push, e o `next build` com ele |

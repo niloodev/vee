@@ -6,6 +6,7 @@ export interface ItemMenuActions {
   /** Left out where there is nothing to go back to. */
   back?: { label: string; onSelect: () => void };
   launch: () => void;
+  openShortcuts: () => void;
   /** The same title in another service, when it came from one. */
   outside?: { label: string; onSelect: () => void };
   edit: () => void;

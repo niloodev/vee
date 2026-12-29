@@ -20,6 +20,7 @@ export {
 } from "./progressRules";
 export { describeProgress } from "./progressView";
 export {
+  canHaveShortcut,
   canLaunch,
   describeCommand,
   launchCommandOf,

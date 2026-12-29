@@ -31,6 +31,7 @@ const account: IAccount = {
   tmdbToken: "",
   steamGridDbKey: "",
   checkUpdates: true,
+  staysOpen: true,
   language: "en",
 };
 

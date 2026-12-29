@@ -10,7 +10,10 @@ export async function openGame({
   game,
   upsertItem,
 }: LaunchProps): Promise<ItemsResult> {
-  const launched = await launchGame(launchCommandOf(game));
+  const launched = await launchGame({
+    ...launchCommandOf(game),
+    uid: game.uid,
+  });
   if ("error" in launched) return { ok: false, error: launched.error };
 
   if (!game.id) return { ok: true };

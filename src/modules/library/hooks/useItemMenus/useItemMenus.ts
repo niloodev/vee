@@ -27,7 +27,7 @@ import {
 } from "./useItemMenus.utils";
 
 /** The menus of the items in the library. Errors show up as notices, and the focus moves to a neighbor when the item leaves the screen. */
-export function useItemMenus({ onLaunch }: UseItemMenusProps) {
+export function useItemMenus({ onLaunch, onShortcuts }: UseItemMenusProps) {
   const t = useText();
   const { items, outsideLinks, openItem, openEditor } = useApp();
   const [deleting, setDeleting] = useState<IItem | null>(null);
@@ -92,6 +92,7 @@ export function useItemMenus({ onLaunch }: UseItemMenusProps) {
       return itemMenu(item, t, {
         open: () => openItem(id),
         launch: () => onLaunch(item),
+        openShortcuts: () => onShortcuts(item),
         outside: outside && {
           label: t(outside.label),
           onSelect: () => void outside.open().then(notifyError),
@@ -113,6 +114,7 @@ export function useItemMenus({ onLaunch }: UseItemMenusProps) {
       items.data,
       notifyError,
       onLaunch,
+      onShortcuts,
       openEditor,
       openItem,
       outsideLinks,

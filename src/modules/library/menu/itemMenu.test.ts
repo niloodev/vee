@@ -11,6 +11,7 @@ import type { ItemMenuActions } from "./itemMenu.types";
 const actions = {
   open: vi.fn(),
   launch: vi.fn(),
+  openShortcuts: vi.fn(),
   edit: vi.fn(),
   stepEpisodes: vi.fn(),
   finish: vi.fn(),
@@ -39,6 +40,7 @@ const series = {
 } as IMediaItem;
 const game = {
   ...createBlankItem("games"),
+  uid: "delta",
   title: "Delta",
   launcher: "C:\\delta.exe",
 } as IGameItem;
@@ -71,6 +73,16 @@ describe("itemMenu", () => {
 
     expect(outside.onSelect).toHaveBeenCalled();
     expect(labels(menu(series))).not.toContain("Open in Stremio");
+  });
+
+  it("offers the shortcuts of Windows only for a game with a launcher", () => {
+    choose(menu(game), "Windows shortcuts");
+    expect(actions.openShortcuts).toHaveBeenCalled();
+
+    expect(labels(menu({ ...game, launcher: "" }))).not.toContain(
+      "Windows shortcuts",
+    );
+    expect(labels(menu(series))).not.toContain("Windows shortcuts");
   });
 
   it("leaves out the steps that lead nowhere", () => {
@@ -119,6 +131,7 @@ describe("itemMenu", () => {
       "Launch",
       "Open",
       "Edit",
+      "Windows shortcuts",
       "-",
       "Archive",
       "Delete",

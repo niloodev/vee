@@ -1,8 +1,9 @@
+import { toast, Toaster } from "@niloodev/frog-ui";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { getItem, updateItem } from "@/core/controllers/items";
+import { deleteItem, getItem, updateItem } from "@/core/controllers/items";
 import {
   installedErrors,
   listInstalledGames,
@@ -10,14 +11,23 @@ import {
   readProgramImages,
 } from "@/core/controllers/installed";
 import { launchGame, launcherErrors } from "@/core/controllers/launcher";
+import {
+  forgetShortcuts,
+  listenPlayRequests,
+  shortcutErrors,
+  takePlayRequest,
+} from "@/core/controllers/shortcuts";
+import { showWindow } from "@/core/controllers/tray";
 import type { IGameItem } from "@/core/models/items";
 import { itemsSeed } from "@/core/models/items";
 import { AppStoreProvider, useApp } from "@/modules/shell/store/appSlice";
+import { untranslated } from "@/shared/i18n";
 
 import { ShellPage } from "./ShellPage";
 
 vi.mock("@/core/controllers/items", async (importOriginal) => ({
   ...(await importOriginal<object>()),
+  deleteItem: vi.fn(),
   getItem: vi.fn(),
   updateItem: vi.fn(),
 }));
@@ -25,6 +35,13 @@ vi.mock("@/core/controllers/launcher", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   launchGame: vi.fn(),
 }));
+vi.mock("@/core/controllers/shortcuts", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  forgetShortcuts: vi.fn(),
+  listenPlayRequests: vi.fn(),
+  takePlayRequest: vi.fn(),
+}));
+vi.mock("@/core/controllers/tray", () => ({ showWindow: vi.fn() }));
 vi.mock("@/core/controllers/installed", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   listInstalledGames: vi.fn(),
@@ -59,23 +76,51 @@ const iconFilled = () =>
     name: /Remove/,
   });
 
-const openLibrary = async (item: IGameItem) => {
+const loadItems = async (item: IGameItem, isFollowed = false) => {
   vi.mocked(getItem).mockResolvedValue({ message: "", payload: item });
   function Load() {
-    const { setItems } = useApp();
-    return <button onClick={() => setItems([item])}>load</button>;
+    const { setItems, setOutsideLinks, openAccountModal } = useApp();
+    return (
+      <>
+        <button onClick={() => setItems([item])}>load</button>
+        <button
+          onClick={() =>
+            setOutsideLinks({
+              one: { label: untranslated("Steam"), open: async () => null },
+            })
+          }
+        >
+          follow
+        </button>
+        <button onClick={() => openAccountModal()}>settings</button>
+      </>
+    );
   }
   render(
     <AppStoreProvider>
       <Load />
       <ShellPage />
+      <Toaster />
     </AppStoreProvider>,
   );
+  if (isFollowed) await click("follow");
   await click("load");
+};
+const openLibrary = async (item: IGameItem) => {
+  await loadItems(item);
   await userEvent.click(screen.getByRole("radio", { name: "Games" }));
 };
 
 beforeEach(() => {
+  vi.mocked(listenPlayRequests)
+    .mockReset()
+    .mockResolvedValue({ message: "", payload: () => {} });
+  vi.mocked(takePlayRequest)
+    .mockReset()
+    .mockResolvedValue({ message: "", payload: null });
+  vi.mocked(showWindow)
+    .mockReset()
+    .mockResolvedValue({ message: "", payload: null });
   vi.mocked(listInstalledGames).mockReset();
   vi.mocked(pickProgram).mockReset();
   vi.mocked(readProgramImages).mockReset().mockResolvedValue(images(null));
@@ -85,6 +130,149 @@ beforeEach(() => {
   vi.mocked(updateItem)
     .mockReset()
     .mockImplementation(async (item) => ({ message: "", payload: item }));
+});
+
+describe("a game asked for by a Windows shortcut", () => {
+  const ask = (uid: string) =>
+    vi
+      .mocked(takePlayRequest)
+      .mockResolvedValueOnce({ message: "", payload: uid });
+
+  it("opens without showing the window", async () => {
+    ask("one");
+    await loadItems({ ...game, launcherTrusted: true });
+
+    await vi.waitFor(() =>
+      expect(updateItem).toHaveBeenCalledWith(
+        expect.objectContaining({ lastPlayed: expect.any(String) }),
+      ),
+    );
+    expect(launchGame).toHaveBeenCalledTimes(1);
+    expect(showWindow).not.toHaveBeenCalled();
+  });
+
+  it("brings the window to ask about a program that was not confirmed", async () => {
+    ask("one");
+    await loadItems(game);
+
+    await vi.waitFor(() => expect(showWindow).toHaveBeenCalled());
+    expect(button("Trust and launch")).toBeInTheDocument();
+    expect(launchGame).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["is gone", "other", {}, /not in the library anymore/],
+    ["has no launcher", "one", { launcher: "" }, /has no launcher/],
+    ["is not installed", "one", { status: "uninstalled" }, /not installed/],
+    ["is archived", "one", { status: "archived" }, /is archived/],
+  ] as const)(
+    "brings the window to explain when the game %s",
+    async (_reason, uid, change, text) => {
+      ask(uid);
+      await loadItems({ ...game, launcherTrusted: true, ...change });
+
+      await vi.waitFor(() => expect(showWindow).toHaveBeenCalled());
+      expect(screen.getByRole("alert")).toHaveTextContent(text);
+      expect(launchGame).not.toHaveBeenCalled();
+    },
+  );
+
+  it("brings the window when the game does not open", async () => {
+    vi.mocked(launchGame).mockResolvedValue({
+      error: launcherErrors.programNotFound,
+    });
+    ask("one");
+    await loadItems({ ...game, launcherTrusted: true });
+
+    await vi.waitFor(() => expect(showWindow).toHaveBeenCalled());
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      launcherErrors.programNotFound.en,
+    );
+  });
+});
+
+describe("deleting a game", () => {
+  it("says when Windows kept its shortcut", async () => {
+    vi.mocked(deleteItem).mockResolvedValue({ message: "", payload: 1 });
+    vi.mocked(forgetShortcuts).mockResolvedValue({
+      error: shortcutErrors.notRemoved,
+    });
+    await openLibrary(game);
+    fireEvent.contextMenu(screen.getAllByText("Alpha")[0]);
+    await userEvent.click(screen.getByRole("menuitem", { name: /Delete/ }));
+    await userEvent.click(
+      within(screen.getByRole("alertdialog")).getByRole("button", {
+        name: /Delete/,
+      }),
+    );
+
+    expect(
+      await screen.findByText(shortcutErrors.notRemoved.en),
+    ).toBeInTheDocument();
+    expect(forgetShortcuts).toHaveBeenCalledExactlyOnceWith("one");
+    act(() => toast.dismiss());
+  });
+});
+
+describe("a game that did not open", () => {
+  const askLater = async () => {
+    vi.mocked(takePlayRequest).mockResolvedValueOnce({
+      message: "",
+      payload: "one",
+    });
+    await act(async () => vi.mocked(listenPlayRequests).mock.lastCall?.[0]());
+    await screen.findByText(/is archived/);
+  };
+
+  it("does not offer to leave what is being written", async () => {
+    await loadItems({ ...game, status: "archived" });
+    await userEvent.click(
+      screen.getAllByRole("button", { name: /^New title|^Add title/ })[0],
+    );
+    await userEvent.type(screen.getByLabelText("Title"), "Draft");
+    await askLater();
+
+    expect(screen.queryByRole("button", { name: "See the game" })).toBeNull();
+    await userEvent.click(
+      screen.getAllByRole("button", { name: "Close" }).at(-1)!,
+    );
+    expect(screen.getByLabelText("Title")).toHaveValue("Draft");
+  });
+
+  it("does not offer to leave the settings either", async () => {
+    await loadItems({ ...game, status: "archived" });
+    await click("settings");
+    await askLater();
+
+    expect(screen.queryByRole("button", { name: "See the game" })).toBeNull();
+  });
+
+  it("says that the status of a followed game changes by itself", async () => {
+    vi.mocked(takePlayRequest).mockResolvedValueOnce({
+      message: "",
+      payload: "one",
+    });
+    await loadItems({ ...game, status: "uninstalled" }, true);
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      /Vee changes the status/,
+    );
+  });
+
+  it("can be seen from the explanation, on any screen", async () => {
+    vi.mocked(takePlayRequest).mockResolvedValueOnce({
+      message: "",
+      payload: "one",
+    });
+    await loadItems({ ...game, status: "archived" });
+    await click("See the game");
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Alpha" }),
+    ).toBeVisible();
+    expect(screen.getByRole("radio", { name: "Games" })).toBeChecked();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
 });
 
 describe("launching a game", () => {
@@ -100,6 +288,7 @@ describe("launching a game", () => {
     expect(launchGame).toHaveBeenCalledWith({
       program: game.launcher,
       args: [],
+      uid: "one",
     });
     expect(updateItem).toHaveBeenCalledWith(
       expect.objectContaining({

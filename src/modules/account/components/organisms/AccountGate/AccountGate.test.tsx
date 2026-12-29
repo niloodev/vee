@@ -41,6 +41,7 @@ const account: IAccount = {
   steamGridDbKey: "",
   language: "",
   checkUpdates: true,
+  staysOpen: true,
 };
 
 function LoadedGate({ run }: { run: (app: AppStore) => void }) {

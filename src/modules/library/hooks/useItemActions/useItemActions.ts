@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "@niloodev/frog-ui";
 import { useMemo } from "react";
 
 import type { IItem, IMediaItem } from "@/core/models/items";
@@ -16,13 +17,17 @@ import type { ItemChange } from "@/modules/library/rules";
 import {
   changeItem,
   deleteLibraryItem,
+  forgetGame,
   trackProgress,
 } from "@/modules/library/services";
-import { useApp } from "@/modules/shell/store/appSlice";
+import { useApp, useAppStore } from "@/modules/shell/store/appSlice";
+import { useText } from "@/shared/i18n";
 import type { Message } from "@/shared/i18n";
 
 /** Everything that changes a stored item outside the editor. Each action gives the item before and after, or null when it failed. `onError` gets the reason, or null when a new try starts. Keep `onError` the same between renders. */
 export function useItemActions(onError: (error: Message | null) => void) {
+  const t = useText();
+  const store = useAppStore();
   const { upsertItem, removeItem, setMonthMinutes } = useApp();
 
   return useMemo(() => {
@@ -49,6 +54,13 @@ export function useItemActions(onError: (error: Message | null) => void) {
       );
     };
 
+    /** The item is already gone from the screen, so what went wrong shows up as a notice. */
+    const removeShortcuts = async (item: IItem | undefined) => {
+      if (item?.domain !== "games") return;
+      const forgotten = await forgetGame(item);
+      if (!forgotten.ok) toast({ title: t(forgotten.error), tone: "danger" });
+    };
+
     return {
       patch: (id: number, change: Partial<IItem>) =>
         save(id, (current) => applyChanges(current, change)),
@@ -71,10 +83,14 @@ export function useItemActions(onError: (error: Message | null) => void) {
         ),
       remove: async (id: number) => {
         onError(null);
+        const item = store
+          .getState()
+          .items.data.find((current) => current.id === id);
         const result = await deleteLibraryItem({ id, removeItem });
-        if (!result.ok) onError(result.error);
+        if (result.ok) void removeShortcuts(item);
+        else onError(result.error);
         return result.ok;
       },
     };
-  }, [onError, removeItem, setMonthMinutes, upsertItem]);
+  }, [onError, removeItem, setMonthMinutes, store, t, upsertItem]);
 }

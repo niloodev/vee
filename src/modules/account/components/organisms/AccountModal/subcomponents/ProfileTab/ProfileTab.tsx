@@ -1,4 +1,4 @@
-import { Heading, Input } from "@niloodev/frog-ui";
+import { Heading, Input, Switch } from "@niloodev/frog-ui";
 
 import { profileMessages } from "@/modules/account/account.messages";
 import { LanguageSelect } from "@/modules/account/components/molecules";
@@ -44,6 +44,19 @@ export function ProfileTab({ draft, setField, setLanguage }: ProfileTabProps) {
           placeholder={t(messages.usernamePlaceholder)}
         />
         <LanguageSelect value={draft.language} onChange={setLanguage} />
+      </div>
+
+      <div className="flex flex-col gap-4">
+        <Heading level={3} size="sm">
+          {t(messages.window)}
+        </Heading>
+        <Switch
+          side="end"
+          label={t(messages.staysOpen)}
+          description={t(messages.staysOpenHint)}
+          checked={draft.staysOpen}
+          onCheckedChange={(checked) => setField("staysOpen", checked)}
+        />
       </div>
     </div>
   );

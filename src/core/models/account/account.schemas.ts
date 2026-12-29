@@ -15,4 +15,5 @@ export const accountSchema = z.object({
   steamGridDbKey: z.string().trim().max(200).default(""),
   language: z.enum(["", ...LOCALES]).default(""),
   checkUpdates: z.boolean().default(true),
+  staysOpen: z.boolean().default(true),
 });

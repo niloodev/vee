@@ -63,12 +63,11 @@ Caminhos relativos a `src/modules/<módulo>/components` ou `src/shared/component
 | `GridBackground`, scanlines, `LoadError`, `EmptyState`; cartão das boas-vindas | `GridBackground`, `Scanlines`, `EmptyState` (o erro de carga num `Card`), `Card` | 3 | feito |
 | `LibraryToolbar`, `FilterPanel`, `ItemGrid`, `ItemCard`, `ItemList`, `Pagination` | `SegmentedControl` (grade ou lista), `MultiSelect`, `Select`, `NumberInput`, `PosterCard` em `Grid`, `DataTable`, `Pagination` com `SegmentedControl` (decisão #79) | 4 | feito |
 | `DashboardView`, `StatTile`, `StatsRow`, `FeaturedCard`, `FeaturedRow`, `SectionHead`, `ItemDetailPage` | `StatTile` em `Grid`, `FeaturedCard`, `SectionHead`, `DescriptionList`, `Card`, `Tag` do tipo (decisão #80) | 4 | feito |
-| Contornos de `docs/FROG-UI.md`: notas, sugestões do `GenreInput`, `useReturnFocus`, `itemBorder`, botão "Abrir" do destaque, pôster da tela do item, `isCompact` e botões extras do `ImagePicker` | `RatingField` sobre o `Rating clearable`, `TagInput suggestions`, `Dialog`, prop `color`, `FeaturedCard onSelect`, `Cover`, `DataTable onRowOpen` e `rowColor`, `ImageCropper size="sm"` e `actions` (decisão #83) | 6 | feito |
-| Contornos das pendências #26 a #34: botão "Limpar nota", botões próprios da janela, tempo das linhas da abertura, classe no `Logo`, botão da cor fora do campo | `Rating clearable` com `emptyLabel`, `Topbar flush` com `IconButton`, `BootLog onLine`, `Logo mark`, `ColorPicker suffix` e `hint` (decisão #88, frog-ui 0.4.0) | depois da 1.2 | feito |
 | `MenuArea`, `MoreButton`; menus de item, biblioteca, lateral, barra de título, capa e campos de imagem | `ContextMenu` e `DropdownMenu` com `IconButton` (decisão #89; pendências #37 a #43) | 14 | feito |
 | `integrations` `ServiceCard`, `SyncButton`, `ImportPreview` | `Card` com `StatusDot`, `Switch` e `ProgressBar`; `IconButton` com `Spinner` e `Tooltip`; `Dialog` com `DataTable` (pendências #44 e #45) | 18 | feito |
 | `integrations` `KeyDialog`; `account` `KeyRow`, `WelcomeAccounts` | `Dialog` com `List`, `PasswordInput` e `Alert`; `StatusDot` com `Button`; o `IntegrationsPanel` no passo Contas (pendência #46) | 21 | feito |
 | `backups` `BackupsPanel`, `RestoreDialog`; `account` `DataTab` | `Card` com `StatusDot`, `Alert` e `Button`; `Dialog` com `DataTable` (`onRowOpen`, `maxHeight`) e `Spinner`; `AlertDialog` com `description` e `DescriptionList` para confirmar | 26 | feito |
+| `library` `ShortcutDialog` | `Dialog` com `Cover`, `Switch`, `Divider`, `StatusDot` e `Alert` | 28 | feito |
 
 ## Crítico visual
 

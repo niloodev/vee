@@ -37,6 +37,7 @@ function OpenModal() {
       steamGridDbKey: "",
       language: "",
       checkUpdates: true,
+      staysOpen: true,
     });
     openAccountModal();
   }, [setAccount, openAccountModal]);
@@ -75,6 +76,23 @@ describe("AccountModal notices", () => {
       "Settings saved",
     );
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("saves whether Vee stays open", async () => {
+    vi.mocked(saveAccount).mockImplementation(async (data) => ({
+      message: "",
+      payload: data,
+    }));
+    renderModal();
+
+    await userEvent.click(
+      screen.getByRole("switch", { name: "Stay open when I close the window" }),
+    );
+    await save();
+
+    expect(saveAccount).toHaveBeenCalledWith(
+      expect.objectContaining({ staysOpen: false }),
+    );
   });
 
   it("announces a failed save as an error", async () => {

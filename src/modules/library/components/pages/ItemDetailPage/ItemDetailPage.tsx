@@ -21,7 +21,7 @@ import {
 
 export function ItemDetailPage(props: ItemDetailPageProps) {
   const t = useText();
-  const { config, item, onLaunch } = props;
+  const { config, item, onLaunch, onShortcuts } = props;
   const {
     titleRef,
     titleSize,
@@ -118,6 +118,7 @@ export function ItemDetailPage(props: ItemDetailPageProps) {
                 game={item}
                 isFollowed={outside !== undefined}
                 onLaunch={() => onLaunch(item)}
+                onShortcuts={() => onShortcuts(item)}
               />
             )}
             <DetailPanel item={item} onPatch={patch} onStatus={changeStatus} />

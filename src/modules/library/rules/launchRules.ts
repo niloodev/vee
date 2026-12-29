@@ -1,4 +1,4 @@
-import type { IGameItem } from "@/core/models/items";
+import type { IGameItem, IItem } from "@/core/models/items";
 import type { LaunchCommand } from "@/core/models/launcher";
 
 import { isSameLaunch } from "./itemRules";
@@ -29,6 +29,10 @@ export const splitArgs = (text: string) => {
 
 export const canLaunch = (game: IGameItem) =>
   game.status === "installed" && game.launcher !== "";
+
+/** A shortcut opens the game through Vee, so there must be something to open. */
+export const canHaveShortcut = (item: IItem): item is IGameItem =>
+  item.domain === "games" && item.launcher !== "" && Boolean(item.uid);
 
 export const launchCommandOf = (game: IGameItem): LaunchCommand => ({
   program: game.launcher,

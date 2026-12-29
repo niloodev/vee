@@ -26,6 +26,7 @@ function Controls() {
             steamGridDbKey: "",
             language: "",
             checkUpdates: true,
+            staysOpen: true,
           })
         }
       >

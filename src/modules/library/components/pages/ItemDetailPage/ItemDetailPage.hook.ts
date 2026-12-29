@@ -19,6 +19,7 @@ export function useItemDetailPage({
   config,
   item,
   onLaunch,
+  onShortcuts,
 }: ItemDetailPageProps) {
   const t = useText();
   const { outsideLinks, openItem, openEditor } = useApp();
@@ -84,6 +85,7 @@ export function useItemDetailPage({
     menu: itemMenu(item, t, {
       back: { label: t(messages.backTo(config.label)), onSelect: back },
       launch: () => onLaunch(item),
+      openShortcuts: () => onShortcuts(item),
       outside,
       edit,
       stepEpisodes,

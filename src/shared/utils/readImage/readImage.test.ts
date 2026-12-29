@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { fitWithin, readImage } from "./readImage";
+import { fitWithin, readImage, squareOf } from "./readImage";
 
 const limits = { maxWidth: 480, maxHeight: 720 };
 
@@ -12,6 +12,26 @@ describe("fitWithin", () => {
     ["an extreme strip", 100000, 10, 480, 1],
   ])("keeps the proportion of %s", (_name, width, height, w, h) => {
     expect(fitWithin(width, height, limits)).toEqual({ width: w, height: h });
+  });
+});
+
+describe("squareOf", () => {
+  it("cuts the middle of a cover", () => {
+    expect(squareOf(480, 720, true)).toEqual({
+      x: 0,
+      y: 120,
+      width: 480,
+      height: 480,
+    });
+  });
+
+  it("leaves room around what cannot be cut", () => {
+    expect(squareOf(128, 64, false)).toEqual({
+      x: 0,
+      y: -32,
+      width: 128,
+      height: 128,
+    });
   });
 });
 

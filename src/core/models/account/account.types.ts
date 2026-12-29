@@ -16,6 +16,7 @@ export interface AccountRow {
   steamGridDbKey: string;
   language: string;
   checkUpdates: number;
+  staysOpen: number;
 }
 
 export interface IAccountModels {

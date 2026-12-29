@@ -9,17 +9,22 @@ use windows::Win32::Graphics::Gdi::{
     DeleteObject, GetDC, GetDIBits, GetObjectW, ReleaseDC, BITMAP, BITMAPINFO, BITMAPINFOHEADER,
     BI_RGB, DIB_RGB_COLORS, HBITMAP,
 };
+use windows::Win32::Storage::EnhancedStorage::PKEY_AppUserModel_ID;
 use windows::Win32::Storage::FileSystem::GetDriveTypeW;
+use windows::Win32::System::Com::StructuredStorage::PROPVARIANT;
 use windows::Win32::System::Com::{
     CoCreateInstance, CoInitializeEx, CoTaskMemFree, CoUninitialize, IPersistFile,
     CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, COINIT_DISABLE_OLE1DDE, STGM_READ,
 };
 use windows::Win32::System::Environment::ExpandEnvironmentStringsW;
 use windows::Win32::UI::Shell::Common::COMDLG_FILTERSPEC;
+use windows::Win32::UI::Shell::PropertiesSystem::IPropertyStore;
 use windows::Win32::UI::Shell::{
-    FileOpenDialog, IFileOpenDialog, IShellItem, IShellLinkW, SHGetKnownFolderPath, ShellLink,
-    FILEOPENDIALOGOPTIONS, FOS_FILEMUSTEXIST, FOS_FORCEFILESYSTEM, FOS_NODEREFERENCELINKS,
-    FOS_PATHMUSTEXIST, FOS_PICKFOLDERS, KF_FLAG_DEFAULT, SIGDN_FILESYSPATH, SLGP_RAWPATH,
+    FileOpenDialog, IFileOpenDialog, IShellItem, IShellLinkW, SHChangeNotify, SHGetKnownFolderPath,
+    ShellLink, FILEOPENDIALOGOPTIONS, FOS_FILEMUSTEXIST, FOS_FORCEFILESYSTEM,
+    FOS_NODEREFERENCELINKS, FOS_PATHMUSTEXIST, FOS_PICKFOLDERS, KF_FLAG_DEFAULT,
+    SHCNE_ASSOCCHANGED, SHCNE_UPDATEITEM, SHCNF_IDLIST, SHCNF_PATHW, SIGDN_FILESYSPATH,
+    SLGP_RAWPATH,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     DestroyIcon, GetIconInfo, PrivateExtractIconsW, HICON, ICONINFO,
@@ -51,6 +56,16 @@ impl Drop for Com {
 pub struct Link {
     pub target: String,
     pub args: String,
+}
+
+/// What a new shortcut has.
+pub struct NewLink<'a> {
+    pub target: &'a Path,
+    pub args: &'a str,
+    pub description: &'a str,
+    pub icon: &'a Path,
+    /// How the taskbar tells it from the other shortcuts to the same program.
+    pub app_id: &'a str,
 }
 
 pub struct Pixels {
@@ -106,6 +121,58 @@ pub fn read_link(path: &Path) -> Result<Link> {
             target: expand(&text(&target)),
             args: text(&args),
         })
+    }
+}
+
+/// Only for a `.lnk` that Vee wrote: Windows looks up a description that starts with "@", even on the network.
+pub fn read_description(path: &Path) -> Result<String> {
+    unsafe {
+        let link: IShellLinkW = CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER)?;
+        link.cast::<IPersistFile>()?
+            .Load(&HSTRING::from(path), STGM_READ)?;
+        let mut description = [0u16; MAX_TEXT];
+        link.GetDescription(&mut description)?;
+        Ok(text(&description))
+    }
+}
+
+/// Windows reads a name that starts with "@" as the address of a file, which can be on the network.
+pub fn plain_text(text: &str) -> &str {
+    text.trim_start_matches('@')
+}
+
+/// Writes a `.lnk`, over the one that is there.
+pub fn write_link(path: &Path, new: &NewLink) -> Result<()> {
+    unsafe {
+        let link: IShellLinkW = CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER)?;
+        link.SetPath(&HSTRING::from(new.target))?;
+        link.SetArguments(&HSTRING::from(new.args))?;
+        link.SetDescription(&HSTRING::from(plain_text(new.description)))?;
+        link.SetIconLocation(&HSTRING::from(new.icon), 0)?;
+        if let Some(folder) = new.target.parent() {
+            link.SetWorkingDirectory(&HSTRING::from(folder))?;
+        }
+        let properties: IPropertyStore = link.cast()?;
+        properties.SetValue(&PKEY_AppUserModel_ID, &PROPVARIANT::from(new.app_id))?;
+        properties.Commit()?;
+        link.cast::<IPersistFile>()?
+            .Save(&HSTRING::from(path), true)
+    }
+}
+
+/// Tells Windows to draw a file again. A new icon only shows up after all of them are read again.
+pub fn tell_changed(path: &Path, has_new_icon: bool) {
+    let path = HSTRING::from(path);
+    unsafe {
+        SHChangeNotify(
+            SHCNE_UPDATEITEM,
+            SHCNF_PATHW,
+            Some(path.as_ptr() as _),
+            None,
+        );
+        if has_new_icon {
+            SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, None, None);
+        }
     }
 }
 
@@ -253,12 +320,57 @@ pub fn pick_backup(owner: HWND) -> Result<Option<PathBuf>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use windows::core::BSTR;
 
     #[test]
     fn expands_the_variables_of_a_path() {
         let windows = std::env::var("windir").unwrap();
         assert_eq!(expand(r"%windir%\a.exe"), format!(r"{windows}\a.exe"));
         assert_eq!(expand(r"D:\100%\a.exe"), r"D:\100%\a.exe");
+    }
+
+    #[test]
+    fn writes_a_shortcut_that_reads_the_same() {
+        let _com = Com::start();
+        let dir = crate::testing::temp_dir("shell-link");
+        let path = dir.join("Portal 2: é.lnk".replace(':', ""));
+        let target = std::env::current_exe().unwrap();
+
+        write_link(
+            &path,
+            &NewLink {
+                target: &target,
+                args: "--play abc",
+                description: "Portal 2: é",
+                icon: Path::new(r"C:\Windows\explorer.exe"),
+                app_id: "com.vee.app.game.abc",
+            },
+        )
+        .unwrap();
+
+        let link = read_link(&path).unwrap();
+        assert_eq!(Path::new(&link.target), target);
+        assert_eq!(link.args, "--play abc");
+        assert_eq!(read_description(&path).unwrap(), "Portal 2: é");
+        unsafe {
+            let shell: IShellLinkW =
+                CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER).unwrap();
+            shell
+                .cast::<IPersistFile>()
+                .unwrap()
+                .Load(&HSTRING::from(path.as_path()), STGM_READ)
+                .unwrap();
+            let store: IPropertyStore = shell.cast().unwrap();
+            let id = store.GetValue(&PKEY_AppUserModel_ID).unwrap();
+            assert_eq!(
+                BSTR::try_from(&id).unwrap().to_string(),
+                "com.vee.app.game.abc"
+            );
+            let mut icon = [0u16; MAX_TEXT];
+            shell.GetIconLocation(&mut icon, &mut 0).unwrap();
+            assert_eq!(text(&icon), r"C:\Windows\explorer.exe");
+        }
+        std::fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]

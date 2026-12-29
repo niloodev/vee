@@ -19,6 +19,7 @@ const show = (change: Partial<IGameItem>, isFollowed = false) =>
       }
       isFollowed={isFollowed}
       onLaunch={() => {}}
+      onShortcuts={() => {}}
     />,
   );
 
