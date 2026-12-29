@@ -7,7 +7,10 @@ export interface WelcomeModalProps {
   onComplete?: () => void;
 }
 
-export type WelcomeIntroProps = LanguageSelectProps;
+export interface WelcomeIntroProps extends LanguageSelectProps {
+  /** Only on the first use: there is nothing yet to be replaced. */
+  onRestore?: () => void;
+}
 
 export interface WelcomeStepProps {
   draft: AccountDraft;

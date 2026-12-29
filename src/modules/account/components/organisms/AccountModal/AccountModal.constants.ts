@@ -1,4 +1,5 @@
 import type { IAccount } from "@/core/models/account";
+import { DATA_TAB } from "@/modules/backups/backups.constants";
 import { INTEGRATIONS_TAB } from "@/modules/integrations/integrations.constants";
 import { integrationMessages } from "@/modules/integrations/integrations.messages";
 import { colorNames } from "@/shared/components/molecules";
@@ -16,7 +17,7 @@ export const ACCOUNT_TABS: AccountTabDef[] = [
   },
   { id: "theme", label: messages.theme, icon: "layers" },
   { id: "mcp", label: messages.mcp, icon: "terminal" },
-  { id: "data", label: messages.data, icon: "folder" },
+  { id: DATA_TAB, label: messages.data, icon: "folder" },
   { id: "about", label: messages.about, icon: "info" },
 ];
 

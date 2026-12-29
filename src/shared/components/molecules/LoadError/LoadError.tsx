@@ -6,7 +6,7 @@ import { useText } from "@/shared/i18n";
 import { messages } from "./LoadError.messages";
 import type { LoadErrorProps } from "./LoadError.types";
 
-export function LoadError({ message, hint, onRetry }: LoadErrorProps) {
+export function LoadError({ message, hint, onRetry, action }: LoadErrorProps) {
   const t = useText();
 
   return (
@@ -17,13 +17,16 @@ export function LoadError({ message, hint, onRetry }: LoadErrorProps) {
         tone="danger"
         art={<Icon name="triangleAlert" size={32} />}
         action={
-          <Button
-            variant="primary"
-            icon={<Icon name="refresh" size={14} />}
-            onClick={onRetry}
-          >
-            {t(messages.retry)}
-          </Button>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Button
+              variant="primary"
+              icon={<Icon name="refresh" size={14} />}
+              onClick={onRetry}
+            >
+              {t(messages.retry)}
+            </Button>
+            {action}
+          </div>
         }
       >
         {hint}

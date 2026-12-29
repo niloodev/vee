@@ -18,6 +18,12 @@ vi.mock("@/core/controllers/account", async (importOriginal) => ({
   saveAccount: vi.fn(),
 }));
 
+vi.mock("@/core/controllers/backup", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  getBackupFolder: async () => ({ message: "", payload: null }),
+  listBackups: async () => ({ message: "", payload: [] }),
+}));
+
 vi.mock("@/core/controllers/items", () => ({
   createItem: vi.fn(),
   getItems: vi.fn(),
@@ -104,6 +110,9 @@ describe("AccountGate", () => {
     expect(
       screen.queryByRole("button", { name: "Get started" }),
     ).not.toBeInTheDocument();
+
+    await click("Restore a backup");
+    expect(await screen.findByText("No backups here yet")).toBeVisible();
   });
 
   it("creates the first account and offers no way to skip it", async () => {

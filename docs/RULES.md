@@ -11,7 +11,7 @@
 7. Uma responsabilidade por arquivo, com os sufixos de `docs/ARCH.md`.
 8. Cores, raios e durações só por token (`docs/DESIGN.md`).
 9. Interface com as peças do frog-ui, sem brigar com ele: o que o pacote tem não se refaz, e não há CSS de remendo nem classe `.frog-*` (`docs/DESIGN.md`, Regra de ouro).
-10. SQL só nos models e sempre parametrizado.
+10. SQL só nos models e sempre parametrizado. A exceção é o Rust dos backups (`docs/ARCH.md`, Backups).
 11. `useEffect` só para sincronizar com algo externo. Valor derivado se calcula no render.
 12. Formatação é do Prettier; não discuta estilo em revisão.
 

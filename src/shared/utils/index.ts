@@ -2,6 +2,7 @@ export * from "./applyAccent";
 export * from "./contrast";
 export * from "./downloadText";
 export * from "./focusSibling";
+export * from "./formatMoment";
 export * from "./itemOpener";
 export * from "./readImage";
 export * from "./textField";

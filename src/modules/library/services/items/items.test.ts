@@ -10,6 +10,8 @@ import { untranslated } from "@/shared/i18n";
 import {
   addItem,
   addSampleItems,
+  afterAllSaved,
+  asWhole,
   changeItem,
   clearLibrary,
   deleteLibraryItem,
@@ -72,6 +74,28 @@ describe("library item services", () => {
 
     expect(stored).toMatchObject({ rating: 1, notes: "both" });
     expect(upsertItem).toHaveBeenLastCalledWith(stored);
+  });
+
+  it("closes the app only after a long work that began while it waited for another", async () => {
+    const order: string[] = [];
+    const work = (name: string) => {
+      let finish = () => {};
+      void asWhole(async () => {
+        await new Promise<void>((done) => (finish = done));
+        order.push(name);
+      });
+      return () => finish();
+    };
+    const finishFirst = work("first");
+    const closed = afterAllSaved(async () => order.push("close"));
+    const finishSecond = work("second");
+
+    finishFirst();
+    await new Promise((done) => setTimeout(done, 5));
+    finishSecond();
+    await closed;
+
+    expect(order).toEqual(["first", "second", "close"]);
   });
 
   it("shows nothing new when a change fails", async () => {

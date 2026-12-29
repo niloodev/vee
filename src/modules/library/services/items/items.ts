@@ -42,7 +42,11 @@ export const asWhole = <T>(work: () => Promise<T>): Promise<T> => {
 
 /** Runs what closes the app: after every write, and never in the middle of an import. */
 export const afterAllSaved = async <T>(last: () => Promise<T>): Promise<T> => {
-  await longWork;
+  let ended: Promise<unknown>;
+  do {
+    ended = longWork;
+    await ended;
+  } while (ended !== longWork);
   return inOrder(last);
 };
 

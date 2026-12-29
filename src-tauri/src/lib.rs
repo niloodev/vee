@@ -1,15 +1,20 @@
 mod backup;
+mod backup_folder;
 mod browser;
 mod files;
 mod installed;
 mod launcher;
 mod mcp;
+mod rebuild;
 mod recomp;
 mod remote;
+mod restore;
 mod shell;
 mod steam;
 mod steam_web;
 mod stremio;
+#[cfg(test)]
+mod testing;
 mod updates;
 mod vault;
 
@@ -33,9 +38,8 @@ fn only_from_vee(
     }
 }
 
-#[cfg_attr(mobile, tauri::mobile_entry_point)]
-pub fn run() {
-    let migrations = vec![
+pub(crate) fn migrations() -> Vec<Migration> {
+    vec![
         Migration {
             version: 1,
             description: "create_account_table",
@@ -166,8 +170,12 @@ pub fn run() {
             sql: include_str!("../migrations/0015_emulated_to_common_games.sql"),
             kind: MigrationKind::Up,
         },
-    ];
+    ]
+}
 
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    let migrations = migrations();
     let schema_version = migrations.last().map_or(0, |migration| migration.version);
 
     tauri::Builder::default()
@@ -181,6 +189,8 @@ pub fn run() {
         .manage(recomp::Recomp::default())
         .manage(steam_web::SteamWeb::default())
         .manage(backup::SchemaVersion(schema_version))
+        .manage(backup::LibraryFile::default())
+        .manage(restore::Restore::default())
         .plugin(
             tauri_plugin_sql::Builder::default()
                 .add_migrations("sqlite:vee.db", migrations)
@@ -196,6 +206,10 @@ pub fn run() {
             backup::storage_info,
             backup::new_backup,
             backup::prune_backups,
+            backup_folder::backup_folder,
+            backup_folder::pick_backup_folder,
+            backup_folder::forget_backup_folder,
+            backup_folder::copy_to_backup_folder,
             browser::open_image_search,
             browser::open_key_page,
             installed::list_installed_games,
@@ -210,6 +224,10 @@ pub fn run() {
             recomp::recomp_details,
             recomp::recomp_image,
             recomp::recomp_open,
+            restore::list_backups,
+            restore::pick_backup,
+            restore::check_backup,
+            restore::restore_backup,
             steam::steam_accounts,
             steam::steam_local_games,
             steam::steam_stamp,

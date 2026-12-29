@@ -1,4 +1,5 @@
 import { AccountProvider } from "@/modules/account/providers";
+import { BackupsProvider } from "@/modules/backups/providers";
 import { IntegrationsProvider } from "@/modules/integrations/providers";
 import { McpProvider } from "@/modules/mcp/providers";
 import {
@@ -18,7 +19,9 @@ export function GlobalProviders({ children }: { children: React.ReactNode }) {
             <ItemsProvider>
               <McpProvider>
                 <UpdatesProvider>
-                  <IntegrationsProvider>{children}</IntegrationsProvider>
+                  <IntegrationsProvider>
+                    <BackupsProvider>{children}</BackupsProvider>
+                  </IntegrationsProvider>
                 </UpdatesProvider>
               </McpProvider>
             </ItemsProvider>

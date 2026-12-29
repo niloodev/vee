@@ -2,6 +2,29 @@
 
 O que o dono precisa conferir no app quando as etapas andam sem ele (decisão #68). Mais novo primeiro. Item substituído fica riscado, com a rodada que o trocou. Em 2026-12-28, o dono validou tudo o que estava aberto até ali, em bloco. Abra o app com `npm run dev` (banco de dev) ou `npm run dev:critic` (com a porta do crítico).
 
+## 2026-12-29 · Backups, depois dos revisores
+
+O que mudou na tela depois da validação da seção seguinte.
+
+- [ ] Configurações > Dados: "Backups" é a primeira seção, acima de "Arquivo da biblioteca"
+- [ ] A frase sobre quais cópias ficam na pasta, e a do "Local dos dados"
+- [ ] A confirmação de restaurar diz de onde veio o backup
+- [ ] Na tela de erro da conta (difícil de provocar), o botão "Restaurar um backup"
+
+## 2026-12-29 · Backups
+
+O dono validou a etapa no app em 2026-12-29, sem comentar item a item. No app de dev, as cópias vão para `Vee backups (dev)`.
+
+- [x] Configurações > Dados > "Escolher uma pasta", numa pasta do OneDrive: a primeira cópia sai na hora, e o arquivo aparece em `Vee backups (dev)`
+- [x] A cópia chega ao site do OneDrive
+- [x] "Fazer backup agora", "Trocar a pasta" e "Desligar": as cópias já feitas ficam
+- [x] Renomear a pasta no Explorador e fazer backup: o painel e a lista de restaurar dizem que ela sumiu
+- [x] Restaurar: a lista mostra os backups deste computador e os da pasta; abrir um diz quantos títulos e jogos ele tem
+- [x] Mudar um título, restaurar um backup de antes: a janela recarrega sozinha com a biblioteca daquele dia, e o que havia aparece na lista. Com o Stremio conectado, a sincronização seguinte traz de volta os títulos da conta
+- [x] Escolher um arquivo que não é do Vee: é recusado, e nada muda
+- [x] Restaurar da pasta: um jogo cujo launcher mudou desde então pergunta antes de abrir; as chaves e as contas conectadas continuam
+- [x] Primeiro uso (apague a pasta do app de dev antes): "Já uso o Vee: restaurar um backup" traz tudo de volta
+
 ## 2026-12-27 · Jogos sem tipo
 
 - [x] A lateral dos jogos só tem Biblioteca, Instalados, Não instalados e Arquivados; os filtros não têm "Tipo"

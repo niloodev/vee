@@ -33,6 +33,7 @@ export function useWelcomeModal({ onComplete }: WelcomeModalProps) {
   );
   const [withSamples, setWithSamples] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [isRestoring, setIsRestoring] = useState(false);
   const [error, setError] = useState<Message | null>(null);
 
   /** The button that moved on is gone in the next step, and the focus would go with it. */
@@ -132,5 +133,8 @@ export function useWelcomeModal({ onComplete }: WelcomeModalProps) {
     hasAccounts,
     isLast: step === STEP_COUNT - 1,
     canCancel: current !== null,
+    isRestoring,
+    openRestore: () => setIsRestoring(true),
+    closeRestore: () => setIsRestoring(false),
   };
 }
